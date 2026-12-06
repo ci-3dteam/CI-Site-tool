@@ -223,9 +223,118 @@
         .toast.success { background-color: var(--success); }
         .toast.error { background-color: var(--danger); }
         .toast.warning { background-color: var(--warning); }
+
+        /* Admin Password Gate Overlay */
+        .admin-auth-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .admin-auth-gate.unlocked { display: none; }
+        .admin-auth-card {
+            width: 100%;
+            max-width: 390px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.55);
+            padding: 24px;
+            color: var(--text-main);
+        }
+        .admin-auth-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .admin-auth-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: var(--blue-soft);
+            color: var(--blue-main);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .admin-auth-head h2 { font-size: 16.5px; font-weight: 700; line-height: 1.25; }
+        .admin-auth-head p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .admin-auth-field { position: relative; margin-bottom: 10px; }
+        .admin-auth-field input {
+            width: 100%;
+            height: 42px;
+            padding: 0 42px 0 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+        }
+        .admin-auth-field input:focus { border-color: var(--blue-main); box-shadow: 0 0 0 3px var(--blue-soft); }
+        .admin-auth-eye {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-auth-err {
+            display: none;
+            font-size: 12px;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+        }
+        .admin-auth-err.show { display: block; }
+        .admin-auth-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     </style>
 </head>
 <body class="dark">
+    <div class="admin-auth-gate" id="adminAuthGate" role="dialog" aria-modal="true" aria-labelledby="adminGateTitle">
+        <div class="admin-auth-card">
+            <div class="admin-auth-head">
+                <div class="admin-auth-icon"><i data-lucide="lock"></i></div>
+                <div>
+                    <h2 id="adminGateTitle">เข้าสู่ระบบ Admin</h2>
+                    <p>กรุณากรอกรหัสผ่านผู้ดูแลระบบเพื่อเข้าใช้งาน</p>
+                </div>
+            </div>
+            <form id="adminGateForm" autocomplete="off">
+                <div class="admin-auth-field">
+                    <input type="password" id="adminGatePassInput" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" required />
+                    <button type="button" class="admin-auth-eye" id="adminGateEyeBtn" title="แสดง/ซ่อนรหัสผ่าน">
+                        <i data-lucide="eye" style="width:16px;height:16px;"></i>
+                    </button>
+                </div>
+                <div class="admin-auth-err" id="adminGateErr">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</div>
+                <div class="admin-auth-actions">
+                    <a href="index.html" class="btn btn-outline">กลับหน้าหลัก</a>
+                    <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+                </div>
+            </form>
+        </div>
+    </div>
     <aside class="admin-sidebar">
         <div class="admin-brand">
             <a href="index.html" class="admin-brand-left" title="กลับสู่หน้าเว็บหลัก">
@@ -268,6 +377,11 @@
                 <li>
                     <a href="index.html">
                         <span class="menu-item-left"><i data-lucide="arrow-left-circle"></i> <span>กลับหน้าเว็บหลัก</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="adminLogout()">
+                        <span class="menu-item-left"><i data-lucide="log-out" style="color:var(--danger);"></i> <span>ออกจากระบบ Admin</span></span>
                     </a>
                 </li>
             </ul>
@@ -1782,9 +1896,73 @@
         }
 
         // ====================================================================
+        // ADMIN SESSION AUTH GATE
+        // ====================================================================
+        const ADMIN_AUTH_KEY = 'ci3d_admin_auth_v1';
+        const ADMIN_SHA256 = '221c3e40d5ef4b71b25f96d8fb2954269dbea4ce9cb008bae60ff462e7ca53c4';
+        const ADMIN_FNV = '4ac59407';
+
+        async function verifyAdminPass(raw) {
+            const salted = 'ci3d-admin-v1:' + String(raw || '').trim();
+            if (window.crypto && window.crypto.subtle) {
+                try {
+                    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
+                    const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                    return hex === ADMIN_SHA256;
+                } catch (e) {}
+            }
+            let h = 2166136261;
+            const bytes = new TextEncoder().encode(salted);
+            for (let i = 0; i < bytes.length; i++) {
+                h = Math.imul(h ^ bytes[i], 16777619) >>> 0;
+            }
+            return h.toString(16).padStart(8, '0') === ADMIN_FNV;
+        }
+
+        function initAdminAuthGate() {
+            const gate = document.getElementById('adminAuthGate');
+            const form = document.getElementById('adminGateForm');
+            const input = document.getElementById('adminGatePassInput');
+            const err = document.getElementById('adminGateErr');
+            const eyeBtn = document.getElementById('adminGateEyeBtn');
+
+            if (sessionStorage.getItem(ADMIN_AUTH_KEY) === ADMIN_SHA256) {
+                if (gate) gate.classList.add('unlocked');
+                return;
+            }
+            if (input) setTimeout(() => input.focus(), 60);
+            if (eyeBtn && input) {
+                eyeBtn.addEventListener('click', () => {
+                    input.type = input.type === 'password' ? 'text' : 'password';
+                    input.focus();
+                });
+            }
+            if (form && input) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const ok = await verifyAdminPass(input.value);
+                    if (ok) {
+                        sessionStorage.setItem(ADMIN_AUTH_KEY, ADMIN_SHA256);
+                        if (err) err.classList.remove('show');
+                        if (gate) gate.classList.add('unlocked');
+                    } else {
+                        if (err) err.classList.add('show');
+                        input.select();
+                    }
+                });
+            }
+        }
+
+        function adminLogout() {
+            sessionStorage.removeItem(ADMIN_AUTH_KEY);
+            window.location.href = 'index.html';
+        }
+
+        // ====================================================================
         // BOOTSTRAP ON LOAD
         // ====================================================================
         document.addEventListener('DOMContentLoaded', () => {
+            initAdminAuthGate();
             loadAllState();
             const params = new URLSearchParams(window.location.search);
             const requestedProduct = (params.get('product') || '').toLowerCase();

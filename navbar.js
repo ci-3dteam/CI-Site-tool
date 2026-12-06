@@ -22,7 +22,6 @@ function renderNavbar(basePath) {
             label: 'PRODUCTS',
             href: `${basePath}index.html`,
             active: isProducts,
-            overviewLabel: 'ดูซอฟต์แวร์ทั้งหมด',
             groups: [
                 {
                     header: 'BIM & งานออกแบบสถาปัตย์',
@@ -56,7 +55,6 @@ function renderNavbar(basePath) {
             label: 'LEARN & TRAINING',
             href: `${basePath}learn.html`,
             active: isLearn,
-            overviewLabel: 'ไปหน้าศูนย์อบรมทั้งหมด',
             groups: [
                 {
                     header: 'ศูนย์อบรม & คลังความรู้',
@@ -74,7 +72,6 @@ function renderNavbar(basePath) {
             label: 'COMMUNITY',
             href: `${basePath}community.html`,
             active: isCommunity,
-            overviewLabel: 'ไปหน้าคอมมูนิตี้ทั้งหมด',
             groups: [
                 {
                     header: 'สังคม & คอมมูนิตี้งานช่าง',
@@ -92,7 +89,6 @@ function renderNavbar(basePath) {
             label: 'ABOUT US',
             href: `${basePath}about.html`,
             active: isAbout,
-            overviewLabel: 'เกี่ยวกับเรา & ติดต่อ',
             groups: [
                 {
                     header: 'ข้อมูลองค์กร & ติดต่อ',
@@ -157,7 +153,6 @@ function renderNavbar(basePath) {
                 </button>
                 <div class="mobile-acc-panel" aria-hidden="true">
                     <div class="mobile-acc-panel-inner">
-                        ${sec.overviewLabel ? `<a href="${sec.href}" class="mobile-acc-overview">${sec.overviewLabel} <span>→</span></a>` : ''}
                         ${groupsHTML}
                     </div>
                 </div>
@@ -824,30 +819,225 @@ function renderNavbar(basePath) {
             gap: 2px;
         }
 
-        .mobile-acc-overview {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 10px;
-            margin-bottom: 4px;
-            border-radius: 8px;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--accent-color);
-            background: rgba(37, 99, 235, 0.08);
-        }
-
-        [data-theme="dark"] .mobile-acc-overview {
-            color: #93c5fd;
-            background: rgba(59, 130, 246, 0.16);
-        }
-
         .mobile-acc-group-title {
             font-size: 10.5px;
             font-weight: 600;
             letter-spacing: 0.4px;
             color: var(--text-muted);
             padding: 6px 10px 3px;
+        }
+
+        /* Admin Login Modal (Unified Floating Glass Theme) */
+        .ci3d-admin-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            pointer-events: auto;
+            box-sizing: border-box;
+        }
+
+        .ci3d-admin-backdrop.open {
+            display: flex;
+            animation: navDrawerFade 0.18s ease;
+        }
+
+        .ci3d-admin-modal {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid #dbe3ee;
+            border-radius: 16px;
+            box-shadow: 0 24px 54px -16px rgba(15, 23, 42, 0.32);
+            padding: 22px;
+            color: #0f172a;
+            box-sizing: border-box;
+        }
+
+        [data-theme="dark"] .ci3d-admin-modal {
+            background: rgba(30, 41, 59, 0.98);
+            border-color: #334155;
+            color: #f8fafc;
+            box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.72);
+        }
+
+        .ci3d-admin-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .ci3d-admin-head-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ci3d-admin-lock {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            color: var(--accent-color);
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .ci3d-admin-lock {
+            background: rgba(59, 130, 246, 0.18);
+            border-color: rgba(96, 165, 250, 0.32);
+            color: #93c5fd;
+        }
+
+        .ci3d-admin-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .ci3d-admin-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .ci3d-admin-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .ci3d-admin-close:hover {
+            color: var(--text-main);
+            background: var(--search-bg);
+        }
+
+        .ci3d-admin-field {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .ci3d-admin-input {
+            width: 100%;
+            height: 42px;
+            padding: 0 42px 0 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .ci3d-admin-input:focus {
+            background: var(--card-bg);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .ci3d-admin-eye {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+
+        .ci3d-admin-eye:hover {
+            color: var(--text-main);
+        }
+
+        .ci3d-admin-error {
+            display: none;
+            font-size: 12px;
+            color: #dc2626;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.24);
+            border-radius: 8px;
+            padding: 7px 10px;
+            margin-bottom: 12px;
+        }
+
+        [data-theme="dark"] .ci3d-admin-error {
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(248, 113, 113, 0.3);
+        }
+
+        .ci3d-admin-error.show {
+            display: block;
+        }
+
+        .ci3d-admin-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .ci3d-admin-btn {
+            height: 38px;
+            padding: 0 16px;
+            border-radius: 9px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.16s ease;
+        }
+
+        .ci3d-admin-btn-cancel {
+            background: var(--search-bg);
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .ci3d-admin-btn-cancel:hover {
+            border-color: #94a3b8;
+        }
+
+        .ci3d-admin-btn-submit {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24);
+        }
+
+        .ci3d-admin-btn-submit:hover {
+            filter: brightness(1.06);
         }
 
         .mobile-acc-divider {
@@ -981,7 +1171,7 @@ function renderNavbar(basePath) {
                     </svg>
                 </button>
                 <div class="dropdown-content profile-menu" id="profileMenu">
-                    <div class="dropdown-header">โหมดการใช้งาน</div>
+                    <div class="dropdown-header">เข้าสู่ระบบ</div>
                     <a href="${basePath}index.html" class="profile-menu-item ${!isAdmin ? 'active-mode' : ''}">
                         <span class="profile-item-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -991,7 +1181,7 @@ function renderNavbar(basePath) {
                             <span class="profile-item-sub">หน้าหลักและข้อมูลซอฟต์แวร์</span>
                         </span>
                     </a>
-                    <a href="${basePath}admin.html" class="profile-menu-item ${isAdmin ? 'active-mode' : ''}">
+                    <a href="${basePath}admin.html" id="navAdminLoginLink" class="profile-menu-item ${isAdmin ? 'active-mode' : ''}">
                         <span class="profile-item-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                         </span>
@@ -1016,6 +1206,36 @@ function renderNavbar(basePath) {
     <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
         <div class="mobile-acc-list">
             ${mobileAccordionHTML}
+        </div>
+    </div>
+
+    <div class="ci3d-admin-backdrop" id="ci3dAdminModal" role="dialog" aria-modal="true" aria-labelledby="ci3dAdminModalTitle" aria-hidden="true">
+        <div class="ci3d-admin-modal">
+            <div class="ci3d-admin-head">
+                <div class="ci3d-admin-head-left">
+                    <span class="ci3d-admin-lock" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </span>
+                    <div>
+                        <div class="ci3d-admin-title" id="ci3dAdminModalTitle">เข้าสู่ระบบ Admin</div>
+                        <div class="ci3d-admin-sub">กรุณากรอกรหัสผ่านผู้ดูแลระบบ</div>
+                    </div>
+                </div>
+                <button type="button" class="ci3d-admin-close" id="ci3dAdminCloseBtn" aria-label="ปิดหน้าต่าง">&times;</button>
+            </div>
+            <form id="ci3dAdminForm" autocomplete="off">
+                <div class="ci3d-admin-field">
+                    <input type="password" id="ci3dAdminPassInput" class="ci3d-admin-input" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" required />
+                    <button type="button" class="ci3d-admin-eye" id="ci3dAdminEyeBtn" title="แสดง/ซ่อนรหัสผ่าน" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </button>
+                </div>
+                <div class="ci3d-admin-error" id="ci3dAdminError">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</div>
+                <div class="ci3d-admin-actions">
+                    <button type="button" class="ci3d-admin-btn ci3d-admin-btn-cancel" id="ci3dAdminCancelBtn">ยกเลิก</button>
+                    <button type="submit" class="ci3d-admin-btn ci3d-admin-btn-submit">เข้าสู่ระบบ</button>
+                </div>
+            </form>
         </div>
     </div>
     `;
@@ -1088,6 +1308,95 @@ function renderNavbar(basePath) {
         });
     }
 
+    // Admin Password Modal Auth (shared session token with admin.html)
+    const ADMIN_AUTH_KEY = 'ci3d_admin_auth_v1';
+    const ADMIN_SHA256 = '221c3e40d5ef4b71b25f96d8fb2954269dbea4ce9cb008bae60ff462e7ca53c4';
+    const ADMIN_FNV = '4ac59407';
+
+    async function verifyAdminPass(raw) {
+        const salted = 'ci3d-admin-v1:' + String(raw || '').trim();
+        if (window.crypto && window.crypto.subtle) {
+            try {
+                const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
+                const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                return hex === ADMIN_SHA256;
+            } catch (e) {}
+        }
+        let h = 2166136261;
+        const bytes = new TextEncoder().encode(salted);
+        for (let i = 0; i < bytes.length; i++) {
+            h = Math.imul(h ^ bytes[i], 16777619) >>> 0;
+        }
+        return h.toString(16).padStart(8, '0') === ADMIN_FNV;
+    }
+
+    const adminLink = document.getElementById('navAdminLoginLink');
+    const adminModal = document.getElementById('ci3dAdminModal');
+    const adminForm = document.getElementById('ci3dAdminForm');
+    const adminInput = document.getElementById('ci3dAdminPassInput');
+    const adminError = document.getElementById('ci3dAdminError');
+    const adminCloseBtn = document.getElementById('ci3dAdminCloseBtn');
+    const adminCancelBtn = document.getElementById('ci3dAdminCancelBtn');
+    const adminEyeBtn = document.getElementById('ci3dAdminEyeBtn');
+
+    function openAdminModal() {
+        if (!adminModal) return;
+        closeProfileMenu();
+        closeMobileDrawer();
+        if (adminError) adminError.classList.remove('show');
+        if (adminInput) {
+            adminInput.value = '';
+            adminInput.type = 'password';
+        }
+        adminModal.classList.add('open');
+        adminModal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => { if (adminInput) adminInput.focus(); }, 60);
+    }
+
+    function closeAdminModal() {
+        if (!adminModal) return;
+        adminModal.classList.remove('open');
+        adminModal.setAttribute('aria-hidden', 'true');
+        if (adminError) adminError.classList.remove('show');
+        if (adminInput) adminInput.value = '';
+    }
+
+    if (adminLink) {
+        adminLink.addEventListener('click', (e) => {
+            if (sessionStorage.getItem(ADMIN_AUTH_KEY) === ADMIN_SHA256) return;
+            e.preventDefault();
+            openAdminModal();
+        });
+    }
+
+    if (adminCloseBtn) adminCloseBtn.addEventListener('click', closeAdminModal);
+    if (adminCancelBtn) adminCancelBtn.addEventListener('click', closeAdminModal);
+    if (adminModal) {
+        adminModal.addEventListener('click', (e) => {
+            if (e.target === adminModal) closeAdminModal();
+        });
+    }
+    if (adminEyeBtn && adminInput) {
+        adminEyeBtn.addEventListener('click', () => {
+            adminInput.type = adminInput.type === 'password' ? 'text' : 'password';
+            adminInput.focus();
+        });
+    }
+    if (adminForm && adminInput) {
+        adminForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const ok = await verifyAdminPass(adminInput.value);
+            if (ok) {
+                sessionStorage.setItem(ADMIN_AUTH_KEY, ADMIN_SHA256);
+                closeAdminModal();
+                window.location.href = `${basePath}admin.html`;
+            } else {
+                if (adminError) adminError.classList.add('show');
+                adminInput.select();
+            }
+        });
+    }
+
     // Close open menus on outside click or Escape
     document.addEventListener('click', (e) => {
         if (mobileDrawer && mobileDrawer.classList.contains('open') && !mobileDrawer.contains(e.target) && !mobileBtn.contains(e.target)) {
@@ -1102,6 +1411,7 @@ function renderNavbar(basePath) {
         if (e.key === 'Escape') {
             closeMobileDrawer();
             closeProfileMenu();
+            closeAdminModal();
         }
     });
 
