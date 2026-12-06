@@ -455,7 +455,7 @@
     <!-- HERO HEADER WITH CLEAN AI SEARCH BAR -->
     <header class="hero">
         <h1>TOOL PRODUCTS</h1>
-        <p>แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อส่งเสริมการขายได้ในที่เดียว</p>
+        <p>แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อการขาย</p>
         
         <!-- MINIMALIST AI SEARCH BAR (CLEAN SINGLE INPUT - NO CLUTTERED PILLS BELOW) -->
         <div class="ai-search-box-wrapper">
@@ -484,8 +484,8 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261206_full"></script>
-    <script src="cms-data.js"></script>
+    <script src="navbar.js?v=20261206_v2"></script>
+    <script src="cms-data.js?v=20261206_v2"></script>
     <script>
         // Render Navbar with relative path
         renderNavbar('./');
@@ -581,15 +581,6 @@
                 "link": "products/foxit-tools.html",
                 "desc": "โปรแกรมจัดการและแก้ไขเอกสาร PDF สำหรับองค์กร",
                 "isCustomIcon": false
-            },
-            {
-                "id": "home_admin_other",
-                "slug": "other",
-                "title": "จัดการระบบ (Admin)",
-                "img": "none",
-                "link": "admin.html",
-                "desc": "เพิ่มลิงก์ดาวน์โหลด อัปเดตคู่มือ และตั้งค่าข้อมูลสินค้า",
-                "isCustomIcon": true
             }
         ];
 
@@ -604,27 +595,34 @@
             'idea-statica': ['จุดต่อ', 'connection', 'รอยต่อ', 'โบลท์', 'bolt', 'เชื่อม', 'weld', 'เหล็กรูปพรรณ', 'cbfem', 'คำนวณรอยต่อ', 'โครงสร้างเหล็ก', 'โครงสร้าง', 'คำนวณ', 'connection design'],
             'site-around': ['หน้างาน', 'คุมงาน', 'ไซต์งาน', 'defect', 'ตรวจรับงาน', 'รายงานประจำวัน', 'คลาวด์', 'ตรวจไซต์', 'ก่อสร้าง', 'daily report', 'qc'],
             'bluebeam': ['ถอดแบบ', 'takeoff', 'ปริมาณ', 'pdf', 'วัดพื้นที่', 'มาร์กอัป', 'markup', 'ตรวจแบบ pdf', 'revu', 'คำนวณราคา', 'boq'],
-            'foxit-tools': ['pdf', 'แก้ไข pdf', 'แปลงไฟล์', 'esign', 'ลายเซ็น', 'รวมไฟล์', 'เอกสาร', 'ocr', 'ตัดต่อ pdf', 'จัดการเอกสาร'],
-            'other': ['admin', 'จัดการระบบ', 'เพิ่มลิงก์', 'คู่มือ', 'อัปเดต', 'หลังบ้าน', 'cms', 'ตั้งค่า', 'ผู้ดูแล']
+            'foxit-tools': ['pdf', 'แก้ไข pdf', 'แปลงไฟล์', 'esign', 'ลายเซ็น', 'รวมไฟล์', 'เอกสาร', 'ocr', 'ตัดต่อ pdf', 'จัดการเอกสาร']
         };
 
         let productDB = [];
 
+        function isAdminProductCard(p) {
+            if (!p) return false;
+            const id = (p.id || '').toLowerCase();
+            const slug = (p.slug || '').toLowerCase();
+            const link = (p.link || '').toLowerCase();
+            return id === 'home_admin_other' || slug === 'other' || link.includes('admin.html');
+        }
+
         window.onload = function () {
             if (window.CI3D_CMS) {
-                productDB = window.CI3D_CMS.getHomeProducts();
+                productDB = window.CI3D_CMS.getHomeProducts().filter(p => !isAdminProductCard(p));
             } else {
                 const saved = localStorage.getItem('ci3d_products_v10');
                 if (saved) {
                     try {
-                        productDB = JSON.parse(saved);
+                        productDB = JSON.parse(saved).filter(p => !isAdminProductCard(p));
                     } catch (e) {
                         productDB = [...defaultProducts];
                     }
                 } else {
                     productDB = [...defaultProducts];
-                    localStorage.setItem('ci3d_products_v10', JSON.stringify(productDB));
                 }
+                localStorage.setItem('ci3d_products_v10', JSON.stringify(productDB));
             }
             renderProducts();
             setupAiSearch();

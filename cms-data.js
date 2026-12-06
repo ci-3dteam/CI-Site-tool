@@ -94,15 +94,6 @@ window.CI3D_DEFAULT_DATA = {
       "link": "products/foxit-tools.html",
       "desc": "โปรแกรมจัดการและแก้ไขเอกสาร PDF สำหรับองค์กร",
       "isCustomIcon": false
-    },
-    {
-      "id": "home_admin_other",
-      "slug": "other",
-      "title": "จัดการระบบ (Admin)",
-      "img": "none",
-      "link": "admin.html",
-      "desc": "เพิ่มลิงก์ดาวน์โหลด อัปเดตคู่มือ และตั้งค่าข้อมูลสินค้า",
-      "isCustomIcon": true
     }
   ],
   "products": {
@@ -3940,15 +3931,28 @@ window.CI3D_CMS = (function() {
 
     function getHomeProducts() {
         const defaults = clone(window.CI3D_DEFAULT_DATA.home);
+        const stripAdmin = (arr) => (Array.isArray(arr) ? arr : defaults).filter(p => {
+            if (!p) return false;
+            const id = (p.id || '').toLowerCase();
+            const slug = (p.slug || '').toLowerCase();
+            const link = (p.link || '').toLowerCase();
+            return id !== 'home_admin_other' && slug !== 'other' && !link.includes('admin.html');
+        });
         try {
             const raw = localStorage.getItem(HOME_KEY);
             if (!raw) {
-                localStorage.setItem(HOME_KEY, JSON.stringify(defaults));
-                return defaults;
+                const cleanDefaults = stripAdmin(defaults);
+                localStorage.setItem(HOME_KEY, JSON.stringify(cleanDefaults));
+                return cleanDefaults;
             }
-            return JSON.parse(raw);
+            const parsed = JSON.parse(raw);
+            const cleaned = stripAdmin(parsed);
+            if (Array.isArray(parsed) && cleaned.length !== parsed.length) {
+                localStorage.setItem(HOME_KEY, JSON.stringify(cleaned));
+            }
+            return cleaned;
         } catch (e) {
-            return defaults;
+            return stripAdmin(defaults);
         }
     }
 

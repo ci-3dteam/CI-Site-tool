@@ -11,11 +11,163 @@ function renderNavbar(basePath) {
     const isLearn = curPath.includes('learn.html');
     const isCommunity = curPath.includes('community.html');
     const isAbout = curPath.includes('about.html');
-    const isProducts = !isLearn && !isCommunity && !isAbout && !curPath.includes('admin.html');
+    const isAdmin = curPath.includes('admin.html');
+    const isProducts = !isLearn && !isCommunity && !isAbout && !isAdmin;
+
+    // Structured navigation definition (shared cleanly between desktop & mobile drawer)
+    // Any item without `children` (empty or omitted) renders as a direct link with NO dropdown arrow.
+    const navSections = [
+        {
+            id: 'products',
+            label: 'PRODUCTS',
+            href: `${basePath}index.html`,
+            active: isProducts,
+            overviewLabel: 'ดูซอฟต์แวร์ทั้งหมด',
+            groups: [
+                {
+                    header: 'BIM & งานออกแบบสถาปัตย์',
+                    items: [
+                        { label: 'ARCHICAD', href: `${basePath}products/archicad.html`, badge: 'BIM' },
+                        { label: 'SOLIBRI', href: `${basePath}products/solibri.html`, badge: 'Checking' },
+                        { label: 'RENDER', href: `${basePath}products/render.html`, badge: '3D & VR' }
+                    ]
+                },
+                {
+                    header: 'วิศวกรรม & บริหารโครงการ',
+                    items: [
+                        { label: 'PROTA Structure', href: `${basePath}products/prota.html` },
+                        { label: 'IDEA STATICA', href: `${basePath}products/idea-statica.html` },
+                        { label: 'PRIMAVERA P6', href: `${basePath}products/primavera-p6.html` },
+                        { label: 'SITE AROUND', href: `${basePath}products/site-around.html` }
+                    ]
+                },
+                {
+                    header: 'CAD & เอกสารตรวจแบบ',
+                    items: [
+                        { label: 'GSTARCAD', href: `${basePath}products/gstarcad.html`, badge: '2D/3D' },
+                        { label: 'BLUEBEAM', href: `${basePath}products/bluebeam.html` },
+                        { label: 'FOXIT TOOLS', href: `${basePath}products/foxit-tools.html` }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'learn',
+            label: 'LEARN & TRAINING',
+            href: `${basePath}learn.html`,
+            active: isLearn,
+            overviewLabel: 'ไปหน้าศูนย์อบรมทั้งหมด',
+            groups: [
+                {
+                    header: 'ศูนย์อบรม & คลังความรู้',
+                    items: [
+                        { label: 'ศูนย์อบรม AppliCAD AEC', href: `${basePath}learn.html#applicad-training`, badge: 'Seminar' },
+                        { label: 'วิดีโอสอน BIM การช่าง', href: `${basePath}learn.html#bim-karnchang-channel`, badge: 'YouTube' },
+                        { label: 'คอร์สเรียนออนไลน์ e-Learning', href: `${basePath}learn.html#online-courses` },
+                        { label: 'การสอบวัดระดับ & ใบรับรอง', href: `${basePath}learn.html#certifications`, badge: 'Cert' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'community',
+            label: 'COMMUNITY',
+            href: `${basePath}community.html`,
+            active: isCommunity,
+            overviewLabel: 'ไปหน้าคอมมูนิตี้ทั้งหมด',
+            groups: [
+                {
+                    header: 'สังคม & คอมมูนิตี้งานช่าง',
+                    items: [
+                        { label: 'กลุ่ม Facebook BIM การช่าง', href: `${basePath}community.html#bim-karnchang-group`, badge: 'Active' },
+                        { label: 'AppliCAD AEC Community', href: `${basePath}community.html#applicad-community` },
+                        { label: 'เว็บบอร์ดถาม-ตอบ CI-3D', href: `${basePath}community.html#qna-forum` },
+                        { label: 'BIM Tips & เทมเพลตแจกฟรี', href: `${basePath}community.html#bim-tips`, badge: 'Free' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'about',
+            label: 'ABOUT US',
+            href: `${basePath}about.html`,
+            active: isAbout,
+            overviewLabel: 'เกี่ยวกับเรา & ติดต่อ',
+            groups: [
+                {
+                    header: 'ข้อมูลองค์กร & ติดต่อ',
+                    items: [
+                        { label: 'เกี่ยวกับ AppliCAD & CI-3D', href: `${basePath}about.html#company` },
+                        { label: 'บริการที่ปรึกษา BIM Consulting', href: `${basePath}about.html#consulting` },
+                        { label: 'ติดต่อเรา & ศูนย์บริการลูกค้า', href: `${basePath}about.html#contact`, badge: 'Contact' }
+                    ]
+                }
+            ]
+        }
+    ];
+
+    const chevronDownSvg = `<svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>`;
+
+    const desktopNavHTML = navSections.map(sec => {
+        const hasDropdown = Array.isArray(sec.groups) && sec.groups.some(g => g.items && g.items.length > 0);
+        if (!hasDropdown) {
+            return `<li><a href="${sec.href}" class="dropbtn ${sec.active ? 'active' : ''}">${sec.label}</a></li>`;
+        }
+        const groupsHTML = sec.groups.map((grp, idx) => {
+            const divider = idx > 0 ? '<div class="dropdown-divider"></div>' : '';
+            const header = grp.header ? `<div class="dropdown-header">${grp.header}</div>` : '';
+            const items = grp.items.map(it =>
+                `<a href="${it.href}"><span>${it.label}</span>${it.badge ? `<span class="badge">${it.badge}</span>` : ''}</a>`
+            ).join('');
+            return `${divider}${header}${items}`;
+        }).join('');
+
+        return `
+            <li class="dropdown">
+                <a href="${sec.href}" class="dropbtn ${sec.active ? 'active' : ''}">${sec.label} ${chevronDownSvg}</a>
+                <div class="dropdown-content">${groupsHTML}</div>
+            </li>
+        `;
+    }).join('');
+
+    const mobileAccordionHTML = navSections.map(sec => {
+        const hasDropdown = Array.isArray(sec.groups) && sec.groups.some(g => g.items && g.items.length > 0);
+        if (!hasDropdown) {
+            return `
+                <div class="mobile-acc-item">
+                    <a href="${sec.href}" class="mobile-acc-trigger mobile-acc-direct ${sec.active ? 'active' : ''}">
+                        <span>${sec.label}</span>
+                    </a>
+                </div>
+            `;
+        }
+        const groupsHTML = sec.groups.map((grp, idx) => {
+            const header = grp.header ? `<div class="mobile-acc-group-title">${grp.header}</div>` : '';
+            const items = grp.items.map(it =>
+                `<a href="${it.href}" class="mobile-acc-sublink"><span>${it.label}</span>${it.badge ? `<span class="mobile-acc-badge">${it.badge}</span>` : ''}</a>`
+            ).join('');
+            return `${idx > 0 ? '<div class="mobile-acc-divider"></div>' : ''}${header}${items}`;
+        }).join('');
+
+        return `
+            <div class="mobile-acc-item" data-acc-id="${sec.id}">
+                <button type="button" class="mobile-acc-trigger ${sec.active ? 'active' : ''}" aria-expanded="false">
+                    <span>${sec.label}</span>
+                    ${chevronDownSvg}
+                </button>
+                <div class="mobile-acc-panel" aria-hidden="true">
+                    <div class="mobile-acc-panel-inner">
+                        ${sec.overviewLabel ? `<a href="${sec.href}" class="mobile-acc-overview">${sec.overviewLabel} <span>→</span></a>` : ''}
+                        ${groupsHTML}
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
 
     const navbarHTML = `
     <style>
-        /* Option 1: Full-Width Floating Glass Capsule Navbar (Small Side Margin) */
+        /* Option 1: Full-Width Floating Glass Capsule Navbar (Unified Light & Dark Theme) */
         #navbar-placeholder {
             position: -webkit-sticky;
             position: sticky;
@@ -27,6 +179,12 @@ function renderNavbar(basePath) {
             background: transparent;
             pointer-events: none;
             box-sizing: border-box;
+        }
+
+        #navbar-placeholder a,
+        #navbar-placeholder a:hover,
+        #navbar-placeholder a:focus {
+            text-decoration: none !important;
         }
 
         .top-nav {
@@ -53,7 +211,7 @@ function renderNavbar(basePath) {
         }
 
         [data-theme="dark"] .top-nav {
-            background: rgba(30, 41, 59, 0.9) !important;
+            background: rgba(30, 41, 59, 0.92) !important;
             border-color: #334155 !important;
             box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.58) !important;
         }
@@ -81,12 +239,12 @@ function renderNavbar(basePath) {
             background: #334155;
         }
 
-        /* Option 1: Architectural Swiss Wordmark (CI3D | TOOLS) */
+        /* Architectural Swiss Wordmark (CI3D | TOOLS) */
         .brand.brand-c1 {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            text-decoration: none;
+            text-decoration: none !important;
             user-select: none;
             color: #0f172a;
             flex-shrink: 0;
@@ -182,7 +340,7 @@ function renderNavbar(basePath) {
             color: #475569;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
             white-space: nowrap;
             transition: background-color 0.18s ease, color 0.18s ease;
         }
@@ -216,7 +374,7 @@ function renderNavbar(basePath) {
             color: #93c5fd;
         }
 
-        /* Right Actions: Capsule Search + Original Theme Toggle + Profile + Mobile Menu */
+        /* Right Actions */
         .top-nav .right-actions {
             display: flex;
             align-items: center;
@@ -306,6 +464,7 @@ function renderNavbar(basePath) {
         }
 
         .top-nav .profile-dropdown .icon-btn:hover,
+        .top-nav .profile-dropdown.open .icon-btn,
         .mobile-menu-btn:hover,
         .mobile-menu-btn.is-open {
             border-color: var(--accent-color);
@@ -321,6 +480,7 @@ function renderNavbar(basePath) {
         }
 
         [data-theme="dark"] .top-nav .profile-dropdown .icon-btn:hover,
+        [data-theme="dark"] .top-nav .profile-dropdown.open .icon-btn,
         [data-theme="dark"] .mobile-menu-btn:hover,
         [data-theme="dark"] .mobile-menu-btn.is-open {
             border-color: #60a5fa;
@@ -328,13 +488,9 @@ function renderNavbar(basePath) {
             background: rgba(59, 130, 246, 0.14);
         }
 
-        /* Dropdown enhancements */
-        .top-nav .dropdown-content {
-            top: calc(100% + 10px);
-            min-width: 260px;
-            padding: 8px 0;
-            border-radius: 14px;
-            z-index: 10001;
+        /* Unified Floating Glass Dropdown Menus (Desktop & Profile) */
+        .top-nav .dropdown {
+            position: relative;
         }
 
         .top-nav .dropdown::after {
@@ -346,59 +502,208 @@ function renderNavbar(basePath) {
             height: 12px;
         }
 
-        .dropdown-content .dropdown-header {
-            font-size: 11px;
+        .top-nav .dropdown-content {
+            top: calc(100% + 10px) !important;
+            left: 0;
+            min-width: 264px;
+            padding: 8px !important;
+            border-radius: 14px !important;
+            background: rgba(255, 255, 255, 0.97) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid #dbe3ee !important;
+            box-shadow: 0 18px 38px -12px rgba(15, 23, 42, 0.22), 0 4px 10px rgba(15, 23, 42, 0.05) !important;
+            z-index: 10001;
+            transform: translateY(6px);
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+        }
+
+        [data-theme="dark"] .top-nav .dropdown-content {
+            background: rgba(15, 23, 42, 0.97) !important;
+            border-color: #334155 !important;
+            box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.68) !important;
+        }
+
+        .top-nav .dropdown:hover .dropdown-content,
+        .top-nav .dropdown.open .dropdown-content {
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .top-nav .dropdown-content .dropdown-header {
+            font-size: 10.5px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--accent-color);
-            padding: 8px 18px 4px;
-            opacity: 0.85;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            padding: 6px 10px 4px;
         }
 
-        .dropdown-content .dropdown-divider {
+        .top-nav .dropdown-content .dropdown-divider {
             height: 1px;
             background-color: var(--border-color);
-            margin: 6px 0;
+            margin: 6px 4px;
         }
 
-        .dropdown-content a {
-            display: flex;
+        .top-nav .dropdown-content a {
+            display: flex !important;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 9px 18px !important;
+            padding: 8px 10px !important;
+            margin: 2px 0;
+            border-radius: 9px;
+            border-bottom: none !important;
             font-size: 13px !important;
-            line-height: 1.4;
-            transition: all 0.2s ease;
+            font-weight: 500 !important;
+            line-height: 1.35;
+            color: var(--text-main) !important;
+            text-decoration: none !important;
+            transition: background-color 0.16s ease, color 0.16s ease;
         }
 
-        .dropdown-content a span.badge {
+        .top-nav .dropdown-content a:hover {
+            background-color: rgba(37, 99, 235, 0.08) !important;
+            color: var(--accent-color) !important;
+            padding-left: 12px !important;
+        }
+
+        [data-theme="dark"] .top-nav .dropdown-content a:hover {
+            background-color: rgba(59, 130, 246, 0.16) !important;
+            color: #93c5fd !important;
+        }
+
+        .top-nav .dropdown-content a span.badge {
             font-size: 10px;
-            padding: 2px 6px;
+            padding: 2px 7px;
             border-radius: 6px;
             background: rgba(37, 99, 235, 0.1);
             color: var(--accent-color);
-            font-weight: 500;
+            font-weight: 600;
             white-space: nowrap;
         }
 
-        [data-theme="dark"] .dropdown-content a span.badge {
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
+        [data-theme="dark"] .top-nav .dropdown-content a span.badge {
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
         }
 
-        .dropdown-content a:hover {
-            background-color: rgba(37, 99, 235, 0.08);
-            color: var(--accent-color) !important;
-            padding-left: 22px !important;
+        /* Unified Profile Dropdown Menu (User Mode / Admin Login — No underlines, No floating text) */
+        .top-nav .profile-dropdown .profile-menu {
+            left: auto !important;
+            right: 0 !important;
+            width: 248px;
+            min-width: 240px !important;
+            max-width: calc(100vw - 24px);
+            padding: 8px !important;
         }
 
-        [data-theme="dark"] .dropdown-content a:hover {
-            background-color: rgba(255, 255, 255, 0.06);
+        .profile-menu-item {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 11px !important;
+            padding: 9px 10px !important;
+            margin: 2px 0 !important;
+            border-radius: 10px !important;
+            border: 1px solid transparent !important;
+            border-bottom: 1px solid transparent !important;
+            text-decoration: none !important;
+            transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
         }
 
-        /* Mobile & Tablet Floating Drawer Panel */
+        .profile-menu-item:hover {
+            padding-left: 10px !important;
+            background-color: rgba(37, 99, 235, 0.08) !important;
+            border-color: rgba(37, 99, 235, 0.18) !important;
+        }
+
+        .profile-menu-item.active-mode {
+            background-color: rgba(37, 99, 235, 0.08) !important;
+            border-color: rgba(37, 99, 235, 0.24) !important;
+        }
+
+        [data-theme="dark"] .profile-menu-item:hover,
+        [data-theme="dark"] .profile-menu-item.active-mode {
+            background-color: rgba(59, 130, 246, 0.16) !important;
+            border-color: rgba(96, 165, 250, 0.3) !important;
+        }
+
+        .profile-item-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--search-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .profile-menu-item.active-mode .profile-item-icon,
+        .profile-menu-item:hover .profile-item-icon {
+            background: rgba(37, 99, 235, 0.12);
+            border-color: rgba(37, 99, 235, 0.28);
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .profile-menu-item.active-mode .profile-item-icon,
+        [data-theme="dark"] .profile-menu-item:hover .profile-item-icon {
+            background: rgba(59, 130, 246, 0.22);
+            border-color: rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+        }
+
+        .profile-item-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .profile-item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .profile-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.25;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .profile-item-sub {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .profile-mode-dot {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--accent-color);
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .profile-mode-dot {
+            background: rgba(59, 130, 246, 0.24);
+            color: #93c5fd;
+        }
+
+        /* Mobile & Tablet Floating Glass Accordion Drawer */
         .mobile-nav-drawer {
             display: none;
             width: 100%;
@@ -409,9 +714,9 @@ function renderNavbar(basePath) {
             border: 1px solid #dbe3ee;
             border-radius: 14px;
             box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.22);
-            padding: 12px;
+            padding: 10px;
             pointer-events: auto;
-            max-height: calc(100vh - 84px);
+            max-height: calc(100vh - 82px);
             overflow-y: auto;
             box-sizing: border-box;
         }
@@ -427,72 +732,171 @@ function renderNavbar(basePath) {
         }
 
         [data-theme="dark"] .mobile-nav-drawer {
-            background: rgba(15, 23, 42, 0.96);
+            background: rgba(15, 23, 42, 0.97);
             border-color: #334155;
             box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
         }
 
-        .mobile-drawer-links {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .mobile-acc-list {
+            display: flex;
+            flex-direction: column;
             gap: 6px;
-            margin-bottom: 10px;
         }
 
-        .mobile-drawer-link {
+        .mobile-acc-item {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .mobile-acc-item.is-expanded {
+            border-color: rgba(37, 99, 235, 0.35);
+            background: var(--card-bg);
+        }
+
+        [data-theme="dark"] .mobile-acc-item.is-expanded {
+            border-color: rgba(96, 165, 250, 0.4);
+            background: #1e293b;
+        }
+
+        .mobile-acc-trigger {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 9px 12px;
-            border-radius: 9px;
+            gap: 10px;
+            padding: 11px 14px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            text-decoration: none !important;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .mobile-acc-trigger.active {
+            color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        [data-theme="dark"] .mobile-acc-trigger.active {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.16);
+        }
+
+        .mobile-acc-trigger .nav-chevron {
+            width: 15px;
+            height: 15px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .mobile-acc-item.is-expanded .mobile-acc-trigger .nav-chevron {
+            transform: rotate(180deg);
+            color: var(--accent-color);
+        }
+
+        .mobile-acc-panel {
+            display: none;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+
+        [data-theme="dark"] .mobile-acc-panel {
+            background: rgba(15, 23, 42, 0.65);
+        }
+
+        .mobile-acc-item.is-expanded .mobile-acc-panel {
+            display: block;
+        }
+
+        .mobile-acc-panel-inner {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .mobile-acc-overview {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        [data-theme="dark"] .mobile-acc-overview {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.16);
+        }
+
+        .mobile-acc-group-title {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            padding: 6px 10px 3px;
+        }
+
+        .mobile-acc-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 4px 6px;
+        }
+
+        .mobile-acc-sublink {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: 500;
             color: var(--text-main);
-            text-decoration: none;
-            background: var(--search-bg);
-            border: 1px solid var(--border-color);
-            transition: all 0.15s ease;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-        .mobile-drawer-link.active {
+        .mobile-acc-sublink:hover,
+        .mobile-acc-sublink:active {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .mobile-acc-sublink:hover,
+        [data-theme="dark"] .mobile-acc-sublink:active {
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+        }
+
+        .mobile-acc-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 6px;
             background: rgba(37, 99, 235, 0.1);
-            border-color: rgba(37, 99, 235, 0.35);
             color: var(--accent-color);
-            font-weight: 600;
+            white-space: nowrap;
         }
 
-        .mobile-drawer-sec-title {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-            margin: 6px 2px 6px;
+        [data-theme="dark"] .mobile-acc-badge {
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
         }
 
-        .mobile-product-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .mobile-product-chip {
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-main);
-            text-decoration: none;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-        }
-
-        .mobile-product-chip:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
-
-        /* Tablet Breakpoint (<= 1060px) */
+        /* Tablet Breakpoint (<= 1120px) */
         @media (max-width: 1120px) {
             .nav-brand-sep { margin: 0 12px; }
             .top-nav .nav-links li > a.dropbtn { padding: 6px 9px !important; font-size: 12px !important; }
@@ -500,7 +904,7 @@ function renderNavbar(basePath) {
             .top-nav .search-container { width: 145px !important; }
         }
 
-        /* Tablet Portrait & Narrow Windows (<= 940px): Switch to Drawer Menu cleanly */
+        /* Tablet Portrait & Narrow Windows (<= 940px): Switch to Drawer Menu */
         @media (max-width: 940px) {
             #navbar-placeholder { padding: 8px 10px; }
             .top-nav { padding: 0 14px !important; }
@@ -528,7 +932,16 @@ function renderNavbar(basePath) {
             .top-nav input:checked + .slider:before { transform: translateX(17px); }
             .top-nav .profile-dropdown .icon-btn,
             .mobile-menu-btn { width: 32px; height: 32px; border-radius: 8px; }
-            .mobile-drawer-links { grid-template-columns: 1fr; }
+            .top-nav .profile-dropdown:hover .profile-menu {
+                visibility: hidden !important;
+                opacity: 0 !important;
+                transform: translateY(6px) !important;
+            }
+            .top-nav .profile-dropdown.open .profile-menu {
+                visibility: visible !important;
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+            }
         }
     </style>
 
@@ -541,86 +954,7 @@ function renderNavbar(basePath) {
             </a>
             <span class="nav-brand-sep" aria-hidden="true"></span>
             <ul class="nav-links">
-                <li class="dropdown">
-                    <a href="${basePath}index.html" class="dropbtn ${isProducts ? 'active' : ''}">PRODUCTS <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 1px;"><path d="M6 9l6 6 6-6" /></svg></a>
-                    <div class="dropdown-content">
-                        <div class="dropdown-header">BIM &amp; งานออกแบบสถาปัตย์</div>
-                        <a href="${basePath}products/archicad.html">ARCHICAD <span class="badge">BIM</span></a>
-                        <a href="${basePath}products/solibri.html">SOLIBRI <span class="badge">Checking</span></a>
-                        <a href="${basePath}products/render.html">RENDER <span class="badge">3D &amp; VR</span></a>
-                        <div class="dropdown-divider"></div>
-                        <div class="dropdown-header">วิศวกรรม &amp; บริหารโครงการ</div>
-                        <a href="${basePath}products/prota.html">PROTA Structure</a>
-                        <a href="${basePath}products/idea-statica.html">IDEA STATICA</a>
-                        <a href="${basePath}products/primavera-p6.html">PRIMAVERA P6</a>
-                        <a href="${basePath}products/site-around.html">SITE AROUND</a>
-                        <div class="dropdown-divider"></div>
-                        <div class="dropdown-header">CAD &amp; เอกสารตรวจแบบ</div>
-                        <a href="${basePath}products/gstarcad.html">GSTARCAD <span class="badge">2D/3D</span></a>
-                        <a href="${basePath}products/bluebeam.html">BLUEBEAM</a>
-                        <a href="${basePath}products/foxit-tools.html">FOXIT TOOLS</a>
-                    </div>
-                </li>
-                <li class="dropdown">
-                    <a href="${basePath}learn.html" class="dropbtn ${isLearn ? 'active' : ''}">LEARN &amp; TRAINING <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 1px;"><path d="M6 9l6 6 6-6" /></svg></a>
-                    <div class="dropdown-content">
-                        <div class="dropdown-header">ศูนย์อบรม &amp; คลังความรู้</div>
-                        <a href="${basePath}learn.html#applicad-training">
-                            <span>ศูนย์อบรม AppliCAD AEC</span>
-                            <span class="badge">Seminar</span>
-                        </a>
-                        <a href="${basePath}learn.html#bim-karnchang-channel">
-                            <span>วิดีโอสอน BIM การช่าง</span>
-                            <span class="badge">YouTube</span>
-                        </a>
-                        <a href="${basePath}learn.html#online-courses">
-                            <span>คอร์สเรียนออนไลน์ e-Learning</span>
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a href="${basePath}learn.html#certifications">
-                            <span>การสอบวัดระดับ &amp; ใบรับรอง</span>
-                            <span class="badge">Cert</span>
-                        </a>
-                    </div>
-                </li>
-                <li class="dropdown">
-                    <a href="${basePath}community.html" class="dropbtn ${isCommunity ? 'active' : ''}">COMMUNITY <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 1px;"><path d="M6 9l6 6 6-6" /></svg></a>
-                    <div class="dropdown-content">
-                        <div class="dropdown-header">สังคม &amp; คอมมูนิตี้งานช่าง</div>
-                        <a href="${basePath}community.html#bim-karnchang-group">
-                            <span>กลุ่ม Facebook BIM การช่าง</span>
-                            <span class="badge">Active</span>
-                        </a>
-                        <a href="${basePath}community.html#applicad-community">
-                            <span>AppliCAD AEC Community</span>
-                        </a>
-                        <a href="${basePath}community.html#qna-forum">
-                            <span>เว็บบอร์ดถาม-ตอบ CI-3D</span>
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a href="${basePath}community.html#bim-tips">
-                            <span>BIM Tips &amp; เทมเพลตแจกฟรี</span>
-                            <span class="badge">Free</span>
-                        </a>
-                    </div>
-                </li>
-                <li class="dropdown">
-                    <a href="${basePath}about.html" class="dropbtn ${isAbout ? 'active' : ''}">ABOUT US <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 1px;"><path d="M6 9l6 6 6-6" /></svg></a>
-                    <div class="dropdown-content">
-                        <div class="dropdown-header">ข้อมูลองค์กร &amp; ติดต่อ</div>
-                        <a href="${basePath}about.html#company">
-                            <span>เกี่ยวกับ AppliCAD &amp; CI-3D</span>
-                        </a>
-                        <a href="${basePath}about.html#consulting">
-                            <span>บริการที่ปรึกษา BIM Consulting</span>
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a href="${basePath}about.html#contact">
-                            <span>ติดต่อเรา &amp; ศูนย์บริการลูกค้า</span>
-                            <span class="badge">Contact</span>
-                        </a>
-                    </div>
-                </li>
+                ${desktopNavHTML}
             </ul>
         </div>
 
@@ -640,15 +974,32 @@ function renderNavbar(basePath) {
                 <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
             </div>
 
-            <div class="dropdown profile-dropdown">
-                <button class="icon-btn" title="สลับโหมดผู้ใช้งาน / ผู้ดูแลระบบ">
+            <div class="dropdown profile-dropdown" id="profileDropdown">
+                <button type="button" class="icon-btn" id="profileMenuBtn" title="สลับโหมดผู้ใช้งาน / ผู้ดูแลระบบ" aria-label="สลับโหมดผู้ใช้งาน / ผู้ดูแลระบบ" aria-expanded="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
                     </svg>
                 </button>
-                <div class="dropdown-content profile-menu">
-                    <a href="${basePath}index.html">User Mode (หน้าหลัก)</a>
-                    <a href="${basePath}admin.html">Admin Mode (จัดการข้อมูล)</a>
+                <div class="dropdown-content profile-menu" id="profileMenu">
+                    <div class="dropdown-header">โหมดการใช้งาน</div>
+                    <a href="${basePath}index.html" class="profile-menu-item ${!isAdmin ? 'active-mode' : ''}">
+                        <span class="profile-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        </span>
+                        <span class="profile-item-text">
+                            <span class="profile-item-title">User Mode ${!isAdmin ? '<span class="profile-mode-dot">ใช้งานอยู่</span>' : ''}</span>
+                            <span class="profile-item-sub">หน้าหลักและข้อมูลซอฟต์แวร์</span>
+                        </span>
+                    </a>
+                    <a href="${basePath}admin.html" class="profile-menu-item ${isAdmin ? 'active-mode' : ''}">
+                        <span class="profile-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        </span>
+                        <span class="profile-item-text">
+                            <span class="profile-item-title">Admin Login ${isAdmin ? '<span class="profile-mode-dot">ใช้งานอยู่</span>' : ''}</span>
+                            <span class="profile-item-sub">เข้าสู่ระบบจัดการข้อมูลหลังบ้าน</span>
+                        </span>
+                    </a>
                 </div>
             </div>
 
@@ -663,50 +1014,96 @@ function renderNavbar(basePath) {
     </nav>
 
     <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
-        <div class="mobile-drawer-links">
-            <a href="${basePath}index.html" class="mobile-drawer-link ${isProducts ? 'active' : ''}"><span>PRODUCTS</span><span>›</span></a>
-            <a href="${basePath}learn.html" class="mobile-drawer-link ${isLearn ? 'active' : ''}"><span>LEARN &amp; TRAINING</span><span>›</span></a>
-            <a href="${basePath}community.html" class="mobile-drawer-link ${isCommunity ? 'active' : ''}"><span>COMMUNITY</span><span>›</span></a>
-            <a href="${basePath}about.html" class="mobile-drawer-link ${isAbout ? 'active' : ''}"><span>ABOUT US</span><span>›</span></a>
-        </div>
-        <div class="mobile-drawer-sec-title">ซอฟต์แวร์ทั้งหมด (PRODUCTS)</div>
-        <div class="mobile-product-chips">
-            <a href="${basePath}products/archicad.html" class="mobile-product-chip">Archicad</a>
-            <a href="${basePath}products/solibri.html" class="mobile-product-chip">Solibri</a>
-            <a href="${basePath}products/prota.html" class="mobile-product-chip">Prota</a>
-            <a href="${basePath}products/primavera-p6.html" class="mobile-product-chip">Primavera P6</a>
-            <a href="${basePath}products/render.html" class="mobile-product-chip">Render</a>
-            <a href="${basePath}products/gstarcad.html" class="mobile-product-chip">GstarCAD</a>
-            <a href="${basePath}products/idea-statica.html" class="mobile-product-chip">IDEA StatiCa</a>
-            <a href="${basePath}products/site-around.html" class="mobile-product-chip">Site Around</a>
-            <a href="${basePath}products/bluebeam.html" class="mobile-product-chip">Bluebeam</a>
-            <a href="${basePath}products/foxit-tools.html" class="mobile-product-chip">Foxit Tools</a>
+        <div class="mobile-acc-list">
+            ${mobileAccordionHTML}
         </div>
     </div>
     `;
 
     document.getElementById('navbar-placeholder').innerHTML = navbarHTML;
 
-    // Mobile & Tablet Drawer Toggle
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileNavDrawer');
+    const profileDropdown = document.getElementById('profileDropdown');
+    const profileBtn = document.getElementById('profileMenuBtn');
+
+    function closeMobileDrawer() {
+        if (!mobileDrawer || !mobileBtn) return;
+        mobileDrawer.classList.remove('open');
+        mobileBtn.classList.remove('is-open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+    }
+
+    function closeProfileMenu() {
+        if (!profileDropdown || !profileBtn) return;
+        profileDropdown.classList.remove('open');
+        profileBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // Mobile & Tablet Drawer Toggle
     if (mobileBtn && mobileDrawer) {
         mobileBtn.addEventListener('click', (e) => {
             e.stopPropagation();
+            closeProfileMenu();
             const isOpen = mobileDrawer.classList.toggle('open');
             mobileBtn.classList.toggle('is-open', isOpen);
             mobileBtn.setAttribute('aria-expanded', String(isOpen));
             mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
         });
-        document.addEventListener('click', (e) => {
-            if (mobileDrawer.classList.contains('open') && !mobileDrawer.contains(e.target) && !mobileBtn.contains(e.target)) {
-                mobileDrawer.classList.remove('open');
-                mobileBtn.classList.remove('is-open');
-                mobileBtn.setAttribute('aria-expanded', 'false');
-                mobileDrawer.setAttribute('aria-hidden', 'true');
-            }
+
+        // Accordion Dropdown Toggle inside Mobile Drawer
+        mobileDrawer.querySelectorAll('button.mobile-acc-trigger').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const item = btn.closest('.mobile-acc-item');
+                const panel = item ? item.querySelector('.mobile-acc-panel') : null;
+                if (!item || !panel) return;
+                const willExpand = !item.classList.contains('is-expanded');
+
+                mobileDrawer.querySelectorAll('.mobile-acc-item.is-expanded').forEach(other => {
+                    if (other !== item) {
+                        other.classList.remove('is-expanded');
+                        const ob = other.querySelector('button.mobile-acc-trigger');
+                        const op = other.querySelector('.mobile-acc-panel');
+                        if (ob) ob.setAttribute('aria-expanded', 'false');
+                        if (op) op.setAttribute('aria-hidden', 'true');
+                    }
+                });
+
+                item.classList.toggle('is-expanded', willExpand);
+                btn.setAttribute('aria-expanded', String(willExpand));
+                panel.setAttribute('aria-hidden', String(!willExpand));
+            });
         });
     }
+
+    // Profile Dropdown Click/Tap Toggle (Mobile + Desktop)
+    if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeMobileDrawer();
+            const isOpen = profileDropdown.classList.toggle('open');
+            profileBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+    }
+
+    // Close open menus on outside click or Escape
+    document.addEventListener('click', (e) => {
+        if (mobileDrawer && mobileDrawer.classList.contains('open') && !mobileDrawer.contains(e.target) && !mobileBtn.contains(e.target)) {
+            closeMobileDrawer();
+        }
+        if (profileDropdown && profileDropdown.classList.contains('open') && !profileDropdown.contains(e.target)) {
+            closeProfileMenu();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeMobileDrawer();
+            closeProfileMenu();
+        }
+    });
 
     // Ctrl+K / Cmd+K shortcut to focus search
     if (!window.__ci3dSearchShortcutBound) {
