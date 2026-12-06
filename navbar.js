@@ -247,7 +247,7 @@ function renderNavbar(basePath) {
 
         .brand.brand-c1 .c1-main {
             position: relative;
-            font-family: 'Space Grotesk', 'Prompt', sans-serif;
+            font-family: 'Space Grotesk', 'Sarabun', sans-serif;
             font-weight: 700;
             font-size: 19px;
             letter-spacing: -0.04em;
@@ -766,7 +766,7 @@ function renderNavbar(basePath) {
             border: none;
             background: transparent;
             color: var(--text-main);
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             font-size: 13.5px;
             font-weight: 600;
             text-align: left;
@@ -945,7 +945,7 @@ function renderNavbar(basePath) {
             border: 1px solid var(--border-color);
             background: var(--search-bg);
             color: var(--text-main);
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             font-size: 14px;
             outline: none;
             box-sizing: border-box;
@@ -1012,7 +1012,7 @@ function renderNavbar(basePath) {
             height: 38px;
             padding: 0 16px;
             border-radius: 9px;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;

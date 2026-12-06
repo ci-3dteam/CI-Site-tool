@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Archicad | CI-3D TOOLS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261206_font">
 
     <style>
         html {
@@ -179,7 +179,7 @@
             color: #ffffff;
             font-size: 13px;
             font-weight: 600;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             cursor: pointer;
             box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
             transition: all 0.2s ease;
@@ -323,7 +323,7 @@
             border: 1px solid var(--border-color);
             text-decoration: none;
             cursor: pointer;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             transition: all 0.18s ease;
         }
 
@@ -447,190 +447,523 @@
         }
 
         /* =========================================
-           UNIFIED MODERN ACTIVE CARDS (SUMMARY + SALES STORY)
+           OPTION 1: LIQUID GLASS TRIGGER CARDS & TRANSLUCENT POP-UP
            ========================================= */
+        body.lg-modal-open .page-container {
+            filter: blur(2.5px) saturate(1.08);
+            transform: scale(0.994);
+            transition: filter 0.24s ease, transform 0.24s ease;
+        }
+
+        .page-container {
+            transition: filter 0.22s ease, transform 0.22s ease;
+        }
+
         .details-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            margin-bottom: 22px;
-            align-items: stretch;
-        }
-
-        .active-card {
-            position: relative;
-            background: linear-gradient(180deg, rgba(37, 99, 235, 0.035) 0%, var(--card-bg) 42%);
-            border: 1px solid rgba(37, 99, 235, 0.22);
-            border-radius: 16px;
-            padding: 20px 22px;
-            display: flex;
-            flex-direction: column;
             gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .lg-trigger-card {
+            position: relative;
+            text-align: left;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
             overflow: hidden;
-            box-shadow: 0 6px 20px -8px rgba(37, 99, 235, 0.16), 0 2px 6px rgba(15, 23, 42, 0.03);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-            scroll-margin-top: 90px;
-        }
-
-        .active-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
-        }
-
-        .active-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent-color);
-            box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.25), 0 4px 10px rgba(15, 23, 42, 0.05);
-        }
-
-        .active-card.jump-highlight {
-            animation: pulseGlow 1.1s ease;
-        }
-
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
-            50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.14); }
-            100% { box-shadow: 0 6px 20px -8px rgba(37, 99, 235, 0.16); }
-        }
-
-        [data-theme="dark"] .active-card {
-            background: linear-gradient(180deg, rgba(59, 130, 246, 0.12) 0%, var(--card-bg) 48%);
-            border-color: rgba(96, 165, 250, 0.28);
-            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
-        }
-
-        [data-theme="dark"] .active-card:hover {
-            border-color: #60a5fa;
-            box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.35);
-        }
-
-        .panel-head {
+            font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.85));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid #dbe3ee;
+            border-radius: 15px;
+            padding: 16px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .panel-title-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .panel-icon-badge {
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
-            background: rgba(37, 99, 235, 0.11);
-            color: var(--accent-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        [data-theme="dark"] .panel-icon-badge {
-            background: rgba(59, 130, 246, 0.2);
-            color: #60a5fa;
-        }
-
-        .panel-icon-badge svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .panel-head h3 {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-main);
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-            flex-shrink: 0;
-        }
-
-        .concise-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin: 0;
-            padding: 0;
-        }
-
-        .concise-list li {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-            font-size: 13.5px;
-            line-height: 1.5;
-            color: var(--text-muted);
-        }
-
-        .concise-list li .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent-color);
-            flex-shrink: 0;
+        .lg-trigger-card:hover {
             transform: translateY(-2px);
+            border-color: rgba(37, 99, 235, 0.42);
+            box-shadow: 0 14px 28px -14px rgba(37, 99, 235, 0.25), inset 0 1px 0 #ffffff;
         }
 
-        .concise-list li strong {
-            color: var(--text-main);
-            font-weight: 600;
-            white-space: nowrap;
+        [data-theme="dark"] .lg-trigger-card {
+            background: linear-gradient(155deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.82));
+            border-color: #334155;
+            box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
-        .concise-list li span.val {
+        [data-theme="dark"] .lg-trigger-card:hover {
+            border-color: rgba(96, 165, 250, 0.5);
+            box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 0.32);
+        }
+
+        .lg-trigger-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             min-width: 0;
+            flex: 1;
         }
 
-        /* Storytelling block for Sales Techniques */
-        .sales-story-box {
-            background: var(--search-bg);
-            border-left: 3px solid var(--accent-color);
-            border-radius: 0 11px 11px 0;
-            padding: 13px 15px;
-            font-size: 13.5px;
-            line-height: 1.72;
-            color: var(--text-main);
+        .lg-trigger-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(37, 99, 235, 0.09);
+            border: 1px solid rgba(37, 99, 235, 0.16);
+            color: var(--accent-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .lg-trigger-icon {
+            background: rgba(59, 130, 246, 0.16);
+            border-color: rgba(96, 165, 250, 0.24);
+            color: #93c5fd;
+        }
+
+        .lg-trigger-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .lg-trigger-text {
+            min-width: 0;
             flex: 1;
+        }
+
+        .lg-trigger-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        .lg-trigger-preview {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lg-trigger-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.16);
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .lg-trigger-card:hover .lg-trigger-pill {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .lg-trigger-pill {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.16);
+            border-color: rgba(96, 165, 250, 0.28);
+        }
+
+        /* Liquid Glass Floating Pop-up Overlay */
+        .lg-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 12000;
+            background: radial-gradient(circle at 52% 46%, rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0.36));
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        [data-theme="dark"] .lg-backdrop {
+            background: radial-gradient(circle at 52% 46%, rgba(2, 6, 23, 0.42), rgba(2, 6, 23, 0.68));
+        }
+
+        .lg-backdrop.open {
+            display: flex;
+            animation: lgFadeIn 0.2s ease forwards;
+        }
+
+        @keyframes lgFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lg-popup-shell {
+            position: relative;
+            width: 100%;
+            max-width: 780px;
+            animation: lgSpringIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes lgSpringIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .lg-aura {
+            position: absolute;
+            inset: -26px;
+            border-radius: 40px;
+            background: radial-gradient(circle at 26% 24%, rgba(56, 189, 248, 0.32), rgba(99, 102, 241, 0.2) 48%, rgba(251, 146, 60, 0.15) 82%, transparent);
+            filter: blur(44px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .lg-popup {
+            position: relative;
+            z-index: 1;
+            border-radius: 26px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(241, 245, 249, 0.64) 100%);
+            backdrop-filter: blur(34px) saturate(190%);
+            -webkit-backdrop-filter: blur(34px) saturate(190%);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 32px 80px -20px rgba(15, 23, 42, 0.32),
+                0 2px 6px rgba(15, 23, 42, 0.08),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+                inset 0 -1px 2px rgba(15, 23, 42, 0.06);
+            padding: 22px 26px 24px;
+            color: #0f172a;
+        }
+
+        [data-theme="dark"] .lg-popup {
+            background: linear-gradient(155deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.76) 100%);
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 34px 80px -18px rgba(0, 0, 0, 0.72),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            color: #f8fafc;
+        }
+
+        .lg-pop-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .lg-seg {
+            display: inline-flex;
+            background: rgba(15, 23, 42, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.62);
+            border-radius: 999px;
+            padding: 4px;
+            gap: 4px;
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+
+        [data-theme="dark"] .lg-seg {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .lg-seg-btn {
+            border: none;
+            background: transparent;
+            font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        [data-theme="dark"] .lg-seg-btn {
+            color: #94a3b8;
+        }
+
+        .lg-seg-btn.active {
+            background: rgba(255, 255, 255, 0.94);
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+        }
+
+        [data-theme="dark"] .lg-seg-btn.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .lg-esc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: #475569;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.86);
+            padding: 6px 11px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+            transition: all 0.16s ease;
+        }
+
+        .lg-esc-btn:hover {
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+        }
+
+        [data-theme="dark"] .lg-esc-btn {
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        [data-theme="dark"] .lg-esc-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+        }
+
+        .lg-body-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.12fr;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .lg-inner-pane {
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            border-radius: 19px;
+            padding: 18px 20px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px -14px rgba(15, 23, 42, 0.12);
+        }
+
+        [data-theme="dark"] .lg-inner-pane {
+            background: rgba(15, 23, 42, 0.46);
+            border-color: rgba(255, 255, 255, 0.11);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .lg-inner-pane.is-focus {
+            border-color: rgba(37, 99, 235, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 3px rgba(37, 99, 235, 0.09);
+        }
+
+        [data-theme="dark"] .lg-inner-pane.is-focus {
+            border-color: rgba(96, 165, 250, 0.48);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+        }
+
+        .lg-pane-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        [data-theme="dark"] .lg-pane-label {
+            color: #94a3b8;
+        }
+
+        .lg-spec-row {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            gap: 1px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.07);
         }
 
-        [data-theme="dark"] .sales-story-box {
-            background: rgba(15, 23, 42, 0.55);
+        .lg-spec-row:first-of-type { padding-top: 2px; }
+        .lg-spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+        [data-theme="dark"] .lg-spec-row {
+            border-bottom-color: rgba(255, 255, 255, 0.08);
         }
 
-        .sales-story-box p {
+        .lg-spec-row small {
+            font-size: 12.5px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        [data-theme="dark"] .lg-spec-row small { color: #94a3b8; }
+
+        .lg-spec-row strong {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.45;
+        }
+
+        [data-theme="dark"] .lg-spec-row strong { color: #f8fafc; }
+
+        .lg-story-text {
+            font-size: 15px;
+            line-height: 1.78;
+            color: #1e293b;
             margin: 0;
         }
 
-        .sales-story-box .story-em {
-            color: var(--accent-color);
-            font-weight: 600;
+        [data-theme="dark"] .lg-story-text { color: #e2e8f0; }
+
+        .lg-story-text .story-em {
+            color: #1d4ed8;
+            font-weight: 700;
         }
 
-        [data-theme="dark"] .sales-story-box .story-em {
-            color: #60a5fa;
+        [data-theme="dark"] .lg-story-text .story-em { color: #60a5fa; }
+
+        .lg-script-pre {
+            font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+            font-size: 14px;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            color: #1e293b;
+            margin: 0;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        [data-theme="dark"] .lg-script-pre { color: #e2e8f0; }
+
+        .lg-pop-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 14px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        [data-theme="dark"] .lg-pop-foot {
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .lg-foot-hint {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        [data-theme="dark"] .lg-foot-hint { color: #94a3b8; }
+
+        .lg-foot-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .lg-pill-light {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            background: rgba(255, 255, 255, 0.78);
+            color: #0f172a;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            transition: all 0.16s ease;
+        }
+
+        .lg-pill-light:hover {
+            background: #ffffff;
+            border-color: rgba(37, 99, 235, 0.35);
+            color: #1d4ed8;
+        }
+
+        [data-theme="dark"] .lg-pill-light {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.18);
+            color: #f8fafc;
+            box-shadow: none;
+        }
+
+        [data-theme="dark"] .lg-pill-light:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .lg-pill-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.92));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+            transition: all 0.16s ease;
+        }
+
+        .lg-pill-dark:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+
+        [data-theme="dark"] .lg-pill-dark {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+
+        .lg-pill-light svg,
+        .lg-pill-dark svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        @media (max-width: 780px) {
+            .lg-backdrop { align-items: flex-start; padding: 14px 10px 24px; }
+            .lg-aura { inset: 0; }
+            .lg-body-grid { grid-template-columns: 1fr; gap: 12px; }
+            .lg-popup { padding: 16px 14px 18px; border-radius: 20px; }
+            .lg-pop-top { gap: 8px; margin-bottom: 14px; }
+            .lg-seg { flex: 1; display: grid; grid-template-columns: 1fr auto; }
+            .lg-seg-btn { padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
+            .lg-inner-pane { padding: 14px 15px; border-radius: 15px; }
+            .lg-story-text { font-size: 14px; line-height: 1.7; }
+            .lg-foot-actions { width: 100%; }
+            .lg-pill-light, .lg-pill-dark { flex: 1; justify-content: center; font-size: 13px; padding: 8px 10px; }
         }
 
         /* =========================================
@@ -993,7 +1326,7 @@
             border-radius: 8px;
             font-size: 12px;
             font-weight: 500;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -1191,7 +1524,7 @@
             padding: 8px 11px;
             font-size: 13px;
             color: var(--text-main);
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             outline: none;
             transition: border-color 0.18s ease, background 0.18s ease;
         }
@@ -1376,7 +1709,7 @@
             border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -1398,7 +1731,7 @@
             border-radius: 10px;
             font-size: 12.5px;
             font-weight: 500;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Sarabun', sans-serif;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -1727,6 +2060,14 @@
         </div>
     </div>
 
+    <!-- OPTION 1: LIQUID GLASS TRANSLUCENT POP-UP MODAL -->
+    <div id="liquidGlassModal" class="lg-backdrop" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target === this) closeGlassModal()">
+        <div class="lg-popup-shell">
+            <div class="lg-aura" aria-hidden="true"></div>
+            <div class="lg-popup" id="liquidGlassContent"></div>
+        </div>
+    </div>
+
     <div id="copyToast" class="toast">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
         <span id="toastText">คัดลอกข้อมูลสำเร็จ</span>
@@ -1736,7 +2077,7 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="../navbar.js?v=20261206_v3"></script>
+    <script src="../navbar.js?v=20261206_v4"></script>
     <script>
         renderNavbar('../');
     </script>
@@ -1750,8 +2091,20 @@
                 docTitle: 'Archicad | CI-3D TOOLS',
                 back: 'กลับหน้าหลัก',
                 versionPill: 'เวอร์ชันล่าสุด 30',
-                heroDesc: 'ซอฟต์แวร์ออกแบบอาคาร 3 มิติมาตรฐานสากล พร้อมข้อมูลการขาย ตัวติดตั้ง และคู่มือครบจบในหน้าเดียว',
+                heroDesc: 'ซอฟต์แวร์ออกแบบอาคาร 3 มิติมาตรฐานสากล พร้อมข้อมูลการขาย ตัวติดตั้ง และคู่มือ',
                 heroMailBtn: 'ส่งอีเมลพร้อมภาพแนบ',
+                glass: {
+                    summaryPreview: 'Graphisoft · Archicad 30 · Open BIM · Cloud ID',
+                    salesPreview: 'บทเล่าเรื่องหน้างาน + สคริปต์คัดลอกส่งไลน์',
+                    openLabel: 'เปิดดู ↗',
+                    tabMain: 'ข้อมูลสำคัญ & เทคนิคการขาย',
+                    tabScripts: 'สคริปต์ส่งไลน์',
+                    scriptSummaryTitle: 'สคริปต์ข้อมูลสำคัญ (พร้อมส่งไลน์)',
+                    scriptSalesTitle: 'สคริปต์เทคนิคการขาย (พร้อมส่งไลน์)',
+                    hintClose: 'กดพื้นที่ว่างหรือปุ่ม ESC เพื่อปิดหน้าต่าง',
+                    btnCopySummary: 'คัดลอกข้อมูลสำคัญ',
+                    btnCopySales: 'คัดลอกเทคนิคส่งไลน์'
+                },
                 toastCopied: 'คัดลอกลิงก์เรียบร้อยแล้ว',
                 toastScriptCopied: 'คัดลอกสคริปต์ส่งไลน์เรียบร้อยแล้ว',
                 toastEmailCopied: 'คัดลอกข้อความอีเมลเรียบร้อยแล้ว',
@@ -2167,6 +2520,18 @@
                 versionPill: 'Latest v30',
                 heroDesc: 'Professional 3D BIM software for architecture with concise sales tools, installers, and guides.',
                 heroMailBtn: 'Send Email with Images',
+                glass: {
+                    summaryPreview: 'Graphisoft · Archicad 30 · Open BIM · Cloud ID',
+                    salesPreview: 'Real-world sales story & ready-to-send chat scripts',
+                    openLabel: 'Inspect ↗',
+                    tabMain: 'Key Info & Sales Story',
+                    tabScripts: 'Chat Scripts',
+                    scriptSummaryTitle: 'Key Info Script (Ready to Send)',
+                    scriptSalesTitle: 'Sales Pitch Script (Ready to Send)',
+                    hintClose: 'Click outside or press ESC to close',
+                    btnCopySummary: 'Copy Key Info',
+                    btnCopySales: 'Copy Sales Script'
+                },
                 toastCopied: 'Link copied to clipboard',
                 toastScriptCopied: 'Client chat script copied',
                 toastEmailCopied: 'Email draft copied',
@@ -2659,17 +3024,18 @@
                 if (d.nav[key]) el.textContent = d.nav[key];
             });
 
-            // 1. Details Tab
+            // 1. Details Tab (Option 1: Compact Interactive Triggers + Liquid Glass Pop-up)
             const det = d.details;
             const sc = d.shortcuts;
+            const gl = d.glass;
             document.getElementById('tab-details').innerHTML = `
                 <nav class="minimal-shortcuts" aria-label="Quick Shortcuts">
                     <div class="shortcut-links">
-                        <a href="#card-summary" class="shortcut-chip" onclick="event.preventDefault(); jumpToSection('card-summary')">
+                        <a href="#card-summary" class="shortcut-chip" onclick="event.preventDefault(); openGlassModal('summary')">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
                             <span>${escapeHtml(sc.summary)}</span>
                         </a>
-                        <a href="#card-sales" class="shortcut-chip" onclick="event.preventDefault(); jumpToSection('card-sales')">
+                        <a href="#card-sales" class="shortcut-chip" onclick="event.preventDefault(); openGlassModal('sales')">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             <span>${escapeHtml(sc.sales)}</span>
                         </a>
@@ -2693,53 +3059,31 @@
                 </div>
 
                 <div class="details-grid">
-                    <div id="card-summary" class="active-card">
-                        <div class="panel-head">
-                            <div class="panel-title-group">
-                                <span class="panel-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                                </span>
-                                <h3>
-                                    <span>${escapeHtml(det.summaryTitle)}</span>
-                                    <span class="live-dot" aria-hidden="true"></span>
-                                </h3>
-                            </div>
-                            <button type="button" class="copy-btn" onclick="copyScript(event, 'summaryCopyText')">
-                                ${COPY_ICON}
-                                <span>${escapeHtml(d.copyBtn)}</span>
-                            </button>
-                        </div>
-                        <ul class="concise-list">
-                            ${det.summaryItems.map(i => `
-                                <li>
-                                    <span class="dot"></span>
-                                    <strong>${escapeHtml(i.label)}:</strong>
-                                    <span class="val">${escapeHtml(i.value)}</span>
-                                </li>
-                            `).join('')}
-                        </ul>
-                    </div>
+                    <button type="button" id="card-summary" class="lg-trigger-card" onclick="openGlassModal('summary')">
+                        <span class="lg-trigger-left">
+                            <span class="lg-trigger-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                            </span>
+                            <span class="lg-trigger-text">
+                                <span class="lg-trigger-title" style="display:block;">${escapeHtml(det.summaryTitle)}</span>
+                                <span class="lg-trigger-preview" style="display:block;">${escapeHtml(gl.summaryPreview)}</span>
+                            </span>
+                        </span>
+                        <span class="lg-trigger-pill">${escapeHtml(gl.openLabel)}</span>
+                    </button>
 
-                    <div id="card-sales" class="active-card">
-                        <div class="panel-head">
-                            <div class="panel-title-group">
-                                <span class="panel-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                                </span>
-                                <h3>
-                                    <span>${escapeHtml(det.salesTitle)}</span>
-                                    <span class="live-dot" aria-hidden="true"></span>
-                                </h3>
-                            </div>
-                            <button type="button" class="copy-btn" onclick="copyScript(event, 'salesCopyText')">
-                                ${COPY_ICON}
-                                <span>${escapeHtml(d.copyBtn)}</span>
-                            </button>
-                        </div>
-                        <div class="sales-story-box">
-                            <p>${det.salesStoryHtml}</p>
-                        </div>
-                    </div>
+                    <button type="button" id="card-sales" class="lg-trigger-card" onclick="openGlassModal('sales')">
+                        <span class="lg-trigger-left">
+                            <span class="lg-trigger-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            </span>
+                            <span class="lg-trigger-text">
+                                <span class="lg-trigger-title" style="display:block;">${escapeHtml(det.salesTitle)}</span>
+                                <span class="lg-trigger-preview" style="display:block;">${escapeHtml(gl.salesPreview)}</span>
+                            </span>
+                        </span>
+                        <span class="lg-trigger-pill">${escapeHtml(gl.openLabel)}</span>
+                    </button>
                 </div>
 
                 <div id="card-compare" class="compare-card">
@@ -3286,8 +3630,107 @@
             showToast(PAGE_DATA[currentLang].toastEmlDone);
         }
 
+        // =========================================
+        // OPTION 1: LIQUID GLASS POP-UP CONTROLLER
+        // =========================================
+        let glassActiveTab = 'main';
+        let glassFocusPane = null;
+
+        function renderGlassModal() {
+            const box = document.getElementById('liquidGlassContent');
+            if (!box) return;
+            const d = PAGE_DATA[currentLang];
+            const det = d.details;
+            const gl = d.glass;
+
+            const bodyHTML = glassActiveTab === 'main' ? `
+                <div class="lg-body-grid">
+                    <div class="lg-inner-pane ${glassFocusPane === 'summary' ? 'is-focus' : ''}">
+                        <div class="lg-pane-label"><span>${escapeHtml(det.summaryTitle)}</span></div>
+                        ${det.summaryItems.map(i => `
+                            <div class="lg-spec-row">
+                                <small>${escapeHtml(i.label)}</small>
+                                <strong>${escapeHtml(i.value)}</strong>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="lg-inner-pane ${glassFocusPane === 'sales' ? 'is-focus' : ''}">
+                        <div class="lg-pane-label"><span>${escapeHtml(det.salesTitle)}</span></div>
+                        <p class="lg-story-text">${det.salesStoryHtml}</p>
+                    </div>
+                </div>
+            ` : `
+                <div class="lg-body-grid">
+                    <div class="lg-inner-pane">
+                        <div class="lg-pane-label"><span>${escapeHtml(gl.scriptSummaryTitle)}</span></div>
+                        <pre class="lg-script-pre">${escapeHtml(det.summaryCopyText)}</pre>
+                    </div>
+                    <div class="lg-inner-pane">
+                        <div class="lg-pane-label"><span>${escapeHtml(gl.scriptSalesTitle)}</span></div>
+                        <pre class="lg-script-pre">${escapeHtml(det.salesCopyText)}</pre>
+                    </div>
+                </div>
+            `;
+
+            box.innerHTML = `
+                <div class="lg-pop-top">
+                    <div class="lg-seg" role="tablist">
+                        <button type="button" class="lg-seg-btn ${glassActiveTab === 'main' ? 'active' : ''}" onclick="switchGlassTab('main')">${escapeHtml(gl.tabMain)}</button>
+                        <button type="button" class="lg-seg-btn ${glassActiveTab === 'scripts' ? 'active' : ''}" onclick="switchGlassTab('scripts')">${escapeHtml(gl.tabScripts)}</button>
+                    </div>
+                    <button type="button" class="lg-esc-btn" onclick="closeGlassModal()" aria-label="Close">ESC ✕</button>
+                </div>
+                ${bodyHTML}
+                <div class="lg-pop-foot">
+                    <span class="lg-foot-hint">${escapeHtml(gl.hintClose)}</span>
+                    <div class="lg-foot-actions">
+                        <button type="button" class="lg-pill-light" onclick="copyScript(event, 'summaryCopyText')">
+                            ${COPY_ICON}
+                            <span>${escapeHtml(gl.btnCopySummary)}</span>
+                        </button>
+                        <button type="button" class="lg-pill-dark" onclick="copyScript(event, 'salesCopyText')">
+                            ${COPY_ICON}
+                            <span>${escapeHtml(gl.btnCopySales)}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openGlassModal(focusPane) {
+            glassActiveTab = 'main';
+            glassFocusPane = focusPane || null;
+            renderGlassModal();
+            const m = document.getElementById('liquidGlassModal');
+            if (m) {
+                m.classList.add('open');
+                m.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('lg-modal-open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function switchGlassTab(tab) {
+            glassActiveTab = tab;
+            renderGlassModal();
+        }
+
+        function closeGlassModal() {
+            const m = document.getElementById('liquidGlassModal');
+            if (m) {
+                m.classList.remove('open');
+                m.setAttribute('aria-hidden', 'true');
+            }
+            document.body.classList.remove('lg-modal-open');
+            const emailOpen = document.getElementById('emailModal')?.classList.contains('open');
+            if (!emailOpen) document.body.style.overflow = '';
+        }
+
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') closeEmailModal();
+            if (e.key === 'Escape') {
+                closeGlassModal();
+                closeEmailModal();
+            }
         });
 
         renderPage();
