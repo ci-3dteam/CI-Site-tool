@@ -1,0 +1,3298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archicad | CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* =========================================
+           PAGE CONTAINER & HERO HEADER
+           ========================================= */
+        .page-container {
+            max-width: 1180px;
+            margin: 24px auto 48px auto;
+            padding: 0 28px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .top-crumb-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13.5px;
+            padding: 6px 12px 6px 8px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-color);
+            background: var(--card-bg);
+            transform: translateX(-2px);
+        }
+
+        /* Language Switcher (TH | EN) */
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 2px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.2;
+        }
+
+        .lang-btn:hover {
+            color: var(--text-main);
+        }
+
+        .lang-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Product Banner Card */
+        .product-hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px 26px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+        }
+
+        .hero-identity {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .hero-logo-box {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .hero-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .hero-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+            letter-spacing: -0.2px;
+        }
+
+        .version-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .version-pill {
+            background: rgba(59, 130, 246, 0.18);
+            color: #60a5fa;
+        }
+
+        .page-desc {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .hero-mail-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 11px;
+            border: 1px solid rgba(37, 99, 235, 0.28);
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .hero-mail-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.3);
+        }
+
+        .hero-mail-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* =========================================
+           MAIN LAYOUT GRID & SIDEBAR
+           ========================================= */
+        .layout-grid {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .sidebar {
+            width: 248px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 82px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: all 0.18s ease;
+        }
+
+        .sidebar-menu a svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            opacity: 0.78;
+        }
+
+        .sidebar-menu a:hover {
+            color: var(--text-main);
+            background-color: var(--dropdown-hover);
+        }
+
+        .sidebar-menu a.active {
+            color: var(--accent-color);
+            background-color: rgba(37, 99, 235, 0.09);
+            font-weight: 600;
+        }
+
+        .sidebar-menu a.active svg {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .sidebar-menu a.active {
+            background-color: rgba(59, 130, 246, 0.16);
+            color: #60a5fa;
+        }
+
+        [data-theme="dark"] .sidebar-menu a.active svg {
+            color: #60a5fa;
+        }
+
+        .nav-count {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--search-bg);
+            color: var(--text-muted);
+        }
+
+        .sidebar-menu a.active .nav-count {
+            background: rgba(37, 99, 235, 0.14);
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .sidebar-menu a.active .nav-count {
+            background: rgba(59, 130, 246, 0.24);
+            color: #93c5fd;
+        }
+
+        /* =========================================
+           MINIMAL QUICK SHORTCUT BAR (TOP OF DETAILS)
+           ========================================= */
+        .minimal-shortcuts {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .shortcut-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .shortcut-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: transparent;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            transition: all 0.18s ease;
+        }
+
+        .shortcut-chip svg {
+            width: 13px;
+            height: 13px;
+            opacity: 0.72;
+        }
+
+        .shortcut-chip:hover {
+            color: var(--accent-color);
+            border-color: rgba(37, 99, 235, 0.4);
+            background: rgba(37, 99, 235, 0.06);
+        }
+
+        .shortcut-chip.mail-chip {
+            color: var(--accent-color);
+            border-color: rgba(37, 99, 235, 0.32);
+            background: rgba(37, 99, 235, 0.06);
+            font-weight: 600;
+        }
+
+        .shortcut-chip.mail-chip:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .shortcut-chip.mail-chip {
+            color: #93c5fd;
+            border-color: rgba(96, 165, 250, 0.35);
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        [data-theme="dark"] .shortcut-chip.mail-chip:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        /* =========================================
+           CONTENT SECTIONS
+           ========================================= */
+        .content-area {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active-section {
+            display: block;
+            animation: slideFadeUp 0.22s ease forwards;
+        }
+
+        @keyframes slideFadeUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 18px;
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+
+        .subsection-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 24px 0 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .subsection-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .quick-filter {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            color: var(--text-main);
+            outline: none;
+            width: 240px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .quick-filter:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* =========================================
+           UNIFIED MODERN ACTIVE CARDS (SUMMARY + SALES STORY)
+           ========================================= */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+            align-items: stretch;
+        }
+
+        .active-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.035) 0%, var(--card-bg) 42%);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            border-radius: 16px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px -8px rgba(37, 99, 235, 0.16), 0 2px 6px rgba(15, 23, 42, 0.03);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            scroll-margin-top: 90px;
+        }
+
+        .active-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+        }
+
+        .active-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+            box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.25), 0 4px 10px rgba(15, 23, 42, 0.05);
+        }
+
+        .active-card.jump-highlight {
+            animation: pulseGlow 1.1s ease;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+            50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.14); }
+            100% { box-shadow: 0 6px 20px -8px rgba(37, 99, 235, 0.16); }
+        }
+
+        [data-theme="dark"] .active-card {
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.12) 0%, var(--card-bg) 48%);
+            border-color: rgba(96, 165, 250, 0.28);
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="dark"] .active-card:hover {
+            border-color: #60a5fa;
+            box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.35);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .panel-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .panel-icon-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(37, 99, 235, 0.11);
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .panel-icon-badge {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .panel-icon-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .panel-head h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+            flex-shrink: 0;
+        }
+
+        .concise-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .concise-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .concise-list li .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            flex-shrink: 0;
+            transform: translateY(-2px);
+        }
+
+        .concise-list li strong {
+            color: var(--text-main);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .concise-list li span.val {
+            min-width: 0;
+        }
+
+        /* Storytelling block for Sales Techniques */
+        .sales-story-box {
+            background: var(--search-bg);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 0 11px 11px 0;
+            padding: 13px 15px;
+            font-size: 13.5px;
+            line-height: 1.72;
+            color: var(--text-main);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        [data-theme="dark"] .sales-story-box {
+            background: rgba(15, 23, 42, 0.55);
+        }
+
+        .sales-story-box p {
+            margin: 0;
+        }
+
+        .sales-story-box .story-em {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .sales-story-box .story-em {
+            color: #60a5fa;
+        }
+
+        /* =========================================
+           COMPARISON TABLE (CLEAN & SCANNABLE)
+           ========================================= */
+        .compare-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            scroll-margin-top: 90px;
+        }
+
+        .compare-head {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .compare-head h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .compare-table-wrap {
+            overflow-x: auto;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .compare-table th {
+            background: var(--search-bg);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .compare-table th.center,
+        .compare-table td.center {
+            text-align: center;
+        }
+
+        .compare-table th.col-featured {
+            background: rgba(37, 99, 235, 0.09);
+            color: var(--accent-color);
+        }
+
+        .compare-table td.col-featured {
+            background: rgba(37, 99, 235, 0.03);
+        }
+
+        [data-theme="dark"] .compare-table th.col-featured {
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+        }
+
+        [data-theme="dark"] .compare-table td.col-featured {
+            background: rgba(59, 130, 246, 0.06);
+        }
+
+        .compare-table tbody tr:hover td {
+            background: var(--dropdown-hover);
+        }
+
+        .compare-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .compare-table td:first-child {
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .tier-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--accent-color);
+            color: #ffffff;
+            margin-left: 6px;
+            vertical-align: 1px;
+        }
+
+        .sym-yes {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .sym-no {
+            color: var(--text-muted);
+            opacity: 0.55;
+            font-weight: 600;
+        }
+
+        .compare-foot {
+            padding: 11px 20px;
+            background: var(--search-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .compare-foot a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .compare-foot a:hover {
+            text-decoration: underline;
+        }
+
+        /* Support Strip */
+        .support-strip {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--text-muted);
+            scroll-margin-top: 90px;
+        }
+
+        .support-strip strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .support-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .support-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .support-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           CARDS & LIST ROWS
+           ========================================= */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .list-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 16px 18px;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        a.app-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--accent-color);
+        }
+
+        .row-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .row-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .row-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .row-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .icon-frame {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            font-weight: 600;
+            font-size: 12px;
+            color: #ffffff;
+        }
+
+        .icon-frame.img-frame {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            padding: 5px;
+        }
+
+        .icon-frame.img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .icon-blue { background: #2563eb; }
+        .icon-dark { background: #475569; }
+        .icon-green { background: #10b981; }
+        .icon-orange { background: #f59e0b; }
+        .icon-red { background: #ef4444; }
+        .icon-purple { background: #6366f1; }
+
+        .app-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .app-info h3,
+        .app-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 2px;
+            line-height: 1.35;
+        }
+
+        .app-info p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .app-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 11px;
+            margin-top: auto;
+            gap: 8px;
+        }
+
+        .app-footer-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn-pill {
+            background-color: transparent;
+            border: 1.5px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.18s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-pill:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .copy-btn {
+            background: var(--search-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .copy-btn svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        /* =========================================
+           FAQ ACCORDION
+           ========================================= */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        details {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px 18px;
+            transition: border-color 0.2s ease;
+        }
+
+        details:hover {
+            border-color: var(--accent-color);
+        }
+
+        summary {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            outline: none;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        summary::after {
+            content: '+';
+            color: var(--text-muted);
+            font-size: 18px;
+            font-weight: 400;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg);
+            color: var(--accent-color);
+        }
+
+        details p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            line-height: 1.65;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        /* =========================================
+           EMAIL COMPOSER MODAL (WITH ATTACHMENTS)
+           ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10050;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeInModal 0.18s ease;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .email-modal {
+            width: 100%;
+            max-width: 760px;
+            max-height: 90vh;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-muted);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--text-main);
+            border-color: var(--accent-color);
+        }
+
+        .modal-body {
+            padding: 18px 22px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .field-input,
+        .field-textarea {
+            width: 100%;
+            background: var(--search-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            padding: 8px 11px;
+            font-size: 13px;
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            outline: none;
+            transition: border-color 0.18s ease, background 0.18s ease;
+        }
+
+        .field-input:focus,
+        .field-textarea:focus {
+            border-color: var(--accent-color);
+            background: var(--card-bg);
+        }
+
+        .field-textarea {
+            min-height: 210px;
+            line-height: 1.65;
+            resize: vertical;
+        }
+
+        /* Attachments Picker */
+        .attach-box {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            background: var(--search-bg);
+        }
+
+        .attach-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .attach-head span {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .attach-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 7px;
+            border: 1px dashed var(--accent-color);
+            color: var(--accent-color);
+            background: var(--card-bg);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .attach-upload-btn:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .attach-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .attach-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px 6px 6px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--card-bg);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+
+        .attach-item.selected {
+            border-color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        [data-theme="dark"] .attach-item.selected {
+            background: rgba(59, 130, 246, 0.18);
+        }
+
+        .attach-thumb {
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            object-fit: cover;
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            flex-shrink: 0;
+        }
+
+        .attach-file-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            background: var(--accent-color);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .attach-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .attach-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            max-width: 165px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .attach-sub {
+            font-size: 10.5px;
+            color: var(--text-muted);
+        }
+
+        .attach-check {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: transparent;
+            flex-shrink: 0;
+        }
+
+        .attach-item.selected .attach-check {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .attach-hint {
+            margin-top: 8px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .modal-footer {
+            padding: 14px 22px;
+            border-top: 1px solid var(--border-color);
+            background: var(--search-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-left: auto;
+        }
+
+        .btn-primary-solid {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            transition: all 0.18s ease;
+        }
+
+        .btn-primary-solid:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 7px 16px rgba(37, 99, 235, 0.34);
+        }
+
+        .btn-outline-sec {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 500;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+
+        .btn-outline-sec:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* =========================================
+           TOAST NOTIFICATION
+           ========================================= */
+        .toast {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #10b981;
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 500;
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10100;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            bottom: 32px;
+            opacity: 1;
+        }
+
+        /* =========================================
+           RESPONSIVE (MOBILE & IFRAME SAFE)
+           ========================================= */
+        @media (max-width: 1040px) {
+            .card-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 900px) {
+            .page-container {
+                padding: 0 16px;
+                margin-top: 16px;
+            }
+            .layout-grid {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+            .content-area {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+            }
+            .sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+                padding: 8px;
+            }
+            .sidebar-menu {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 6px;
+                scrollbar-width: none;
+            }
+            .sidebar-menu::-webkit-scrollbar { display: none; }
+            .sidebar-menu a {
+                white-space: nowrap;
+                padding: 8px 12px;
+            }
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .product-hero-card {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                padding: 16px;
+            }
+            .hero-identity {
+                width: 100%;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .hero-mail-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .compare-table-wrap {
+                max-width: 100%;
+                -webkit-overflow-scrolling: touch;
+            }
+            .hero-logo-box {
+                width: 48px;
+                height: 48px;
+            }
+            .page-title {
+                font-size: 21px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .row-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .row-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .quick-filter {
+                width: 100%;
+            }
+            .app-info p {
+                white-space: normal;
+            }
+            .concise-list li {
+                flex-wrap: wrap;
+            }
+            .form-grid-2,
+            .form-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body data-custom-page="true">
+    <div id="navbar-placeholder"></div>
+
+    <div class="page-container">
+        <div class="top-crumb-bar">
+            <a href="../index.html" class="back-btn" id="backBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span id="backBtnLabel">กลับหน้าหลัก</span>
+            </a>
+
+            <div class="lang-switch" role="group" aria-label="Language Switcher">
+                <button type="button" class="lang-btn active" id="langBtnTh" onclick="setLanguage('th')">ไทย</button>
+                <button type="button" class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">EN</button>
+            </div>
+        </div>
+
+        <header class="product-hero-card">
+            <div class="hero-identity">
+                <div class="hero-logo-box">
+                    <img src="../images/Product logo/ARCHICAD.png" alt="Archicad">
+                </div>
+                <div>
+                    <div class="hero-title-row">
+                        <h1 class="page-title">Archicad</h1>
+                        <span class="version-pill" id="versionPill">เวอร์ชันล่าสุด 30</span>
+                    </div>
+                    <p class="page-desc" id="heroDesc">ซอฟต์แวร์ออกแบบอาคาร 3 มิติมาตรฐานสากล พร้อมข้อมูลการขาย ตัวติดตั้ง และคู่มือครบจบในหน้าเดียว</p>
+                </div>
+            </div>
+            <button type="button" class="hero-mail-btn" id="heroMailBtn" onclick="openEmailModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span id="heroMailLabel">ส่งอีเมลพร้อมภาพแนบ</span>
+            </button>
+        </header>
+
+        <div class="layout-grid">
+            <aside class="sidebar">
+                <ul class="sidebar-menu" id="sidebarMenu">
+                    <li>
+                        <a href="#tab-details" class="active" data-tab="tab-details">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <span data-i18n="navDetails">รายละเอียด</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#tab-install" data-tab="tab-install">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span data-i18n="navInstall">ดาวน์โหลด</span>
+                            <span class="nav-count" id="countInstall">15</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#tab-trial" data-tab="tab-trial">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span data-i18n="navTrial">ทดลองใช้</span>
+                            <span class="nav-count" id="countTrial">4</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#tab-docs" data-tab="tab-docs">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span data-i18n="navDocs">คู่มือและวิธีการติดตั้ง</span>
+                            <span class="nav-count" id="countDocs">6</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#tab-sales" data-tab="tab-sales">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            <span data-i18n="navSales">เอกสารฝ่ายขาย</span>
+                            <span class="nav-count" id="countSales">6</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#tab-faq" data-tab="tab-faq">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span data-i18n="navFaq">คำถามที่พบบ่อย</span>
+                            <span class="nav-count" id="countFaq">5</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="content-area">
+                <!-- 1. DETAILS -->
+                <section id="tab-details" class="content-section active-section"></section>
+
+                <!-- 2. DOWNLOADS -->
+                <section id="tab-install" class="content-section"></section>
+
+                <!-- 3. FREE TRIAL -->
+                <section id="tab-trial" class="content-section"></section>
+
+                <!-- 4. MANUALS & SETUP -->
+                <section id="tab-docs" class="content-section"></section>
+
+                <!-- 5. SALES MATERIALS -->
+                <section id="tab-sales" class="content-section"></section>
+
+                <!-- 6. FAQ -->
+                <section id="tab-faq" class="content-section"></section>
+            </main>
+        </div>
+    </div>
+
+    <!-- EMAIL COMPOSER MODAL -->
+    <div id="emailModalBackdrop" class="modal-backdrop" onclick="handleBackdropClick(event)">
+        <div class="email-modal" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
+            <div class="modal-header">
+                <h3 id="emailModalTitle">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span id="emailModalHeading">ส่งอีเมลแนะนำ Archicad 30 พร้อมภาพแนบ</span>
+                </h3>
+                <button type="button" class="modal-close" onclick="closeEmailModal()" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-grid-2">
+                    <div class="field-group">
+                        <label id="lblEmailTo" for="emailTo">อีเมลลูกค้า</label>
+                        <input type="email" id="emailTo" class="field-input" placeholder="client@company.co.th">
+                    </div>
+                    <div class="field-group">
+                        <label id="lblEmailDate" for="emailDate">วันและเวลานัดหมาย</label>
+                        <input type="text" id="emailDate" class="field-input" oninput="rebuildEmailBody()">
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="field-group">
+                        <label id="lblClientName" for="emailClientName">ชื่อลูกค้า</label>
+                        <input type="text" id="emailClientName" class="field-input" oninput="rebuildEmailBody()">
+                    </div>
+                    <div class="field-group">
+                        <label id="lblClientCompany" for="emailClientCompany">ชื่อบริษัทลูกค้า</label>
+                        <input type="text" id="emailClientCompany" class="field-input" oninput="rebuildEmailBody()">
+                    </div>
+                    <div class="field-group">
+                        <label id="lblSenderName" for="emailSenderName">ชื่อผู้ส่ง</label>
+                        <input type="text" id="emailSenderName" class="field-input" oninput="rebuildEmailBody()">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label id="lblEmailSubject" for="emailSubject">หัวข้ออีเมล</label>
+                    <input type="text" id="emailSubject" class="field-input">
+                </div>
+
+                <div class="field-group">
+                    <label id="lblEmailBody" for="emailBody">ข้อความอีเมล (ปรับแก้ไขได้ทันที)</label>
+                    <textarea id="emailBody" class="field-textarea"></textarea>
+                </div>
+
+                <div class="attach-box">
+                    <div class="attach-head">
+                        <span id="lblAttachTitle">ภาพและไฟล์แนบในอีเมล</span>
+                        <label class="attach-upload-btn" for="extraFileInput">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span id="lblAttachAdd">เพิ่มภาพหรือไฟล์จากเครื่อง</span>
+                        </label>
+                        <input type="file" id="extraFileInput" multiple accept="image/*,.pdf,.pptx,.docx" style="display:none;" onchange="handleExtraFiles(event)">
+                    </div>
+                    <div class="attach-grid" id="attachGrid"></div>
+                    <div class="attach-hint" id="lblAttachHint">กดปุ่มดาวน์โหลดร่างอีเมล (.eml) เพื่อเปิดใน Outlook พร้อมภาพแนบทั้งหมดทันที</div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-outline-sec" onclick="copyEmailDraft()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span id="btnCopyEmailText">คัดลอกข้อความ</span>
+                </button>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-outline-sec" onclick="openMailtoClient()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span id="btnMailtoText">เปิดแอปอีเมล</span>
+                    </button>
+                    <button type="button" class="btn-primary-solid" onclick="downloadEmlWithAttachments()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span id="btnEmlText">สร้างอีเมลพร้อมภาพแนบ (.eml)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="copyToast" class="toast">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="toastText">คัดลอกข้อมูลสำเร็จ</span>
+    </div>
+
+    <footer>
+        Copyright &copy; 2026 CI3D Support. All rights reserved.
+    </footer>
+
+    <script src="../navbar.js?v=20261206_full"></script>
+    <script>
+        renderNavbar('../');
+    </script>
+
+    <script>
+        const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+        const MAIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
+
+        const PAGE_DATA = {
+            th: {
+                docTitle: 'Archicad | CI-3D TOOLS',
+                back: 'กลับหน้าหลัก',
+                versionPill: 'เวอร์ชันล่าสุด 30',
+                heroDesc: 'ซอฟต์แวร์ออกแบบอาคาร 3 มิติมาตรฐานสากล พร้อมข้อมูลการขาย ตัวติดตั้ง และคู่มือครบจบในหน้าเดียว',
+                heroMailBtn: 'ส่งอีเมลพร้อมภาพแนบ',
+                toastCopied: 'คัดลอกลิงก์เรียบร้อยแล้ว',
+                toastScriptCopied: 'คัดลอกสคริปต์ส่งไลน์เรียบร้อยแล้ว',
+                toastEmailCopied: 'คัดลอกข้อความอีเมลเรียบร้อยแล้ว',
+                toastEmlDone: 'ดาวน์โหลดไฟล์ร่างอีเมลพร้อมภาพแนบเรียบร้อยแล้ว',
+                copyBtn: 'คัดลอกส่งไลน์',
+                copyLinkBtn: 'คัดลอกลิงก์',
+                nav: {
+                    navDetails: 'รายละเอียด',
+                    navSales: 'เอกสารฝ่ายขาย',
+                    navInstall: 'ดาวน์โหลด',
+                    navTrial: 'ทดลองใช้',
+                    navDocs: 'คู่มือและวิธีการติดตั้ง',
+                    navFaq: 'คำถามที่พบบ่อย'
+                },
+                shortcuts: {
+                    summary: 'ข้อมูลสำคัญ',
+                    sales: 'เทคนิคการขาย',
+                    compare: 'ตารางเปรียบเทียบ',
+                    support: 'ติดต่อซัพพอร์ต',
+                    email: 'ส่งอีเมลลูกค้า'
+                },
+                details: {
+                    heading: 'รายละเอียดซอฟต์แวร์',
+                    summaryTitle: 'ข้อมูลสำคัญ',
+                    summaryCopyText: [
+                        'สวัสดีครับ ขอแนะนำ Archicad 30 ซอฟต์แวร์ BIM สำหรับงานออกแบบสถาปัตยกรรมจาก Graphisoft ประเทศฮังการีครับ',
+                        '',
+                        '• ขึ้นโมเดล 3 มิติ สร้างแบบ 2 มิติ และถอดปริมาณงานได้ครบในไฟล์เดียว',
+                        '• รองรับมาตรฐาน Open BIM (IFC4x3), DWG และเปิดนำเสนอบนมือถือด้วย BIMx',
+                        '• ใช้งานได้ทั้ง Windows และ macOS พร้อมสิทธิ์แบบคลาวด์ผ่านบัญชี Graphisoft ID',
+                        '• มีทีม AppliCAD ประเทศไทยดูแลอบรมและซัพพอร์ตภาษาไทยครบวงจร',
+                        '',
+                        'หากสนใจทดลองใช้งานฟรี 30 วัน หรือต้องการให้ช่วยแนะนำรุ่นที่เหมาะกับทีม แจ้งได้เลยครับ'
+                    ].join('\n'),
+                    summaryItems: [
+                        { label: 'ผู้พัฒนา', value: 'Graphisoft ประเทศฮังการี (ดูแลโดย AppliCAD)' },
+                        { label: 'เวอร์ชัน', value: 'Archicad 30 รองรับ Windows และ macOS' },
+                        { label: 'มาตรฐานไฟล์', value: 'Open BIM (IFC4x3), DWG และ BIMx' },
+                        { label: 'สิทธิ์ใช้งาน', value: 'สิทธิ์คลาวด์ผ่านบัญชี Graphisoft ID' }
+                    ],
+                    salesTitle: 'เทคนิคการขาย',
+                    salesStoryHtml: 'ลองนึกภาพตอนลูกค้าขอแก้แบบช่วงเย็นครับ หากใช้การเขียนแบบ 2 มิติเดิม ทีมต้องไล่แก้แปลน รูปตัด รูปด้าน และถอดปริมาณใหม่ทีละแผ่นจนดึก แต่ด้วย <span class="story-em">Archicad 30</span> แค่ปรับโมเดลจุดเดียว แบบทุกแผ่นและปริมาณงานอัปเดตตามทันที แถมเปิดโมเดล 3 มิติผ่าน <span class="story-em">BIMx</span> บนมือถือให้ลูกค้าเดินดูและอนุมัติได้หน้างานเลย ช่วยลดงานแก้ซ้ำซ้อนและปิดโครงการได้ไวขึ้นชัดเจนครับ',
+                    salesCopyText: [
+                        'สวัสดีครับ หากทีมกำลังเจอปัญหาลูกค้าสั่งแก้แบบแล้วต้องไล่แก้แปลน รูปตัด รูปด้าน และปริมาณงานใหม่ทั้งหมด ขอแนะนำ Archicad 30 ครับ',
+                        '',
+                        'ด้วย Archicad 30 ทีมแค่ปรับโมเดลจุดเดียว แบบทุกแผ่นและตารางปริมาณจะอัปเดตตามอัตโนมัติ แถมเปิดโมเดล 3 มิติพร้อมแบบก่อสร้างให้เจ้าของโครงการเดินดูผ่านมือถือด้วย BIMx Pro เพื่ออนุมัติงานได้ทันทีครับ',
+                        '',
+                        'ยินดีเปิดสิทธิ์ทดลองใช้งานฟรี 30 วัน พร้อมสาธิตการทำงานจริงให้ดูเบื้องต้น สะดวกวันไหนแจ้งได้เลยครับ'
+                    ].join('\n'),
+                    compareTitle: 'ตารางเปรียบเทียบรุ่นล่าสุด',
+                    compareCopyText: [
+                        'สรุปเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด (สิทธิ์เช่าใช้งานรายปี) ครับ',
+                        '',
+                        '1. Archicad Studio — เหมาะกับผู้ใช้เดี่ยวหรือทีมเล็กในออฟฟิศเดียว',
+                        '• ได้โปรแกรม Archicad 30 เต็มรูปแบบ + BIMx Pro + AI มาตรฐาน + BIMcloud Basic (เซิร์ฟเวอร์ในออฟฟิศ)',
+                        '',
+                        '2. Archicad Collaborate (รุ่นแนะนำ) — เหมาะกับทีมหลายสาขาหรือมีงานระบบ',
+                        '• ครบทุกอย่างใน Studio + BIMcloud SaaS บนคลาวด์ + MEP Designer + ชุดเสริม ProKit + AI ขั้นสูง',
+                        '',
+                        '3. Archicad Max — เหมาะกับองค์กรขนาดใหญ่และงานซับซ้อนสูง',
+                        '• ครบทุกอย่างใน Collaborate + โควตา AI สูงสุดพร้อมระบบ MCP + ครบทุกเวอร์ชันภาษา',
+                        '',
+                        'อ้างอิงจากเว็บไซต์ทางการ Graphisoft: https://www.graphisoft.com/us/products/pricing',
+                        'แจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยครับ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ครับ'
+                    ].join('\n'),
+                    compareRefLabel: 'อ้างอิงข้อมูลแผนการใช้งานอย่างเป็นทางการจาก Graphisoft',
+                    compareRefLinkText: 'ดูหน้าแผนการใช้งานทางการ',
+                    compareRefUrl: 'https://www.graphisoft.com/us/products/pricing',
+                    compareCols: {
+                        feature: 'รายการเปรียบเทียบ',
+                        studio: 'Archicad Studio',
+                        collab: 'Archicad Collaborate',
+                        collabTag: 'แนะนำ',
+                        max: 'Archicad Max'
+                    },
+                    compareRows: [
+                        { feature: 'กลุ่มผู้ใช้งาน', studio: 'ผู้ใช้เดี่ยว / ทีมเล็ก', collab: 'ทีมหลายสาขา / งานระบบ', max: 'องค์กรขนาดใหญ่' },
+                        { feature: 'โปรแกรมหลัก Archicad 30', studio: true, collab: true, max: true },
+                        { feature: 'ระบบทำงานร่วมกัน', studio: 'BIMcloud Basic', collab: 'BIMcloud SaaS', max: 'BIMcloud SaaS' },
+                        { feature: 'ออกแบบงานระบบ MEP Designer', studio: false, collab: true, max: true },
+                        { feature: 'นำเสนอ 3 มิติ BIMx Pro', studio: true, collab: true, max: true },
+                        { feature: 'ชุดเสริม ProKit และ Forma', studio: false, collab: true, max: true },
+                        { feature: 'เครื่องมือ AI และระบบ MCP', studio: 'AI มาตรฐาน', collab: 'AI ขั้นสูงและ Spaces', max: 'โควตาสูงสุดและ MCP' },
+                        { feature: 'เวอร์ชันภาษาที่ใช้งานได้', studio: 'ภาษาท้องถิ่น', collab: 'ท้องถิ่นและสากล', max: 'ครบทุกภาษา' }
+                    ],
+                    supportLabel: 'ฝ่ายสนับสนุนเทคนิค CI-3D',
+                    supportPhone: '090-198-6308',
+                    supportEmail: 'support.ci3d@applicadthai.com'
+                },
+                email: {
+                    modalTitle: 'ส่งอีเมลแนะนำ Archicad 30 พร้อมภาพแนบ',
+                    lblTo: 'อีเมลลูกค้า',
+                    lblDate: 'วันและเวลานัดหมาย',
+                    lblClientName: 'ชื่อลูกค้า',
+                    lblClientCompany: 'ชื่อบริษัทลูกค้า',
+                    lblSenderName: 'ชื่อผู้ส่ง',
+                    lblSubject: 'หัวข้ออีเมล',
+                    lblBody: 'ข้อความอีเมล (ปรับแก้ไขได้ทันที)',
+                    lblAttachTitle: 'ภาพและไฟล์แนบในอีเมล',
+                    lblAttachAdd: 'เพิ่มภาพหรือไฟล์จากเครื่อง',
+                    lblAttachHint: 'กดปุ่มสร้างอีเมล (.eml) แล้วดับเบิลคลิกไฟล์เพื่อเปิดใน Outlook พร้อมภาพแนบครบทุกไฟล์ทันที',
+                    btnCopy: 'คัดลอกข้อความ',
+                    btnMailto: 'เปิดแอปอีเมล',
+                    btnEml: 'สร้างอีเมลพร้อมภาพแนบ (.eml)',
+                    defaultDate: 'วันศุกร์ที่ 4 ธันวาคม 2569 เวลา 14:00 น.',
+                    defaultClientName: '....',
+                    defaultClientCompany: '.....',
+                    defaultSenderName: '....',
+                    defaultSubject: 'ยืนยันนัดหมายเข้าพบเพื่อ Demo ภาพรวมการใช้งาน Archicad 30 และโซลูชัน BIM — บมจ. แอพพลิแคด',
+                    buildBody: (clientName, company, sender, dateStr) => [
+                        `เรียน คุณ${clientName}`,
+                        `บริษัท ${company}`,
+                        '',
+                        `ผม/ฉัน ${sender} จากบริษัท แอพพลิแคด จำกัด (มหาชน) ขอส่งอีเมลนี้เพื่อยืนยันการนัดหมายเข้าพบเพื่อ Demo ภาพรวมการใช้งาน Archicad 30 รวมถึงโซลูชัน BIM และซอฟต์แวร์อื่นๆ ที่เกี่ยวข้องใน${dateStr} พร้อมแนบ Company Profile และภาพข้อมูลผลิตภัณฑ์มาเพื่อประกอบการพิจารณาล่วงหน้าครับ`,
+                        '',
+                        'AppliCAD ให้บริการซอฟต์แวร์ด้านการออกแบบและงานก่อสร้างมากว่า 30 ปี ดูแลลูกค้ากว่า 10,000 ราย ทั้งบริษัทที่ปรึกษาและออกแบบ ผู้รับเหมา ผู้พัฒนาโครงการ หน่วยงานรัฐ และสถาบันการศึกษา',
+                        '',
+                        'โซลูชันหลักสำหรับงานออกแบบและก่อสร้าง',
+                        '• BIM งานสถาปัตย์ – Archicad 30 : ทำโมเดล 3D ออกแบบ 2D และถอดปริมาณงานจากโมเดลเดียวกัน พร้อม BIMcloud และ BIMx Pro',
+                        '• เขียนแบบ 2D – GstarCAD : รองรับไฟล์ DWG และคำสั่งใกล้เคียง AutoCAD ทีมทำงานต่อได้ทันที พร้อมช่วยประหยัดงบประมาณค่าลิขสิทธิ์',
+                        '• ออกแบบโครงสร้าง – ProtaStructure / IDEA StatiCa : วิเคราะห์และออกแบบโครงสร้าง คสล./เหล็ก และจุดต่อเหล็ก พร้อมรายการคำนวณ',
+                        '• ตรวจสอบโมเดล – Solibri : ตรวจ Clash และความถูกต้องของแบบก่อนเริ่มก่อสร้าง',
+                        '• วางแผนโครงการ – Oracle Primavera P6',
+                        '• Rendering / VR – Lumion, Enscape, D5 Render และโซลูชันอื่นๆ',
+                        '',
+                        'นอกจากจำหน่าย License แล้ว ทีมวิศวกรกว่า 100 คนของเรายังดูแลตั้งแต่การติดตั้ง อบรมการใช้งาน ซัพพอร์ตภาษาไทย ไปจนถึงการจัดการ License แบบ Network / Cloud รวมถึงบริการจัดทำ BIM Model และงาน Rendering ครับ'
+                    ].join('\n')
+                },
+                sales: {
+                    heading: 'เอกสารฝ่ายขาย',
+                    filterPlaceholder: 'ค้นหาสไลด์ ตารางเปรียบเทียบ สเปค...',
+                    items: [
+                        {
+                            iconType: 'text', iconValue: 'PPT', iconColor: 'icon-orange',
+                            title: 'สไลด์นำเสนอ Archicad สำหรับฝ่ายขาย',
+                            desc: 'ชุดสไลด์แนะนำจุดเด่นและภาพรวมผลิตภัณฑ์สำหรับนำเสนอลูกค้า',
+                            url: 'https://app-service.synology.me:8080/sharing/Qzi8ieSLD',
+                            btnLabel: 'ดาวน์โหลด'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'CMP', iconColor: 'icon-red',
+                            title: 'ตารางเปรียบเทียบ Archicad กับ Revit และ SketchUp',
+                            desc: 'สรุปจุดเด่นและความสามารถเปรียบเทียบกับซอฟต์แวร์คู่แข่ง',
+                            url: 'https://app-service.synology.me:8080/sharing/Hjnj8gM4J',
+                            btnLabel: 'ดาวน์โหลด'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'PLAN', iconColor: 'icon-blue',
+                            title: 'เอกสารเปรียบเทียบรุ่นและรูปแบบเช่าใช้งาน',
+                            desc: 'ตารางเทียบสิทธิ์การใช้งานสำหรับอธิบายลูกค้าก่อนเสนอราคา',
+                            url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
+                            btnLabel: 'เทียบสิทธิ์',
+                            url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
+                            btnLabel2: 'แบบเช่าใช้'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'WEB', iconColor: 'icon-purple',
+                            title: 'หน้าเปรียบเทียบแผน Archicad ล่าสุดจากเว็บไซต์ทางการ',
+                            desc: 'อ้างอิงรายละเอียดแผน Studio, Collaborate และ Max ฉบับล่าสุด',
+                            url: 'https://www.graphisoft.com/us/products/pricing',
+                            btnLabel: 'เปิดเว็บทางการ'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'TRN', iconColor: 'icon-green',
+                            title: 'โครงสร้างหลักสูตรอบรม Archicad',
+                            desc: 'รายละเอียดหัวข้อการฝึกอบรมสำหรับแนบใบเสนอราคาให้ลูกค้า',
+                            url: 'https://workdrive.zoho.com/folder/u03w6a0590bc870cb40dfaadbe3705715fb15',
+                            btnLabel: 'เปิดโฟลเดอร์'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'SPEC', iconColor: 'icon-dark',
+                            title: 'สเปคคอมพิวเตอร์ที่แนะนำสำหรับ Archicad',
+                            desc: 'ข้อมูลสเปคเครื่องเบื้องต้นสำหรับส่งให้ลูกค้าตรวจสอบก่อนสั่งซื้อ',
+                            url: 'https://app-service.synology.me:8080/sharing/H2G7d12x7',
+                            btnLabel: 'ดาวน์โหลด'
+                        }
+                    ]
+                },
+                install: {
+                    heading: 'ดาวน์โหลดตัวติดตั้งและส่วนเสริม',
+                    filterPlaceholder: 'ค้นหาเวอร์ชัน 29, 28, ThaiBIM, Eptar...',
+                    groups: [
+                        {
+                            title: 'ตัวติดตั้งโปรแกรมหลัก',
+                            items: [
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'Archicad 29 รุ่นทดสอบ',
+                                    desc: 'ตัวติดตั้งเวอร์ชัน 29 สำหรับ Windows',
+                                    meta: 'Windows',
+                                    url: 'https://dl.graphisoft.com/tech-preview/29/INT/Archicad-29.0.0-Technology-Preview-INT.exe'
+                                },
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'Archicad 28 รุ่นโปร Windows',
+                                    desc: 'ตัวติดตั้งหลักรุ่นเต็มสำหรับ Windows',
+                                    meta: 'Windows',
+                                    url: 'https://app-service.synology.me:8080/sharing/oq3fVARkP'
+                                },
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'Archicad 28 รุ่นโปร macOS',
+                                    desc: 'ตัวติดตั้งหลักรุ่นเต็มสำหรับ macOS',
+                                    meta: 'macOS',
+                                    url: 'https://app-service.synology.me:8080/sharing/1ezzsu7Gj'
+                                },
+                                {
+                                    img: '../images/Archicad logo.png',
+                                    title: 'Archicad 28 รุ่นเดี่ยว Windows',
+                                    desc: 'ตัวติดตั้งรุ่นมาตรฐานสำหรับ Windows',
+                                    meta: 'Windows',
+                                    url: 'https://app-service.synology.me:8080/sharing/Q75wUNyau'
+                                },
+                                {
+                                    img: '../images/Archicad logo.png',
+                                    title: 'Archicad 28 รุ่นเดี่ยว macOS',
+                                    desc: 'ตัวติดตั้งรุ่นมาตรฐานสำหรับ macOS',
+                                    meta: 'macOS',
+                                    url: 'https://app-service.synology.me:8080/sharing/gxqOhIIRU'
+                                },
+                                {
+                                    img: '../images/Archicad PNG 26.png',
+                                    title: 'Archicad 27 รุ่นโปร',
+                                    desc: 'ตัวติดตั้งหลักเวอร์ชัน 27 รุ่นเต็ม',
+                                    meta: 'เวอร์ชัน 27',
+                                    url: 'https://app-service.synology.me:8080/sharing/Kq0W2rTLF'
+                                },
+                                {
+                                    img: '../images/Archicad PNG 26.png',
+                                    title: 'Archicad 27 รุ่นเดี่ยว',
+                                    desc: 'ตัวติดตั้งหลักเวอร์ชัน 27 รุ่นมาตรฐาน',
+                                    meta: 'เวอร์ชัน 27',
+                                    url: 'https://app-service.synology.me:8080/sharing/g46fAcsiC'
+                                },
+                                {
+                                    img: '../images/Archicad PNG 25.png',
+                                    title: 'Archicad 26 รุ่นเดี่ยว',
+                                    desc: 'ตัวติดตั้งหลักเวอร์ชัน 26 สำหรับลูกค้าเดิม',
+                                    meta: 'เวอร์ชัน 26',
+                                    url: 'https://app-service.synology.me:8080/sharing/45BpQZMPW'
+                                }
+                            ]
+                        },
+                        {
+                            title: 'เทมเพลต ปลั๊กอินเสริม และเครื่องมือจัดการสิทธิ์',
+                            items: [
+                                {
+                                    img: '../images/new Template.png',
+                                    title: 'เทมเพลตมาตรฐานงานไทย',
+                                    desc: 'ไฟล์ตั้งต้นมาตรฐานองค์กรรองรับเวอร์ชัน 18–27',
+                                    meta: 'เทมเพลต',
+                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/template-downloads'
+                                },
+                                {
+                                    img: '../images/ThaiBIM 2.png',
+                                    title: 'ชุดติดตั้ง ThaiBIM',
+                                    desc: 'ส่วนเสริมถอดปริมาณและมาตรฐานงานไทย',
+                                    meta: 'ส่วนเสริม',
+                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/thaibim-downloads'
+                                },
+                                {
+                                    img: '../images/Eptar.jpg',
+                                    title: 'Eptar Reinforcement',
+                                    desc: 'ปลั๊กอินเสริมเหล็กโครงสร้างคอนกรีต',
+                                    meta: 'ส่วนเสริม',
+                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/eptar-downloads'
+                                },
+                                {
+                                    img: '../images/Product logo/MEP.png',
+                                    title: 'MEP Modeler',
+                                    desc: 'ส่วนเสริมออกแบบงานระบบปรับอากาศ ประปา ไฟฟ้า',
+                                    meta: 'งานระบบ',
+                                    url: 'https://www.graphisoft.com/downloads/mep/'
+                                },
+                                {
+                                    img: '../images/Add-On.png',
+                                    title: 'ส่วนเสริมจาก Graphisoft',
+                                    desc: 'คลังดาวน์โหลดปลั๊กอินและวัตถุเสริมทางการ',
+                                    meta: 'ทางการ',
+                                    url: 'https://www.graphisoft.com/resources-and-support/downloads/?section=add-on'
+                                },
+                                {
+                                    img: '../images/LMT.jpg',
+                                    title: 'เครื่องมือจัดการสิทธิ์ LMT',
+                                    desc: 'ใช้ดึงและฝากสิทธิ์ซอฟต์แวร์คีย์ระหว่างเครื่อง',
+                                    meta: 'จัดการสิทธิ์',
+                                    url: 'https://www.graphisoft.com/downloads/licensing/help/INT/pc'
+                                },
+                                {
+                                    textIcon: 'CM', iconColor: 'icon-dark',
+                                    title: 'ไดรเวอร์ CodeMeter',
+                                    desc: 'ไดรเวอร์ควบคุมคีย์และระบบป้องกันสิทธิ์',
+                                    meta: 'ไดรเวอร์',
+                                    url: 'https://www.graphisoft.com/downloads/protection_key'
+                                }
+                            ]
+                        }
+                    ]
+                },
+                trial: {
+                    heading: 'สิทธิ์ทดลองใช้งานฟรี 30 วัน',
+                    items: [
+                        {
+                            iconType: 'img', iconValue: '../images/Product logo/Archicad new logo.png',
+                            title: 'ลงทะเบียนทดลองใช้ Archicad 30 วัน',
+                            desc: 'สมัครรับสิทธิ์ทดลองใช้งานฟรีผ่านบัญชี Graphisoft ID บนเว็บไซต์ทางการ',
+                            url: 'https://www.graphisoft.com/en-th/trial/archicad/',
+                            btnLabel: 'ลงทะเบียน'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
+                            title: 'ขั้นตอนการขอสิทธิ์ทดลองใช้งานฟรี',
+                            desc: 'เอกสารสรุปขั้นตอนการขอสิทธิ์ทดลองใช้สำหรับส่งให้ลูกค้า',
+                            url: 'https://app-service.synology.me:8080/sharing/1wguUt5AT',
+                            btnLabel: 'เปิดเอกสาร'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
+                            title: 'คู่มือการติดตั้งรุ่นทดลองใช้งาน',
+                            desc: 'คำแนะนำการติดตั้งและเปิดโหมดทดลองใช้ทีละขั้นตอน',
+                            url: 'https://drive.google.com/file/d/1Qg2WdFWrKMJ10HzVvSkm1IJVUWxFNUJr/view?usp=drive_link',
+                            btnLabel: 'เปิดเอกสาร'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'ID', iconColor: 'icon-blue',
+                            title: 'คู่มือการสมัครบัญชี Graphisoft ID',
+                            desc: 'ขั้นตอนสร้างและยืนยันอีเมลบัญชีสำหรับผูกสิทธิ์ใช้งาน',
+                            url: 'https://app-service.synology.me:8080/sharing/Ylg7te9v0',
+                            btnLabel: 'เปิดเอกสาร'
+                        }
+                    ]
+                },
+                docs: {
+                    heading: 'คู่มือและวิธีการติดตั้ง',
+                    filterPlaceholder: 'ค้นหาคู่มือติดตั้ง ย้ายสิทธิ์ CodeMeter...',
+                    items: [
+                        {
+                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
+                            title: 'คู่มือการติดตั้ง Archicad 28',
+                            desc: 'ขั้นตอนการติดตั้งโปรแกรมฉบับภาษาไทยอย่างละเอียด',
+                            url: 'https://app-service.synology.me:8080/sharing/BSUXwkc4g',
+                            btnLabel: 'ดาวน์โหลด'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'KEY', iconColor: 'icon-blue',
+                            title: 'วิธีดึงและฝากสิทธิ์ซอฟต์แวร์คีย์',
+                            desc: 'ขั้นตอนจัดการสิทธิ์ใช้งานผ่านโปรแกรม License Manager Tool',
+                            url: 'https://app-service.synology.me:8080/sharing/boDN2oUNU',
+                            btnLabel: 'ดาวน์โหลด'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'UPD', iconColor: 'icon-blue',
+                            title: 'วิธีคืนสิทธิ์ย้ายเครื่องและอัปเดตเวอร์ชัน',
+                            desc: 'ขั้นตอนคืนสิทธิ์ก่อนย้ายเครื่องและการอัปเดตแพตช์ล่าสุด',
+                            url: 'https://app-service.synology.me:8080/sharing/qlc5rrwI0',
+                            btnLabel: 'ดาวน์โหลด'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'CM', iconColor: 'icon-dark',
+                            title: 'วิธีอัปเกรดไดรเวอร์ CodeMeter',
+                            desc: 'ขั้นตอนอัปเดตไดรเวอร์และเฟิร์มแวร์สำหรับผู้ถือคีย์เดิม',
+                            url: 'https://app-service.synology.me:8080/sharing/V5lnEMwtN',
+                            btnLabel: 'ดาวน์โหลด'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'ADD', iconColor: 'icon-orange',
+                            title: 'คู่มือติดตั้งปลั๊กอิน ThaiBIM และ Eptar',
+                            desc: 'เอกสารขั้นตอนการติดตั้งส่วนเสริมงานไทยและงานเสริมเหล็ก',
+                            url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn',
+                            btnLabel: 'คู่มือ ThaiBIM',
+                            url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
+                            btnLabel2: 'คู่มือ Eptar'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'ZIP', iconColor: 'icon-green',
+                            title: 'คลังรวมคู่มือติดตั้งและแก้ไขปัญหา',
+                            desc: 'โฟลเดอร์รวมไฟล์เอกสารทางเทคนิคทั้งหมดสำหรับทีมซัพพอร์ต',
+                            url: 'https://app-service.synology.me:8080/fsdownload/zWiSsbdKw/',
+                            btnLabel: 'เปิดคลังไฟล์'
+                        }
+                    ]
+                },
+                faq: {
+                    heading: 'คำถามที่พบบ่อย',
+                    filterPlaceholder: 'ค้นหาคำถามหรือคำตอบ...',
+                    items: [
+                        {
+                            q: 'รุ่น Studio, Collaborate และ Max แตกต่างกันอย่างไร?',
+                            a: 'ทุกแผนได้ตัวโปรแกรม Archicad 30 เต็มรูปแบบเหมือนกัน โดย Studio เหมาะกับทีมเล็กในออฟฟิศเดียว (BIMcloud Basic), Collaborate เพิ่มคลาวด์ BIMcloud SaaS, งานระบบ MEP Designer และชุดเสริม ProKit ส่วน Max เพิ่มโควตา AI สูงสุด ระบบ MCP และครบทุกเวอร์ชันภาษา'
+                        },
+                        {
+                            q: 'ปัจจุบันสิทธิ์การใช้งานเป็นแบบไหน และย้ายเครื่องอย่างไร?',
+                            a: 'ตั้งแต่รุ่นใหม่ Graphisoft จำหน่ายแบบเช่าใช้งานรายปีด้วยสิทธิ์คลาวด์ เพียงล็อกอินด้วยบัญชี Graphisoft ID ก็สลับเครื่องใช้งานได้ทันที ส่วนผู้ถือคีย์รุ่นเดิมสามารถย้ายสิทธิ์ผ่าน License Manager Tool'
+                        },
+                        {
+                            q: 'หากลูกค้าต้องการทดลองใช้ฟรี 30 วัน ต้องทำอย่างไร?',
+                            a: 'ให้ลูกค้าสมัครบัญชี Graphisoft ID และลงทะเบียนในหมวดทดลองใช้ เพื่อรับสิทธิ์ทดลองใช้งานฟรี 30 วัน พร้อมส่งคู่มือการติดตั้งให้เริ่มต้นได้ทันที'
+                        },
+                        {
+                            q: 'สเปคคอมพิวเตอร์ที่แนะนำสำหรับ Archicad 30 คืออะไร?',
+                            a: 'รองรับ Windows 10/11 (64-bit) หรือ macOS Ventura ขึ้นไป แนะนำซีพียู Intel Core i5 / Ryzen 5 / Apple Silicon ขึ้นไป แรมเริ่มต้น 16 GB (งานขนาดกลาง–ใหญ่แนะนำ 32–64 GB) การ์ดจอแยก 4 GB VRAM ขึ้นไป (8 GB+ หากใช้ Redshift) และพื้นที่ NVMe SSD'
+                        },
+                        {
+                            q: 'รุ่นเดิมอย่าง Archicad Solo ยังมีจำหน่ายหรือไม่?',
+                            a: 'Graphisoft ปรับแพ็กเกจใหม่เป็นแบบเช่าใช้งาน 3 ระดับคือ Studio, Collaborate และ Max แทนรุ่น Solo เดิม ทำให้ผู้ใช้งานเดี่ยวในรุ่น Studio ได้ฟีเจอร์เต็มรูปแบบโดยไม่ถูกตัดความสามารถหลัก'
+                        }
+                    ]
+                }
+            },
+            en: {
+                docTitle: 'Archicad | CI-3D TOOLS',
+                back: 'Back to Home',
+                versionPill: 'Latest v30',
+                heroDesc: 'Professional 3D BIM software for architecture with concise sales tools, installers, and guides.',
+                heroMailBtn: 'Send Email with Images',
+                toastCopied: 'Link copied to clipboard',
+                toastScriptCopied: 'Client chat script copied',
+                toastEmailCopied: 'Email draft copied',
+                toastEmlDone: 'Email draft (.eml) with attachments downloaded',
+                copyBtn: 'Copy Script',
+                copyLinkBtn: 'Copy Link',
+                nav: {
+                    navDetails: 'Details',
+                    navSales: 'Sales Materials',
+                    navInstall: 'Downloads',
+                    navTrial: 'Free Trial',
+                    navDocs: 'Manuals & Setup',
+                    navFaq: 'FAQ'
+                },
+                shortcuts: {
+                    summary: 'Key Info',
+                    sales: 'Sales Story',
+                    compare: 'Plan Table',
+                    support: 'Support',
+                    email: 'Send Email'
+                },
+                details: {
+                    heading: 'Software Details',
+                    summaryTitle: 'Key Information',
+                    summaryCopyText: [
+                        'Hello! Here is a quick overview of Archicad 30, the architectural BIM platform by Graphisoft (Hungary):',
+                        '',
+                        '• Build 3D BIM models, 2D drawings, and quantity schedules in one unified file',
+                        '• Supports Open BIM (IFC4x3), DWG workflows, and mobile 3D walkthroughs via BIMx',
+                        '• Runs natively on Windows and macOS with Cloud Licensing via Graphisoft ID',
+                        '• Backed by official local training and technical support from AppliCAD Thailand',
+                        '',
+                        'Let me know if you would like a 30-day free trial or help choosing the right plan for your team.'
+                    ].join('\n'),
+                    summaryItems: [
+                        { label: 'Developer', value: 'Graphisoft, Hungary (AppliCAD Thailand)' },
+                        { label: 'Version', value: 'Archicad 30 for Windows & macOS' },
+                        { label: 'Standards', value: 'Open BIM (IFC4x3), DWG & BIMx ready' },
+                        { label: 'License', value: 'Cloud plan via Graphisoft ID' }
+                    ],
+                    salesTitle: 'Sales Techniques',
+                    salesStoryHtml: 'Picture a client requesting a late-day layout revision. With traditional 2D drafting, your team spends the evening fixing plans, sections, elevations, and schedules sheet by sheet. With <span class="story-em">Archicad 30</span>, you update the model once—every drawing and schedule refreshes automatically, and stakeholders can inspect and approve the live 3D model on mobile via <span class="story-em">BIMx</span> right away.',
+                    salesCopyText: [
+                        'Hello! If your team spends hours manually updating plans, sections, and quantities after every client revision, Archicad 30 solves that bottleneck:',
+                        '',
+                        'With Archicad 30, you update the 3D model once and every drawing and quantity schedule updates automatically—plus clients can walk through the live 3D model and sheets on mobile via BIMx Pro for faster sign-off.',
+                        '',
+                        'I would be happy to set up a 30-day free trial and a brief live demo for your team. What day works best for you?'
+                    ].join('\n'),
+                    compareTitle: 'Latest Plan Comparison',
+                    compareCopyText: [
+                        'Here is a quick comparison of the latest Archicad 30 annual subscription plans:',
+                        '',
+                        '1. Archicad Studio — Best for solo architects & small local teams',
+                        '• Full Archicad 30 + BIMx Pro + Standard AI + BIMcloud Basic (local office server)',
+                        '',
+                        '2. Archicad Collaborate (Recommended) — Best for multi-office & MEP teams',
+                        '• Everything in Studio + Cloud BIMcloud SaaS + MEP Designer + Archicad ProKit + Advanced AI',
+                        '',
+                        '3. Archicad Max — Best for large enterprise practices',
+                        '• Everything in Collaborate + Maximum AI credits & MCP workflows + All global languages',
+                        '',
+                        'Official Graphisoft reference: https://www.graphisoft.com/us/products/pricing',
+                        'Share your team size and workflow anytime and I will recommend the best-value plan for you.'
+                    ].join('\n'),
+                    compareRefLabel: 'Based on official Graphisoft subscription plans',
+                    compareRefLinkText: 'View Official Plans',
+                    compareRefUrl: 'https://www.graphisoft.com/us/products/pricing',
+                    compareCols: {
+                        feature: 'Capability',
+                        studio: 'Archicad Studio',
+                        collab: 'Archicad Collaborate',
+                        collabTag: 'Popular',
+                        max: 'Archicad Max'
+                    },
+                    compareRows: [
+                        { feature: 'Best For', studio: 'Solo / Small teams', collab: 'Multi-office / MEP teams', max: 'Enterprise practices' },
+                        { feature: 'Full Archicad 30 Core', studio: true, collab: true, max: true },
+                        { feature: 'Teamwork Platform', studio: 'BIMcloud Basic', collab: 'BIMcloud SaaS', max: 'BIMcloud SaaS' },
+                        { feature: 'MEP Designer Included', studio: false, collab: true, max: true },
+                        { feature: 'BIMx Pro Presentation', studio: true, collab: true, max: true },
+                        { feature: 'ProKit & Forma Add-ons', studio: false, collab: true, max: true },
+                        { feature: 'AI & MCP Workflows', studio: 'Standard AI', collab: 'Advanced AI & Spaces', max: 'Max Credits & MCP' },
+                        { feature: 'Language Versions', studio: 'Local only', collab: 'Local + INT', max: 'All languages' }
+                    ],
+                    supportLabel: 'CI-3D Technical Support',
+                    supportPhone: '+66 90 198 6308',
+                    supportEmail: 'support.ci3d@applicadthai.com'
+                },
+                email: {
+                    modalTitle: 'Send Archicad 30 Email with Attachments',
+                    lblTo: 'Recipient Email',
+                    lblDate: 'Demo Date & Time',
+                    lblClientName: 'Client Name',
+                    lblClientCompany: 'Client Company',
+                    lblSenderName: 'Your Name',
+                    lblSubject: 'Email Subject',
+                    lblBody: 'Email Message (Editable)',
+                    lblAttachTitle: 'Images & File Attachments',
+                    lblAttachAdd: 'Add Local Image / File',
+                    lblAttachHint: 'Download the .eml draft and double-click to open directly in Outlook with all selected attachments ready to send.',
+                    btnCopy: 'Copy Text',
+                    btnMailto: 'Open Mail App',
+                    btnEml: 'Create Email with Attachments (.eml)',
+                    defaultDate: 'Friday, 4 December 2026 at 14:00',
+                    defaultClientName: '...',
+                    defaultClientCompany: '...',
+                    defaultSenderName: '...',
+                    defaultSubject: 'Demo Confirmation: Archicad 30 & BIM Solutions — AppliCAD Public Company Limited',
+                    buildBody: (clientName, company, sender, dateStr) => [
+                        `Dear Khun ${clientName},`,
+                        `${company}`,
+                        '',
+                        `I am ${sender} from AppliCAD Public Company Limited. I am writing to confirm our upcoming live demo covering Archicad 30, BIM collaboration workflows, and related AEC solutions on ${dateStr}. I have also attached our product visuals and Company Profile for your advance review.`,
+                        '',
+                        'AppliCAD has delivered design and construction software solutions for over 30 years, supporting more than 10,000 organizations across design consultants, contractors, developers, government agencies, and universities.',
+                        '',
+                        'Core Architecture & Construction Solutions:',
+                        '• Architectural BIM – Archicad 30: Unified 3D modeling, 2D documentation, and quantity takeoff with BIMcloud and BIMx Pro',
+                        '• 2D CAD Drafting – GstarCAD: Native DWG compatibility with familiar CAD commands for immediate productivity and budget efficiency',
+                        '• Structural Design – ProtaStructure / IDEA StatiCa: RC/steel analysis, connection design, and calculation reports',
+                        '• Model Checking – Solibri: Automated clash detection and BIM QA before construction',
+                        '• Project Planning – Oracle Primavera P6',
+                        '• Rendering & VR – Lumion, Enscape, D5 Render, and related tools',
+                        '',
+                        'Beyond software licensing, our team of 100+ engineers provides installation, hands-on training, local support, Cloud/Network license management, as well as BIM modeling and rendering services.'
+                    ].join('\n')
+                },
+                sales: {
+                    heading: 'Sales Materials',
+                    filterPlaceholder: 'Filter decks, comparisons, specs...',
+                    items: [
+                        {
+                            iconType: 'text', iconValue: 'PPT', iconColor: 'icon-orange',
+                            title: 'Archicad Sales Presentation Deck',
+                            desc: 'Client-ready overview slides covering key BIM benefits',
+                            url: 'https://app-service.synology.me:8080/sharing/Qzi8ieSLD',
+                            btnLabel: 'Download'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'CMP', iconColor: 'icon-red',
+                            title: 'Archicad vs Revit vs SketchUp Comparison',
+                            desc: 'Side-by-side competitive feature matrix for proposals',
+                            url: 'https://app-service.synology.me:8080/sharing/Hjnj8gM4J',
+                            btnLabel: 'Download'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'PLAN', iconColor: 'icon-blue',
+                            title: 'Edition & Subscription Reference Sheets',
+                            desc: 'Licensing breakdown charts for customer quotations',
+                            url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
+                            btnLabel: 'Editions',
+                            url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
+                            btnLabel2: 'Subscription'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'WEB', iconColor: 'icon-purple',
+                            title: 'Official Graphisoft Plans & Pricing',
+                            desc: 'Live official reference for Studio, Collaborate, and Max',
+                            url: 'https://www.graphisoft.com/us/products/pricing',
+                            btnLabel: 'Open Site'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'TRN', iconColor: 'icon-green',
+                            title: 'Archicad Training Course Outlines',
+                            desc: 'Curriculum files ready to attach with client proposals',
+                            url: 'https://workdrive.zoho.com/folder/u03w6a0590bc870cb40dfaadbe3705715fb15',
+                            btnLabel: 'Open Folder'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'SPEC', iconColor: 'icon-dark',
+                            title: 'Recommended Hardware Specifications',
+                            desc: 'System requirement sheet for pre-sales hardware checks',
+                            url: 'https://app-service.synology.me:8080/sharing/H2G7d12x7',
+                            btnLabel: 'Download'
+                        }
+                    ]
+                },
+                install: {
+                    heading: 'Downloads & Add-Ons',
+                    filterPlaceholder: 'Filter v29, v28, ThaiBIM, Eptar...',
+                    groups: [
+                        {
+                            title: 'Main Installers',
+                            items: [
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'Archicad 29 Tech Preview',
+                                    desc: 'Archicad 29.0.0 INT installer for Windows',
+                                    meta: 'Windows',
+                                    url: 'https://dl.graphisoft.com/tech-preview/29/INT/Archicad-29.0.0-Technology-Preview-INT.exe'
+                                },
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'Archicad 28 Pro (Windows)',
+                                    desc: 'Main Professional installer for Windows',
+                                    meta: 'Windows',
+                                    url: 'https://app-service.synology.me:8080/sharing/oq3fVARkP'
+                                },
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'Archicad 28 Pro (macOS)',
+                                    desc: 'Main Professional installer for macOS',
+                                    meta: 'macOS',
+                                    url: 'https://app-service.synology.me:8080/sharing/1ezzsu7Gj'
+                                },
+                                {
+                                    img: '../images/Archicad logo.png',
+                                    title: 'Archicad 28 Solo (Windows)',
+                                    desc: 'Main Standard Solo installer for Windows',
+                                    meta: 'Windows',
+                                    url: 'https://app-service.synology.me:8080/sharing/Q75wUNyau'
+                                },
+                                {
+                                    img: '../images/Archicad logo.png',
+                                    title: 'Archicad 28 Solo (macOS)',
+                                    desc: 'Main Standard Solo installer for macOS',
+                                    meta: 'macOS',
+                                    url: 'https://app-service.synology.me:8080/sharing/gxqOhIIRU'
+                                },
+                                {
+                                    img: '../images/Archicad PNG 26.png',
+                                    title: 'Archicad 27 Pro',
+                                    desc: 'Archicad 27 Build 3001 main installer',
+                                    meta: 'Version 27',
+                                    url: 'https://app-service.synology.me:8080/sharing/Kq0W2rTLF'
+                                },
+                                {
+                                    img: '../images/Archicad PNG 26.png',
+                                    title: 'Archicad 27 Solo',
+                                    desc: 'Archicad 27 Standard Solo main installer',
+                                    meta: 'Version 27',
+                                    url: 'https://app-service.synology.me:8080/sharing/g46fAcsiC'
+                                },
+                                {
+                                    img: '../images/Archicad PNG 25.png',
+                                    title: 'Archicad 26 Solo',
+                                    desc: 'Archicad 26 installer for legacy accounts',
+                                    meta: 'Version 26',
+                                    url: 'https://app-service.synology.me:8080/sharing/45BpQZMPW'
+                                }
+                            ]
+                        },
+                        {
+                            title: 'Templates, Add-Ons & Licensing Tools',
+                            items: [
+                                {
+                                    img: '../images/new Template.png',
+                                    title: 'Standard Templates (.TPL)',
+                                    desc: 'Localized architectural templates for v18–v27',
+                                    meta: 'Templates',
+                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/template-downloads'
+                                },
+                                {
+                                    img: '../images/ThaiBIM 2.png',
+                                    title: 'ThaiBIM Installer',
+                                    desc: 'Thai quantity takeoff and standard add-on',
+                                    meta: 'Add-on',
+                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/thaibim-downloads'
+                                },
+                                {
+                                    img: '../images/Eptar.jpg',
+                                    title: 'Eptar Reinforcement',
+                                    desc: 'Concrete reinforcement modeling add-on',
+                                    meta: 'Add-on',
+                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/eptar-downloads'
+                                },
+                                {
+                                    img: '../images/Product logo/MEP.png',
+                                    title: 'MEP Modeler',
+                                    desc: 'HVAC, plumbing, and electrical modeling tools',
+                                    meta: 'MEP',
+                                    url: 'https://www.graphisoft.com/downloads/mep/'
+                                },
+                                {
+                                    img: '../images/Add-On.png',
+                                    title: 'Graphisoft Add-Ons & Goodies',
+                                    desc: 'Official extensions and library downloads',
+                                    meta: 'Official',
+                                    url: 'https://www.graphisoft.com/resources-and-support/downloads/?section=add-on'
+                                },
+                                {
+                                    img: '../images/LMT.jpg',
+                                    title: 'License Manager Tool',
+                                    desc: 'Upload and download software keys across machines',
+                                    meta: 'Licensing',
+                                    url: 'https://www.graphisoft.com/downloads/licensing/help/INT/pc'
+                                },
+                                {
+                                    textIcon: 'CM', iconColor: 'icon-dark',
+                                    title: 'CodeMeter Driver',
+                                    desc: 'Protection key driver for legacy licenses',
+                                    meta: 'Driver',
+                                    url: 'https://www.graphisoft.com/downloads/protection_key'
+                                }
+                            ]
+                        }
+                    ]
+                },
+                trial: {
+                    heading: '30-Day Free Trial',
+                    items: [
+                        {
+                            iconType: 'img', iconValue: '../images/Product logo/Archicad new logo.png',
+                            title: 'Register for 30-Day Official Trial',
+                            desc: 'Activate a free 30-day trial with a Graphisoft ID account',
+                            url: 'https://www.graphisoft.com/en-th/trial/archicad/',
+                            btnLabel: 'Register'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
+                            title: 'Free Trial Request Guide',
+                            desc: 'Step-by-step instructions ready to share with prospects',
+                            url: 'https://app-service.synology.me:8080/sharing/1wguUt5AT',
+                            btnLabel: 'Open'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
+                            title: 'Trial Installation Manual',
+                            desc: 'Walkthrough for installing and launching Trial mode',
+                            url: 'https://drive.google.com/file/d/1Qg2WdFWrKMJ10HzVvSkm1IJVUWxFNUJr/view?usp=drive_link',
+                            btnLabel: 'Open'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'ID', iconColor: 'icon-blue',
+                            title: 'Graphisoft ID Registration Guide',
+                            desc: 'How to create and verify a Graphisoft ID for licensing',
+                            url: 'https://app-service.synology.me:8080/sharing/Ylg7te9v0',
+                            btnLabel: 'Open'
+                        }
+                    ]
+                },
+                docs: {
+                    heading: 'Manuals & Setup',
+                    filterPlaceholder: 'Filter install, license, CodeMeter...',
+                    items: [
+                        {
+                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
+                            title: 'Archicad 28 Installation Manual',
+                            desc: 'Complete step-by-step desktop setup instructions',
+                            url: 'https://app-service.synology.me:8080/sharing/BSUXwkc4g',
+                            btnLabel: 'Download'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'KEY', iconColor: 'icon-blue',
+                            title: 'Softkey Download & Upload Guide',
+                            desc: 'Manage standalone software keys via License Manager Tool',
+                            url: 'https://app-service.synology.me:8080/sharing/boDN2oUNU',
+                            btnLabel: 'Download'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'UPD', iconColor: 'icon-blue',
+                            title: 'License Return & Version Update Guide',
+                            desc: 'Transfer keys safely and install official software updates',
+                            url: 'https://app-service.synology.me:8080/sharing/qlc5rrwI0',
+                            btnLabel: 'Download'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'CM', iconColor: 'icon-dark',
+                            title: 'CodeMeter Driver Upgrade Guide',
+                            desc: 'Driver and firmware update steps for hardware key users',
+                            url: 'https://app-service.synology.me:8080/sharing/V5lnEMwtN',
+                            btnLabel: 'Download'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'ADD', iconColor: 'icon-orange',
+                            title: 'ThaiBIM & Eptar Setup Manuals',
+                            desc: 'Installation instructions for ThaiBIM and Eptar add-ons',
+                            url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn',
+                            btnLabel: 'ThaiBIM Guide',
+                            url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
+                            btnLabel2: 'Eptar Guide'
+                        },
+                        {
+                            iconType: 'text', iconValue: 'ZIP', iconColor: 'icon-green',
+                            title: 'Full Support Documentation Archive',
+                            desc: 'All technical installation and troubleshooting files',
+                            url: 'https://app-service.synology.me:8080/fsdownload/zWiSsbdKw/',
+                            btnLabel: 'Open Archive'
+                        }
+                    ]
+                },
+                faq: {
+                    heading: 'Frequently Asked Questions',
+                    filterPlaceholder: 'Search questions or answers...',
+                    items: [
+                        {
+                            q: 'How do Studio, Collaborate, and Max differ?',
+                            a: 'All plans include the full Archicad 30 desktop engine. Studio covers local teams via BIMcloud Basic, Collaborate adds BIMcloud SaaS, MEP Designer, and Archicad ProKit, and Max unlocks maximum AI credits, MCP workflows, and all global languages.'
+                        },
+                        {
+                            q: 'How does licensing and switching computers work?',
+                            a: 'New Archicad plans use Cloud Subscriptions—simply sign in with your Graphisoft ID on any workstation. Legacy softkey users can transfer keys using License Manager Tool.'
+                        },
+                        {
+                            q: 'How can a prospect start a 30-day free trial?',
+                            a: 'Direct the client to create a Graphisoft ID and register via the Free Trial tab, then share the step-by-step installation manual.'
+                        },
+                        {
+                            q: 'What are the recommended system specs for Archicad 30?',
+                            a: 'Windows 10/11 (64-bit) or macOS Ventura+, Intel Core i5 / Ryzen 5 / Apple Silicon+, 16 GB RAM entry (32–64 GB for mid-to-large projects), dedicated GPU with 4 GB VRAM minimum (8 GB+ for Redshift), and NVMe SSD.'
+                        },
+                        {
+                            q: 'Is Archicad Solo still available for new purchases?',
+                            a: 'Graphisoft transitioned new subscriptions to Studio, Collaborate, and Max so individual architects on Studio receive the full professional feature set without core restrictions.'
+                        }
+                    ]
+                }
+            }
+        };
+
+        let currentLang = localStorage.getItem('ci3d_archicad_lang') === 'en' ? 'en' : 'th';
+        let emailAttachments = [];
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return String(str || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/\n/g, '\\n');
+        }
+
+        function renderCompareCell(val) {
+            if (val === true) return '<span class="sym-yes" aria-label="Yes">✓</span>';
+            if (val === false) return '<span class="sym-no" aria-label="No">—</span>';
+            return escapeHtml(val);
+        }
+
+        function renderRowItem(item, copyLabel) {
+            const iconHtml = item.iconType === 'img'
+                ? `<div class="icon-frame img-frame"><img src="${escapeHtml(item.iconValue)}" alt="${escapeHtml(item.title)}"></div>`
+                : `<div class="icon-frame ${escapeHtml(item.iconColor || 'icon-blue')}">${escapeHtml(item.iconValue)}</div>`;
+
+            const btn2 = item.url2
+                ? `<a href="${escapeHtml(item.url2)}" target="_blank" rel="noopener" class="btn-pill">${escapeHtml(item.btnLabel2)}</a>`
+                : '';
+
+            return `
+                <div class="row-card">
+                    <div class="row-left">
+                        ${iconHtml}
+                        <div class="app-info">
+                            <h4>${escapeHtml(item.title)}</h4>
+                            <p>${escapeHtml(item.desc)}</p>
+                        </div>
+                    </div>
+                    <div class="row-actions">
+                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn-pill">${escapeHtml(item.btnLabel)}</a>
+                        ${btn2}
+                        <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(item.url)}')">
+                            ${COPY_ICON}
+                            <span>${escapeHtml(copyLabel)}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function jumpToSection(elId) {
+            const target = document.getElementById(elId);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.classList.remove('jump-highlight');
+            void target.offsetWidth;
+            target.classList.add('jump-highlight');
+        }
+
+        function renderPage() {
+            const d = PAGE_DATA[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = d.docTitle;
+
+            document.getElementById('langBtnTh').classList.toggle('active', currentLang === 'th');
+            document.getElementById('langBtnEn').classList.toggle('active', currentLang === 'en');
+
+            document.getElementById('backBtnLabel').textContent = d.back;
+            document.getElementById('versionPill').textContent = d.versionPill;
+            document.getElementById('heroDesc').textContent = d.heroDesc;
+            document.getElementById('heroMailLabel').textContent = d.heroMailBtn;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (d.nav[key]) el.textContent = d.nav[key];
+            });
+
+            // 1. Details Tab
+            const det = d.details;
+            const sc = d.shortcuts;
+            document.getElementById('tab-details').innerHTML = `
+                <nav class="minimal-shortcuts" aria-label="Quick Shortcuts">
+                    <div class="shortcut-links">
+                        <a href="#card-summary" class="shortcut-chip" onclick="event.preventDefault(); jumpToSection('card-summary')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+                            <span>${escapeHtml(sc.summary)}</span>
+                        </a>
+                        <a href="#card-sales" class="shortcut-chip" onclick="event.preventDefault(); jumpToSection('card-sales')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            <span>${escapeHtml(sc.sales)}</span>
+                        </a>
+                        <a href="#card-compare" class="shortcut-chip" onclick="event.preventDefault(); jumpToSection('card-compare')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                            <span>${escapeHtml(sc.compare)}</span>
+                        </a>
+                        <a href="#card-support" class="shortcut-chip" onclick="event.preventDefault(); jumpToSection('card-support')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+                            <span>${escapeHtml(sc.support)}</span>
+                        </a>
+                    </div>
+                    <button type="button" class="shortcut-chip mail-chip" onclick="openEmailModal()">
+                        ${MAIL_ICON}
+                        <span>${escapeHtml(sc.email)}</span>
+                    </button>
+                </nav>
+
+                <div class="section-header-flex">
+                    <h2 class="section-title">${escapeHtml(det.heading)}</h2>
+                </div>
+
+                <div class="details-grid">
+                    <div id="card-summary" class="active-card">
+                        <div class="panel-head">
+                            <div class="panel-title-group">
+                                <span class="panel-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                                </span>
+                                <h3>
+                                    <span>${escapeHtml(det.summaryTitle)}</span>
+                                    <span class="live-dot" aria-hidden="true"></span>
+                                </h3>
+                            </div>
+                            <button type="button" class="copy-btn" onclick="copyScript(event, 'summaryCopyText')">
+                                ${COPY_ICON}
+                                <span>${escapeHtml(d.copyBtn)}</span>
+                            </button>
+                        </div>
+                        <ul class="concise-list">
+                            ${det.summaryItems.map(i => `
+                                <li>
+                                    <span class="dot"></span>
+                                    <strong>${escapeHtml(i.label)}:</strong>
+                                    <span class="val">${escapeHtml(i.value)}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div id="card-sales" class="active-card">
+                        <div class="panel-head">
+                            <div class="panel-title-group">
+                                <span class="panel-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                </span>
+                                <h3>
+                                    <span>${escapeHtml(det.salesTitle)}</span>
+                                    <span class="live-dot" aria-hidden="true"></span>
+                                </h3>
+                            </div>
+                            <button type="button" class="copy-btn" onclick="copyScript(event, 'salesCopyText')">
+                                ${COPY_ICON}
+                                <span>${escapeHtml(d.copyBtn)}</span>
+                            </button>
+                        </div>
+                        <div class="sales-story-box">
+                            <p>${det.salesStoryHtml}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="card-compare" class="compare-card">
+                    <div class="compare-head">
+                        <h3>${escapeHtml(det.compareTitle)}</h3>
+                        <button type="button" class="copy-btn" onclick="copyScript(event, 'compareCopyText')">
+                            ${COPY_ICON}
+                            <span>${escapeHtml(d.copyBtn)}</span>
+                        </button>
+                    </div>
+                    <div class="compare-table-wrap">
+                        <table class="compare-table">
+                            <thead>
+                                <tr>
+                                    <th>${escapeHtml(det.compareCols.feature)}</th>
+                                    <th class="center">${escapeHtml(det.compareCols.studio)}</th>
+                                    <th class="center col-featured">${escapeHtml(det.compareCols.collab)}<span class="tier-tag">${escapeHtml(det.compareCols.collabTag)}</span></th>
+                                    <th class="center">${escapeHtml(det.compareCols.max)}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${det.compareRows.map(r => `
+                                    <tr>
+                                        <td>${escapeHtml(r.feature)}</td>
+                                        <td class="center">${renderCompareCell(r.studio)}</td>
+                                        <td class="center col-featured">${renderCompareCell(r.collab)}</td>
+                                        <td class="center">${renderCompareCell(r.max)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="compare-foot">
+                        <span>${escapeHtml(det.compareRefLabel)}</span>
+                        <a href="${escapeHtml(det.compareRefUrl)}" target="_blank" rel="noopener">${escapeHtml(det.compareRefLinkText)} ↗</a>
+                    </div>
+                </div>
+
+                <div id="card-support" class="support-strip">
+                    <div>
+                        <strong>${escapeHtml(det.supportLabel)}:</strong>
+                        <span>${escapeHtml(det.supportPhone)}</span> ·
+                        <a href="mailto:${escapeHtml(det.supportEmail)}" style="color: var(--accent-color); text-decoration: none;">${escapeHtml(det.supportEmail)}</a>
+                    </div>
+                    <div class="support-links">
+                        <a href="https://www.youtube.com/@BIMinfo/featured" target="_blank" rel="noopener">YouTube</a>
+                        <a href="https://www.facebook.com/ArchiCADBIMforConstruction" target="_blank" rel="noopener">Facebook</a>
+                        <a href="https://www.tiktok.com/@bim.karnchang" target="_blank" rel="noopener">TikTok</a>
+                    </div>
+                </div>
+            `;
+
+            // 2. Downloads Tab
+            document.getElementById('tab-install').innerHTML = `
+                <div class="section-header-flex">
+                    <h2 class="section-title">${escapeHtml(d.install.heading)}</h2>
+                    <input type="text" class="quick-filter" id="filterInstall" placeholder="${escapeHtml(d.install.filterPlaceholder)}" onkeyup="filterItems('tab-install', 'filterInstall')">
+                </div>
+                ${d.install.groups.map(group => `
+                    <div class="subsection-title"><span>${escapeHtml(group.title)}</span></div>
+                    <div class="card-grid">
+                        ${group.items.map(item => {
+                            const iconHtml = item.img
+                                ? `<div class="icon-frame img-frame"><img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}"></div>`
+                                : `<div class="icon-frame ${escapeHtml(item.iconColor || 'icon-dark')}">${escapeHtml(item.textIcon)}</div>`;
+                            return `
+                                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="app-card">
+                                    <div class="app-header">
+                                        ${iconHtml}
+                                        <div class="app-info">
+                                            <h3>${escapeHtml(item.title)}</h3>
+                                            <p>${escapeHtml(item.desc)}</p>
+                                        </div>
+                                    </div>
+                                    <div class="app-footer">
+                                        <span class="app-footer-text">${escapeHtml(item.meta)}</span>
+                                        <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(item.url)}')">
+                                            ${COPY_ICON}
+                                            <span>${escapeHtml(d.copyLinkBtn)}</span>
+                                        </button>
+                                    </div>
+                                </a>
+                            `;
+                        }).join('')}
+                    </div>
+                `).join('')}
+            `;
+
+            // 3. Trial Tab
+            document.getElementById('tab-trial').innerHTML = `
+                <div class="section-header-flex">
+                    <h2 class="section-title">${escapeHtml(d.trial.heading)}</h2>
+                </div>
+                <div class="list-wrapper">
+                    ${d.trial.items.map(item => renderRowItem(item, d.copyLinkBtn)).join('')}
+                </div>
+            `;
+
+            // 4. Docs Tab
+            document.getElementById('tab-docs').innerHTML = `
+                <div class="section-header-flex">
+                    <h2 class="section-title">${escapeHtml(d.docs.heading)}</h2>
+                    <input type="text" class="quick-filter" id="filterDocs" placeholder="${escapeHtml(d.docs.filterPlaceholder)}" onkeyup="filterItems('tab-docs', 'filterDocs')">
+                </div>
+                <div class="list-wrapper">
+                    ${d.docs.items.map(item => renderRowItem(item, d.copyLinkBtn)).join('')}
+                </div>
+            `;
+
+            // 5. Sales Materials Tab
+            document.getElementById('tab-sales').innerHTML = `
+                <div class="section-header-flex">
+                    <h2 class="section-title">${escapeHtml(d.sales.heading)}</h2>
+                    <input type="text" class="quick-filter" id="filterSales" placeholder="${escapeHtml(d.sales.filterPlaceholder)}" onkeyup="filterItems('tab-sales', 'filterSales')">
+                </div>
+                <div class="list-wrapper">
+                    ${d.sales.items.map(item => renderRowItem(item, d.copyLinkBtn)).join('')}
+                </div>
+            `;
+
+            // 6. FAQ Tab
+            document.getElementById('tab-faq').innerHTML = `
+                <div class="section-header-flex">
+                    <h2 class="section-title">${escapeHtml(d.faq.heading)}</h2>
+                    <input type="text" class="quick-filter" id="filterFaq" placeholder="${escapeHtml(d.faq.filterPlaceholder)}" onkeyup="filterItems('tab-faq', 'filterFaq')">
+                </div>
+                <div class="faq-list">
+                    ${d.faq.items.map(f => `
+                        <details>
+                            <summary>${escapeHtml(f.q)}</summary>
+                            <p>${escapeHtml(f.a)}</p>
+                        </details>
+                    `).join('')}
+                </div>
+            `;
+
+            // Update sidebar counts
+            document.getElementById('countInstall').textContent = d.install.groups.reduce((sum, g) => sum + g.items.length, 0);
+            document.getElementById('countTrial').textContent = d.trial.items.length;
+            document.getElementById('countDocs').textContent = d.docs.items.length;
+            document.getElementById('countSales').textContent = d.sales.items.length;
+            document.getElementById('countFaq').textContent = d.faq.items.length;
+
+            syncEmailModalLabels();
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'th';
+            localStorage.setItem('ci3d_archicad_lang', currentLang);
+            renderPage();
+        }
+
+        // Tab switching
+        const menuLinks = document.querySelectorAll('.sidebar-menu a');
+        const sections = document.querySelectorAll('.content-section');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                menuLinks.forEach(item => item.classList.remove('active'));
+                sections.forEach(sec => sec.classList.remove('active-section'));
+                this.classList.add('active');
+                const targetId = this.getAttribute('data-tab');
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) targetEl.classList.add('active-section');
+            });
+        });
+
+        // Toast & Copy helpers
+        function showToast(msg) {
+            const toast = document.getElementById('copyToast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function writeTextSafe(text, toastMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
+            } else {
+                fallbackCopy(text, toastMsg);
+            }
+        }
+
+        function fallbackCopy(text, toastMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(toastMsg);
+        }
+
+        function copyToClipboard(event, textToCopy) {
+            event.preventDefault();
+            event.stopPropagation();
+            writeTextSafe(textToCopy, PAGE_DATA[currentLang].toastCopied);
+        }
+
+        function copyScript(event, key) {
+            event.preventDefault();
+            event.stopPropagation();
+            const text = PAGE_DATA[currentLang].details[key] || '';
+            if (text) writeTextSafe(text, PAGE_DATA[currentLang].toastScriptCopied);
+        }
+
+        // Quick filter helper
+        function filterItems(sectionId, inputId) {
+            const filter = document.getElementById(inputId).value.toLowerCase().trim();
+            const section = document.getElementById(sectionId);
+
+            section.querySelectorAll('.app-card, .row-card').forEach(el => {
+                const match = el.innerText.toLowerCase().indexOf(filter) > -1;
+                el.style.display = match ? 'flex' : 'none';
+            });
+
+            section.querySelectorAll('details').forEach(el => {
+                const match = el.innerText.toLowerCase().indexOf(filter) > -1;
+                el.style.display = match ? 'block' : 'none';
+            });
+        }
+
+        // =========================================
+        // EMAIL COMPOSER & IMAGE ATTACHMENTS (.EML / MAILTO)
+        // =========================================
+        function generateArchicadSummaryCardDataUrl() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 675;
+            const ctx = canvas.getContext('2d');
+
+            // Background gradient
+            const grad = ctx.createLinearGradient(0, 0, 1200, 675);
+            grad.addColorStop(0, '#0f172a');
+            grad.addColorStop(1, '#1e3a8a');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1200, 675);
+
+            // Subtle accent circle
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+            ctx.beginPath();
+            ctx.arc(1050, 120, 260, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Header badge
+            ctx.fillStyle = 'rgba(255,255,255,0.14)';
+            ctx.fillRect(64, 58, 250, 38);
+            ctx.fillStyle = '#93c5fd';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('APPLICAD | CI-3D BIM', 84, 83);
+
+            // Main Title
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 54px sans-serif';
+            ctx.fillText('Archicad 30', 64, 168);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '24px sans-serif';
+            ctx.fillText('Graphisoft (Hungary) — Architectural BIM Platform', 64, 210);
+
+            // 3 Tier Cards
+            const tiers = [
+                { name: 'Archicad Studio', tag: 'Solo / Small Team', pts: ['Full Archicad 30 Core', 'BIMcloud Basic (Local)', 'BIMx Pro Presentation', 'Standard AI Tools'], hl: false },
+                { name: 'Archicad Collaborate', tag: 'Recommended', pts: ['Full Archicad 30 Core', 'BIMcloud SaaS (Cloud)', 'MEP Designer + ProKit', 'Advanced AI & Spaces'], hl: true },
+                { name: 'Archicad Max', tag: 'Enterprise', pts: ['Everything in Collaborate', 'Maximum AI Credits', 'Archicad MCP Workflows', 'All Global Languages'], hl: false }
+            ];
+
+            tiers.forEach((t, idx) => {
+                const x = 64 + idx * 365;
+                const y = 258;
+                const w = 342;
+                const h = 300;
+
+                ctx.fillStyle = t.hl ? 'rgba(37, 99, 235, 0.34)' : 'rgba(255, 255, 255, 0.08)';
+                ctx.fillRect(x, y, w, h);
+                ctx.strokeStyle = t.hl ? '#60a5fa' : 'rgba(255, 255, 255, 0.18)';
+                ctx.lineWidth = t.hl ? 3 : 1.5;
+                ctx.strokeRect(x, y, w, h);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 24px sans-serif';
+                ctx.fillText(t.name, x + 22, y + 46);
+
+                ctx.fillStyle = t.hl ? '#38bdf8' : '#94a3b8';
+                ctx.font = 'bold 16px sans-serif';
+                ctx.fillText(t.tag, x + 22, y + 74);
+
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '18px sans-serif';
+                t.pts.forEach((p, pi) => {
+                    ctx.fillText('✓  ' + p, x + 22, y + 124 + pi * 38);
+                });
+            });
+
+            // Footer
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '18px sans-serif';
+            ctx.fillText('AppliCAD Public Company Limited  |  Tel: 090-198-6308  |  support.ci3d@applicadthai.com', 64, 622);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function initDefaultAttachments() {
+            if (emailAttachments.length > 0) return;
+            const summaryDataUrl = generateArchicadSummaryCardDataUrl();
+            emailAttachments = [
+                {
+                    id: 'att_summary_card',
+                    name: 'Archicad-30-Overview-Card.png',
+                    sub: 'ภาพสรุป Archicad 30',
+                    mime: 'image/png',
+                    dataUrl: summaryDataUrl,
+                    selected: true,
+                    isImage: true
+                },
+                {
+                    id: 'att_archicad_logo',
+                    name: 'Archicad.jpg',
+                    sub: 'ภาพโลโก้ Archicad',
+                    mime: 'image/jpeg',
+                    src: '../images/Archicad.jpg',
+                    selected: true,
+                    isImage: true
+                },
+                {
+                    id: 'att_bimx_logo',
+                    name: 'BIMx.jpg',
+                    sub: 'ภาพโลโก้ BIMx',
+                    mime: 'image/jpeg',
+                    src: '../images/BIMx.jpg',
+                    selected: false,
+                    isImage: true
+                }
+            ];
+        }
+
+        function syncEmailModalLabels() {
+            const em = PAGE_DATA[currentLang].email;
+            document.getElementById('emailModalHeading').textContent = em.modalTitle;
+            document.getElementById('lblEmailTo').textContent = em.lblTo;
+            document.getElementById('lblEmailDate').textContent = em.lblDate;
+            document.getElementById('lblClientName').textContent = em.lblClientName;
+            document.getElementById('lblClientCompany').textContent = em.lblClientCompany;
+            document.getElementById('lblSenderName').textContent = em.lblSenderName;
+            document.getElementById('lblEmailSubject').textContent = em.lblSubject;
+            document.getElementById('lblEmailBody').textContent = em.lblBody;
+            document.getElementById('lblAttachTitle').textContent = em.lblAttachTitle;
+            document.getElementById('lblAttachAdd').textContent = em.lblAttachAdd;
+            document.getElementById('lblAttachHint').textContent = em.lblAttachHint;
+            document.getElementById('btnCopyEmailText').textContent = em.btnCopy;
+            document.getElementById('btnMailtoText').textContent = em.btnMailto;
+            document.getElementById('btnEmlText').textContent = em.btnEml;
+        }
+
+        function openEmailModal() {
+            initDefaultAttachments();
+            syncEmailModalLabels();
+            const em = PAGE_DATA[currentLang].email;
+
+            if (!document.getElementById('emailDate').dataset.userEdited) {
+                document.getElementById('emailDate').value = em.defaultDate;
+            }
+            if (!document.getElementById('emailClientName').value) {
+                document.getElementById('emailClientName').value = em.defaultClientName;
+            }
+            if (!document.getElementById('emailClientCompany').value) {
+                document.getElementById('emailClientCompany').value = em.defaultClientCompany;
+            }
+            if (!document.getElementById('emailSenderName').value) {
+                document.getElementById('emailSenderName').value = em.defaultSenderName;
+            }
+            document.getElementById('emailSubject').value = em.defaultSubject;
+            rebuildEmailBody();
+            renderAttachmentsGrid();
+
+            document.getElementById('emailModalBackdrop').classList.add('open');
+        }
+
+        function closeEmailModal() {
+            document.getElementById('emailModalBackdrop').classList.remove('open');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target && e.target.id === 'emailModalBackdrop') {
+                closeEmailModal();
+            }
+        }
+
+        function rebuildEmailBody() {
+            const em = PAGE_DATA[currentLang].email;
+            const clientName = document.getElementById('emailClientName').value || em.defaultClientName;
+            const company = document.getElementById('emailClientCompany').value || em.defaultClientCompany;
+            const sender = document.getElementById('emailSenderName').value || em.defaultSenderName;
+            const dateStr = document.getElementById('emailDate').value || em.defaultDate;
+            document.getElementById('emailBody').value = em.buildBody(clientName, company, sender, dateStr);
+        }
+
+        function renderAttachmentsGrid() {
+            const grid = document.getElementById('attachGrid');
+            grid.innerHTML = emailAttachments.map(att => {
+                const previewSrc = att.dataUrl || att.src || '';
+                const thumbHtml = att.isImage && previewSrc
+                    ? `<img class="attach-thumb" src="${escapeHtml(previewSrc)}" alt="${escapeHtml(att.name)}">`
+                    : `<div class="attach-file-badge">FILE</div>`;
+                return `
+                    <div class="attach-item ${att.selected ? 'selected' : ''}" onclick="toggleAttachment('${escapeAttr(att.id)}')">
+                        ${thumbHtml}
+                        <div class="attach-meta">
+                            <span class="attach-name">${escapeHtml(att.name)}</span>
+                            <span class="attach-sub">${escapeHtml(att.sub || att.mime)}</span>
+                        </div>
+                        <span class="attach-check">✓</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleAttachment(id) {
+            const item = emailAttachments.find(a => a.id === id);
+            if (!item) return;
+            item.selected = !item.selected;
+            renderAttachmentsGrid();
+        }
+
+        function handleExtraFiles(event) {
+            const files = Array.from(event.target.files || []);
+            files.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    emailAttachments.push({
+                        id: 'att_custom_' + Date.now() + '_' + idx,
+                        name: file.name,
+                        sub: Math.max(1, Math.round(file.size / 1024)) + ' KB',
+                        mime: file.type || 'application/octet-stream',
+                        dataUrl: e.target.result,
+                        selected: true,
+                        isImage: (file.type || '').startsWith('image/')
+                    });
+                    renderAttachmentsGrid();
+                };
+                reader.readAsDataURL(file);
+            });
+            event.target.value = '';
+        }
+
+        function copyEmailDraft() {
+            const subject = document.getElementById('emailSubject').value.trim();
+            const body = document.getElementById('emailBody').value.trim();
+            writeTextSafe(`Subject: ${subject}\n\n${body}`, PAGE_DATA[currentLang].toastEmailCopied);
+        }
+
+        function openMailtoClient() {
+            const to = document.getElementById('emailTo').value.trim();
+            const subject = encodeURIComponent(document.getElementById('emailSubject').value.trim());
+            const body = encodeURIComponent(document.getElementById('emailBody').value.trim());
+            window.location.href = `mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`;
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            bytes.forEach(b => { binary += String.fromCharCode(b); });
+            return btoa(binary);
+        }
+
+        function wrapBase64(b64) {
+            return (b64.match(/.{1,76}/g) || []).join('\r\n');
+        }
+
+        async function resolveAttachmentBase64(att) {
+            if (att.dataUrl) {
+                const commaIdx = att.dataUrl.indexOf(',');
+                return commaIdx > -1 ? att.dataUrl.slice(commaIdx + 1) : '';
+            }
+            if (att.src) {
+                const resp = await fetch(att.src);
+                const blob = await resp.blob();
+                return await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const res = String(reader.result || '');
+                        const idx = res.indexOf(',');
+                        resolve(idx > -1 ? res.slice(idx + 1) : '');
+                    };
+                    reader.readAsDataURL(blob);
+                });
+            }
+            return '';
+        }
+
+        async function downloadEmlWithAttachments() {
+            const to = document.getElementById('emailTo').value.trim();
+            const subject = document.getElementById('emailSubject').value.trim();
+            const body = document.getElementById('emailBody').value.trim();
+            const selectedAtts = emailAttachments.filter(a => a.selected);
+
+            const boundary = '----=_CI3D_ARCHICAD_' + Date.now();
+            const encodedSubject = '=?UTF-8?B?' + utf8ToBase64(subject) + '?=';
+
+            let eml = '';
+            eml += 'X-Unsent: 1\r\n';
+            if (to) eml += `To: ${to}\r\n`;
+            eml += `Subject: ${encodedSubject}\r\n`;
+            eml += 'MIME-Version: 1.0\r\n';
+            eml += `Content-Type: multipart/mixed; boundary="${boundary}"\r\n\r\n`;
+
+            // Text body part (UTF-8 Base64 so Thai renders flawlessly in Outlook/Mail)
+            eml += `--${boundary}\r\n`;
+            eml += 'Content-Type: text/plain; charset="utf-8"\r\n';
+            eml += 'Content-Transfer-Encoding: base64\r\n\r\n';
+            eml += wrapBase64(utf8ToBase64(body)) + '\r\n\r\n';
+
+            // Attachments
+            for (const att of selectedAtts) {
+                try {
+                    const b64 = await resolveAttachmentBase64(att);
+                    if (!b64) continue;
+                    const safeName = att.name.replace(/"/g, '');
+                    eml += `--${boundary}\r\n`;
+                    eml += `Content-Type: ${att.mime}; name="${safeName}"\r\n`;
+                    eml += 'Content-Transfer-Encoding: base64\r\n';
+                    eml += `Content-Disposition: attachment; filename="${safeName}"\r\n\r\n`;
+                    eml += wrapBase64(b64) + '\r\n\r\n';
+                } catch (e) {
+                    console.warn('Attachment encode skipped:', att.name, e);
+                }
+            }
+
+            eml += `--${boundary}--\r\n`;
+
+            const blob = new Blob([eml], { type: 'message/rfc822;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Archicad-30-Demo-Invitation.eml';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+            showToast(PAGE_DATA[currentLang].toastEmlDone);
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeEmailModal();
+        });
+
+        renderPage();
+    </script>
+
+    <script src="../cms-data.js?v=20261204"></script>
+</body>
+</html>

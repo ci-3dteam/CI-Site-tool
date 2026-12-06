@@ -1,0 +1,8 @@
+# Backup, test, and internal helper files (not deployed to GitHub Pages)
+index.backup.html
+test_iframe_mobile.html
+Directory Structure.txt
+jarvis-organizer/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,175 +1,744 @@
-  <!DOCTYPE html>
-  <html lang="th">
-  <head>
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArchiCAD BIM Resources</title>
+    <title>CI-3D TOOLS — ซอฟต์แวร์ด้านงานก่อสร้าง</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261129_mob">
     <style>
-      body {
-        font-family: 'Prompt', sans-serif;
-        background: #f4f6f8;
-        margin: 0;
-        color: #0f1b33;
-      }
-header {
-  background-color: #0f1b33;
-  color: #fff;
-  padding: 5px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-
-      }
-      .container {
-        max-width: 1200px;
-        margin: auto;
-        padding: 20px;
-      }
-      h2 {
-        border-bottom: 2px solid #4d5c80;
-        padding: 10px;
-        margin-top: 30px;
-        cursor: pointer;
-        background-color: #f1f1f1;
-        border-radius: 8px;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 20px;
-        margin-top: 10px;
-      }
-      .card {
-        background: #fff;
-        border-radius: 10px;
-        padding: 20px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-        text-align: center;
-      }
-      .card img {
-        height: 100px;
-        margin-bottom: 0px;
-      }
-      .button {
-        display: inline-block;
-        padding: 8px 18px;
-        background-color: white;
-        color: #0f1b33;
-        border: 1px solid #0f1b33;
-        border-radius: 8px;
-        text-decoration: none;
-        transition: all 0.3s ease;
-      }
-      .button:hover {
-        background-color: #0f1b33;
-        color: white;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      }
-      .button:active {
-        transform: scale(0.96);
-      }
-      footer {
-        text-align: center;
-        padding: 20px;
-        font-size: 12px;
-        color: #999;
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <h1>ARCHICAD</h1>
-    </header>
-    <div class="container">
-
-      <h2 onclick="toggleSection('docSection')">📘 DOCS & MANUAL</h2>
-      <div id="docSection" class="grid">
-        <div class="card">
-          <p>เอกสารคู่มือและการฝึกอบรม ArchiCAD</p>
-          <a href="https://ci-3dteam.github.io/CI-Site-tool/doc_archicad.html" class="button">เปิดเอกสาร</a>
-        </div>
-
-        <div class="card">
-          <p>เอกสารส่งเสริมการขาย </p>
-          <a href="https://ci-3dteam.github.io/CI-Site-tool/doc_archicad.html" class="button">เปิดเอกสาร</a>
-        </div>
-  <!-- Write your comments here -->
-
-
-      </div>
-
-      <h2 onclick="toggleSection('downloadSection')">💻 DOWNLOAD</h2>
-      <div id="downloadSection" class="grid">
-        <div class="card">
-          <img src="https://i.postimg.cc/jd9HwgzP/AC.png" alt="ArchiCAD">
-          <p>ArchiCAD Installer</p>
-          <a href="https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/archicad-downloads" class="button">Download</a>
-        </div>
-        <div class="card">
-          <img src="https://i.postimg.cc/7YC7k3p6/Template.png" alt="TPL">
-          <p>Template .TPL</p>
-          <a href="https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/template-downloads" class="button">Download</a>
-        </div>
-        <div class="card">
-          <img src="https://i.postimg.cc/66bRgjbg/MEP.png" alt="MEP">
-          <p>MEP Modeler</p>
-          <a href="#" class="button">Download</a>
-        </div>
-        <div class="card">
-          <img src="https://i.postimg.cc/NMz66pW3/Thai-BIM-2.png" alt="ThaiBIM">
-          <p>ThaiBIM Installer</p>
-          <a href="https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/thaibim-downloads" class="button">Download</a>
-        </div>
-      </div>
-
-      <h2 onclick="toggleSection('addonSection')">🧩 ADD-ONS</h2>
-      <div id="addonSection" class="grid">
-        <div class="card">
-          <img src="https://i.postimg.cc/6pMf6WM6/01-archicad-bim/reinforcement-39.jpg" alt="Eptar">
-          <p>Eptar Reinforcement</p>
-          <a href="https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/eptar-downloads" class="button">Download</a>
-        </div>
-        <div class="card">
-          <img src="https://i.postimg.cc/159Fgxn8/Add-On.png" alt="Add-Ons">
-          <p>Add-Ons ArchiCAD</p>
-          <a href="https://www.graphisoft.com/resources-and-support/downloads/?section=add-on" class="button">Download</a>
-        </div>
-        <div class="card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkvRZ8RERCBP0YjuhD-m7fhDZIsaDlyzlnEs2X-Ctl5H1LULhgoqCOx7GF1x_W5NxElNg&usqp=CAU" alt="Codemeter">
-          <p>Codemeter</p>
-          <a href="https://www.graphisoft.com/downloads/protection_key" class="button">Download</a>
-        </div>
-        <div class="card">
-          <img src="https://graphisoft.com/ftp/downloads/license-manager-tool-icon.png" alt="Manager">
-          <p>License Manager Tool</p>
-          <a href="https://www.graphisoft.com/downloads/licensing/help/INT/pc" class="button">Download</a>
-        </div>
-      </div>
-
-
-      <footer>
-        ข้อมูลสำหรับ ArchiCAD | อัปเดตล่าสุด: มิถุนายน 2025
-      </footer>
-    </div>
-
-    <script>
-      function toggleSection(id) {
-        const section = document.getElementById(id);
-        if (section.style.display === "none") {
-          section.style.display = "grid";
-        } else {
-          section.style.display = "none";
+        /* ====================================================================
+           MODERN RESPONSIVE LAYOUT (DESKTOP / MOBILE / IFRAME OPTIMIZED)
+           - ป้องกันการเพี้ยนและซ้อนทับเมื่อเปิดในโทรศัพท์หรือ iframe
+           - ขนาดตัวอักษรและระยะห่างอ่านง่าย สบายตา ทุกขนาดหน้าจอ
+           ==================================================================== */
+        
+        /* Global Mobile & Iframe Box Sizing */
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden !important;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
         }
-      }
 
-      // ตั้งค่าเริ่มต้น (แสดงทั้งหมด)
-      window.onload = function () {
-        document.getElementById("docSection").style.display = "grid";
-        document.getElementById("downloadSection").style.display = "grid";
-        document.getElementById("addonSection").style.display = "grid";
-      };
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            padding: 24px 20px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            flex-shrink: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero p {
+            font-size: 13.5px;
+            color: #94a3b8;
+            max-width: 660px;
+            margin: 0 auto;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* --- MINIMALIST AI SEARCH BAR (SLEEK & RESPONSIVE) --- */
+        .ai-search-box-wrapper {
+            max-width: 520px;
+            width: 100%;
+            margin: 16px auto 0;
+            position: relative;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        .ai-search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            padding: 6px 14px;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .ai-search-bar:focus-within {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(56, 189, 248, 0.6);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+        }
+
+        .ai-search-icon {
+            color: #94a3b8;
+            margin-right: 10px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .ai-search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            color: #ffffff;
+            padding: 3px 0;
+            width: 100%;
+            min-width: 0;
+            text-overflow: ellipsis;
+        }
+
+        .ai-search-input::placeholder {
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        .ai-clear-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0 4px;
+            display: none;
+            line-height: 1;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ai-clear-btn:hover {
+            color: #ffffff;
+        }
+
+        /* --- MAIN CONTENT & CONTAINER --- */
+        .main-content {
+            padding: 28px 0 40px;
+            background-color: var(--primary-bg);
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        /* --- 4-COLUMN GRID (DESKTOP) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        a.card {
+            background-color: var(--card-bg);
+            border-radius: 18px;
+            padding: 26px 18px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            min-height: 242px;
+            position: relative;
+        }
+
+        a.card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.07);
+            border-color: var(--accent-color);
+        }
+
+        a.card:active {
+            transform: translateY(0);
+        }
+
+        .icon-wrapper {
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        a.card:hover .icon-wrapper {
+            transform: scale(1.08);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .icon-wrapper img {
+            width: 118%;
+            height: 118%;
+            object-fit: contain;
+            transition: transform 0.22s ease;
+        }
+
+        .icon-wrapper svg {
+            width: 44px;
+            height: 44px;
+        }
+
+        .card h3 {
+            font-size: 16.5px;
+            font-weight: 600;
+            margin: 0 0 6px;
+            color: var(--text-main);
+            transition: color 0.22s ease;
+            line-height: 1.3;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        a.card:hover h3 {
+            color: var(--accent-color);
+        }
+
+        .card p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0;
+            flex-grow: 1;
+            width: 100%;
+            word-break: break-word;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12.5px;
+            font-weight: 300;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            margin-top: auto;
+            flex-shrink: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS (MOBILE & IFRAME RESILIENT) --- */
+        @media (max-width: 1060px) {
+            .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+            .icon-wrapper {
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+            .container { padding: 0 16px; }
+        }
+
+        @media (max-width: 780px) {
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+            .icon-wrapper {
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+            .hero { padding: 22px 14px 18px; }
+            .hero h1 { font-size: 24px; }
+            .hero p { font-size: 12.5px; }
+            .main-content { padding: 20px 0 30px; }
+        }
+
+        /* MOBILE & IFRAME SPECIFIC STYLES (NO DISTORTION, NO OVERLAP, READABLE) */
+        @media (max-width: 640px) {
+            .top-nav {
+                padding: 0 12px !important;
+                height: 52px !important;
+                gap: 8px !important;
+            }
+            .brand-container {
+                gap: 8px !important;
+                min-width: 0 !important;
+            }
+            .brand {
+                font-size: 14.5px !important;
+                gap: 6px !important;
+            }
+            .nav-links {
+                display: none !important;
+            }
+            .search-container {
+                display: none !important;
+            }
+            .right-actions {
+                gap: 8px !important;
+            }
+            .hero {
+                padding: 18px 12px 16px;
+            }
+            .hero h1 {
+                font-size: 21px;
+                margin-bottom: 4px;
+            }
+            .hero p {
+                font-size: 11.5px;
+                line-height: 1.45;
+                padding: 0 4px;
+            }
+            .ai-search-box-wrapper {
+                margin: 12px auto 0;
+            }
+            .ai-search-bar {
+                padding: 5px 12px;
+            }
+            .ai-search-icon svg {
+                width: 15px;
+                height: 15px;
+            }
+            .ai-search-input {
+                font-size: 12px;
+                padding: 2px 0;
+            }
+            .main-content {
+                padding: 14px 0 24px;
+            }
+            .container {
+                padding: 0 10px;
+            }
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            a.card {
+                padding: 14px 8px 12px;
+                min-height: 242px;
+                border-radius: 12px;
+            }
+            .icon-wrapper {
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+            .card h3 {
+                font-size: 13px;
+                margin: 0 0 3px;
+                line-height: 1.25;
+            }
+            .card p {
+                font-size: 10.5px;
+                line-height: 1.35;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            footer {
+                padding: 16px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 330px) {
+            /* Ultra narrow iframe or tiny device */
+            .grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+            a.card {
+                flex-direction: row;
+                align-items: center;
+                text-align: left;
+                padding: 12px 14px;
+                min-height: auto;
+                gap: 12px;
+            }
+            .icon-wrapper {
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+            .card h3 {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <!-- HERO HEADER WITH CLEAN AI SEARCH BAR -->
+    <header class="hero">
+        <h1>TOOL PRODUCTS</h1>
+        <p>แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อส่งเสริมการขายได้ในที่เดียว</p>
+        
+        <!-- MINIMALIST AI SEARCH BAR (CLEAN SINGLE INPUT - NO CLUTTERED PILLS BELOW) -->
+        <div class="ai-search-box-wrapper">
+            <div class="ai-search-bar">
+                <span class="ai-search-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </span>
+                <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาด้วย AI (เช่น ออกแบบ BIM, วิเคราะห์โครงสร้าง, ตรวจแบบ, คุมงาน, เรนเดอร์)...">
+                <button type="button" id="clearAiBtn" class="ai-clear-btn" title="ล้างการค้นหา">&times;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN PRODUCT GRID -->
+    <main class="main-content">
+        <div class="container">
+            <div class="grid" id="productGrid"></div>
+        </div>
+    </main>
+
+    <!-- ORIGINAL FOOTER -->
+    <footer>
+        Copyright &copy; 2026 CI3D Support. All rights reserved.
+    </footer>
+
+    <script src="navbar.js?v=20261206_full"></script>
+    <script src="cms-data.js"></script>
+    <script>
+        // Render Navbar with relative path
+        renderNavbar('./');
+
+        // PRODUCTS LIST MATCHING EXACT TEXT FROM REFERENCE IMAGE
+        const defaultProducts = [
+            {
+                "id": "home_archicad",
+                "slug": "archicad",
+                "title": "ARCHICAD",
+                "img": "images/Product logo/ARCHICAD.png",
+                "link": "products/archicad.html",
+                "desc": "ซอฟต์แวร์ BIM ชั้นนำสำหรับการออกแบบและเขียนแบบสถาปัตยกรรม",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_solibri",
+                "slug": "solibri",
+                "title": "SOLIBRI",
+                "img": "images/Product logo/SOLIBRI.jpg",
+                "link": "products/solibri.html",
+                "desc": "ระบบตรวจสอบความถูกต้องของโมเดล BIM (Model Checking)",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_prota",
+                "slug": "prota",
+                "title": "PROTA",
+                "img": "images/Product logo/PROTA.png",
+                "link": "products/prota.html",
+                "desc": "โซลูชันด้านวิศวกรรมสำหรับออกแบบและวิเคราะห์โครงสร้าง",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_primavera-p6",
+                "slug": "primavera-p6",
+                "title": "PRIMAVERA P6",
+                "img": "images/Product logo/PRIMAVARA P6.png",
+                "link": "products/primavera-p6.html",
+                "desc": "มาตรฐานระดับโลกสำหรับการบริหารและจัดการโครงการก่อสร้าง",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_render",
+                "slug": "render",
+                "title": "RENDER",
+                "img": "images/Product logo/RENDER.jpg",
+                "link": "products/render.html",
+                "desc": "ซอฟต์แวร์สร้างภาพเสมือนจริงระดับ Photorealistic (Twinmotion, D5, Lumion, Enscape, V-Ray)",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_gstarcad",
+                "slug": "gstarcad",
+                "title": "GSTARCAD",
+                "img": "images/Product logo/GSTARCAD.png",
+                "link": "products/gstarcad.html",
+                "desc": "ซอฟต์แวร์สำหรับงานเขียนแบบ 2 มิติ และ BIM ประสิทธิภาพสูงและคุ้มค่า",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_idea-statica",
+                "slug": "idea-statica",
+                "title": "IDEA STATICA",
+                "img": "images/Product logo/IDEA STATICA.jpg",
+                "link": "products/idea-statica.html",
+                "desc": "ซอฟต์แวร์วิเคราะห์และออกแบบจุดต่อโครงสร้างเหล็ก (Connection Design)",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_site-around",
+                "slug": "site-around",
+                "title": "SITE AROUND",
+                "img": "images/Product logo/SITE AROUND.jpg",
+                "link": "products/site-around.html",
+                "desc": "แพลตฟอร์มการจัดการและควบคุมงานก่อสร้างแบบครบวงจร",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_bluebeam",
+                "slug": "bluebeam",
+                "title": "BLUEBEAM",
+                "img": "images/Product logo/BLUEBEAM.png",
+                "link": "products/bluebeam.html",
+                "desc": "โซลูชันตรวจแบบ ถอดปริมาณ และประสานงานผ่าน PDF",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_foxit-tools",
+                "slug": "foxit-tools",
+                "title": "Foxit Tools",
+                "img": "images/Product logo/Foxit Tools.png",
+                "link": "products/foxit-tools.html",
+                "desc": "โปรแกรมจัดการและแก้ไขเอกสาร PDF สำหรับองค์กร",
+                "isCustomIcon": false
+            },
+            {
+                "id": "home_admin_other",
+                "slug": "other",
+                "title": "จัดการระบบ (Admin)",
+                "img": "none",
+                "link": "admin.html",
+                "desc": "เพิ่มลิงก์ดาวน์โหลด อัปเดตคู่มือ และตั้งค่าข้อมูลสินค้า",
+                "isCustomIcon": true
+            }
+        ];
+
+        // AI SEMANTIC KNOWLEDGE BASE (NATURAL LANGUAGE & SYNONYM MAPPINGS)
+        const AI_KNOWLEDGE = {
+            'archicad': ['bim', 'สถาปัตย์', 'สถาปัตยกรรม', 'ออกแบบ', '3d', 'เขียนแบบ', 'อาคาร', 'ifc', 'แปลน', 'โมเดล', 'architecture', 'แบบบ้าน', 'graphisoft'],
+            'solibri': ['ตรวจแบบ', 'clash', 'เช็คแบบ', 'ตรวจสอบ', 'qa', 'audit', 'โมเดล bim', 'ชนกัน', 'model checker', 'มาตรฐาน', 'ตรวจโมเดล', 'bcf', 'ตรวจสอบคุณภาพ'],
+            'prota': ['โครงสร้าง', 'structure', 'คอนกรีต', 'เหล็ก', 'คำนวณ', 'คาน', 'เสา', 'ฐานราก', 'แผ่นดินไหว', 'seismic', 'rc', 'steel', 'fem', 'วิศวกรรม', 'คำนวณโครงสร้าง'],
+            'primavera-p6': ['วางแผน', 'cpm', 'gantt', 'ตารางงาน', 'บริหารโครงการ', 'ควบคุมเวลา', 'schedule', 'แผนงานก่อสร้าง', 'project', 'oracle', 'บริหารเวลา'],
+            'render': ['เรนเดอร์', 'ภาพนิ่ง', 'แอนิเมชัน', 'vr', 'ทัศนียภาพ', 'twinmotion', 'd5', 'lumion', 'perspective', 'เสมือนจริง', 'แสงเงา', 'visualization', 'photorealistic', 'enscape', 'v-ray'],
+            'gstarcad': ['cad', 'dwg', 'เขียนแบบ', '2d', '3d', 'ดราฟต์', 'drafting', 'autocad', 'แบบก่อสร้าง', 'cad2d', '2 มิติ'],
+            'idea-statica': ['จุดต่อ', 'connection', 'รอยต่อ', 'โบลท์', 'bolt', 'เชื่อม', 'weld', 'เหล็กรูปพรรณ', 'cbfem', 'คำนวณรอยต่อ', 'โครงสร้างเหล็ก', 'โครงสร้าง', 'คำนวณ', 'connection design'],
+            'site-around': ['หน้างาน', 'คุมงาน', 'ไซต์งาน', 'defect', 'ตรวจรับงาน', 'รายงานประจำวัน', 'คลาวด์', 'ตรวจไซต์', 'ก่อสร้าง', 'daily report', 'qc'],
+            'bluebeam': ['ถอดแบบ', 'takeoff', 'ปริมาณ', 'pdf', 'วัดพื้นที่', 'มาร์กอัป', 'markup', 'ตรวจแบบ pdf', 'revu', 'คำนวณราคา', 'boq'],
+            'foxit-tools': ['pdf', 'แก้ไข pdf', 'แปลงไฟล์', 'esign', 'ลายเซ็น', 'รวมไฟล์', 'เอกสาร', 'ocr', 'ตัดต่อ pdf', 'จัดการเอกสาร'],
+            'other': ['admin', 'จัดการระบบ', 'เพิ่มลิงก์', 'คู่มือ', 'อัปเดต', 'หลังบ้าน', 'cms', 'ตั้งค่า', 'ผู้ดูแล']
+        };
+
+        let productDB = [];
+
+        window.onload = function () {
+            if (window.CI3D_CMS) {
+                productDB = window.CI3D_CMS.getHomeProducts();
+            } else {
+                const saved = localStorage.getItem('ci3d_products_v10');
+                if (saved) {
+                    try {
+                        productDB = JSON.parse(saved);
+                    } catch (e) {
+                        productDB = [...defaultProducts];
+                    }
+                } else {
+                    productDB = [...defaultProducts];
+                    localStorage.setItem('ci3d_products_v10', JSON.stringify(productDB));
+                }
+            }
+            renderProducts();
+            setupAiSearch();
+        };
+
+        function renderProducts(itemsToRender) {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const list = itemsToRender || productDB;
+
+            list.forEach(product => {
+                let iconContent = '';
+
+                if (product.isCustomIcon || product.img === 'none') {
+                    iconContent = `
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            <path d="M3 14h7v7H3z" rx="1"></path>
+                        </svg>
+                    `;
+                } else {
+                    iconContent = `<img src="${product.img}" alt="${product.title}" loading="lazy">`;
+                }
+
+                grid.innerHTML += `
+                <a href="${product.link}" class="card" data-slug="${product.slug || ''}">
+                    <div class="icon-wrapper">
+                        ${iconContent}
+                    </div>
+                    <h3>${product.title}</h3>
+                    <p>${product.desc}</p>
+                </a>
+                `;
+            });
+        }
+
+        // AI SEARCH ENGINE
+        function setupAiSearch() {
+            const aiInput = document.getElementById('aiSearchInput');
+            const clearBtn = document.getElementById('clearAiBtn');
+
+            if (aiInput) {
+                aiInput.addEventListener('input', function () {
+                    const q = this.value.trim().toLowerCase();
+                    if (clearBtn) clearBtn.style.display = q ? 'flex' : 'none';
+                    executeAiSearch(q);
+                });
+
+                if (clearBtn) {
+                    clearBtn.addEventListener('click', function () {
+                        aiInput.value = '';
+                        this.style.display = 'none';
+                        executeAiSearch('');
+                        aiInput.focus();
+                    });
+                }
+            }
+        }
+
+        function executeAiSearch(query) {
+            if (!query) {
+                renderProducts(productDB);
+                return;
+            }
+
+            const q = query.toLowerCase().trim();
+
+            const matched = productDB.filter(product => {
+                const slug = (product.slug || (product.id ? product.id.replace('home_', '') : '')).toLowerCase();
+                const title = (product.title || '').toLowerCase();
+                const desc = (product.desc || '').toLowerCase();
+                const aiTags = AI_KNOWLEDGE[slug] || [];
+                const fullSearchText = `${title} ${desc} ${slug} ${aiTags.join(' ')}`.toLowerCase();
+
+                // 1. Direct substring match
+                if (fullSearchText.includes(q)) return true;
+
+                // 2. Space separated terms
+                const terms = q.split(/\s+/).filter(Boolean);
+                if (terms.length > 1 && terms.some(t => fullSearchText.includes(t))) return true;
+
+                // 3. Thai token substring matching against aiTags
+                for (const tag of aiTags) {
+                    const t = tag.toLowerCase();
+                    if (q.includes(t) || t.includes(q)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            });
+
+            renderProducts(matched);
+        }
+
+        // Bridge function for navbar search input
+        window.searchProducts = function () {
+            const navSearch = document.getElementById('searchInput');
+            const aiSearch = document.getElementById('aiSearchInput');
+            if (navSearch) {
+                const val = navSearch.value.trim();
+                if (aiSearch) {
+                    aiSearch.value = val;
+                    const clearBtn = document.getElementById('clearAiBtn');
+                    if (clearBtn) clearBtn.style.display = val ? 'flex' : 'none';
+                }
+                executeAiSearch(val.toLowerCase());
+            }
+        };
     </script>
-  </body>
-  </html>
+</body>
+
+</html>

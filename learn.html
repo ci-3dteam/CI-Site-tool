@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศูนย์การเรียนรู้ & อบรม (Learn & Training) — CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261129_mob">
+    <style>
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            padding: 36px 20px 28px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-section h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 8px;
+            color: #ffffff;
+        }
+
+        .hero-section p {
+            font-size: 14px;
+            color: #94a3b8;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .content-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .section-block {
+            margin-bottom: 40px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .section-badge {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .section-badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--accent-color);
+        }
+
+        .info-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 8px;
+            color: var(--text-main);
+        }
+
+        .info-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0 0 16px;
+            flex: 1;
+        }
+
+        .card-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-color);
+            margin-top: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12.5px;
+            font-weight: 300;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            margin-top: auto;
+        }
+
+        @media (max-width: 640px) {
+            .hero-section { padding: 22px 16px 18px; }
+            .hero-section h1 { font-size: 22px; }
+            .content-container { padding: 20px 14px 40px; }
+            .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="hero-section">
+        <h1>ศูนย์การเรียนรู้ & อบรม (Learn & Training)</h1>
+        <p>ยกระดับทักษะการทำงานด้วยคลังความรู้ คอร์สอบรมสัมมนา และวิดีโอสอนเทคนิค BIM & CAD จาก AppliCAD และช่องทาง BIM การช่าง</p>
+    </div>
+
+    <div class="content-container">
+        <!-- Section: AppliCAD Training Center -->
+        <div class="section-block" id="applicad-training">
+            <div class="section-heading">
+                <h2>ศูนย์อบรมและสัมมนา AppliCAD AEC</h2>
+                <span class="section-badge">AppliCAD Official</span>
+            </div>
+            <div class="cards-grid">
+                <a href="https://www.applicadthai.com/seminar/" target="_blank" rel="noopener" class="info-card">
+                    <span class="card-tag">Seminar & Workshop</span>
+                    <h3>ปฏิทินงานสัมมนาและเวิร์กช็อป</h3>
+                    <p>อัปเดตกำหนดการอบรมสัมมนาทั้งแบบ On-site และ Online เกี่ยวกับ Archicad, GstarCAD, Prota และนวัตกรรม BIM ก่อสร้างประจำเดือน</p>
+                    <div class="card-action">ดูตารางอบรม &gt;</div>
+                </a>
+                <a href="https://www.applicadthai.com/construction/" target="_blank" rel="noopener" class="info-card">
+                    <span class="card-tag">AEC Solutions</span>
+                    <h3>โซลูชันด้านการก่อสร้างและสถาปัตย์</h3>
+                    <p>ศึกษาแนวทางการประยุกต์ใช้ซอฟต์แวร์ BIM สำหรับฝ่ายออกแบบ ฝ่ายวิศวกรรมโครงสร้าง และฝ่ายบริหารโครงการอย่างมีประสิทธิภาพ</p>
+                    <div class="card-action">เข้าชมเว็บไซต์ &gt;</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Section: BIM Karnchang Channel -->
+        <div class="section-block" id="bim-karnchang-channel">
+            <div class="section-heading">
+                <h2>วิดีโอสอนและเคล็ดลับจาก BIM การช่าง</h2>
+                <span class="section-badge">YouTube & Tutorials</span>
+            </div>
+            <div class="cards-grid">
+                <a href="https://www.youtube.com/@BIMkarnchang" target="_blank" rel="noopener" class="info-card">
+                    <span class="card-tag">YouTube Channel</span>
+                    <h3>ช่อง YouTube BIM การช่าง</h3>
+                    <p>รวมคลิปสอนการขึ้นโมเดล Archicad เทคนิคงานเขียนแบบก่อสร้าง เทคนิคงานโครงสร้าง และการถอดปริมาณ BOQ ฉบับคนทำงานจริง</p>
+                    <div class="card-action">ไปยังช่อง YouTube &gt;</div>
+                </a>
+                <a href="https://www.facebook.com/BIMkarnchang/" target="_blank" rel="noopener" class="info-card">
+                    <span class="card-tag">Live & Clip</span>
+                    <h3>วิดีโอสัมมนาย้อนหลัง & Live เจาะลึก</h3>
+                    <p>รับชมบันทึก Live ถาม-ตอบสด เผยเทคนิคการแก้ปัญหาไฟล์งาน การจัดตารางแบบ และวิธีจัดการโมเดลขนาดใหญ่</p>
+                    <div class="card-action">รับชมวิดีโอ &gt;</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Section: Online Courses & Certifications -->
+        <div class="section-block" id="online-courses">
+            <div class="section-heading">
+                <h2>คอร์สเรียนออนไลน์ & มาตรฐานวิชาชีพ</h2>
+                <span class="section-badge">Certification</span>
+            </div>
+            <div class="cards-grid">
+                <div class="info-card" id="certifications">
+                    <span class="card-tag">e-Learning</span>
+                    <h3>คอร์สอบรม Archicad & BIM ก่อสร้าง</h3>
+                    <p>หลักสูตรตั้งแต่ระดับพื้นฐานไปจนถึงขั้นสูง เรียนรู้กระบวนการสร้างแบบขออนุญาต แบบก่อสร้าง และเอกสารประกวดราคา</p>
+                    <div class="card-action">ดูรายละเอียดหลักสูตร &gt;</div>
+                </div>
+                <div class="info-card">
+                    <span class="card-tag">Certified Exam</span>
+                    <h3>การสอบวัดระดับและใบรับรอง</h3>
+                    <p>วัดผลทักษะการใช้งานซอฟต์แวร์ BIM และ CAD เพื่อรับใบรับรองมาตรฐานวิชาชีพ เพิ่มความน่าเชื่อถือในสายงานออกแบบก่อสร้าง</p>
+                    <div class="card-action">ข้อมูลการสอบ &gt;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Copyright &copy; 2026 CI3D Support. All rights reserved.
+    </footer>
+
+    <script src="navbar.js?v=20261206_full"></script>
+    <script>
+        renderNavbar('./');
+    </script>
+</body>
+</html>

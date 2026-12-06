@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLUEBEAM | CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* =========================================
+           MAIN LAYOUT
+           ========================================= */
+        .page-container { 
+            max-width: 1200px; 
+            margin: 30px auto 50px auto; 
+            padding: 0 40px; 
+            flex: 1; 
+            width: 100%;
+        }
+        
+        .header-section { margin-bottom: 40px; }
+        
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--accent-color); text-decoration: none;
+            font-weight: 500; font-size: 14px; transition: transform 0.2s;
+            margin-bottom: 16px;
+        }
+        .back-btn:hover { transform: translateX(-4px); }
+
+        .page-title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+        .page-title-logo { width: 48px; height: 48px; border-radius: 12px; background: #ffffff; padding: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); object-fit: contain; border: 1px solid var(--border-color); }
+        .page-title { font-size: 32px; font-weight: 700; color: var(--text-main); margin: 0; }
+        .page-desc { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+
+        .layout-grid { display: flex; gap: 40px; align-items: flex-start; }
+
+        /* =========================================
+           SIDEBAR
+           ========================================= */
+        .sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 100px; }
+        .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .sidebar-menu a {
+            display: block; padding: 10px 16px; color: var(--text-muted);
+            text-decoration: none; border-radius: 8px; font-size: 14px;
+            font-weight: 500; transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-menu a:hover { color: var(--accent-color); background-color: var(--dropdown-hover); }
+        .sidebar-menu a.active {
+            color: var(--accent-color); background-color: var(--dropdown-hover);
+            border-left: 4px solid var(--accent-color); font-weight: 600;
+        }
+
+        /* =========================================
+           CONTENT & FILTER
+           ========================================= */
+        .content-area { flex-grow: 1; min-width: 0; }
+        .content-section { display: none; }
+        .content-section.active-section { display: block; animation: slideFadeUp 0.3s ease forwards; }
+        @keyframes slideFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-header-flex { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+        }
+        
+        .section-title { 
+            font-size: 18px; font-weight: 600; color: var(--text-main); 
+            display: flex; align-items: center; gap: 8px; margin: 0; 
+        }
+        .section-title::before { content: ''; display: block; width: 4px; height: 18px; background: var(--accent-color); border-radius: 4px; }
+
+        .quick-filter {
+            background: var(--search-bg); border: 1px solid var(--border-color);
+            padding: 6px 12px; border-radius: 6px; font-size: 13px;
+            color: var(--text-main); outline: none; width: 220px; transition: 0.2s;
+        }
+        .quick-filter:focus { border-color: var(--accent-color); }
+
+        /* =========================================
+           CARDS STYLES
+           ========================================= */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        
+        .list-wrapper { 
+            display: flex; flex-direction: column; gap: 20px; max-width: 760px; 
+        }
+
+        .app-card {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 20px; cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease; position: relative;
+            display: flex; flex-direction: column; text-decoration: none; color: inherit;
+        }
+        .app-card:hover { transform: translateY(-4px); box-shadow: var(--hover-shadow); border-color: var(--accent-color); }
+        .app-card.pending-card { cursor: default; border-style: dashed; opacity: 0.92; }
+        .app-card.pending-card:hover { transform: none; border-color: #f59e0b; }
+
+        .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .app-icon {
+            width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600; font-size: 14px; flex-shrink: 0;
+        }
+        
+        .icon-blue { background: var(--accent-color); }
+        .icon-dark { background: var(--text-muted); }
+        .icon-green { background: #10b981; }
+        .icon-orange { background: #f59e0b; }
+        .icon-red { background: #ef4444; }
+
+        .app-info h3 { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
+        .app-info h4 { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
+        .app-info p { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+
+        .app-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: auto; gap: 8px;
+        }
+        .app-footer-text { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+        
+        .pending-badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: rgba(245, 158, 11, 0.12); color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 4px 10px; border-radius: 50px; font-size: 12px; font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .overview-box {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 24px; margin-bottom: 24px; max-width: 760px;
+        }
+        .overview-box h3 { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 10px; }
+        .overview-box p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; }
+        .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .feature-tag {
+            background: var(--search-bg); border: 1px solid var(--border-color);
+            color: var(--text-main); padding: 4px 12px; border-radius: 50px;
+            font-size: 12px; font-weight: 500;
+        }
+
+        .btn-pill {
+            background-color: transparent; border: 1.5px solid var(--accent-color);
+            color: var(--accent-color); padding: 6px 18px; border-radius: 50px;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+            transition: all 0.2s ease; text-decoration: none; white-space: nowrap;
+        }
+        .btn-pill:hover { background-color: var(--accent-color); color: white; transform: scale(1.02); }
+
+        .copy-btn {
+            background: var(--search-bg); border: 1px solid transparent;
+            color: var(--text-muted); padding: 4px 10px; border-radius: 6px;
+            font-size: 12px; font-family: 'Prompt', sans-serif; cursor: pointer;
+            display: flex; align-items: center; gap: 4px; transition: all 0.2s ease; white-space: nowrap;
+        }
+        .copy-btn svg { width: 14px; height: 14px; }
+        .copy-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
+
+        /* =========================================
+           TOAST NOTIFICATION 
+           ========================================= */
+        .toast {
+            position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%);
+            background-color: #10b981; color: white; padding: 10px 24px; border-radius: 50px;
+            font-size: 14px; font-weight: 500; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            display: flex; align-items: center; gap: 8px; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999; pointer-events: none;
+        }
+        .toast.show { bottom: 40px; opacity: 1; }
+
+        /* =========================================
+           FAQ STYLES
+           ========================================= */
+        .faq-list, #dynamic-faqs { max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
+        .faq-list { margin-bottom: 16px; }
+        details { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 20px; transition: all 0.2s ease; }
+        details:hover { border-color: var(--accent-color); }
+        summary { font-size: 14px; font-weight: 500; color: var(--text-main); cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; color: var(--text-muted); font-size: 18px; transition: 0.2s; }
+        details[open] summary::after { transform: rotate(45deg); color: var(--accent-color); }
+        details p { font-size: 13px; color: var(--text-muted); margin-top: 12px; line-height: 1.6; border-top: 1px solid var(--border-color); padding-top: 12px; }
+
+        @media (max-width: 992px) {
+            .layout-grid { flex-direction: column; gap: 20px; }
+            .sidebar { width: 100%; position: relative; top: 0; }
+            .sidebar-menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+            .sidebar-menu a { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
+            .sidebar-menu a.active { border-left: none; border-bottom: 2px solid var(--accent-color); }
+            .list-wrapper, .overview-box, .faq-list, #dynamic-faqs { max-width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-placeholder"></div>
+    
+    <div class="page-container">
+        <div class="header-section">
+            <a href="../index.html" class="back-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                กลับหน้าหลัก
+            </a>
+            <div class="page-title-row">
+                <img src="../images/Product logo/BLUEBEAM.png" alt="BLUEBEAM" class="page-title-logo">
+                <h1 class="page-title">BLUEBEAM</h1>
+            </div>
+            <p class="page-desc">โซลูชันจัดการไฟล์ PDF สำหรับตรวจแบบ ถอดปริมาณ (Takeoff) และประสานงานก่อสร้างแบบเรียลไทม์</p>
+        </div>
+
+        <div class="layout-grid">
+            <aside class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#tab-overview" class="active">ภาพรวม (Overview)</a></li>
+                    <li><a href="#tab-install">ดาวน์โหลด (Install)</a></li>
+                    <li><a href="#tab-trial">ทดลองใช้ (Trial)</a></li>
+                    <li><a href="#tab-docs">คู่มือ (Document)</a></li>
+                    <li><a href="#tab-faq">คำถามที่พบบ่อย (FAQ)</a></li>
+                </ul>
+            </aside>
+
+            <main class="content-area">
+                
+                <section id="tab-overview" class="content-section active-section">
+                    <div class="section-header-flex">
+                        <h2 class="section-title">รายละเอียดโปรแกรมเบื้องต้น (Overview)</h2>
+                    </div>
+                    <div class="overview-box">
+                        <h3>Bluebeam Revu 21 — ผู้พัฒนา: Bluebeam</h3>
+                        <p>Bluebeam Revu คือ โปรแกรมจัดการไฟล์ PDF ที่ออกแบบมาเพื่องานสถาปัตยกรรม วิศวกรรม และการก่อสร้าง (AEC) โดยเฉพาะ มีเครื่องมือทำเครื่องหมายตรวจแบบ (PDF Markup) เครื่องมือวัดระยะและถอดปริมาณงานจากแบบแปลน (Quantity Takeoff) และระบบทำงานร่วมกันแบบเรียลไทม์ผ่าน Bluebeam Studio ช่วยให้การสื่อสารในโปรเจกต์ก่อสร้างรวดเร็วและแม่นยำ</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">PDF Markup &amp; Drawing Comparison</span>
+                            <span class="feature-tag">Quantity Takeoff &amp; Estimation</span>
+                            <span class="feature-tag">Bluebeam Studio Collaboration</span>
+                            <span class="feature-tag">Plans: Basics / Core / Complete</span>
+                        </div>
+                        <div class="app-footer" style="margin-top: 18px;">
+                            <span class="app-footer-text">ข้อมูลจากฐานข้อมูล CI-3D และระบบ 8Baht Tools</span>
+                            <button class="copy-btn" onclick="copyToClipboard(event, 'ชื่อ: Bluebeam Revu 21\nจุดเด่น: PDF Markup, Quantity Takeoff, Project Dashboard\nรายละเอียด: โปรแกรมจัดการไฟล์ PDF ที่ออกแบบมาเพื่องานก่อสร้างโดยเฉพาะ มีเครื่องมือวัดและถอดปริมาณ (Takeoff) ช่วยให้สื่อสารในโปรเจกต์ก่อสร้างได้รวดเร็วขึ้น')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                คัดลอกข้อมูลซอฟต์แวร์
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-grid">
+                        <a href="https://8bahtapp.github.io/th/other/#bluebeam" target="_blank" class="app-card">
+                            <div class="app-header">
+                                <div class="app-icon">
+                                    <img src="../images/Product logo/BLUEBEAM.png" alt="Bluebeam">
+                                </div>
+                                <div class="app-info">
+                                    <h3>หน้าข้อมูล Bluebeam 21 (8Baht Tools)</h3>
+                                    <p>รวมลิงก์ติดตั้ง การเปิดใช้งาน และตารางเปรียบเทียบแผน Basics / Core / Complete</p>
+                                </div>
+                            </div>
+                            <div class="app-footer">
+                                <span class="app-footer-text">8Baht Tools Portal</span>
+                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://8bahtapp.github.io/th/other/#bluebeam')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copy Link
+                                </button>
+                            </div>
+                        </a>
+
+                        <div class="app-card pending-card">
+                            <div class="app-header">
+                                <div class="app-icon icon-orange">SITE</div>
+                                <div class="app-info">
+                                    <h3>หน้า Bluebeam บน Google Sites</h3>
+                                    <p>ยังไม่มีการ์ดหรือหน้าย่อยของ Bluebeam บน sites.google.com/view/poducts-aec3d-tools</p>
+                                </div>
+                            </div>
+                            <div class="app-footer">
+                                <span class="pending-badge">รอเพิ่มลิงก์</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-install" class="content-section">
+                    <div class="section-header-flex">
+                        <h2 class="section-title">ดาวน์โหลดและติดตั้ง</h2>
+                        <input type="text" class="quick-filter" id="filterInstall" placeholder="ค้นหา เช่น Revu 21, Activate..." onkeyup="filterCards('tab-install', 'filterInstall')">
+                    </div>
+                    <div class="card-grid">
+                        <a href="https://www.bluebeam.com/download/" target="_blank" class="app-card">
+                            <div class="app-header">
+                                <div class="app-icon">
+                                    <img src="../images/Product logo/BLUEBEAM.png" alt="Bluebeam 21">
+                                </div>
+                                <div class="app-info">
+                                    <h3>Bluebeam Revu 21 (เวอร์ชันล่าสุด)</h3>
+                                    <p>ตัวติดตั้งหลักสำหรับใบอนุญาตเช่าใช้ (ใช้ร่วมกันทุกแผน Basics, Core, Complete)</p>
+                                </div>
+                            </div>
+                            <div class="app-footer">
+                                <span class="app-footer-text">Windows (64-bit)</span>
+                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.bluebeam.com/download/')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copy Link
+                                </button>
+                            </div>
+                        </a>
+
+                        <a href="https://support.bluebeam.com/revu/licensing/gateway-user-guide.html" target="_blank" class="app-card">
+                            <div class="app-header">
+                                <div class="app-icon icon-blue">ACT</div>
+                                <div class="app-info">
+                                    <h3>การเปิดใช้งานสิทธิ์ (Bluebeam Gateway &amp; BBID)</h3>
+                                    <p>คู่มือการตั้งค่าผู้ใช้และล็อกอินเข้าใช้งานด้วย Bluebeam ID (BBID)</p>
+                                </div>
+                            </div>
+                            <div class="app-footer">
+                                <span class="app-footer-text">Licensing Guide</span>
+                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://support.bluebeam.com/revu/licensing/gateway-user-guide.html')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copy Link
+                                </button>
+                            </div>
+                        </a>
+
+                        <a href="https://8baht.com/help" target="_blank" class="app-card">
+                            <div class="app-header">
+                                <div class="app-icon icon-green">SUP</div>
+                                <div class="app-info">
+                                    <h3>คัดลอกชุดข้อความส่งลูกค้า (Download + Activate)</h3>
+                                    <p>รวมลิงก์ดาวน์โหลด ลิงก์วิธี Activate และลิงก์บริการช่วยเหลือในคลิกเดียว</p>
+                                </div>
+                            </div>
+                            <div class="app-footer">
+                                <span class="app-footer-text">ชุดข้อความพร้อมส่ง</span>
+                                <button class="copy-btn" onclick="copyToClipboard(event, 'Bluebeam 21\nDownload: https://www.bluebeam.com/download/\nActivate: https://support.bluebeam.com/revu/licensing/gateway-user-guide.html\nบริการช่วยเหลือ: https://8baht.com/help')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    คัดลอกชุดลิงก์
+                                </button>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <section id="tab-trial" class="content-section">
+                    <div class="section-header-flex">
+                        <h2 class="section-title">สิทธิ์ทดลองใช้ (Trial)</h2>
+                    </div>
+                    <div class="list-wrapper">
+                        <div class="app-card" style="cursor: default;">
+                            <div class="app-header" style="margin-bottom: 0;">
+                                <div class="app-icon">
+                                    <img src="../images/Product logo/BLUEBEAM.png" alt="Bluebeam Revu 21">
+                                </div>
+                                <div class="app-info" style="flex-grow: 1;">
+                                    <h4 style="font-size: 16px;">ทดลองใช้งาน Bluebeam Revu 21 ฟรี (14 วัน)</h4>
+                                    <p>ลงทะเบียนสร้างบัญชี Bluebeam ID (BBID) เพื่อรับสิทธิ์ทดลองใช้งานฟีเจอร์ระดับ Complete</p>
+                                </div>
+                                <a href="https://www.bluebeam.com/try-it-free" target="_blank" class="btn-pill">หน้าลงทะเบียน</a>
+                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.bluebeam.com/try-it-free')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copy Link
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-docs" class="content-section">
+                    <div class="section-header-flex">
+                        <h2 class="section-title">เอกสารคู่มือ (Document)</h2>
+                        <input type="text" class="quick-filter" id="filterDocs" placeholder="ค้นหาคู่มือ..." onkeyup="filterCards('tab-docs', 'filterDocs')">
+                    </div>
+                    <div class="list-wrapper">
+                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
+                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
+                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
+                                <div class="app-info" style="flex-grow: 1;">
+                                    <h4 style="margin-bottom: 0;">ตารางเปรียบเทียบแผน Bluebeam Revu 21 (Basics vs Core vs Complete)</h4>
+                                    <p>เอกสาร PDF เปรียบเทียบฟีเจอร์แต่ละแพ็กเกจ (จาก Google Drive ในระบบ 8Baht Tools)</p>
+                                </div>
+                                <button class="btn-pill" onclick="window.open('https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view', '_blank')">เปิดดู PDF</button>
+                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copy Link
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
+                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
+                                <div class="app-icon icon-blue" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">DOC</div>
+                                <div class="app-info" style="flex-grow: 1;">
+                                    <h4 style="margin-bottom: 0;">คู่มือการจัดการสิทธิ์ใช้งาน Bluebeam Gateway User Guide</h4>
+                                    <p>วิธีเพิ่มผู้ใช้งาน กำหนดสิทธิ์ Subscription และจัดการบัญชีองค์กร</p>
+                                </div>
+                                <button class="btn-pill" onclick="window.open('https://support.bluebeam.com/revu/licensing/gateway-user-guide.html', '_blank')">เปิดดูคู่มือ</button>
+                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://support.bluebeam.com/revu/licensing/gateway-user-guide.html')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copy Link
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
+                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
+                                <div class="app-icon icon-green" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">SUP</div>
+                                <div class="app-info" style="flex-grow: 1;">
+                                    <h4 style="margin-bottom: 0;">ศูนย์ช่วยเหลือทางการ Bluebeam Support Center</h4>
+                                    <p>รวมคู่มือการใช้งานและการแก้ไขปัญหาการติดตั้ง Bluebeam Revu</p>
+                                </div>
+                                <button class="btn-pill" onclick="window.open('https://support.bluebeam.com/home.html', '_blank')">เปิดศูนย์ช่วยเหลือ</button>
+                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://support.bluebeam.com/home.html')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copy Link
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="app-card pending-card" style="padding: 16px 20px;">
+                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
+                                <div class="app-icon icon-orange" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
+                                <div class="app-info" style="flex-grow: 1;">
+                                    <h4 style="margin-bottom: 0;">คู่มือการติดตั้งและใช้งาน Bluebeam Revu 21 ภาษาไทย</h4>
+                                    <p>ยังไม่มีลิงก์ไฟล์คู่มือภาษาไทยบน Google Sites ของโปรเจกต์</p>
+                                </div>
+                                <span class="pending-badge">รอเพิ่มลิงก์</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-faq" class="content-section">
+                    <div class="section-header-flex">
+                        <h2 class="section-title">คำถามที่พบบ่อย (FAQ)</h2>
+                        <input type="text" class="quick-filter" id="filterFaq" placeholder="ค้นหาคำถามหรือคำตอบ..." onkeyup="filterCards('tab-faq', 'filterFaq')">
+                    </div>
+                    <div class="faq-list">
+                        <details>
+                            <summary>Bluebeam Revu 21 มีแผนการใช้งาน (Subscription Plans) อะไรบ้าง?</summary>
+                            <p>แบ่งออกเป็น 3 แผนหลัก ได้แก่ Basics (งานอ่าน แก้ไข และทำ Markup PDF พื้นฐาน), Core (เพิ่มเครื่องมือวัดพื้นที่/ปริมาตรงานก่อสร้าง, Overlay/Compare Drawings และ Bluebeam Studio) และ Complete (เพิ่ม Dynamic Fill, Quantity Link เชื่อม Excel และระบบ Scripting/Batch Automation) โดยทั้ง 3 แผนใช้ไฟล์ติดตั้งตัวเดียวกัน</p>
+                        </details>
+                        <details>
+                            <summary>การเปิดใช้งาน (Activate) Bluebeam Revu 21 ทำอย่างไร?</summary>
+                            <p>Bluebeam Revu 21 เปลี่ยนมาใช้ระบบล็อกอินด้วยบัญชี Bluebeam ID (BBID) แทนการใช้ Serial Number แบบเดิม ผู้ดูแลระบบ (Org Admin) จะกำหนดสิทธิ์ให้ผู้ใช้งานผ่านระบบ Bluebeam Gateway จากนั้นผู้ใช้สามารถล็อกอินเข้าโปรแกรมโดยเลือก Region ให้ตรงกับที่ลงทะเบียนไว้</p>
+                        </details>
+                        <details>
+                            <summary>หากเปิดโปรแกรมแล้วอยู่ในโหมดอ่านอย่างเดียว (Read-Only Mode) ต้องแก้ไขอย่างไร?</summary>
+                            <p>ให้ตรวจสอบการล็อกอินที่มุมขวาบนของโปรแกรมว่าได้ลงชื่อเข้าใช้ด้วยอีเมล Bluebeam ID ที่ได้รับการจัดสรรสิทธิ์ Subscription (Seat) ในระบบ Bluebeam Gateway แล้วหรือไม่ และตรวจสอบว่าเลือกเซิร์ฟเวอร์ Region ตรงกับบัญชีที่สร้างไว้</p>
+                        </details>
+                    </div>
+                    <div id="dynamic-faqs"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="copyToast" class="toast">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        คัดลอกลิงก์สำเร็จ!
+    </div>
+
+    <footer>
+        Copyright &copy; 2026 CI3D Support. All rights reserved.
+    </footer>
+
+    <script src="../navbar.js?v=20261206_full"></script>
+    <script>
+        renderNavbar('../');
+    </script>
+
+    <script>
+        // ระบบสลับแท็บ
+        const menuLinks = document.querySelectorAll('.sidebar-menu a');
+        const sections = document.querySelectorAll('.content-section');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); 
+                menuLinks.forEach(item => item.classList.remove('active'));
+                sections.forEach(sec => sec.classList.remove('active-section'));
+                this.classList.add('active');
+                const targetSec = document.getElementById(this.getAttribute('href').substring(1));
+                if (targetSec) targetSec.classList.add('active-section');
+            });
+        });
+
+        // ฟังก์ชัน Copy Link
+        function copyToClipboard(event, textToCopy) {
+            event.preventDefault(); 
+            event.stopPropagation(); 
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500); 
+            });
+        }
+
+        // ฟังก์ชัน Quick Filter (รองรับการ์ดปกติ h3/h4/p และ FAQ)
+        function filterCards(sectionId, inputId) {
+            const filter = document.getElementById(inputId).value.toLowerCase();
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+            
+            const cards = section.querySelectorAll('.app-card');
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.indexOf(filter) > -1) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            const faqs = section.querySelectorAll('details');
+            faqs.forEach(faq => {
+                const text = faq.innerText.toLowerCase();
+                if (text.indexOf(filter) > -1) {
+                    faq.style.display = "block";
+                } else {
+                    faq.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+    
+    <script src="../cms-data.js"></script>
+</body>
+</html>

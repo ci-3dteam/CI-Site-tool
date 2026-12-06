@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกี่ยวกับเรา & ติดต่อ (About Us) — CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261129_mob">
+    <style>
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            padding: 36px 20px 28px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-section h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 8px;
+            color: #ffffff;
+        }
+
+        .hero-section p {
+            font-size: 14px;
+            color: #94a3b8;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .content-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .section-block {
+            margin-bottom: 40px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
+            color: inherit;
+        }
+
+        .info-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--accent-color);
+        }
+
+        .info-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0 0 10px;
+            color: var(--text-main);
+        }
+
+        .info-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0 0 14px;
+        }
+
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .contact-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12.5px;
+            font-weight: 300;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            margin-top: auto;
+        }
+
+        @media (max-width: 640px) {
+            .hero-section { padding: 22px 16px 18px; }
+            .hero-section h1 { font-size: 22px; }
+            .content-container { padding: 20px 14px 40px; }
+            .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="hero-section">
+        <h1>เกี่ยวกับเรา &amp; ติดต่อ (About Us)</h1>
+        <p>CI-3D TOOLS แพลตฟอร์มรวบรวมโซลูชันนวัตกรรมซอฟต์แวร์เพื่องานก่อสร้าง วิศวกรรม และสถาปัตยกรรม ภายใต้การดูแลของทีมงานมืออาชีพ</p>
+    </div>
+
+    <div class="content-container">
+        <!-- Section: Company Profile -->
+        <div class="section-block" id="company">
+            <div class="section-heading">
+                <h2>เกี่ยวกับ AppliCAD &amp; CI-3D Solutions</h2>
+            </div>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <span class="card-tag">Leadership in AEC</span>
+                    <h3>ผู้นำด้านเทคโนโลยีงานออกแบบก่อสร้าง</h3>
+                    <p>บริษัท แอพพลิแคด จำกัด (มหาชน) ผู้แทนจำหน่ายและให้บริการโซลูชันด้านการออกแบบสถาปัตยกรรม วิศวกรรม และ BIM ครบวงจรในประเทศไทย มุ่งมั่นยกระดับอุตสาหกรรมก่อสร้างไทยสู่อนาคตดิจิทัล</p>
+                </div>
+                <div class="info-card" id="consulting">
+                    <span class="card-tag">Consulting Service</span>
+                    <h3>บริการที่ปรึกษาการวางระบบ BIM (BIM Consulting)</h3>
+                    <p>ให้คำปรึกษาแก่เจ้าของโครงการ ผู้รับเหมา และสถาปนิก ในการนำกระบวนการ BIM มาใช้งานจริง ตั้งแต่การวางแผน Execution Plan (BEP) การจัดทำมาตรฐาน Template จนถึงการฝึกอบรมบุคลากร</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Contact & Support -->
+        <div class="section-block" id="contact">
+            <div class="section-heading">
+                <h2>ติดต่อฝ่ายบริการและสนับสนุนลูกค้า (Contact Support)</h2>
+            </div>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <span class="card-tag">Headquarters</span>
+                    <h3>บริษัท แอพพลิแคด จำกัด (มหาชน)</h3>
+                    <ul class="contact-list">
+                        <li>📍 69 ซอยสุขุมวิท 68 ถนนสุขุมวิท แขวงบางนาเหนือ เขตบางนา กรุงเทพฯ 10260</li>
+                        <li>📞 โทรศัพท์: 02-744-9045</li>
+                        <li>🌐 เว็บไซต์: <a href="https://www.applicadthai.com" target="_blank" rel="noopener" style="color: var(--accent-color); text-decoration: none;">www.applicadthai.com</a></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <span class="card-tag">Technical Support</span>
+                    <h3>ศูนย์บริการฝ่ายขายและซัพพอร์ต CI-3D</h3>
+                    <ul class="contact-list">
+                        <li>💬 LINE Official: @applicad-aec</li>
+                        <li>✉️ อีเมล: support@applicadthai.com</li>
+                        <li>⏰ เวลาทำการ: จันทร์ - ศุกร์ 08:30 - 17:30 น.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Copyright &copy; 2026 CI3D Support. All rights reserved.
+    </footer>
+
+    <script src="navbar.js?v=20261206_full"></script>
+    <script>
+        renderNavbar('./');
+    </script>
+</body>
+</html>
