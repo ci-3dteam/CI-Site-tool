@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Archicad | CI-3D TOOLS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261207_v5">
 
     <style>
@@ -525,7 +525,7 @@
 
         .key-info-value {
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 400;
             color: var(--text-main);
             line-height: 1.45;
             text-wrap: balance;
@@ -711,6 +711,10 @@
             border-radius: 19px;
             padding: 20px 22px;
             margin-bottom: 18px;
+            height: 336px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 20px -14px rgba(15, 23, 42, 0.12);
         }
 
@@ -798,11 +802,11 @@
         .lg-script-pre {
             font-family: 'Prompt', sans-serif;
             font-size: 13.5px;
-            line-height: 1.7;
+            line-height: 1.75;
             white-space: pre-wrap;
             color: #1e293b;
             margin: 0;
-            max-height: 260px;
+            flex: 1;
             overflow-y: auto;
         }
 
@@ -879,7 +883,7 @@
             .lg-pop-top { gap: 8px; margin-bottom: 14px; }
             .lg-seg { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
             .lg-seg-btn { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
-            .lg-single-pane { padding: 15px 16px; border-radius: 15px; }
+            .lg-single-pane { padding: 15px 16px; border-radius: 15px; height: 360px; }
             .lg-story-text { font-size: 13.5px; line-height: 1.7; }
             .lg-pillars { grid-template-columns: 1fr; }
             .lg-foot-actions { width: 100%; }
@@ -1471,15 +1475,15 @@
 
         .tpl-btn {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 3px;
-            padding: 9px 11px;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 9px 12px;
             border-radius: 11px;
             border: 1.5px solid var(--border-color);
             background: var(--search-bg);
             color: var(--text-main);
-            text-align: left;
+            text-align: center;
             cursor: pointer;
             font-family: 'Prompt', sans-serif;
             transition: all 0.16s ease;
@@ -1516,10 +1520,369 @@
             color: #93c5fd;
         }
 
-        .tpl-btn-sub {
-            font-size: 11px;
+        /* In-field Floating Label Inputs (Client / Company / Sender) */
+        .infield-box {
+            position: relative;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .infield-input {
+            width: 100%;
+            height: 46px;
+            background: var(--search-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 19px 12px 5px;
+            font-size: 13px;
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            outline: none;
+            transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .infield-input:focus {
+            border-color: var(--accent-color);
+            background: var(--card-bg);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .infield-label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12.5px;
+            font-weight: 500;
             color: var(--text-muted);
-            line-height: 1.3;
+            pointer-events: none;
+            transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: calc(100% - 24px);
+        }
+
+        .infield-input:focus + .infield-label,
+        .infield-input:not(:placeholder-shown) + .infield-label {
+            top: 6px;
+            transform: none;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .infield-input:focus + .infield-label,
+        [data-theme="dark"] .infield-input:not(:placeholder-shown) + .infield-label {
+            color: #93c5fd;
+        }
+
+        /* Modern Interactive Date & Time Popover Picker */
+        .dt-picker-wrap {
+            position: relative;
+        }
+
+        .dt-trigger-btn {
+            width: 100%;
+            min-height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .dt-trigger-btn:hover,
+        .dt-trigger-btn.open {
+            border-color: var(--accent-color);
+            background: var(--card-bg);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .dt-trigger-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .dt-seg-val {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .dt-seg-val svg {
+            color: var(--accent-color);
+            flex-shrink: 0;
+        }
+
+        .dt-seg-sep {
+            width: 1px;
+            height: 16px;
+            background: var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .dt-chevron {
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: transform 0.18s ease;
+        }
+
+        .dt-trigger-btn.open .dt-chevron {
+            transform: rotate(180deg);
+            color: var(--accent-color);
+        }
+
+        .dt-popover {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            width: 332px;
+            max-width: calc(100vw - 44px);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.28), 0 4px 12px rgba(15, 23, 42, 0.08);
+            padding: 10px 12px;
+            z-index: 12500;
+            animation: dtPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        [data-theme="dark"] .dt-popover {
+            box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        .dt-popover.open {
+            display: block;
+        }
+
+        @keyframes dtPopIn {
+            from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .dt-quick-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .dt-quick-chip {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 11.5px;
+            font-weight: 500;
+            padding: 5px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            white-space: nowrap;
+        }
+
+        .dt-quick-chip:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .dt-quick-chip.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .dt-cal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .dt-cal-month {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .dt-cal-nav {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.14s ease;
+        }
+
+        .dt-cal-nav:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .dt-weekdays,
+        .dt-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 2px;
+            text-align: center;
+        }
+
+        .dt-weekdays {
+            margin-bottom: 4px;
+        }
+
+        .dt-weekday {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 3px 0;
+        }
+
+        .dt-day-btn {
+            height: 27px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .dt-day-btn:hover {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent-color);
+        }
+
+        .dt-day-btn.other-month {
+            color: var(--text-muted);
+            opacity: 0.42;
+        }
+
+        .dt-day-btn.today {
+            border-color: rgba(37, 99, 235, 0.45);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .dt-day-btn.selected {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.28);
+        }
+
+        .dt-time-section {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .dt-time-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .dt-time-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .dt-custom-time {
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-main);
+            border-radius: 7px;
+            padding: 2px 7px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 11.5px;
+            outline: none;
+        }
+
+        .dt-custom-time:focus {
+            border-color: var(--accent-color);
+        }
+
+        .dt-time-slots {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .dt-slot-btn {
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 11.5px;
+            font-weight: 500;
+            padding: 4px 4px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.13s ease;
+        }
+
+        .dt-slot-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .dt-slot-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .dt-pop-foot {
+            margin-top: 8px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .dt-done-btn {
+            border: none;
+            background: var(--accent-color);
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .dt-done-btn:hover {
+            filter: brightness(1.08);
         }
 
         .form-grid-2 {
@@ -1688,22 +2051,22 @@
             background: rgba(245, 158, 11, 0.2);
         }
 
-        /* Live Outlook-style HTML Preview Box */
+        /* Live Outlook-style HTML Preview Box (TH Sarabun New 15pt Standard) */
         .email-html-preview {
             background: #ffffff;
             color: #1f2937;
             border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 15px 18px;
-            max-height: 210px;
+            max-height: 225px;
             overflow-y: auto;
-            font-family: Tahoma, 'Cordia New', Arial, sans-serif;
-            font-size: 14px;
-            line-height: 1.7;
+            font-family: 'TH Sarabun New', 'Sarabun', Tahoma, Arial, sans-serif;
+            font-size: 15pt;
+            line-height: 1.45;
         }
 
         .email-html-preview * {
-            font-family: Tahoma, 'Cordia New', Arial, sans-serif;
+            font-family: 'TH Sarabun New', 'Sarabun', Tahoma, Arial, sans-serif;
         }
 
         /* Page Links Selector inside Email Modal */
@@ -2173,6 +2536,12 @@
             .datetime-pair {
                 grid-template-columns: 1fr;
             }
+            .dt-popover {
+                left: 0;
+                right: auto;
+                width: 100%;
+                max-width: 100%;
+            }
             .modal-body {
                 padding: 14px 16px;
             }
@@ -2284,7 +2653,7 @@
             <div class="modal-header">
                 <h3 id="emailModalTitle">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                    <span id="emailModalHeading">ส่งอีเมลให้ลูกค้า — Archicad 30</span>
+                    <span id="emailModalHeading">ส่งอีเมลให้ลูกค้า : Archicad 30</span>
                 </h3>
                 <button type="button" class="modal-close" onclick="closeEmailModal()" aria-label="Close">&times;</button>
             </div>
@@ -2296,35 +2665,50 @@
                     <div class="template-grid" id="emailTemplateGrid"></div>
                 </div>
 
-                <!-- 2. Recipient + Calendar Date & Time Picker -->
+                <!-- 2. Recipient + Modern Interactive Calendar Date & Time Picker -->
                 <div class="form-grid-2">
                     <div class="field-group">
                         <label id="lblEmailTo" for="emailTo">อีเมลลูกค้า</label>
                         <input type="email" id="emailTo" class="field-input" placeholder="client@company.co.th">
                     </div>
                     <div class="field-group">
-                        <label id="lblEmailDate" for="emailDatePicker">วันและเวลานัดหมาย (ปฏิทิน)</label>
-                        <div class="datetime-pair">
-                            <input type="date" id="emailDatePicker" class="field-input" onchange="handleDateTimeChange()">
-                            <input type="time" id="emailTimePicker" class="field-input" value="14:00" onchange="handleDateTimeChange()">
+                        <label id="lblEmailDate" for="dtPickerTrigger">วันและเวลานัดหมาย</label>
+                        <div class="dt-picker-wrap" id="dtPickerWrap">
+                            <input type="hidden" id="emailDatePicker">
+                            <input type="hidden" id="emailTimePicker" value="14:00">
+                            <button type="button" id="dtPickerTrigger" class="dt-trigger-btn" onclick="toggleDateTimePopover(event)" aria-expanded="false" aria-haspopup="dialog">
+                                <span class="dt-trigger-left">
+                                    <span class="dt-seg-val">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                        <span id="dtDisplayDate">...</span>
+                                    </span>
+                                    <span class="dt-seg-sep"></span>
+                                    <span class="dt-seg-val">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span id="dtDisplayTime">14:00 น.</span>
+                                    </span>
+                                </span>
+                                <svg class="dt-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="dt-popover" id="dtPopover" role="dialog" onclick="event.stopPropagation()"></div>
                         </div>
-                        <span class="date-preview-pill" id="emailDateFormattedHint"></span>
+                        <span class="date-preview-pill" id="emailDateFormattedHint" style="display:none;"></span>
                     </div>
                 </div>
 
-                <!-- 3. Client / Company / Sender -->
+                <!-- 3. Client / Company / Sender (In-field Floating Labels) -->
                 <div class="form-grid-3">
-                    <div class="field-group">
-                        <label id="lblClientName" for="emailClientName">ชื่อลูกค้า</label>
-                        <input type="text" id="emailClientName" class="field-input" placeholder="เช่น สมชาย" oninput="rebuildEmailDraft(false)">
+                    <div class="infield-box">
+                        <input type="text" id="emailClientName" class="infield-input" placeholder=" " oninput="rebuildEmailDraft(false)">
+                        <label id="lblClientName" class="infield-label" for="emailClientName">ชื่อลูกค้า</label>
                     </div>
-                    <div class="field-group">
-                        <label id="lblClientCompany" for="emailClientCompany">ชื่อบริษัทลูกค้า</label>
-                        <input type="text" id="emailClientCompany" class="field-input" placeholder="เช่น บริษัท เอ บี ซี จำกัด" oninput="rebuildEmailDraft(false)">
+                    <div class="infield-box">
+                        <input type="text" id="emailClientCompany" class="infield-input" placeholder=" " oninput="rebuildEmailDraft(false)">
+                        <label id="lblClientCompany" class="infield-label" for="emailClientCompany">ชื่อบริษัทลูกค้า</label>
                     </div>
-                    <div class="field-group">
-                        <label id="lblSenderName" for="emailSenderName">ชื่อผู้ส่ง</label>
-                        <input type="text" id="emailSenderName" class="field-input" placeholder="เช่น ณัฐพล" oninput="rebuildEmailDraft(false)">
+                    <div class="infield-box">
+                        <input type="text" id="emailSenderName" class="infield-input" placeholder=" " oninput="rebuildEmailDraft(false)">
+                        <label id="lblSenderName" class="infield-label" for="emailSenderName">ชื่อผู้ส่ง</label>
                     </div>
                 </div>
 
@@ -2343,7 +2727,7 @@
                 <!-- 5. Body Editor & Live Outlook HTML Preview -->
                 <div class="field-group">
                     <div class="email-body-bar">
-                        <label id="lblEmailBody" for="emailBody">ข้อความและรูปแบบอีเมล (มาตรฐาน Tahoma 14px)</label>
+                        <label id="lblEmailBody" for="emailBody">ข้อความและรูปแบบอีเมล (มาตรฐาน TH Sarabun New 15pt)</label>
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                             <label class="eptar-toggle" id="eptarToggleWrap">
                                 <input type="checkbox" id="includeEptarCheckbox" onchange="rebuildEmailDraft(false)">
@@ -2487,14 +2871,14 @@
                     summaryTitle: 'ข้อมูลสำคัญ',
                     salesBtnLabel: 'เทคนิคการขาย',
                     summaryCopyText: [
-                        'สวัสดีครับ ขอแนะนำ Archicad 30 ซอฟต์แวร์ BIM สำหรับงานออกแบบสถาปัตยกรรมจาก Graphisoft ประเทศฮังการีครับ',
+                        'สวัสดีค่ะ ขอแนะนำ Archicad 30 ซอฟต์แวร์ BIM สำหรับงานออกแบบสถาปัตยกรรมจาก Graphisoft ประเทศฮังการีค่ะ',
                         '',
                         '• ขึ้นโมเดล 3D สร้างแบบ 2D และถอดปริมาณงานได้ครบในไฟล์เดียว',
                         '• รองรับมาตรฐาน Open BIM (IFC4x3), DWG และเปิดนำเสนอบนมือถือด้วย BIMx',
                         '• ใช้งานได้ทั้ง Windows และ macOS พร้อม Cloud License ผ่าน Graphisoft ID',
                         '• มีทีมอบรมและซัพพอร์ตภาษาไทยดูแลตลอดการใช้งาน',
                         '',
-                        'หากสนใจทดลองใช้งานฟรี 30 วัน หรือต้องการให้ช่วยแนะนำรุ่นที่เหมาะกับทีม แจ้งได้เลยครับ'
+                        'หากสนใจทดลองใช้งานฟรี 30 วัน หรือต้องการให้ช่วยแนะนำรุ่นที่เหมาะกับทีม แจ้งได้เลยค่ะ'
                     ].join('\n'),
                     summaryItems: [
                         { label: 'ผู้พัฒนา', value: 'Graphisoft ประเทศฮังการี' },
@@ -2503,29 +2887,29 @@
                         { label: 'สิทธิ์ใช้งาน', value: 'Cloud License ผ่าน Graphisoft ID' }
                     ],
                     salesTitle: 'เทคนิคการขาย',
-                    salesStoryHtml: 'ลองนึกภาพตอนลูกค้าขอแก้แบบช่วงเย็นครับ หากใช้การเขียนแบบ 2D เดิม ทีมต้องไล่แก้แปลน รูปตัด รูปด้าน และถอดปริมาณใหม่ทีละแผ่นจนดึก แต่ด้วย <span class="story-em">Archicad 30</span> แค่ปรับโมเดลจุดเดียว แบบทุกแผ่นและปริมาณงานอัปเดตตามทันที แถมเปิดโมเดล 3D ผ่าน <span class="story-em">BIMx</span> บนมือถือให้ลูกค้าเดินดูและอนุมัติได้หน้างานเลย ช่วยลดงานแก้ซ้ำซ้อนและปิดโครงการได้ไวขึ้นชัดเจนครับ',
+                    salesStoryHtml: 'ลองนึกภาพตอนลูกค้าขอแก้แบบช่วงเย็นค่ะ หากใช้การเขียนแบบ 2D เดิม ทีมต้องไล่แก้แปลน รูปตัด รูปด้าน และถอดปริมาณใหม่ทีละแผ่นจนดึก แต่ด้วย <span class="story-em">Archicad 30</span> แค่ปรับโมเดลจุดเดียว แบบทุกแผ่นและปริมาณงานอัปเดตตามทันที แถมเปิดโมเดล 3D ผ่าน <span class="story-em">BIMx</span> บนมือถือให้ลูกค้าเดินดูและอนุมัติได้หน้างานเลย ช่วยลดงานแก้ซ้ำซ้อนและปิดโครงการได้ไวขึ้นชัดเจนค่ะ',
                     salesCopyText: [
-                        'สวัสดีครับ หากทีมกำลังเจอปัญหาลูกค้าสั่งแก้แบบแล้วต้องไล่แก้แปลน รูปตัด รูปด้าน และปริมาณงานใหม่ทั้งหมด ขอแนะนำ Archicad 30 ครับ',
+                        'สวัสดีค่ะ หากทีมกำลังเจอปัญหาลูกค้าสั่งแก้แบบแล้วต้องไล่แก้แปลน รูปตัด รูปด้าน และปริมาณงานใหม่ทั้งหมด ขอแนะนำ Archicad 30 ค่ะ',
                         '',
-                        'ด้วย Archicad 30 ทีมแค่ปรับโมเดลจุดเดียว แบบทุกแผ่นและตารางปริมาณจะอัปเดตตามอัตโนมัติ แถมเปิดโมเดล 3D พร้อมแบบก่อสร้างให้เจ้าของโครงการเดินดูผ่านมือถือด้วย BIMx Pro เพื่ออนุมัติงานได้ทันทีครับ',
+                        'ด้วย Archicad 30 ทีมแค่ปรับโมเดลจุดเดียว แบบทุกแผ่นและตารางปริมาณจะอัปเดตตามอัตโนมัติ แถมเปิดโมเดล 3D พร้อมแบบก่อสร้างให้เจ้าของโครงการเดินดูผ่านมือถือด้วย BIMx Pro เพื่ออนุมัติงานได้ทันทีค่ะ',
                         '',
-                        'ยินดีเปิดสิทธิ์ทดลองใช้งานฟรี 30 วัน พร้อมสาธิตการทำงานจริงให้ดูเบื้องต้น สะดวกวันไหนแจ้งได้เลยครับ'
+                        'ยินดีเปิดสิทธิ์ทดลองใช้งานฟรี 30 วัน พร้อมสาธิตการทำงานจริงให้ดูเบื้องต้น สะดวกวันไหนแจ้งได้เลยค่ะ'
                     ].join('\n'),
                     compareTitle: 'ตารางเปรียบเทียบรุ่นล่าสุด',
                     compareCopyText: [
-                        'สรุปเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด (Subscription รายปี) ครับ',
+                        'สรุปเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด (Subscription รายปี) ค่ะ',
                         '',
-                        '1. Archicad Studio — เหมาะกับผู้ใช้เดี่ยวหรือทีมเล็กในออฟฟิศเดียว',
+                        '1. Archicad Studio : เหมาะกับผู้ใช้เดี่ยวหรือทีมเล็กในออฟฟิศเดียว',
                         '• ได้โปรแกรม Archicad 30 เต็มรูปแบบ + BIMx Pro + AI มาตรฐาน + BIMcloud Basic',
                         '',
-                        '2. Archicad Collaborate (รุ่นแนะนำ) — เหมาะกับทีมหลายสาขาหรือมีงานระบบ',
+                        '2. Archicad Collaborate (รุ่นแนะนำ) : เหมาะกับทีมหลายสาขาหรือมีงานระบบ',
                         '• ครบทุกอย่างใน Studio + BIMcloud SaaS + MEP Designer + ProKit + AI ขั้นสูง',
                         '',
-                        '3. Archicad Max — เหมาะกับองค์กรขนาดใหญ่และงานซับซ้อนสูง',
+                        '3. Archicad Max : เหมาะกับองค์กรขนาดใหญ่และงานซับซ้อนสูง',
                         '• ครบทุกอย่างใน Collaborate + โควตา AI สูงสุด + Archicad MCP + ครบทุกภาษา',
                         '',
-                        `อ้างอิงจากเว็บไซต์ทางการ Graphisoft: ${OFFICIAL_PRICING_URL}`,
-                        'แจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยครับ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ครับ'
+                        `อ้างอิงจากเว็บไซต์ทางการ Graphisoft : ${OFFICIAL_PRICING_URL}`,
+                        'แจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยค่ะ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ค่ะ'
                     ].join('\n'),
                     compareRefLabel: 'อ้างอิงจาก Graphisoft Thailand',
                     compareRefLinkText: 'ดูแผนทางการ',
@@ -2552,24 +2936,24 @@
                     supportEmail: 'support.ci3d@applicadthai.com'
                 },
                 email: {
-                    modalTitle: 'ส่งอีเมลให้ลูกค้า — Archicad 30',
+                    modalTitle: 'ส่งอีเมลให้ลูกค้า : Archicad 30',
                     lblTemplateSelect: 'เลือกรูปแบบข้อความอีเมล',
                     lblTo: 'อีเมลลูกค้า',
-                    lblDate: 'วันและเวลานัดหมาย (ปฏิทิน)',
+                    lblDate: 'วันและเวลานัดหมาย',
                     lblClientName: 'ชื่อลูกค้า',
                     lblClientCompany: 'ชื่อบริษัทลูกค้า',
                     lblSenderName: 'ชื่อผู้ส่ง',
-                    phClientName: 'เช่น สมชาย',
-                    phClientCompany: 'เช่น บริษัท เอ บี ซี จำกัด',
-                    phSenderName: 'เช่น ณัฐพล',
+                    phClientName: ' ',
+                    phClientCompany: ' ',
+                    phSenderName: ' ',
                     lblDemoLocation: 'สถานที่นัดพบ / ลิงก์ประชุม Online (ถ้ามี)',
                     phDemoLocation: 'เช่น ออฟฟิศลูกค้า หรือลิงก์ Microsoft Teams / Google Meet',
-                    dateNonDemoHint: ' (ใช้ในฟอร์มนัดหมาย Demo)',
+                    dateNonDemoHint: 'ใช้ในฟอร์มนัดหมาย Demo',
                     lblManualEditHint: 'กำลังใช้ข้อความที่แก้ไขเอง (ลิงก์ด้านล่างจะถูกแนบท้ายอีเมลให้อัตโนมัติ)',
                     btnResetTemplate: 'รีเซ็ตกลับเป็นแบบฟอร์ม',
                     confirmDiscardManual: 'คุณมีการแก้ไขข้อความค้างไว้ ต้องการสลับฟอร์มและสร้างข้อความใหม่หรือไม่?',
                     lblSubject: 'หัวข้ออีเมล',
-                    lblBody: 'ข้อความและรูปแบบอีเมล (มาตรฐาน Tahoma 14px)',
+                    lblBody: 'ข้อความและรูปแบบอีเมล (มาตรฐาน TH Sarabun New 15pt)',
                     lblIncludeEptar: 'รวม [EPTAR] Reinforcement',
                     btnModePreview: 'ตัวอย่างเมล (HTML)',
                     btnModeEdit: 'แก้ไขข้อความ',
@@ -2577,7 +2961,7 @@
                     btnClearLinks: 'ล้างที่เลือก',
                     lblAttachTitle: 'ภาพประกอบและไฟล์แนบจากเครื่อง',
                     lblAttachAdd: 'เพิ่มภาพหรือไฟล์จากเครื่อง',
-                    lblAttachHint: 'กดสร้างไฟล์ร่างอีเมล (.eml) เพื่อเปิดใน Outlook ด้วยฟอนต์และขนาดมาตรฐานพร้อมภาพและลิงก์ครบทันที (หรือกดคัดลอกเพื่อวางใน Outlook Web / Gmail)',
+                    lblAttachHint: 'กดสร้างไฟล์ร่างอีเมล (.eml) เพื่อเปิดใน Outlook ด้วยฟอนต์ TH Sarabun New 15pt พร้อมภาพและลิงก์ครบทันที (หรือกดคัดลอกเพื่อวางใน Outlook Web / Gmail)',
                     btnCopy: 'คัดลอกอีเมล (HTML)',
                     btnMailto: 'เปิดแอปอีเมล',
                     btnEml: 'สร้างอีเมลมาตรฐาน (.eml)',
@@ -2936,11 +3320,11 @@
                         { label: 'License', value: 'Cloud License via Graphisoft ID' }
                     ],
                     salesTitle: 'Sales Techniques',
-                    salesStoryHtml: 'Picture a client requesting a late-day layout revision. With traditional 2D drafting, your team spends the evening fixing plans, sections, elevations, and schedules sheet by sheet. With <span class="story-em">Archicad 30</span>, you update the model once—every drawing and schedule refreshes automatically, and stakeholders can inspect and approve the live 3D model on mobile via <span class="story-em">BIMx</span> right away.',
+                    salesStoryHtml: 'Picture a client requesting a late-day layout revision. With traditional 2D drafting, your team spends the evening fixing plans, sections, elevations, and schedules sheet by sheet. With <span class="story-em">Archicad 30</span>, you update the model once: every drawing and schedule refreshes automatically, and stakeholders can inspect and approve the live 3D model on mobile via <span class="story-em">BIMx</span> right away.',
                     salesCopyText: [
                         'Hello! If your team spends hours manually updating plans, sections, and quantities after every client revision, Archicad 30 solves that bottleneck:',
                         '',
-                        'With Archicad 30, you update the 3D model once and every drawing and quantity schedule updates automatically—plus clients can walk through the live 3D model and sheets on mobile via BIMx Pro for faster sign-off.',
+                        'With Archicad 30, you update the 3D model once and every drawing and quantity schedule updates automatically: plus clients can walk through the live 3D model and sheets on mobile via BIMx Pro for faster sign-off.',
                         '',
                         'I would be happy to set up a 30-day free trial and a brief live demo for your team. What day works best for you?'
                     ].join('\n'),
@@ -2948,16 +3332,16 @@
                     compareCopyText: [
                         'Here is a quick comparison of the latest Archicad 30 annual subscription plans:',
                         '',
-                        '1. Archicad Studio — Best for solo architects & small local teams',
+                        '1. Archicad Studio : Best for solo architects & small local teams',
                         '• Full Archicad 30 + BIMx Pro + Standard AI + BIMcloud Basic (local office server)',
                         '',
-                        '2. Archicad Collaborate (Recommended) — Best for multi-office & MEP teams',
+                        '2. Archicad Collaborate (Recommended) : Best for multi-office & MEP teams',
                         '• Everything in Studio + Cloud BIMcloud SaaS + MEP Designer + Archicad ProKit + Advanced AI',
                         '',
-                        '3. Archicad Max — Best for large enterprise practices',
+                        '3. Archicad Max : Best for large enterprise practices',
                         '• Everything in Collaborate + Maximum AI credits & MCP workflows + All global languages',
                         '',
-                        `Official Graphisoft reference: ${OFFICIAL_PRICING_URL}`,
+                        `Official Graphisoft reference : ${OFFICIAL_PRICING_URL}`,
                         'Share your team size and workflow anytime and I will recommend the best-value plan for you.'
                     ].join('\n'),
                     compareRefLabel: 'Official Graphisoft Thailand plans',
@@ -2985,24 +3369,24 @@
                     supportEmail: 'support.ci3d@applicadthai.com'
                 },
                 email: {
-                    modalTitle: 'Send Client Email — Archicad 30',
+                    modalTitle: 'Send Client Email : Archicad 30',
                     lblTemplateSelect: 'Choose Email Template',
                     lblTo: 'Recipient Email',
-                    lblDate: 'Appointment Date & Time (Calendar)',
+                    lblDate: 'Appointment Date & Time',
                     lblClientName: 'Client Name',
                     lblClientCompany: 'Client Company',
                     lblSenderName: 'Your Name',
-                    phClientName: 'e.g. Somchai',
-                    phClientCompany: 'e.g. ABC Architects Co., Ltd.',
-                    phSenderName: 'e.g. Nutthaphon',
+                    phClientName: ' ',
+                    phClientCompany: ' ',
+                    phSenderName: ' ',
                     lblDemoLocation: 'Meeting Venue / Online Link (Optional)',
                     phDemoLocation: 'e.g. Client office or Microsoft Teams / Google Meet link',
-                    dateNonDemoHint: ' (used in Demo Appointment)',
+                    dateNonDemoHint: 'Used in Demo Appointment',
                     lblManualEditHint: 'Using custom edited text (selected page links below are still appended automatically)',
                     btnResetTemplate: 'Reset to Template',
                     confirmDiscardManual: 'You have custom text edits. Switch template and regenerate the message?',
                     lblSubject: 'Email Subject',
-                    lblBody: 'Email Content & Layout (Standard Tahoma 14px)',
+                    lblBody: 'Email Content & Layout (Standard TH Sarabun New 15pt)',
                     lblIncludeEptar: 'Include [EPTAR] Reinforcement',
                     btnModePreview: 'HTML Preview',
                     btnModeEdit: 'Edit Text',
@@ -3010,7 +3394,7 @@
                     btnClearLinks: 'Clear',
                     lblAttachTitle: 'Images & Local File Attachments',
                     lblAttachAdd: 'Add Local Image / File',
-                    lblAttachHint: 'Download the .eml draft for Outlook Desktop, or copy rich HTML to paste directly into Outlook Web / Gmail.',
+                    lblAttachHint: 'Download the .eml draft for Outlook Desktop (TH Sarabun New 15pt), or copy rich HTML to paste directly into Outlook Web / Gmail.',
                     btnCopy: 'Copy Email (HTML)',
                     btnMailto: 'Open Mail App',
                     btnEml: 'Create Standard Email (.eml)',
@@ -3691,21 +4075,49 @@
         }
 
         // =========================================
-        // CALENDAR DATE / TIME HELPERS (DEFAULT = TOMORROW)
+        // MODERN INTERACTIVE CALENDAR & TIME PICKER (DEFAULT = TOMORROW)
         // =========================================
-        function getTomorrowIsoDate() {
-            const d = new Date();
-            d.setDate(d.getDate() + 1);
+        let dtPopoverOpen = false;
+        let dtViewYear = new Date().getFullYear();
+        let dtViewMonth = new Date().getMonth();
+        const DT_TIME_SLOTS = ['09:00', '10:00', '10:30', '11:00', '13:00', '13:30', '14:00', '14:30', '15:00', '16:00', '16:30', '17:00'];
+
+        function toIsoDate(d) {
             const y = d.getFullYear();
             const m = String(d.getMonth() + 1).padStart(2, '0');
             const day = String(d.getDate()).padStart(2, '0');
             return `${y}-${m}-${day}`;
         }
 
+        function getOffsetIsoDate(daysOffset) {
+            const d = new Date();
+            d.setDate(d.getDate() + daysOffset);
+            return toIsoDate(d);
+        }
+
+        function getTomorrowIsoDate() {
+            return getOffsetIsoDate(1);
+        }
+
+        function parseIsoDateLocal(iso) {
+            const parts = String(iso || getTomorrowIsoDate()).split('-').map(Number);
+            return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+        }
+
+        function formatCompactDate(isoDate, lang) {
+            const dt = parseIsoDateLocal(isoDate);
+            if (lang === 'en') {
+                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                return `${days[dt.getDay()]}, ${dt.getDate()} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
+            }
+            const thDays = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+            const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            return `${thDays[dt.getDay()]} ${dt.getDate()} ${thMonths[dt.getMonth()]} ${dt.getFullYear() + 543}`;
+        }
+
         function formatAppointmentDate(isoDate, timeStr, lang) {
-            const fallbackIso = isoDate || getTomorrowIsoDate();
-            const parts = fallbackIso.split('-').map(Number);
-            const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+            const dt = parseIsoDateLocal(isoDate || getTomorrowIsoDate());
             const timeVal = timeStr || '14:00';
 
             if (lang === 'en') {
@@ -3724,18 +4136,166 @@
             const iso = document.getElementById('emailDatePicker')?.value || getTomorrowIsoDate();
             const tm = document.getElementById('emailTimePicker')?.value || '14:00';
             const formatted = formatAppointmentDate(iso, tm, currentLang);
+
+            const dispDate = document.getElementById('dtDisplayDate');
+            const dispTime = document.getElementById('dtDisplayTime');
+            if (dispDate) dispDate.textContent = formatCompactDate(iso, currentLang);
+            if (dispTime) dispTime.textContent = currentLang === 'en' ? tm : `${tm} น.`;
+
             const hint = document.getElementById('emailDateFormattedHint');
             if (hint) {
-                const extra = activeEmailTemplate !== 'demo' ? (PAGE_DATA[currentLang].email.dateNonDemoHint || '') : '';
-                hint.textContent = formatted + extra;
+                if (activeEmailTemplate !== 'demo') {
+                    hint.textContent = PAGE_DATA[currentLang].email.dateNonDemoHint || '';
+                    hint.style.display = 'none';
+                } else {
+                    hint.textContent = formatted;
+                    hint.style.display = 'none';
+                }
             }
             return formatted;
+        }
+
+        function renderDateTimePopover() {
+            const pop = document.getElementById('dtPopover');
+            if (!pop) return;
+            const selectedIso = document.getElementById('emailDatePicker')?.value || getTomorrowIsoDate();
+            const selectedTime = document.getElementById('emailTimePicker')?.value || '14:00';
+            const todayIso = toIsoDate(new Date());
+            const isEn = currentLang === 'en';
+
+            const presets = [
+                { iso: getOffsetIsoDate(1), label: isEn ? 'Tomorrow' : 'พรุ่งนี้' },
+                { iso: getOffsetIsoDate(2), label: isEn ? '+2 Days' : 'มะรืนนี้' },
+                { iso: getOffsetIsoDate(7), label: isEn ? 'Next Week' : 'สัปดาห์หน้า' }
+            ];
+
+            const monthNames = isEn
+                ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+                : ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+            const weekdayNames = isEn
+                ? ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+                : ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+            const displayYear = isEn ? dtViewYear : dtViewYear + 543;
+
+            const firstOfMonth = new Date(dtViewYear, dtViewMonth, 1);
+            const startOffset = firstOfMonth.getDay();
+            const daysInMonth = new Date(dtViewYear, dtViewMonth + 1, 0).getDate();
+            const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+            const gridStart = new Date(dtViewYear, dtViewMonth, 1 - startOffset);
+            const dayBtns = [];
+            for (let i = 0; i < totalCells; i++) {
+                const cellDate = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+                const cellIso = toIsoDate(cellDate);
+                const isOther = cellDate.getMonth() !== dtViewMonth;
+                const isToday = cellIso === todayIso;
+                const isSel = cellIso === selectedIso;
+                const cls = ['dt-day-btn', isOther ? 'other-month' : '', isToday ? 'today' : '', isSel ? 'selected' : ''].filter(Boolean).join(' ');
+                dayBtns.push(`<button type="button" class="${cls}" onclick="selectCalDay('${cellIso}')">${cellDate.getDate()}</button>`);
+            }
+
+            pop.innerHTML = `
+                <div class="dt-quick-row">
+                    ${presets.map(p => `<button type="button" class="dt-quick-chip ${selectedIso === p.iso ? 'active' : ''}" onclick="selectCalDay('${p.iso}')">${escapeHtml(p.label)}</button>`).join('')}
+                </div>
+                <div class="dt-cal-head">
+                    <button type="button" class="dt-cal-nav" onclick="shiftCalMonth(-1)" aria-label="Previous month">&#8249;</button>
+                    <span class="dt-cal-month">${escapeHtml(monthNames[dtViewMonth])} ${displayYear}</span>
+                    <button type="button" class="dt-cal-nav" onclick="shiftCalMonth(1)" aria-label="Next month">&#8250;</button>
+                </div>
+                <div class="dt-weekdays">
+                    ${weekdayNames.map(w => `<span class="dt-weekday">${w}</span>`).join('')}
+                </div>
+                <div class="dt-days-grid">
+                    ${dayBtns.join('')}
+                </div>
+                <div class="dt-time-section">
+                    <div class="dt-time-head">
+                        <span class="dt-time-label">${isEn ? 'Select Time' : 'เลือกเวลานัดหมาย'}</span>
+                        <input type="time" class="dt-custom-time" value="${escapeHtml(selectedTime)}" onchange="handleCustomTimeInput(this.value)">
+                    </div>
+                    <div class="dt-time-slots">
+                        ${DT_TIME_SLOTS.map(slot => `<button type="button" class="dt-slot-btn ${selectedTime === slot ? 'active' : ''}" onclick="selectTimeSlot('${slot}')">${slot}</button>`).join('')}
+                    </div>
+                </div>
+                <div class="dt-pop-foot">
+                    <button type="button" class="dt-done-btn" onclick="closeDateTimePopover()">${isEn ? 'Done' : 'ตกลง'}</button>
+                </div>
+            `;
+        }
+
+        function toggleDateTimePopover(event) {
+            if (event) event.stopPropagation();
+            if (dtPopoverOpen) {
+                closeDateTimePopover();
+            } else {
+                const sel = parseIsoDateLocal(document.getElementById('emailDatePicker')?.value || getTomorrowIsoDate());
+                dtViewYear = sel.getFullYear();
+                dtViewMonth = sel.getMonth();
+                renderDateTimePopover();
+                dtPopoverOpen = true;
+                document.getElementById('dtPopover')?.classList.add('open');
+                const trig = document.getElementById('dtPickerTrigger');
+                if (trig) {
+                    trig.classList.add('open');
+                    trig.setAttribute('aria-expanded', 'true');
+                }
+            }
+        }
+
+        function closeDateTimePopover() {
+            dtPopoverOpen = false;
+            document.getElementById('dtPopover')?.classList.remove('open');
+            const trig = document.getElementById('dtPickerTrigger');
+            if (trig) {
+                trig.classList.remove('open');
+                trig.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function shiftCalMonth(delta) {
+            dtViewMonth += delta;
+            if (dtViewMonth < 0) { dtViewMonth = 11; dtViewYear--; }
+            if (dtViewMonth > 11) { dtViewMonth = 0; dtViewYear++; }
+            renderDateTimePopover();
+        }
+
+        function selectCalDay(iso) {
+            const inp = document.getElementById('emailDatePicker');
+            if (inp) inp.value = iso;
+            const d = parseIsoDateLocal(iso);
+            dtViewYear = d.getFullYear();
+            dtViewMonth = d.getMonth();
+            handleDateTimeChange();
+            renderDateTimePopover();
+        }
+
+        function selectTimeSlot(slot) {
+            const inp = document.getElementById('emailTimePicker');
+            if (inp) inp.value = slot;
+            handleDateTimeChange();
+            renderDateTimePopover();
+        }
+
+        function handleCustomTimeInput(val) {
+            if (!val) return;
+            const inp = document.getElementById('emailTimePicker');
+            if (inp) inp.value = val;
+            handleDateTimeChange();
+            renderDateTimePopover();
         }
 
         function handleDateTimeChange() {
             updateDateFormattedHint();
             rebuildEmailDraft(false);
         }
+
+        document.addEventListener('click', function (e) {
+            if (!dtPopoverOpen) return;
+            const wrap = document.getElementById('dtPickerWrap');
+            if (wrap && !wrap.contains(e.target)) {
+                closeDateTimePopover();
+            }
+        });
 
         // =========================================
         // PAGE LINKS CATALOG FOR EMAIL ATTACHMENT
@@ -3912,7 +4472,7 @@
 
             ctx.fillStyle = '#cbd5e1';
             ctx.font = '24px sans-serif';
-            ctx.fillText('Graphisoft — Architectural BIM Platform', 64, 210);
+            ctx.fillText('Graphisoft : Architectural BIM Platform', 64, 210);
 
             const tiers = [
                 { name: 'Archicad Studio', tag: 'Solo / Small Team', pts: ['Full Archicad 30 Core', 'BIMcloud Basic (Local)', 'BIMx Pro Presentation', 'Standard AI Tools'], hl: false },
@@ -3995,7 +4555,6 @@
             document.getElementById('emailTemplateGrid').innerHTML = em.templates.map(t => `
                 <button type="button" class="tpl-btn ${activeEmailTemplate === t.id ? 'active' : ''}" onclick="selectEmailTemplate('${t.id}')">
                     <span class="tpl-btn-title">${escapeHtml(t.title)}</span>
-                    <span class="tpl-btn-sub">${escapeHtml(t.sub)}</span>
                 </button>
             `).join('');
 
@@ -4093,38 +4652,50 @@
             };
         }
 
+        // Outlook-bulletproof TH Sarabun New 15pt inline style helpers (Word HTML engine + Thai BiDi safe)
+        const OUTLOOK_MSO_FONT = "font-family:'TH Sarabun New','Sarabun',Tahoma,Arial,sans-serif;mso-ascii-font-family:'TH Sarabun New';mso-hansi-font-family:'TH Sarabun New';mso-bidi-font-family:'TH Sarabun New';";
+        const OUTLOOK_BODY_STYLE = `${OUTLOOK_MSO_FONT}font-size:15pt;line-height:1.45;color:#1f2937;`;
+        const OUTLOOK_P_STYLE = `margin:0 0 8pt 0;${OUTLOOK_BODY_STYLE}`;
+        const OUTLOOK_LI_STYLE = `margin:0 0 3pt 0;${OUTLOOK_BODY_STYLE}`;
+        const OUTLOOK_H1_STYLE = `${OUTLOOK_MSO_FONT}font-size:17pt;font-weight:700;color:#1d4ed8;margin:0 0 10pt 0;line-height:1.35;`;
+        const OUTLOOK_H2_STYLE = `${OUTLOOK_MSO_FONT}font-size:15pt;font-weight:700;color:#1d4ed8;margin:0 0 6pt 0;line-height:1.4;`;
+        const OUTLOOK_LINK_STYLE = `color:#2563eb;text-decoration:underline;${OUTLOOK_MSO_FONT}font-size:15pt;`;
+        const OUTLOOK_SIG_STYLE = `margin-top:16pt;padding-top:10pt;border-top:1px solid #e2e8f0;${OUTLOOK_MSO_FONT}font-size:15pt;line-height:1.45;color:#475569;`;
+        const OUTLOOK_CELL_STYLE = `border:1px solid #cbd5e1;padding:6pt 8pt;${OUTLOOK_MSO_FONT}font-size:15pt;line-height:1.35;color:#1f2937;`;
+        const OUTLOOK_TH_STYLE = `border:1px solid #cbd5e1;padding:6pt 8pt;${OUTLOOK_MSO_FONT}font-size:15pt;font-weight:700;line-height:1.35;color:#0f172a;`;
+
         function buildTemplateSubject(tplId, lang) {
             if (lang === 'en') {
-                if (tplId === 'overview') return 'Archicad 30 — BIM Product Overview & Key Features | AppliCAD';
-                if (tplId === 'demo') return 'Demo Confirmation: Archicad 30 & BIM Solutions — AppliCAD Public Company Limited';
-                if (tplId === 'install') return 'Archicad Installation Links & Setup Guides — CI-3D Support';
-                return 'Archicad 30 Plan Comparison (Studio / Collaborate / Max) — AppliCAD';
+                if (tplId === 'overview') return 'Archicad 30 : BIM Product Overview & Key Features | AppliCAD';
+                if (tplId === 'demo') return 'Demo Confirmation : Archicad 30 & BIM Solutions | AppliCAD Public Company Limited';
+                if (tplId === 'install') return 'Archicad Installation Links & Setup Guides : CI-3D Support';
+                return 'Archicad 30 Plan Comparison (Studio / Collaborate / Max) : AppliCAD';
             }
-            if (tplId === 'overview') return 'แจ้งข้อมูลเพิ่มเติมโปรแกรม BIM "Archicad 30" พร้อมจุดเด่นและเอกสารแนบ — AppliCAD';
-            if (tplId === 'demo') return 'ยืนยันนัดหมายเข้าพบเพื่อ Demo ภาพรวมการใช้งาน Archicad 30 และโซลูชัน BIM — บมจ. แอพพลิแคด';
-            if (tplId === 'install') return 'ส่งลิงก์ดาวน์โหลดโปรแกรม Archicad และคู่มือขั้นตอนการติดตั้ง — CI-3D Support';
-            return 'สรุปตารางเปรียบเทียบรุ่น Archicad 30 (Studio / Collaborate / Max) — บมจ. แอพพลิแคด';
+            if (tplId === 'overview') return 'แจ้งข้อมูลเพิ่มเติมโปรแกรม BIM "Archicad 30" พร้อมจุดเด่นและเอกสารแนบ : AppliCAD';
+            if (tplId === 'demo') return 'ยืนยันนัดหมายเข้าพบเพื่อ Demo ภาพรวมการใช้งาน Archicad 30 และโซลูชัน BIM : บมจ. แอพพลิแคด';
+            if (tplId === 'install') return 'ส่งลิงก์ดาวน์โหลดโปรแกรม Archicad และคู่มือขั้นตอนการติดตั้ง : CI-3D Support';
+            return 'สรุปตารางเปรียบเทียบรุ่น Archicad 30 (Studio / Collaborate / Max) : บมจ. แอพพลิแคด';
         }
 
         function buildLinksPlainBlock(links, lang) {
             if (!links || links.length === 0) return '';
-            const title = lang === 'en' ? 'Attached Reference & Download Links:' : 'ลิงก์ดาวน์โหลดและเอกสารที่แนบมา:';
-            return '\n\n' + title + '\n' + links.map(l => `• ${l.label}\n  ${l.url}`).join('\n');
+            const title = lang === 'en' ? 'Attached Reference & Download Links :' : 'ลิงก์ดาวน์โหลดและเอกสารที่แนบมา :';
+            return '\n\n' + title + '\n' + links.map(l => `• ${l.label} : ${l.url}`).join('\n');
         }
 
         function buildLinksHtmlBlock(links, lang) {
             if (!links || links.length === 0) return '';
             const title = lang === 'en' ? 'Attached Reference & Download Links' : 'ลิงก์ดาวน์โหลดและเอกสารประกอบ';
             return `
-                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;border:1px solid #dbe3ee;border-radius:8px;background-color:#f8fafc;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14pt;border:1px solid #dbe3ee;border-radius:6pt;background-color:#f8fafc;">
                     <tr>
-                        <td style="padding:12px 16px;font-family:Tahoma,'Cordia New',Arial,sans-serif;font-size:14px;line-height:1.65;color:#1f2937;">
-                            <div style="font-weight:700;color:#1d4ed8;margin-bottom:6px;">${escapeHtml(title)} :</div>
-                            <ul style="margin:0;padding-left:20px;">
+                        <td style="padding:10pt 14pt;${OUTLOOK_BODY_STYLE}">
+                            <div style="${OUTLOOK_H2_STYLE}">${escapeHtml(title)} :</div>
+                            <ul style="margin:0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
                                 ${links.map(l => `
-                                    <li style="margin-bottom:4px;">
-                                        <strong>${escapeHtml(l.label)}</strong> —
-                                        <a href="${escapeHtml(l.url)}" target="_blank" style="color:#2563eb;text-decoration:underline;">${escapeHtml(l.url)}</a>
+                                    <li style="${OUTLOOK_LI_STYLE}">
+                                        <strong style="${OUTLOOK_MSO_FONT}font-size:15pt;">${escapeHtml(l.label)}</strong> :
+                                        <a href="${escapeHtml(l.url)}" target="_blank" style="${OUTLOOK_LINK_STYLE}">${escapeHtml(l.url)}</a>
                                     </li>
                                 `).join('')}
                             </ul>
@@ -4137,18 +4708,18 @@
         function buildSignatureHtml(sender, lang) {
             if (lang === 'en') {
                 return `
-                    <div style="margin-top:20px;padding-top:12px;border-top:1px solid #e2e8f0;font-family:Tahoma,Arial,sans-serif;font-size:13px;line-height:1.6;color:#475569;">
+                    <div style="${OUTLOOK_SIG_STYLE}">
                         Best regards,<br>
-                        <strong style="color:#0f172a;">${escapeHtml(sender)}</strong><br>
+                        <strong style="color:#0f172a;${OUTLOOK_MSO_FONT}font-size:15pt;">${escapeHtml(sender)}</strong><br>
                         AppliCAD Public Company Limited | CI-3D Support<br>
-                        Tel: +66 90 198 6308 | Email: support.ci3d@applicadthai.com
+                        Tel : +66 90 198 6308 | Email : support.ci3d@applicadthai.com
                     </div>
                 `;
             }
             return `
-                <div style="margin-top:20px;padding-top:12px;border-top:1px solid #e2e8f0;font-family:Tahoma,'Cordia New',Arial,sans-serif;font-size:13px;line-height:1.65;color:#475569;">
+                <div style="${OUTLOOK_SIG_STYLE}">
                     ขอแสดงความนับถือ<br>
-                    <strong style="color:#0f172a;">${escapeHtml(sender)}</strong><br>
+                    <strong style="color:#0f172a;${OUTLOOK_MSO_FONT}font-size:15pt;">${escapeHtml(sender)}</strong><br>
                     บริษัท แอพพลิแคด จำกัด (มหาชน) | ฝ่ายสนับสนุนเทคนิค CI-3D<br>
                     โทร. 090-198-6308 | อีเมล support.ci3d@applicadthai.com
                 </div>
@@ -4166,7 +4737,7 @@
                     const eptarTxt = v.includeEptar ? [
                         '',
                         '[EPTAR] Reinforcement',
-                        'Specialized concrete reinforcement add-on inside Archicad:',
+                        'Specialized concrete reinforcement add-on inside Archicad :',
                         '• Works offline up to 7 consecutive days without internet connection',
                         '• Standard straight rebar, stirrups, and Freeform structural reinforcement',
                         '• Multi-directional reinforcement for columns, beams, slabs, walls, and stairs',
@@ -4177,31 +4748,31 @@
                         '',
                         'I would like to share additional details on Archicad 30 along with supporting documents for your review.',
                         '',
-                        'BIM Software That Makes Design Faster and Smarter — "Archicad"',
+                        'BIM Software That Makes Design Faster and Smarter : "Archicad"',
                         'Archicad is an architectural 3D BIM platform that unifies 3D building modeling, 2D documentation, and accurate quantity schedules in a single workflow.',
                         '',
-                        '• Design Smarter, Faster, and More Accurately: Intuitive 3D BIM tools for complex geometry and instant revisions.',
-                        '• Reduce Errors with Automated Documentation: Plans, sections, elevations, and BOM schedules stay synchronized automatically.',
-                        '• Present Professionally with Realistic Visuals: Built-in rendering, AI Visualizer, and mobile 3D walkthroughs via BIMx.',
-                        '• Collaborate Without Limits via BIMcloud: Real-time teamwork from anywhere with always up-to-date project data.',
+                        '• Design Smarter, Faster, and More Accurately : Intuitive 3D BIM tools for complex geometry and instant revisions.',
+                        '• Reduce Errors with Automated Documentation : Plans, sections, elevations, and BOM schedules stay synchronized automatically.',
+                        '• Present Professionally with Realistic Visuals : Built-in rendering, AI Visualizer, and mobile 3D walkthroughs via BIMx.',
+                        '• Collaborate Without Limits via BIMcloud : Real-time teamwork from anywhere with always up-to-date project data.',
                         '',
-                        'Features Included in Archicad:',
-                        '- Architectural 3D modeling, 2D drafting, and BIM data management',
-                        '- Built-in Object Library with PARAM-O and Library Part Maker',
-                        '- MEP Designer building systems tools (Collaborate & Max plans)',
-                        '- Cineware and Redshift rendering engines',
-                        '- Archicad AI Visualizer',
-                        '- Team collaboration with BIMcloud by Graphisoft',
-                        '- OPEN BIM collaboration and IFC file exchange',
-                        '- BIMx Pro with Teamwork & Model Transfer Service' + eptarTxt + linksBlock,
+                        'Features Included in Archicad :',
+                        '• Architectural 3D modeling, 2D drafting, and BIM data management',
+                        '• Built-in Object Library with PARAM-O and Library Part Maker',
+                        '• MEP Designer building systems tools (Collaborate & Max plans)',
+                        '• Cineware and Redshift rendering engines',
+                        '• Archicad AI Visualizer',
+                        '• Team collaboration with BIMcloud by Graphisoft',
+                        '• OPEN BIM collaboration and IFC file exchange',
+                        '• BIMx Pro with Teamwork & Model Transfer Service' + eptarTxt + linksBlock,
                         '',
                         'Best regards,',
                         `${v.sender}`,
-                        'AppliCAD Public Company Limited | Tel: +66 90 198 6308'
+                        'AppliCAD Public Company Limited | Tel : +66 90 198 6308'
                     ].join('\n');
                 }
                 if (tplId === 'demo') {
-                    const locLine = v.location ? `Venue / Meeting Link: ${v.location}` : '';
+                    const locLine = v.location ? `Venue / Meeting Link : ${v.location}` : '';
                     return [
                         ...greetLines,
                         '',
@@ -4210,28 +4781,28 @@
                         '',
                         'AppliCAD has delivered AEC design and construction solutions for over 30 years across 10,000+ organizations in Thailand.',
                         '',
-                        'Core Architecture & Construction Solutions:',
-                        '• Architectural BIM – Archicad 30: Unified 3D modeling, 2D drawings, and quantity schedules with BIMcloud and BIMx Pro',
-                        '• 2D CAD Drafting – GstarCAD: Native DWG compatibility with familiar CAD commands',
-                        '• Structural Design – ProtaStructure / IDEA StatiCa: RC/steel analysis and connection design',
-                        '• Model Checking – Solibri: Automated clash detection and BIM QA',
-                        '• Project Planning – Oracle Primavera P6',
-                        '• Rendering & VR – Lumion, Enscape, D5 Render',
+                        'Core Architecture & Construction Solutions :',
+                        '• Architectural BIM (Archicad 30) : Unified 3D modeling, 2D drawings, and quantity schedules with BIMcloud and BIMx Pro',
+                        '• 2D CAD Drafting (GstarCAD) : Native DWG compatibility with familiar CAD commands',
+                        '• Structural Design (ProtaStructure / IDEA StatiCa) : RC/steel analysis and connection design',
+                        '• Model Checking (Solibri) : Automated clash detection and BIM QA',
+                        '• Project Planning : Oracle Primavera P6',
+                        '• Rendering & VR : Lumion, Enscape, D5 Render',
                         '',
                         'Our team of 100+ engineers supports installation, hands-on training, local technical support, and Cloud/Network license management.' + linksBlock,
                         '',
                         'Best regards,',
                         `${v.sender}`,
-                        'AppliCAD Public Company Limited | Tel: +66 90 198 6308'
+                        'AppliCAD Public Company Limited | Tel : +66 90 198 6308'
                     ].join('\n');
                 }
                 if (tplId === 'install') {
                     return [
                         ...greetLines,
                         '',
-                        'Please find below the Archicad download links and step-by-step setup guides for your workstation:',
+                        'Please find below the Archicad download links and step-by-step setup guides for your workstation :',
                         '',
-                        'Recommended Setup Steps:',
+                        'Recommended Setup Steps :',
                         '1. Download the Archicad installer matching your operating system (Windows / macOS).',
                         '2. Run the installer and follow the step-by-step installation manual.',
                         '3. Sign in with your Graphisoft ID (Cloud License) or activate via License Manager Tool (LMT) for Softkey licenses.',
@@ -4241,7 +4812,7 @@
                         '',
                         'Best regards,',
                         `${v.sender}`,
-                        'CI-3D Technical Support | Tel: +66 90 198 6308'
+                        'CI-3D Technical Support | Tel : +66 90 198 6308'
                     ].join('\n');
                 }
                 return [
@@ -4251,16 +4822,16 @@
                     '',
                     'Best regards,',
                     `${v.sender}`,
-                    'AppliCAD Public Company Limited | Tel: +66 90 198 6308'
+                    'AppliCAD Public Company Limited | Tel : +66 90 198 6308'
                 ].join('\n');
             }
 
-            // THAI TEMPLATES
+            // THAI TEMPLATES (Polite female particle ค่ะ & colon : separators)
             if (tplId === 'overview') {
                 const eptarTxt = v.includeEptar ? [
                     '',
                     '[EPTAR] Reinforcement',
-                    'Add-on เสริมสำหรับงานเหล็กเสริมคอนกรีตใน Archicad ช่วยเพิ่มความแม่นยำและความรวดเร็วในการออกแบบโครงสร้าง:',
+                    'Add-on เสริมสำหรับงานเหล็กเสริมคอนกรีตใน Archicad ช่วยเพิ่มความแม่นยำและความรวดเร็วในการออกแบบโครงสร้าง :',
                     '• ใช้งานแบบ Offline ได้ต่อเนื่องสูงสุด 7 วัน โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต',
                     '• รองรับเหล็กเส้น เหล็กปลอกมาตรฐาน และโครงสร้าง Freeform ซับซ้อน',
                     '• เสริมเหล็กเสา คาน พื้น และบันได ปรับทิศทางการเสริมได้หลากหลายมุมมอง',
@@ -4270,26 +4841,26 @@
                 return [
                     ...greetLines,
                     '',
-                    'ขออนุญาตแจ้งข้อมูลเพิ่มเติมเกี่ยวกับ Archicad พร้อมเอกสารแนบเพื่อประกอบการพิจารณาครับ',
+                    'ขออนุญาตแจ้งข้อมูลเพิ่มเติมเกี่ยวกับ Archicad พร้อมเอกสารแนบเพื่อประกอบการพิจารณาค่ะ',
                     '',
                     'โปรแกรม BIM ช่วยให้ทำงานง่ายและรวดเร็วยิ่งขึ้น "Archicad"',
                     'Archicad โปรแกรมออกแบบบ้าน อาคาร 3 มิติ ที่ใช้ในการออกแบบงานสถาปัตยกรรม รวมการสร้างแบบจำลองอาคาร (3D) และการเขียนแบบ Drawing เข้าไว้ด้วยกันในโปรแกรมเดียว ด้วยเทคโนโลยี BIM (Building Information Modeling) ช่วยให้ประมาณราคาการก่อสร้างได้แม่นยำ แก้ไขแบบในขั้นตอนเดียว และประหยัดเวลาได้มากยิ่งขึ้น',
                     '',
-                    '• ออกแบบอย่างชาญฉลาด รวดเร็ว และแม่นยำ: เครื่องมือ 3D BIM ใช้งานง่าย สร้างโมเดลซับซ้อนและปรับแก้ได้ทันที',
-                    '• ลดข้อผิดพลาด ประหยัดเวลาด้วยเอกสารอัตโนมัติ: สร้างแปลน รูปด้าน รูปตัด และรายการวัสดุ (BOM) อัปเดตสัมพันธ์กันอัตโนมัติ',
-                    '• นำเสนอโครงการอย่างมืออาชีพด้วยภาพที่สมจริง: เปลี่ยนแบบร่างเป็นภาพเรนเดอร์และแอนิเมชันเสมือนจริง',
-                    '• ทำงานร่วมกันอย่างไร้ขีดจำกัดด้วย BIMcloud: เชื่อมโยงทีมงานและผู้เกี่ยวข้องแบบเรียลไทม์จากทุกที่',
+                    '• ออกแบบอย่างชาญฉลาด รวดเร็ว และแม่นยำ : เครื่องมือ 3D BIM ใช้งานง่าย สร้างโมเดลซับซ้อนและปรับแก้ได้ทันที',
+                    '• ลดข้อผิดพลาด ประหยัดเวลาด้วยเอกสารอัตโนมัติ : สร้างแปลน รูปด้าน รูปตัด และรายการวัสดุ (BOM) อัปเดตสัมพันธ์กันอัตโนมัติ',
+                    '• นำเสนอโครงการอย่างมืออาชีพด้วยภาพที่สมจริง : เปลี่ยนแบบร่างเป็นภาพเรนเดอร์และแอนิเมชันเสมือนจริง',
+                    '• ทำงานร่วมกันอย่างไร้ขีดจำกัดด้วย BIMcloud : เชื่อมโยงทีมงานและผู้เกี่ยวข้องแบบเรียลไทม์จากทุกที่',
                     '',
                     'Feature ที่รวมอยู่ใน Archicad มีดังนี้ :',
-                    '- เครื่องมือสำหรับสถาปัตยกรรม โมเดลสามมิติและเครื่องมือแบบสองมิติ การจัดการข้อมูลอาคาร',
-                    '- Object library พร้อมใช้งานและเครื่องมือสร้างวัตถุที่กำหนดเอง (PARAM-O, Library Part Maker)',
-                    '- เครื่องมืองานระบบ MEP Designer (สำหรับรุ่น Collaborate ขึ้นไป)',
-                    '- เรนเดอร์ด้วย Cineware และ Redshift',
-                    '- เทคโนโลยี Archicad AI Visualizer',
-                    '- ทำงานแบบทีมด้วย BIMcloud เซิร์ฟเวอร์โดย Graphisoft',
-                    '- ทำงานร่วมกันแบบ OPEN BIM รวมถึงการนำเข้าและเชื่อมต่อ IFC ไฟล์',
-                    '- BIMx Pro พร้อมฟังก์ชัน Teamwork',
-                    '- BIMx Model Transfer Service' + eptarTxt + linksBlock,
+                    '• เครื่องมือสำหรับสถาปัตยกรรม โมเดลสามมิติและเครื่องมือแบบสองมิติ การจัดการข้อมูลอาคาร',
+                    '• Object library พร้อมใช้งานและเครื่องมือสร้างวัตถุที่กำหนดเอง (PARAM-O, Library Part Maker)',
+                    '• เครื่องมืองานระบบ MEP Designer (สำหรับรุ่น Collaborate ขึ้นไป)',
+                    '• เรนเดอร์ด้วย Cineware และ Redshift',
+                    '• เทคโนโลยี Archicad AI Visualizer',
+                    '• ทำงานแบบทีมด้วย BIMcloud เซิร์ฟเวอร์โดย Graphisoft',
+                    '• ทำงานร่วมกันแบบ OPEN BIM รวมถึงการนำเข้าและเชื่อมต่อ IFC ไฟล์',
+                    '• BIMx Pro พร้อมฟังก์ชัน Teamwork',
+                    '• BIMx Model Transfer Service' + eptarTxt + linksBlock,
                     '',
                     'ขอแสดงความนับถือ',
                     `${v.sender}`,
@@ -4304,20 +4875,20 @@
                 return [
                     ...greetLines,
                     '',
-                    `${introLead} ขอส่งอีเมลนี้เพื่อยืนยันการนัดหมายเข้าพบเพื่อ Demo ภาพรวมการใช้งาน Archicad 30 รวมถึงโซลูชัน BIM และซอฟต์แวร์อื่นๆ ที่เกี่ยวข้องใน${v.dateStr} พร้อมแนบรายละเอียดผลิตภัณฑ์มาเพื่อประกอบการพิจารณาล่วงหน้าครับ`,
+                    `${introLead} ขอส่งอีเมลนี้เพื่อยืนยันการนัดหมายเข้าพบเพื่อ Demo ภาพรวมการใช้งาน Archicad 30 รวมถึงโซลูชัน BIM และซอฟต์แวร์อื่นๆ ที่เกี่ยวข้องใน${v.dateStr} พร้อมแนบรายละเอียดผลิตภัณฑ์มาเพื่อประกอบการพิจารณาล่วงหน้าค่ะ`,
                     ...(locLine ? [locLine] : []),
                     '',
                     'AppliCAD ให้บริการซอฟต์แวร์ด้านการออกแบบและงานก่อสร้างมากว่า 30 ปี ดูแลลูกค้ากว่า 10,000 ราย ทั้งบริษัทที่ปรึกษาและออกแบบ ผู้รับเหมา ผู้พัฒนาโครงการ หน่วยงานรัฐ และสถาบันการศึกษา',
                     '',
-                    'โซลูชันหลักสำหรับงานออกแบบและก่อสร้าง',
-                    '• BIM งานสถาปัตย์ – Archicad 30 : ทำโมเดล 3D ออกแบบ 2D และถอดปริมาณงานจากโมเดลเดียวกัน พร้อม BIMcloud และ BIMx Pro',
-                    '• เขียนแบบ 2D – GstarCAD : รองรับไฟล์ DWG และคำสั่งใกล้เคียง AutoCAD ทีมทำงานต่อได้ทันที ช่วยประหยัดงบประมาณค่าลิขสิทธิ์',
-                    '• ออกแบบโครงสร้าง – ProtaStructure / IDEA StatiCa : วิเคราะห์และออกแบบโครงสร้าง คสล./เหล็ก และจุดต่อเหล็ก พร้อมรายการคำนวณ',
-                    '• ตรวจสอบโมเดล – Solibri : ตรวจ Clash และความถูกต้องของแบบก่อนเริ่มก่อสร้าง',
-                    '• วางแผนโครงการ – Oracle Primavera P6',
-                    '• Rendering / VR – Lumion, Enscape, D5 Render และโซลูชันอื่นๆ',
+                    'โซลูชันหลักสำหรับงานออกแบบและก่อสร้าง :',
+                    '• BIM งานสถาปัตย์ (Archicad 30) : ทำโมเดล 3D ออกแบบ 2D และถอดปริมาณงานจากโมเดลเดียวกัน พร้อม BIMcloud และ BIMx Pro',
+                    '• เขียนแบบ 2D (GstarCAD) : รองรับไฟล์ DWG และคำสั่งใกล้เคียง AutoCAD ทีมทำงานต่อได้ทันที ช่วยประหยัดงบประมาณค่าลิขสิทธิ์',
+                    '• ออกแบบโครงสร้าง (ProtaStructure / IDEA StatiCa) : วิเคราะห์และออกแบบโครงสร้าง คสล./เหล็ก และจุดต่อเหล็ก พร้อมรายการคำนวณ',
+                    '• ตรวจสอบโมเดล (Solibri) : ตรวจ Clash และความถูกต้องของแบบก่อนเริ่มก่อสร้าง',
+                    '• วางแผนโครงการ : Oracle Primavera P6',
+                    '• Rendering / VR : Lumion, Enscape, D5 Render และโซลูชันอื่นๆ',
                     '',
-                    'นอกจากจำหน่าย License แล้ว ทีมวิศวกรกว่า 100 คนของเรายังดูแลตั้งแต่การติดตั้ง อบรมการใช้งาน ซัพพอร์ตภาษาไทย ไปจนถึงการจัดการ License แบบ Network / Cloud รวมถึงบริการจัดทำ BIM Model และงาน Rendering ครับ' + linksBlock,
+                    'นอกจากจำหน่าย License แล้ว ทีมวิศวกรกว่า 100 คนของเรายังดูแลตั้งแต่การติดตั้ง อบรมการใช้งาน ซัพพอร์ตภาษาไทย ไปจนถึงการจัดการ License แบบ Network / Cloud รวมถึงบริการจัดทำ BIM Model และงาน Rendering ค่ะ' + linksBlock,
                     '',
                     'ขอแสดงความนับถือ',
                     `${v.sender}`,
@@ -4328,15 +4899,15 @@
                 return [
                     ...greetLines,
                     '',
-                    'ขอส่งลิงก์ดาวน์โหลดตัวติดตั้งโปรแกรม Archicad พร้อมคู่มือขั้นตอนการติดตั้งและจัดการสิทธิ์การใช้งานดังนี้ครับ',
+                    'ขอส่งลิงก์ดาวน์โหลดตัวติดตั้งโปรแกรม Archicad พร้อมคู่มือขั้นตอนการติดตั้งและจัดการสิทธิ์การใช้งานดังนี้ค่ะ',
                     '',
-                    'ขั้นตอนการติดตั้งเบื้องต้น:',
+                    'ขั้นตอนการติดตั้งเบื้องต้น :',
                     '1. ดาวน์โหลดตัวติดตั้ง Archicad ให้ตรงกับระบบปฏิบัติการของเครื่อง (Windows / macOS)',
                     '2. รันไฟล์ติดตั้งและทำตามขั้นตอนในคู่มือการติดตั้งทีละขั้นตอน',
                     '3. ล็อกอินด้วยบัญชี Graphisoft ID (สำหรับ Cloud License) หรือดึงสิทธิ์ผ่าน License Manager Tool (สำหรับ Softkey)',
                     '4. ติดตั้ง Template มาตรฐานงานไทย หรือ Add-On เสริม เช่น ThaiBIM / Eptar ตามต้องการ' + linksBlock,
                     '',
-                    'หากติดขัดขั้นตอนใดระหว่างการติดตั้ง สามารถติดต่อทีมซัพพอร์ต CI-3D ได้ทันทีครับ',
+                    'หากติดขัดขั้นตอนใดระหว่างการติดตั้ง สามารถติดต่อทีมซัพพอร์ต CI-3D ได้ทันทีค่ะ',
                     '',
                     'ขอแสดงความนับถือ',
                     `${v.sender}`,
@@ -4370,32 +4941,32 @@
                 const line = rawLine.trim();
                 if (!line) {
                     closeList();
-                    html += '<div style="height:8px;"></div>';
+                    html += `<div style="height:6pt;${OUTLOOK_BODY_STYLE}">&nbsp;</div>`;
                     return;
                 }
-                const linkified = escapeHtml(line).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" style="color:#2563eb;text-decoration:underline;">$1</a>');
+                const linkified = escapeHtml(line).replace(/(https?:\/\/[^\s<]+)/g, `<a href="$1" target="_blank" style="${OUTLOOK_LINK_STYLE}">$1</a>`);
                 if (/^[•\-]\s+/.test(line)) {
                     if (!inList) {
-                        html += '<ul style="margin:6px 0 10px 0;padding-left:22px;">';
+                        html += `<ul style="margin:4pt 0 8pt 0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">`;
                         inList = true;
                     }
-                    html += `<li style="margin-bottom:4px;">${linkified.replace(/^[•\-]\s+/, '')}</li>`;
+                    html += `<li style="${OUTLOOK_LI_STYLE}">${linkified.replace(/^[•\-]\s+/, '')}</li>`;
                 } else {
                     closeList();
-                    html += `<p style="margin:0 0 8px 0;">${linkified}</p>`;
+                    html += `<p style="${OUTLOOK_P_STYLE}">${linkified}</p>`;
                 }
             });
             closeList();
 
             const bannerHtml = bannerImgSrc
-                ? `<div style="margin:16px 0;"><img src="${bannerImgSrc}" alt="Archicad 30 Overview" style="max-width:620px;width:100%;height:auto;border-radius:8px;border:1px solid #dbe3ee;display:block;"></div>`
+                ? `<div style="margin:12pt 0;"><img src="${bannerImgSrc}" alt="Archicad 30 Overview" style="max-width:620px;width:100%;height:auto;border-radius:8px;border:1px solid #dbe3ee;display:block;"></div>`
                 : '';
             const linksHtml = buildLinksHtmlBlock(links, lang);
 
             return `
-                <table width="680" cellpadding="0" cellspacing="0" border="0" style="max-width:680px;width:100%;border-collapse:collapse;">
+                <table width="680" cellpadding="0" cellspacing="0" border="0" style="max-width:680px;width:100%;border-collapse:collapse;${OUTLOOK_BODY_STYLE}">
                     <tr>
-                        <td style="font-family:Tahoma,'Cordia New',Arial,sans-serif;font-size:14px;line-height:1.7;color:#1f2937;">
+                        <td style="${OUTLOOK_BODY_STYLE}">
                             ${html}
                             ${bannerHtml}
                             ${linksHtml}
@@ -4409,71 +4980,73 @@
             const linksHtml = buildLinksHtmlBlock(v.links, lang);
             const sigHtml = buildSignatureHtml(v.sender, lang);
             const bannerHtml = bannerImgSrc
-                ? `<div style="margin:16px 0;"><img src="${bannerImgSrc}" alt="Archicad 30 Overview" style="max-width:640px;width:100%;height:auto;border-radius:8px;border:1px solid #dbe3ee;display:block;"></div>`
+                ? `<div style="margin:12pt 0;"><img src="${bannerImgSrc}" alt="Archicad 30 Overview" style="max-width:640px;width:100%;height:auto;border-radius:8px;border:1px solid #dbe3ee;display:block;"></div>`
                 : '';
             const greetHtml = (lang === 'en')
                 ? `Dear Khun ${escapeHtml(v.clientName)}${v.companyLine ? '<br>' + escapeHtml(v.companyLine) : ''}`
                 : `เรียน คุณ${escapeHtml(v.clientName)}${v.companyLine ? '<br>' + escapeHtml(v.companyLine) : ''}`;
 
             const baseWrap = (inner) => `
-                <table width="680" cellpadding="0" cellspacing="0" border="0" style="max-width:680px;width:100%;border-collapse:collapse;">
+                <table width="680" cellpadding="0" cellspacing="0" border="0" style="max-width:680px;width:100%;border-collapse:collapse;${OUTLOOK_BODY_STYLE}">
                     <tr>
-                        <td style="font-family:Tahoma,'Cordia New',Arial,sans-serif;font-size:14px;line-height:1.7;color:#1f2937;">
+                        <td style="${OUTLOOK_BODY_STYLE}">
                             ${inner}
                         </td>
                     </tr>
                 </table>
             `;
 
+            const cardTdStyle = `border:1px solid #dbe3ee;border-radius:6pt;padding:8pt 10pt;background:#f8fafc;vertical-align:top;${OUTLOOK_MSO_FONT}font-size:15pt;line-height:1.35;color:#1f2937;`;
+
             if (tplId === 'overview') {
                 if (lang === 'en') {
                     const eptarHtml = v.includeEptar ? `
-                        <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;">
-                            <div style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px;">[EPTAR] Reinforcement</div>
-                            <p style="margin:0 0 10px 0;">Specialized concrete reinforcement add-on inside Archicad that streamlines rebar modeling and scheduling.</p>
-                            <div style="font-size:12.5px;font-weight:700;letter-spacing:0.3px;color:#0f172a;margin-bottom:6px;">REINFORCEMENT FEATURES:</div>
-                            <ul style="margin:0;padding-left:20px;">
-                                <li><strong>Works offline up to 7 consecutive days</strong> without internet connection</li>
-                                <li>Standard straight bars, stirrups, and Freeform structural reinforcement</li>
-                                <li>Multi-directional reinforcement editing (stairs, columns, beams, and slabs)</li>
-                                <li>Automated wall reinforcement across multiple walls and stories in one selection</li>
-                                <li>Automatic rebar schedules with exact weight and length takeoff</li>
+                        <div style="margin-top:14pt;padding-top:10pt;border-top:1px solid #e2e8f0;${OUTLOOK_BODY_STYLE}">
+                            <div style="${OUTLOOK_MSO_FONT}font-size:16pt;font-weight:700;color:#0f172a;margin-bottom:4pt;">[EPTAR] Reinforcement</div>
+                            <p style="${OUTLOOK_P_STYLE}">Specialized concrete reinforcement add-on inside Archicad that streamlines rebar modeling and scheduling.</p>
+                            <div style="${OUTLOOK_MSO_FONT}font-size:15pt;font-weight:700;color:#0f172a;margin-bottom:4pt;">REINFORCEMENT FEATURES :</div>
+                            <ul style="margin:0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
+                                <li style="${OUTLOOK_LI_STYLE}"><strong>Works offline up to 7 consecutive days</strong> without internet connection</li>
+                                <li style="${OUTLOOK_LI_STYLE}">Standard straight bars, stirrups, and Freeform structural reinforcement</li>
+                                <li style="${OUTLOOK_LI_STYLE}">Multi-directional reinforcement editing (stairs, columns, beams, and slabs)</li>
+                                <li style="${OUTLOOK_LI_STYLE}">Automated wall reinforcement across multiple walls and stories in one selection</li>
+                                <li style="${OUTLOOK_LI_STYLE}">Automatic rebar schedules with exact weight and length takeoff</li>
                             </ul>
                         </div>
                     ` : '';
                     return baseWrap(`
-                        <p style="margin:0 0 10px 0;">${greetHtml}</p>
-                        <p style="margin:0 0 14px 0;">I would like to share additional details about Archicad 30 along with reference materials for your consideration.</p>
-                        <div style="color:#1d4ed8;font-size:18px;font-weight:700;font-style:italic;margin:0 0 12px 0;">BIM Software That Makes Design Faster and Smarter &ldquo;Archicad&rdquo;</div>
-                        <p style="margin:0 0 14px 0;"><strong><u>Archicad 3D Architectural BIM Software</u></strong> combines 3D building modeling and 2D drawing documentation in a single platform using BIM (Building Information Modeling) technology—enabling accurate quantity takeoff, single-step revisions, and faster delivery.</p>
-                        <p style="margin:0 0 8px 0;"><strong>Design Smarter, Faster, and More Accurately</strong><br>Intuitive 3D BIM tools let you build complex models, revise instantly, and maintain precision across every detail.</p>
-                        <p style="margin:0 0 8px 0;"><strong>Reduce Errors and Save Time with Automated Documentation</strong><br>Plans, elevations, sections, and BOM schedules update automatically whenever the 3D model changes.</p>
-                        <p style="margin:0 0 8px 0;"><strong>Present Projects Professionally with Realistic Visuals</strong><br>Transform models into high-impact renderings, animations, and mobile 3D walkthroughs via BIMx.</p>
-                        <p style="margin:0 0 14px 0;"><strong>Collaborate Without Limits via BIMcloud</strong><br>Connect your entire team in real time from any location so everyone works on the latest data.</p>
-                        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 16px 0;border-collapse:separate;border-spacing:8px 0;">
+                        <p style="${OUTLOOK_P_STYLE}">${greetHtml}</p>
+                        <p style="${OUTLOOK_P_STYLE}">I would like to share additional details about Archicad 30 along with reference materials for your consideration.</p>
+                        <div style="${OUTLOOK_H1_STYLE}font-style:italic;">BIM Software That Makes Design Faster and Smarter &ldquo;Archicad&rdquo;</div>
+                        <p style="${OUTLOOK_P_STYLE}"><strong><u>Archicad 3D Architectural BIM Software</u></strong> combines 3D building modeling and 2D drawing documentation in a single platform using BIM (Building Information Modeling) technology : enabling accurate quantity takeoff, single-step revisions, and faster delivery.</p>
+                        <p style="${OUTLOOK_P_STYLE}"><strong>Design Smarter, Faster, and More Accurately</strong><br>Intuitive 3D BIM tools let you build complex models, revise instantly, and maintain precision across every detail.</p>
+                        <p style="${OUTLOOK_P_STYLE}"><strong>Reduce Errors and Save Time with Automated Documentation</strong><br>Plans, elevations, sections, and BOM schedules update automatically whenever the 3D model changes.</p>
+                        <p style="${OUTLOOK_P_STYLE}"><strong>Present Projects Professionally with Realistic Visuals</strong><br>Transform models into high-impact renderings, animations, and mobile 3D walkthroughs via BIMx.</p>
+                        <p style="${OUTLOOK_P_STYLE}"><strong>Collaborate Without Limits via BIMcloud</strong><br>Connect your entire team in real time from any location so everyone works on the latest data.</p>
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10pt 0 12pt 0;border-collapse:separate;border-spacing:6pt 0;">
                             <tr>
-                                <td width="33%" style="border:1px solid #dbe3ee;border-radius:8px;padding:10px 12px;background:#f8fafc;vertical-align:top;font-size:12.5px;line-height:1.5;">
-                                    <strong style="color:#0f172a;">Navigating in the Hyper-Model</strong><br>Explore every angle seamlessly in 3D &amp; 2D
+                                <td width="33%" style="${cardTdStyle}">
+                                    <strong style="color:#0f172a;${OUTLOOK_MSO_FONT}font-size:15pt;">Navigating in the Hyper-Model</strong><br>Explore every angle seamlessly in 3D &amp; 2D
                                 </td>
-                                <td width="33%" style="border:1px solid #dbe3ee;border-radius:8px;padding:10px 12px;background:#f8fafc;vertical-align:top;font-size:12.5px;line-height:1.5;">
-                                    <strong style="color:#0f172a;">3D-Cutaways</strong><br>Inspect interiors and structures instantly
+                                <td width="33%" style="${cardTdStyle}">
+                                    <strong style="color:#0f172a;${OUTLOOK_MSO_FONT}font-size:15pt;">3D-Cutaways</strong><br>Inspect interiors and structures instantly
                                 </td>
-                                <td width="33%" style="border:1px solid #dbe3ee;border-radius:8px;padding:10px 12px;background:#f8fafc;vertical-align:top;font-size:12.5px;line-height:1.5;">
-                                    <strong style="color:#0f172a;">Drawings in Model Context</strong><br>View linked sheets without flipping paper rolls
+                                <td width="33%" style="${cardTdStyle}">
+                                    <strong style="color:#0f172a;${OUTLOOK_MSO_FONT}font-size:15pt;">Drawings in Model Context</strong><br>View linked sheets without flipping paper rolls
                                 </td>
                             </tr>
                         </table>
-                        <div style="color:#1d4ed8;font-size:15px;font-weight:700;font-style:italic;text-decoration:underline;margin:0 0 8px 0;">Features Included in Archicad :</div>
-                        <ul style="margin:0 0 14px 0;padding-left:20px;">
-                            <li>Architectural 3D modeling, 2D documentation, and BIM data management</li>
-                            <li>Ready-to-use Object Library plus custom object tools (PARAM-O, Library Part Maker)</li>
-                            <li>Integrated MEP Designer building systems tools (Collaborate &amp; Max plans)</li>
-                            <li>Built-in rendering with Cineware and Redshift</li>
-                            <li>Archicad AI Visualizer technology</li>
-                            <li>Real-time teamwork with BIMcloud by Graphisoft</li>
-                            <li>OPEN BIM collaboration including IFC import &amp; export</li>
-                            <li>BIMx Pro with Teamwork functionality</li>
-                            <li>BIMx Model Transfer Service</li>
+                        <div style="${OUTLOOK_H2_STYLE}font-style:italic;text-decoration:underline;">Features Included in Archicad :</div>
+                        <ul style="margin:0 0 10pt 0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
+                            <li style="${OUTLOOK_LI_STYLE}">Architectural 3D modeling, 2D documentation, and BIM data management</li>
+                            <li style="${OUTLOOK_LI_STYLE}">Ready-to-use Object Library plus custom object tools (PARAM-O, Library Part Maker)</li>
+                            <li style="${OUTLOOK_LI_STYLE}">Integrated MEP Designer building systems tools (Collaborate &amp; Max plans)</li>
+                            <li style="${OUTLOOK_LI_STYLE}">Built-in rendering with Cineware and Redshift</li>
+                            <li style="${OUTLOOK_LI_STYLE}">Archicad AI Visualizer technology</li>
+                            <li style="${OUTLOOK_LI_STYLE}">Real-time teamwork with BIMcloud by Graphisoft</li>
+                            <li style="${OUTLOOK_LI_STYLE}">OPEN BIM collaboration including IFC import &amp; export</li>
+                            <li style="${OUTLOOK_LI_STYLE}">BIMx Pro with Teamwork functionality</li>
+                            <li style="${OUTLOOK_LI_STYLE}">BIMx Model Transfer Service</li>
                         </ul>
                         ${bannerHtml}
                         ${eptarHtml}
@@ -4482,56 +5055,56 @@
                     `);
                 }
 
-                // Thai Overview — Directly matching user's reference Outlook screenshot (image.png)
+                // Thai Overview (TH Sarabun New 15pt, ค่ะ, colon :)
                 const eptarHtmlTh = v.includeEptar ? `
-                    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;">
-                        <div style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px;">[EPTAR] Reinforcement</div>
-                        <p style="margin:0 0 10px 0;">Add-on เสริมสำหรับงานเหล็กเสริมคอนกรีตใน Archicad ช่วยให้กระบวนการออกแบบโครงสร้างและถอดปริมาณเหล็กมีประสิทธิภาพมากขึ้น</p>
-                        <div style="font-size:12.5px;font-weight:700;letter-spacing:0.3px;color:#0f172a;margin-bottom:6px;">REINFORCEMENT FEATURES:</div>
-                        <ul style="margin:0;padding-left:20px;">
-                            <li><strong>ใช้งานแบบ Offline ได้ต่อเนื่องสูงสุด 7 วัน</strong> โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต</li>
-                            <li>รองรับการเสริมเหล็กเส้น เหล็กปลอกมาตรฐาน และโครงสร้าง Freeform ที่ซับซ้อน</li>
-                            <li>ปรับทิศทางการเสริมเหล็กได้หลายทิศทาง เช่น เสา คาน พื้น และบันได</li>
-                            <li>เลือกมุมมองและรูปแบบการแสดงผลได้หลากหลาย พร้อมหน้าต่างตั้งค่าที่แก้ไขง่าย</li>
-                            <li>เสริมเหล็กผนังอัตโนมัติได้พร้อมกันหลายผนังและหลายชั้นด้วยการเลือกครั้งเดียว</li>
-                            <li>ส่งออกตารางปริมาณเหล็กเสริม พร้อมถอดน้ำหนักและความยาวเหล็กได้แม่นยำ</li>
+                    <div style="margin-top:14pt;padding-top:10pt;border-top:1px solid #e2e8f0;${OUTLOOK_BODY_STYLE}">
+                        <div style="${OUTLOOK_MSO_FONT}font-size:16pt;font-weight:700;color:#0f172a;margin-bottom:4pt;">[EPTAR] Reinforcement</div>
+                        <p style="${OUTLOOK_P_STYLE}">Add-on เสริมสำหรับงานเหล็กเสริมคอนกรีตใน Archicad ช่วยให้กระบวนการออกแบบโครงสร้างและถอดปริมาณเหล็กมีประสิทธิภาพมากขึ้น</p>
+                        <div style="${OUTLOOK_MSO_FONT}font-size:15pt;font-weight:700;color:#0f172a;margin-bottom:4pt;">REINFORCEMENT FEATURES :</div>
+                        <ul style="margin:0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>ใช้งานแบบ Offline ได้ต่อเนื่องสูงสุด 7 วัน</strong> โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต</li>
+                            <li style="${OUTLOOK_LI_STYLE}">รองรับการเสริมเหล็กเส้น เหล็กปลอกมาตรฐาน และโครงสร้าง Freeform ที่ซับซ้อน</li>
+                            <li style="${OUTLOOK_LI_STYLE}">ปรับทิศทางการเสริมเหล็กได้หลายทิศทาง เช่น เสา คาน พื้น และบันได</li>
+                            <li style="${OUTLOOK_LI_STYLE}">เลือกมุมมองและรูปแบบการแสดงผลได้หลากหลาย พร้อมหน้าต่างตั้งค่าที่แก้ไขง่าย</li>
+                            <li style="${OUTLOOK_LI_STYLE}">เสริมเหล็กผนังอัตโนมัติได้พร้อมกันหลายผนังและหลายชั้นด้วยการเลือกครั้งเดียว</li>
+                            <li style="${OUTLOOK_LI_STYLE}">ส่งออกตารางปริมาณเหล็กเสริม พร้อมถอดน้ำหนักและความยาวเหล็กได้แม่นยำ</li>
                         </ul>
                     </div>
                 ` : '';
 
                 return baseWrap(`
-                    <p style="margin:0 0 10px 0;">${greetHtml}</p>
-                    <p style="margin:0 0 14px 0;">ขออนุญาตแจ้งข้อมูลเพิ่มเติม เกี่ยวกับ Archicad พร้อมเอกสารแนบเพื่อประกอบการพิจารณาครับ</p>
-                    <div style="color:#1d4ed8;font-size:18px;font-weight:700;font-style:italic;margin:0 0 12px 0;">โปรแกรม BIM ช่วยให้ทำงานง่ายและรวดเร็วยิ่งขึ้น &ldquo;Archicad&rdquo;</div>
-                    <p style="margin:0 0 14px 0;"><strong><u>Archicad โปรแกรมออกแบบบ้าน อาคาร 3 มิติ</u></strong> ที่ใช้ในการออกแบบงานสถาปัตยกรรม ซึ่งเป็นโปรแกรมที่รวมการสร้างแบบจำลองอาคาร (3D) และการเขียนแบบ Drawing เข้าไว้ด้วยกันในโปรแกรมเดียว ตัวโปรแกรมใช้เทคโนโลยีในการจำลองอาคารที่เรียก BIM (Building Information Modeling) ซึ่งเป็นการใส่ข้อมูลลงไปใน Object ของอาคาร ทำให้โปรแกรมเข้าใจได้ว่าส่วนไหนคือเสา ส่วนไหนคือผนัง ทำให้โปรแกรมสามารถประมาณราคาการก่อสร้างออกมาได้แม่นยำ การทำงานสร้างแบบหรือแก้ไขแบบก็สามารถทำได้ง่ายในขั้นตอนเดียว ลดขั้นตอนในการทำงานที่ซ้ำซ้อนและประหยัดเวลาได้มากยิ่งขึ้น</p>
-                    <p style="margin:0 0 8px 0;"><strong>ออกแบบอย่างชาญฉลาด รวดเร็ว และแม่นยำ</strong><br>ปลดปล่อยจินตนาการของคุณด้วยเครื่องมือ 3D BIM ที่ใช้งานง่าย สร้างโมเดลที่ซับซ้อน ปรับแก้แบบได้ทันที และมั่นใจในความแม่นยำของทุกรายละเอียด</p>
-                    <p style="margin:0 0 8px 0;"><strong>ลดข้อผิดพลาด ประหยัดเวลาด้วยเอกสารอัตโนมัติ</strong><br>เมื่อคุณสร้างโมเดล 3D Archicad จะสร้างแปลน รูปด้าน รูปตัด และรายการวัสดุ (BOM) ให้โดยอัตโนมัติ ทุกการเปลี่ยนแปลงจะอัปเดตสัมพันธ์กัน ช่วยลดความคลาดเคลื่อนและเร่งกระบวนการจัดทำเอกสาร</p>
-                    <p style="margin:0 0 8px 0;"><strong>นำเสนอโครงการอย่างมืออาชีพด้วยภาพที่สมจริง</strong><br>เปลี่ยนแบบร่างให้กลายเป็นภาพเรนเดอร์สวยงามและแอนิเมชันเสมือนจริง สร้างความประทับใจให้ลูกค้าและผู้มีส่วนได้ส่วนเสียด้วยการนำเสนอที่เหนือระดับ</p>
-                    <p style="margin:0 0 14px 0;"><strong>ทำงานร่วมกันอย่างไร้ขีดจำกัดด้วย BIMcloud</strong><br>เชื่อมโยงทีมงานและผู้เกี่ยวข้องทุกคนบนแพลตฟอร์มเดียว ทำงานร่วมกันได้แบบเรียลไทม์ ไม่ว่าจะอยู่ที่ไหน ทุกคนสามารถเข้าถึงข้อมูลล่าสุดได้เสมอ</p>
-                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 16px 0;border-collapse:separate;border-spacing:8px 0;">
+                    <p style="${OUTLOOK_P_STYLE}">${greetHtml}</p>
+                    <p style="${OUTLOOK_P_STYLE}">ขออนุญาตแจ้งข้อมูลเพิ่มเติมเกี่ยวกับ Archicad พร้อมเอกสารแนบเพื่อประกอบการพิจารณาค่ะ</p>
+                    <div style="${OUTLOOK_H1_STYLE}font-style:italic;">โปรแกรม BIM ช่วยให้ทำงานง่ายและรวดเร็วยิ่งขึ้น &ldquo;Archicad&rdquo;</div>
+                    <p style="${OUTLOOK_P_STYLE}"><strong><u>Archicad โปรแกรมออกแบบบ้าน อาคาร 3 มิติ</u></strong> ที่ใช้ในการออกแบบงานสถาปัตยกรรม ซึ่งเป็นโปรแกรมที่รวมการสร้างแบบจำลองอาคาร (3D) และการเขียนแบบ Drawing เข้าไว้ด้วยกันในโปรแกรมเดียว ตัวโปรแกรมใช้เทคโนโลยีในการจำลองอาคารที่เรียก BIM (Building Information Modeling) ซึ่งเป็นการใส่ข้อมูลลงไปใน Object ของอาคาร ทำให้โปรแกรมเข้าใจได้ว่าส่วนไหนคือเสา ส่วนไหนคือผนัง ทำให้โปรแกรมสามารถประมาณราคาการก่อสร้างออกมาได้แม่นยำ การทำงานสร้างแบบหรือแก้ไขแบบก็สามารถทำได้ง่ายในขั้นตอนเดียว ลดขั้นตอนในการทำงานที่ซ้ำซ้อนและประหยัดเวลาได้มากยิ่งขึ้น</p>
+                    <p style="${OUTLOOK_P_STYLE}"><strong>ออกแบบอย่างชาญฉลาด รวดเร็ว และแม่นยำ</strong><br>ปลดปล่อยจินตนาการของคุณด้วยเครื่องมือ 3D BIM ที่ใช้งานง่าย สร้างโมเดลที่ซับซ้อน ปรับแก้แบบได้ทันที และมั่นใจในความแม่นยำของทุกรายละเอียด</p>
+                    <p style="${OUTLOOK_P_STYLE}"><strong>ลดข้อผิดพลาด ประหยัดเวลาด้วยเอกสารอัตโนมัติ</strong><br>เมื่อคุณสร้างโมเดล 3D Archicad จะสร้างแปลน รูปด้าน รูปตัด และรายการวัสดุ (BOM) ให้โดยอัตโนมัติ ทุกการเปลี่ยนแปลงจะอัปเดตสัมพันธ์กัน ช่วยลดความคลาดเคลื่อนและเร่งกระบวนการจัดทำเอกสาร</p>
+                    <p style="${OUTLOOK_P_STYLE}"><strong>นำเสนอโครงการอย่างมืออาชีพด้วยภาพที่สมจริง</strong><br>เปลี่ยนแบบร่างให้กลายเป็นภาพเรนเดอร์สวยงามและแอนิเมชันเสมือนจริง สร้างความประทับใจให้ลูกค้าและผู้มีส่วนได้ส่วนเสียด้วยการนำเสนอที่เหนือระดับ</p>
+                    <p style="${OUTLOOK_P_STYLE}"><strong>ทำงานร่วมกันอย่างไร้ขีดจำกัดด้วย BIMcloud</strong><br>เชื่อมโยงทีมงานและผู้เกี่ยวข้องทุกคนบนแพลตฟอร์มเดียว ทำงานร่วมกันได้แบบเรียลไทม์ ไม่ว่าจะอยู่ที่ไหน ทุกคนสามารถเข้าถึงข้อมูลล่าสุดได้เสมอ</p>
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10pt 0 12pt 0;border-collapse:separate;border-spacing:6pt 0;">
                         <tr>
-                            <td width="33%" style="border:1px solid #dbe3ee;border-radius:8px;padding:10px 12px;background:#f8fafc;vertical-align:top;font-size:12.5px;line-height:1.5;">
-                                <strong style="color:#0f172a;">Navigating in the Hyper-Model</strong><br>หมุนดูได้ทุกมุมมองทั้ง 3D 2D
+                            <td width="33%" style="${cardTdStyle}">
+                                <strong style="color:#0f172a;${OUTLOOK_MSO_FONT}font-size:15pt;">Navigating in the Hyper-Model</strong><br>หมุนดูได้ทุกมุมมองทั้ง 3D และ 2D
                             </td>
-                            <td width="33%" style="border:1px solid #dbe3ee;border-radius:8px;padding:10px 12px;background:#f8fafc;vertical-align:top;font-size:12.5px;line-height:1.5;">
-                                <strong style="color:#0f172a;">3D-cutaways</strong><br>ตัดดูภายใน และโครงสร้างได้ทันที
+                            <td width="33%" style="${cardTdStyle}">
+                                <strong style="color:#0f172a;${OUTLOOK_MSO_FONT}font-size:15pt;">3D-cutaways</strong><br>ตัดดูภายในและโครงสร้างได้ทันที
                             </td>
-                            <td width="33%" style="border:1px solid #dbe3ee;border-radius:8px;padding:10px 12px;background:#f8fafc;vertical-align:top;font-size:12.5px;line-height:1.5;">
-                                <strong style="color:#0f172a;">Drawings within the Model Context</strong><br>ดูแบบที่เกี่ยวข้องโดยไม่ต้องคลี่ม้วนกระดาษ
+                            <td width="33%" style="${cardTdStyle}">
+                                <strong style="color:#0f172a;${OUTLOOK_MSO_FONT}font-size:15pt;">Drawings within the Model Context</strong><br>ดูแบบที่เกี่ยวข้องโดยไม่ต้องคลี่ม้วนกระดาษ
                             </td>
                         </tr>
                     </table>
-                    <div style="color:#1d4ed8;font-size:15px;font-weight:700;font-style:italic;text-decoration:underline;margin:0 0 8px 0;">Feature ที่รวมอยู่ใน Archicad มีดังนี้ :</div>
-                    <ul style="margin:0 0 14px 0;padding-left:20px;">
-                        <li>เครื่องมือสำหรับสถาปัตยกรรม โมเดลสามมิติและเครื่องมือแบบสองมิติ การจัดการข้อมูลอาคาร</li>
-                        <li>Object library พร้อมใช้งานและเครื่องมือสร้างวัตถุที่กำหนดเอง (PARAM-O, Library Part Maker)</li>
-                        <li>เครื่องมืองานระบบ MEP Designer (สำหรับรุ่น Collaborate ขึ้นไป)</li>
-                        <li>เรนเดอร์ด้วย Cineware และ Redshift</li>
-                        <li>เทคโนโลยี Archicad AI Visualizer</li>
-                        <li>ทำงานแบบทีมด้วย BIMcloud เซิร์ฟเวอร์โดย Graphisoft</li>
-                        <li>ทำงานร่วมกันแบบ OPEN BIM รวมถึงการนำเข้าและเชื่อมต่อ IFC ไฟล์</li>
-                        <li>BIMx Pro พร้อมฟังก์ชัน Teamwork</li>
-                        <li>BIMx Model Transfer Service</li>
+                    <div style="${OUTLOOK_H2_STYLE}font-style:italic;text-decoration:underline;">Feature ที่รวมอยู่ใน Archicad มีดังนี้ :</div>
+                    <ul style="margin:0 0 10pt 0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
+                        <li style="${OUTLOOK_LI_STYLE}">เครื่องมือสำหรับสถาปัตยกรรม โมเดลสามมิติและเครื่องมือแบบสองมิติ การจัดการข้อมูลอาคาร</li>
+                        <li style="${OUTLOOK_LI_STYLE}">Object library พร้อมใช้งานและเครื่องมือสร้างวัตถุที่กำหนดเอง (PARAM-O, Library Part Maker)</li>
+                        <li style="${OUTLOOK_LI_STYLE}">เครื่องมืองานระบบ MEP Designer (สำหรับรุ่น Collaborate ขึ้นไป)</li>
+                        <li style="${OUTLOOK_LI_STYLE}">เรนเดอร์ด้วย Cineware และ Redshift</li>
+                        <li style="${OUTLOOK_LI_STYLE}">เทคโนโลยี Archicad AI Visualizer</li>
+                        <li style="${OUTLOOK_LI_STYLE}">ทำงานแบบทีมด้วย BIMcloud เซิร์ฟเวอร์โดย Graphisoft</li>
+                        <li style="${OUTLOOK_LI_STYLE}">ทำงานร่วมกันแบบ OPEN BIM รวมถึงการนำเข้าและเชื่อมต่อ IFC ไฟล์</li>
+                        <li style="${OUTLOOK_LI_STYLE}">BIMx Pro พร้อมฟังก์ชัน Teamwork</li>
+                        <li style="${OUTLOOK_LI_STYLE}">BIMx Model Transfer Service</li>
                     </ul>
                     ${bannerHtml}
                     ${eptarHtmlTh}
@@ -4542,7 +5115,7 @@
 
             if (tplId === 'demo') {
                 const locRowEn = v.location
-                    ? `<br><strong>Venue / Meeting Link:</strong> ${escapeHtml(v.location)}`
+                    ? `<br><strong>Venue / Meeting Link :</strong> ${escapeHtml(v.location)}`
                     : '';
                 const locRowTh = v.location
                     ? `<br><strong>สถานที่ / ลิงก์ประชุม :</strong> ${escapeHtml(v.location)}`
@@ -4553,26 +5126,26 @@
 
                 if (lang === 'en') {
                     return baseWrap(`
-                        <p style="margin:0 0 10px 0;">${greetHtml}</p>
-                        <p style="margin:0 0 12px 0;">On behalf of AppliCAD Public Company Limited, this email confirms our live demo session covering <strong>Archicad 30</strong> and related BIM solutions.</p>
-                        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 14px 0;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;">
+                        <p style="${OUTLOOK_P_STYLE}">${greetHtml}</p>
+                        <p style="${OUTLOOK_P_STYLE}">On behalf of AppliCAD Public Company Limited, this email confirms our live demo session covering <strong>Archicad 30</strong> and related BIM solutions.</p>
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10pt 0 12pt 0;border:1px solid #bfdbfe;border-radius:6pt;background:#eff6ff;">
                             <tr>
-                                <td style="padding:11px 15px;font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.65;color:#1e3a8a;">
-                                    <strong>Confirmed Demo Schedule:</strong> ${escapeHtml(v.dateStr)}${locRowEn}
+                                <td style="padding:9pt 12pt;${OUTLOOK_MSO_FONT}font-size:15pt;line-height:1.45;color:#1e3a8a;">
+                                    <strong>Confirmed Demo Schedule :</strong> ${escapeHtml(v.dateStr)}${locRowEn}
                                 </td>
                             </tr>
                         </table>
-                        <p style="margin:0 0 12px 0;">AppliCAD has delivered design and construction software solutions for over 30 years, supporting more than 10,000 organizations across design consultants, contractors, developers, government agencies, and universities.</p>
-                        <div style="color:#1d4ed8;font-size:15px;font-weight:700;margin:0 0 8px 0;">Core Architecture &amp; Construction Solutions :</div>
-                        <ul style="margin:0 0 14px 0;padding-left:20px;">
-                            <li><strong>Architectural BIM – Archicad 30 :</strong> Unified 3D modeling, 2D documentation, and quantity takeoff with BIMcloud and BIMx Pro</li>
-                            <li><strong>2D CAD Drafting – GstarCAD :</strong> Native DWG compatibility with familiar CAD commands</li>
-                            <li><strong>Structural Design – ProtaStructure / IDEA StatiCa :</strong> RC/steel analysis, connection design, and calculation reports</li>
-                            <li><strong>Model Checking – Solibri :</strong> Automated clash detection and BIM QA before construction</li>
-                            <li><strong>Project Planning – Oracle Primavera P6</strong></li>
-                            <li><strong>Rendering &amp; VR – Lumion, Enscape, D5 Render</strong></li>
+                        <p style="${OUTLOOK_P_STYLE}">AppliCAD has delivered design and construction software solutions for over 30 years, supporting more than 10,000 organizations across design consultants, contractors, developers, government agencies, and universities.</p>
+                        <div style="${OUTLOOK_H2_STYLE}">Core Architecture &amp; Construction Solutions :</div>
+                        <ul style="margin:0 0 10pt 0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Architectural BIM (Archicad 30) :</strong> Unified 3D modeling, 2D documentation, and quantity takeoff with BIMcloud and BIMx Pro</li>
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>2D CAD Drafting (GstarCAD) :</strong> Native DWG compatibility with familiar CAD commands</li>
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Structural Design (ProtaStructure / IDEA StatiCa) :</strong> RC/steel analysis, connection design, and calculation reports</li>
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Model Checking (Solibri) :</strong> Automated clash detection and BIM QA before construction</li>
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Project Planning :</strong> Oracle Primavera P6</li>
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Rendering &amp; VR :</strong> Lumion, Enscape, D5 Render</li>
                         </ul>
-                        <p style="margin:0 0 12px 0;">Beyond software licensing, our team of 100+ engineers provides installation, hands-on training, local support, Cloud/Network license management, and BIM modeling services.</p>
+                        <p style="${OUTLOOK_P_STYLE}">Beyond software licensing, our team of 100+ engineers provides installation, hands-on training, local support, Cloud/Network license management, and BIM modeling services.</p>
                         ${bannerHtml}
                         ${linksHtml}
                         ${sigHtml}
@@ -4580,26 +5153,26 @@
                 }
 
                 return baseWrap(`
-                    <p style="margin:0 0 10px 0;">${greetHtml}</p>
-                    <p style="margin:0 0 12px 0;">${introLeadTh} ขอส่งอีเมลนี้เพื่อยืนยันการนัดหมายเข้าพบเพื่อ Demo ภาพรวมการใช้งาน <strong>Archicad 30</strong> รวมถึงโซลูชัน BIM และซอฟต์แวร์อื่นๆ ที่เกี่ยวข้อง พร้อมแนบรายละเอียดผลิตภัณฑ์มาเพื่อประกอบการพิจารณาล่วงหน้าครับ</p>
-                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 14px 0;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;">
+                    <p style="${OUTLOOK_P_STYLE}">${greetHtml}</p>
+                    <p style="${OUTLOOK_P_STYLE}">${introLeadTh} ขอส่งอีเมลนี้เพื่อยืนยันการนัดหมายเข้าพบเพื่อ Demo ภาพรวมการใช้งาน <strong>Archicad 30</strong> รวมถึงโซลูชัน BIM และซอฟต์แวร์อื่นๆ ที่เกี่ยวข้อง พร้อมแนบรายละเอียดผลิตภัณฑ์มาเพื่อประกอบการพิจารณาล่วงหน้าค่ะ</p>
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10pt 0 12pt 0;border:1px solid #bfdbfe;border-radius:6pt;background:#eff6ff;">
                         <tr>
-                            <td style="padding:11px 15px;font-family:Tahoma,'Cordia New',Arial,sans-serif;font-size:14px;line-height:1.65;color:#1e3a8a;">
+                            <td style="padding:9pt 12pt;${OUTLOOK_MSO_FONT}font-size:15pt;line-height:1.45;color:#1e3a8a;">
                                 <strong>กำหนดการนัดหมายเข้าพบ Demo :</strong> ${escapeHtml(v.dateStr)}${locRowTh}
                             </td>
                         </tr>
                     </table>
-                    <p style="margin:0 0 12px 0;">AppliCAD ให้บริการซอฟต์แวร์ด้านการออกแบบและงานก่อสร้างมากว่า 30 ปี ดูแลลูกค้ากว่า 10,000 ราย ทั้งบริษัทที่ปรึกษาและออกแบบ ผู้รับเหมา ผู้พัฒนาโครงการ หน่วยงานรัฐ และสถาบันการศึกษา</p>
-                    <div style="color:#1d4ed8;font-size:15px;font-weight:700;margin:0 0 8px 0;">โซลูชันหลักสำหรับงานออกแบบและก่อสร้าง :</div>
-                    <ul style="margin:0 0 14px 0;padding-left:20px;">
-                        <li><strong>BIM งานสถาปัตย์ – Archicad 30 :</strong> ทำโมเดล 3D ออกแบบ 2D และถอดปริมาณงานจากโมเดลเดียวกัน พร้อม BIMcloud และ BIMx Pro</li>
-                        <li><strong>เขียนแบบ 2D – GstarCAD :</strong> รองรับไฟล์ DWG และคำสั่งใกล้เคียง AutoCAD ทีมทำงานต่อได้ทันที ช่วยประหยัดงบประมาณค่าลิขสิทธิ์</li>
-                        <li><strong>ออกแบบโครงสร้าง – ProtaStructure / IDEA StatiCa :</strong> วิเคราะห์และออกแบบโครงสร้าง คสล./เหล็ก และจุดต่อเหล็ก พร้อมรายการคำนวณ</li>
-                        <li><strong>ตรวจสอบโมเดล – Solibri :</strong> ตรวจ Clash และความถูกต้องของแบบก่อนเริ่มก่อสร้าง</li>
-                        <li><strong>วางแผนโครงการ – Oracle Primavera P6</strong></li>
-                        <li><strong>Rendering / VR – Lumion, Enscape, D5 Render และโซลูชันอื่นๆ</strong></li>
+                    <p style="${OUTLOOK_P_STYLE}">AppliCAD ให้บริการซอฟต์แวร์ด้านการออกแบบและงานก่อสร้างมากว่า 30 ปี ดูแลลูกค้ากว่า 10,000 ราย ทั้งบริษัทที่ปรึกษาและออกแบบ ผู้รับเหมา ผู้พัฒนาโครงการ หน่วยงานรัฐ และสถาบันการศึกษา</p>
+                    <div style="${OUTLOOK_H2_STYLE}">โซลูชันหลักสำหรับงานออกแบบและก่อสร้าง :</div>
+                    <ul style="margin:0 0 10pt 0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>BIM งานสถาปัตย์ (Archicad 30) :</strong> ทำโมเดล 3D ออกแบบ 2D และถอดปริมาณงานจากโมเดลเดียวกัน พร้อม BIMcloud และ BIMx Pro</li>
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>เขียนแบบ 2D (GstarCAD) :</strong> รองรับไฟล์ DWG และคำสั่งใกล้เคียง AutoCAD ทีมทำงานต่อได้ทันที ช่วยประหยัดงบประมาณค่าลิขสิทธิ์</li>
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>ออกแบบโครงสร้าง (ProtaStructure / IDEA StatiCa) :</strong> วิเคราะห์และออกแบบโครงสร้าง คสล./เหล็ก และจุดต่อเหล็ก พร้อมรายการคำนวณ</li>
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>ตรวจสอบโมเดล (Solibri) :</strong> ตรวจ Clash และความถูกต้องของแบบก่อนเริ่มก่อสร้าง</li>
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>วางแผนโครงการ :</strong> Oracle Primavera P6</li>
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>Rendering / VR :</strong> Lumion, Enscape, D5 Render และโซลูชันอื่นๆ</li>
                     </ul>
-                    <p style="margin:0 0 12px 0;">นอกจากจำหน่าย License แล้ว ทีมวิศวกรกว่า 100 คนของเรายังดูแลตั้งแต่การติดตั้ง อบรมการใช้งาน ซัพพอร์ตภาษาไทย ไปจนถึงการจัดการ License แบบ Network / Cloud รวมถึงบริการจัดทำ BIM Model และงาน Rendering ครับ</p>
+                    <p style="${OUTLOOK_P_STYLE}">นอกจากจำหน่าย License แล้ว ทีมวิศวกรกว่า 100 คนของเรายังดูแลตั้งแต่การติดตั้ง อบรมการใช้งาน ซัพพอร์ตภาษาไทย ไปจนถึงการจัดการ License แบบ Network / Cloud รวมถึงบริการจัดทำ BIM Model และงาน Rendering ค่ะ</p>
                     ${bannerHtml}
                     ${linksHtml}
                     ${sigHtml}
@@ -4609,70 +5182,76 @@
             if (tplId === 'install') {
                 if (lang === 'en') {
                     return baseWrap(`
-                        <p style="margin:0 0 10px 0;">${greetHtml}</p>
-                        <div style="color:#1d4ed8;font-size:17px;font-weight:700;margin:0 0 10px 0;">Archicad Download Links &amp; Installation Guide</div>
-                        <p style="margin:0 0 12px 0;">Please find the Archicad installers and setup instructions below to prepare your workstation:</p>
-                        <ol style="margin:0 0 14px 0;padding-left:22px;">
-                            <li style="margin-bottom:6px;"><strong>Download Installer:</strong> Select the installer matching your OS (Windows or macOS) from the links below.</li>
-                            <li style="margin-bottom:6px;"><strong>Run Setup:</strong> Follow the step-by-step installation manual until setup completes.</li>
-                            <li style="margin-bottom:6px;"><strong>Activate License:</strong> Sign in with your Graphisoft ID (Cloud License) or use License Manager Tool (LMT) for Softkey licenses.</li>
-                            <li style="margin-bottom:6px;"><strong>Optional Add-Ons:</strong> Install ThaiBIM, Eptar Reinforcement, or localized Templates as needed.</li>
+                        <p style="${OUTLOOK_P_STYLE}">${greetHtml}</p>
+                        <div style="${OUTLOOK_H1_STYLE}">Archicad Download Links &amp; Installation Guide</div>
+                        <p style="${OUTLOOK_P_STYLE}">Please find the Archicad installers and setup instructions below to prepare your workstation :</p>
+                        <ol style="margin:0 0 10pt 0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Download Installer :</strong> Select the installer matching your OS (Windows or macOS) from the links below.</li>
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Run Setup :</strong> Follow the step-by-step installation manual until setup completes.</li>
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Activate License :</strong> Sign in with your Graphisoft ID (Cloud License) or use License Manager Tool (LMT) for Softkey licenses.</li>
+                            <li style="${OUTLOOK_LI_STYLE}"><strong>Optional Add-Ons :</strong> Install ThaiBIM, Eptar Reinforcement, or localized Templates as needed.</li>
                         </ol>
                         ${linksHtml}
-                        <p style="margin:14px 0 0 0;">If you encounter any issues during setup, please reply to this email or contact CI-3D Technical Support directly.</p>
+                        <p style="margin:10pt 0 0 0;${OUTLOOK_BODY_STYLE}">If you encounter any issues during setup, please reply to this email or contact CI-3D Technical Support directly.</p>
                         ${sigHtml}
                     `);
                 }
                 return baseWrap(`
-                    <p style="margin:0 0 10px 0;">${greetHtml}</p>
-                    <div style="color:#1d4ed8;font-size:17px;font-weight:700;margin:0 0 10px 0;">ลิงก์ดาวน์โหลดโปรแกรม Archicad และคู่มือขั้นตอนการติดตั้ง</div>
-                    <p style="margin:0 0 12px 0;">ขอส่งลิงก์ตัวติดตั้งโปรแกรม Archicad พร้อมคู่มือการติดตั้งและการจัดการสิทธิ์การใช้งานตามรายละเอียดด้านล่างครับ</p>
-                    <ol style="margin:0 0 14px 0;padding-left:22px;">
-                        <li style="margin-bottom:6px;"><strong>ดาวน์โหลดตัวติดตั้ง :</strong> เลือกไฟล์ติดตั้งให้ตรงกับระบบปฏิบัติการของเครื่อง (Windows หรือ macOS) จากลิงก์ด้านล่าง</li>
-                        <li style="margin-bottom:6px;"><strong>ติดตั้งโปรแกรม :</strong> รันไฟล์ติดตั้งและทำตามขั้นตอนในคู่มือการติดตั้งทีละขั้นตอนจนเสร็จสมบูรณ์</li>
-                        <li style="margin-bottom:6px;"><strong>เปิดใช้งานสิทธิ์ (License) :</strong> ล็อกอินด้วยบัญชี Graphisoft ID (สำหรับ Cloud License) หรือดึงสิทธิ์ผ่าน License Manager Tool (LMT) สำหรับ Softkey</li>
-                        <li style="margin-bottom:6px;"><strong>ติดตั้งส่วนเสริม (ถ้ามี) :</strong> ติดตั้ง Template งานไทย, ThaiBIM หรือ Eptar Reinforcement ตามความต้องการของทีม</li>
+                    <p style="${OUTLOOK_P_STYLE}">${greetHtml}</p>
+                    <div style="${OUTLOOK_H1_STYLE}">ลิงก์ดาวน์โหลดโปรแกรม Archicad และคู่มือขั้นตอนการติดตั้ง</div>
+                    <p style="${OUTLOOK_P_STYLE}">ขอส่งลิงก์ตัวติดตั้งโปรแกรม Archicad พร้อมคู่มือการติดตั้งและการจัดการสิทธิ์การใช้งานตามรายละเอียดด้านล่างค่ะ</p>
+                    <ol style="margin:0 0 10pt 0;padding-left:18pt;${OUTLOOK_BODY_STYLE}">
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>ดาวน์โหลดตัวติดตั้ง :</strong> เลือกไฟล์ติดตั้งให้ตรงกับระบบปฏิบัติการของเครื่อง (Windows หรือ macOS) จากลิงก์ด้านล่าง</li>
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>ติดตั้งโปรแกรม :</strong> รันไฟล์ติดตั้งและทำตามขั้นตอนในคู่มือการติดตั้งทีละขั้นตอนจนเสร็จสมบูรณ์</li>
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>เปิดใช้งานสิทธิ์ (License) :</strong> ล็อกอินด้วยบัญชี Graphisoft ID (สำหรับ Cloud License) หรือดึงสิทธิ์ผ่าน License Manager Tool (LMT) สำหรับ Softkey</li>
+                        <li style="${OUTLOOK_LI_STYLE}"><strong>ติดตั้งส่วนเสริม (ถ้ามี) :</strong> ติดตั้ง Template งานไทย, ThaiBIM หรือ Eptar Reinforcement ตามความต้องการของทีม</li>
                     </ol>
                     ${linksHtml}
-                    <p style="margin:14px 0 0 0;">หากติดขัดขั้นตอนใดระหว่างการติดตั้ง สามารถตอบกลับอีเมลนี้หรือโทรติดต่อฝ่ายสนับสนุนเทคนิค CI-3D ได้ทันทีครับ</p>
+                    <p style="margin:10pt 0 0 0;${OUTLOOK_BODY_STYLE}">หากติดขัดขั้นตอนใดระหว่างการติดตั้ง สามารถตอบกลับอีเมลนี้หรือโทรติดต่อฝ่ายสนับสนุนเทคนิค CI-3D ได้ทันทีค่ะ</p>
                     ${sigHtml}
                 `);
             }
 
             // tplId === 'compare'
             const det = PAGE_DATA[lang].details;
-            const cellVal = (val) => val === true ? '<span style="color:#059669;font-weight:700;">&#10003;</span>' : (val === false ? '<span style="color:#94a3b8;">&mdash;</span>' : escapeHtml(val));
+            const cellVal = (val) => val === true
+                ? `<span style="color:#059669;font-weight:700;${OUTLOOK_MSO_FONT}font-size:15pt;">&#10003;</span>`
+                : (val === false ? `<span style="color:#94a3b8;${OUTLOOK_MSO_FONT}font-size:15pt;">ไม่มี</span>` : escapeHtml(val));
+            const cellValEn = (val) => val === true
+                ? `<span style="color:#059669;font-weight:700;${OUTLOOK_MSO_FONT}font-size:15pt;">&#10003;</span>`
+                : (val === false ? `<span style="color:#94a3b8;${OUTLOOK_MSO_FONT}font-size:15pt;">No</span>` : escapeHtml(val));
+            const renderVal = lang === 'en' ? cellValEn : cellVal;
             const titleCompare = lang === 'en' ? 'Archicad 30 Subscription Plan Comparison' : 'สรุปตารางเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด';
             const introCompare = lang === 'en'
-                ? 'Here is a side-by-side comparison of Archicad Studio, Collaborate, and Max to help select the right plan for your team:'
-                : 'ขอส่งตารางสรุปเปรียบเทียบความสามารถของแต่ละรุ่น (Studio, Collaborate และ Max) เพื่อประกอบการเลือกรุ่นที่เหมาะสมกับทีมครับ';
+                ? 'Here is a side-by-side comparison of Archicad Studio, Collaborate, and Max to help select the right plan for your team :'
+                : 'ขอส่งตารางสรุปเปรียบเทียบความสามารถของแต่ละรุ่น (Studio, Collaborate และ Max) เพื่อประกอบการเลือกรุ่นที่เหมาะสมกับทีมค่ะ';
             const refText = lang === 'en' ? 'Official Graphisoft Plans Page' : 'ตรวจสอบรายละเอียดแผนการใช้งานบนเว็บไซต์ทางการ Graphisoft';
 
             return baseWrap(`
-                <p style="margin:0 0 10px 0;">${greetHtml}</p>
-                <div style="color:#1d4ed8;font-size:17px;font-weight:700;margin:0 0 8px 0;">${escapeHtml(titleCompare)}</div>
-                <p style="margin:0 0 12px 0;">${escapeHtml(introCompare)}</p>
-                <table width="100%" cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#cbd5e1;font-family:Tahoma,'Cordia New',Arial,sans-serif;font-size:13px;margin-bottom:14px;">
+                <p style="${OUTLOOK_P_STYLE}">${greetHtml}</p>
+                <div style="${OUTLOOK_H1_STYLE}">${escapeHtml(titleCompare)}</div>
+                <p style="${OUTLOOK_P_STYLE}">${escapeHtml(introCompare)}</p>
+                <table width="100%" cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#cbd5e1;${OUTLOOK_BODY_STYLE}margin-bottom:10pt;">
                     <thead>
                         <tr style="background:#f1f5f9;">
-                            <th align="left" style="border:1px solid #cbd5e1;padding:8px 10px;color:#0f172a;">${escapeHtml(det.compareCols.feature)}</th>
-                            <th align="center" style="border:1px solid #cbd5e1;padding:8px 10px;color:#0f172a;">${escapeHtml(det.compareCols.studio)}</th>
-                            <th align="center" style="border:1px solid #cbd5e1;padding:8px 10px;background:#dbeafe;color:#1d4ed8;">${escapeHtml(det.compareCols.collab)} (${escapeHtml(det.compareCols.collabTag)})</th>
-                            <th align="center" style="border:1px solid #cbd5e1;padding:8px 10px;color:#0f172a;">${escapeHtml(det.compareCols.max)}</th>
+                            <th align="left" style="${OUTLOOK_TH_STYLE}">${escapeHtml(det.compareCols.feature)}</th>
+                            <th align="center" style="${OUTLOOK_TH_STYLE}">${escapeHtml(det.compareCols.studio)}</th>
+                            <th align="center" style="${OUTLOOK_TH_STYLE}background:#dbeafe;color:#1d4ed8;">${escapeHtml(det.compareCols.collab)} (${escapeHtml(det.compareCols.collabTag)})</th>
+                            <th align="center" style="${OUTLOOK_TH_STYLE}">${escapeHtml(det.compareCols.max)}</th>
                         </tr>
                     </thead>
                     <tbody>
                         ${det.compareRows.map(r => `
                             <tr>
-                                <td style="border:1px solid #cbd5e1;padding:7px 10px;font-weight:600;color:#0f172a;">${escapeHtml(r.feature)}</td>
-                                <td align="center" style="border:1px solid #cbd5e1;padding:7px 10px;">${cellVal(r.studio)}</td>
-                                <td align="center" style="border:1px solid #cbd5e1;padding:7px 10px;background:#f8fbff;">${cellVal(r.collab)}</td>
-                                <td align="center" style="border:1px solid #cbd5e1;padding:7px 10px;">${cellVal(r.max)}</td>
+                                <td style="${OUTLOOK_CELL_STYLE}font-weight:700;color:#0f172a;">${escapeHtml(r.feature)}</td>
+                                <td align="center" style="${OUTLOOK_CELL_STYLE}">${renderVal(r.studio)}</td>
+                                <td align="center" style="${OUTLOOK_CELL_STYLE}background:#f8fbff;">${renderVal(r.collab)}</td>
+                                <td align="center" style="${OUTLOOK_CELL_STYLE}">${renderVal(r.max)}</td>
                             </tr>
                         `).join('')}
                     </tbody>
                 </table>
-                <p style="margin:0 0 10px 0;">${escapeHtml(refText)} : <a href="${OFFICIAL_PRICING_URL}" target="_blank" style="color:#2563eb;text-decoration:underline;">${OFFICIAL_PRICING_URL}</a></p>
+                <p style="${OUTLOOK_P_STYLE}">${escapeHtml(refText)} : <a href="${OFFICIAL_PRICING_URL}" target="_blank" style="${OUTLOOK_LINK_STYLE}">${OFFICIAL_PRICING_URL}</a></p>
                 ${bannerHtml}
                 ${linksHtml}
                 ${sigHtml}
@@ -4724,9 +5303,9 @@
             document.getElementById('lblClientName').textContent = em.lblClientName;
             document.getElementById('lblClientCompany').textContent = em.lblClientCompany;
             document.getElementById('lblSenderName').textContent = em.lblSenderName;
-            document.getElementById('emailClientName').placeholder = em.phClientName;
-            document.getElementById('emailClientCompany').placeholder = em.phClientCompany;
-            document.getElementById('emailSenderName').placeholder = em.phSenderName;
+            document.getElementById('emailClientName').placeholder = ' ';
+            document.getElementById('emailClientCompany').placeholder = ' ';
+            document.getElementById('emailSenderName').placeholder = ' ';
             document.getElementById('lblDemoLocation').textContent = em.lblDemoLocation;
             document.getElementById('emailDemoLocation').placeholder = em.phDemoLocation;
             document.getElementById('lblManualEditHint').textContent = em.lblManualEditHint;
@@ -4751,11 +5330,16 @@
             initDefaultAttachments();
             syncEmailModalLabels();
 
-            // Requirement #9: Always default calendar date to TOMORROW on open
-            document.getElementById('emailDatePicker').value = getTomorrowIsoDate();
+            // Always default calendar date to TOMORROW on open
+            const tomorrowIso = getTomorrowIsoDate();
+            document.getElementById('emailDatePicker').value = tomorrowIso;
+            const dInit = parseIsoDateLocal(tomorrowIso);
+            dtViewYear = dInit.getFullYear();
+            dtViewMonth = dInit.getMonth();
             if (!document.getElementById('emailTimePicker').value) {
                 document.getElementById('emailTimePicker').value = '14:00';
             }
+            closeDateTimePopover();
             updateDateFormattedHint();
 
             if (selectedPageLinkIds.size === 0) {
@@ -4775,6 +5359,7 @@
         }
 
         function closeEmailModal() {
+            closeDateTimePopover();
             document.getElementById('emailModalBackdrop').classList.remove('open');
             if (!document.getElementById('liquidGlassModal')?.classList.contains('open')) {
                 document.body.style.overflow = '';
@@ -4899,12 +5484,17 @@
 
             return [
                 '<!DOCTYPE html>',
-                `<html lang="${currentLang}">`,
+                `<html lang="${currentLang}" xmlns="http://www.w3.org/TR/REC-html40" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">`,
                 '<head>',
                 '<meta charset="utf-8">',
+                '<meta http-equiv="Content-Type" content="text/html; charset=utf-8">',
                 '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+                '<!--[if gte mso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->',
+                '<style type="text/css">',
+                "body, table, td, th, p, div, li, span, a { font-family: 'TH Sarabun New', 'Sarabun', Tahoma, Arial, sans-serif; font-size: 15pt; mso-ascii-font-family: 'TH Sarabun New'; mso-hansi-font-family: 'TH Sarabun New'; mso-bidi-font-family: 'TH Sarabun New'; line-height: 1.45; }",
+                '</style>',
                 '</head>',
-                '<body style="margin:0;padding:16px 20px;background-color:#ffffff;font-family:Tahoma,\'Cordia New\',Arial,sans-serif;font-size:14px;line-height:1.7;color:#1f2937;">',
+                `<body style="margin:0;padding:16pt 20pt;background-color:#ffffff;${OUTLOOK_BODY_STYLE}">`,
                 innerHtml,
                 '</body>',
                 '</html>'
@@ -5100,6 +5690,10 @@
 
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
+                if (dtPopoverOpen) {
+                    closeDateTimePopover();
+                    return;
+                }
                 closeGlassModal();
                 closeEmailModal();
             }
