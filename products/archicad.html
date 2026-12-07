@@ -2382,27 +2382,27 @@
         }
 
         .modal-footer {
-            padding: 13px 22px;
+            padding: 13px 20px;
             border-top: 1px solid var(--border-color);
             background: var(--search-bg);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 10px;
-            flex-wrap: wrap;
         }
 
-        .modal-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-left: auto;
+        .modal-footer .btn-primary-solid,
+        .modal-footer .btn-outline-sec {
+            width: 100%;
+            height: 40px;
+            padding: 0 12px;
+            justify-content: center;
+            font-size: 13px;
+            white-space: nowrap;
         }
 
         .btn-primary-solid {
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            border: none;
+            border: 1px solid transparent;
             color: #ffffff;
             padding: 8px 16px;
             border-radius: 10px;
@@ -2426,15 +2426,15 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 7px 13px;
+            padding: 8px 14px;
             border-radius: 10px;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 500;
             font-family: 'Prompt', sans-serif;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             transition: all 0.18s ease;
         }
 
@@ -2613,6 +2613,8 @@
             }
             .modal-footer {
                 padding: 12px 16px;
+                grid-template-columns: 1fr;
+                gap: 8px;
             }
         }
     </style>
@@ -2719,7 +2721,7 @@
             <div class="modal-header">
                 <h3 id="emailModalTitle">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                    <span id="emailModalHeading">ส่งอีเมลให้ลูกค้า : Archicad 30</span>
+                    <span id="emailModalHeading">ส่งอีเมลให้ลูกค้า</span>
                 </h3>
                 <button type="button" class="modal-close" onclick="closeEmailModal()" aria-label="Close">&times;</button>
             </div>
@@ -2793,7 +2795,7 @@
                 <!-- 5. Body Editor & Live Outlook HTML Preview -->
                 <div class="field-group">
                     <div class="email-body-bar">
-                        <label id="lblEmailBody" for="emailBody">ข้อความและรูปแบบอีเมล (มาตรฐาน TH Sarabun New 15pt)</label>
+                        <label id="lblEmailBody" for="emailBody">(มาตรฐาน TH Sarabun New 15pt)</label>
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                             <label class="eptar-toggle" id="eptarToggleWrap">
                                 <input type="checkbox" id="includeEptarCheckbox" onchange="rebuildEmailDraft(false)">
@@ -2844,19 +2846,16 @@
             <div class="modal-footer">
                 <button type="button" class="btn-outline-sec" onclick="copyEmailDraft()">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span id="btnCopyEmailText">คัดลอกข้อความ</span>
+                    <span id="btnCopyEmailText">คัดลอกอีเมล (HTML)</span>
                 </button>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-outline-sec" onclick="openMailtoClient()">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <span id="btnMailtoText">เปิดแอปอีเมล</span>
-                    </button>
-                    <button type="button" class="btn-primary-solid" onclick="downloadEmlWithAttachments()">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span id="btnEmlText">สร้างอีเมลมาตรฐาน (.eml)</span>
-                    </button>
-                </div>
+                <button type="button" class="btn-outline-sec" onclick="openMailtoClient()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span id="btnMailtoText">เปิดแอปอีเมล</span>
+                </button>
+                <button type="button" class="btn-primary-solid" onclick="downloadEmlWithAttachments()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span id="btnEmlText">สร้างอีเมลมาตรฐาน (.eml)</span>
+                </button>
             </div>
         </div>
     </div>
@@ -3002,7 +3001,7 @@
                     supportEmail: 'support.ci3d@applicadthai.com'
                 },
                 email: {
-                    modalTitle: 'ส่งอีเมลให้ลูกค้า : Archicad 30',
+                    modalTitle: 'ส่งอีเมลให้ลูกค้า',
                     lblTemplateSelect: 'เลือกรูปแบบข้อความอีเมล',
                     lblTo: 'อีเมลลูกค้า',
                     phTo: 'เช่น client@company.co.th',
@@ -3020,7 +3019,7 @@
                     btnResetTemplate: 'รีเซ็ตกลับเป็นแบบฟอร์ม',
                     confirmDiscardManual: 'คุณมีการแก้ไขข้อความค้างไว้ ต้องการสลับฟอร์มและสร้างข้อความใหม่หรือไม่?',
                     lblSubject: 'หัวข้ออีเมล',
-                    lblBody: 'ข้อความและรูปแบบอีเมล (มาตรฐาน TH Sarabun New 15pt)',
+                    lblBody: '(มาตรฐาน TH Sarabun New 15pt)',
                     lblIncludeEptar: 'รวม [EPTAR] Reinforcement',
                     btnModePreview: 'ตัวอย่างเมล (HTML)',
                     btnModeEdit: 'แก้ไขข้อความ',
@@ -3042,8 +3041,8 @@
                     catDocs: 'คู่มือติดตั้ง',
                     catSales: 'เอกสารขาย',
                     templates: [
-                        { id: 'overview', title: 'รายละเอียดโปรแกรม & ฟีเจอร์', sub: 'แบบฟอร์มมาตรฐานพร้อมจุดเด่น' },
-                        { id: 'demo', title: 'นัดหมายเข้าพบ Demo', sub: 'ยืนยันวันนัดหมาย + โซลูชัน BIM' },
+                        { id: 'overview', title: 'รายละเอียดและฟีเจอร์', sub: 'แบบฟอร์มมาตรฐานพร้อมจุดเด่น' },
+                        { id: 'demo', title: 'นัดหมาย Demo', sub: 'ยืนยันวันนัดหมาย + โซลูชัน BIM' },
                         { id: 'install', title: 'การติดตั้งและคู่มือ', sub: 'ขั้นตอนติดตั้ง + ลิงก์ดาวน์โหลด' },
                         { id: 'compare', title: 'ตารางเปรียบเทียบรุ่น', sub: 'เทียบ Studio / Collaborate / Max' }
                     ]
@@ -3436,7 +3435,7 @@
                     supportEmail: 'support.ci3d@applicadthai.com'
                 },
                 email: {
-                    modalTitle: 'Send Client Email : Archicad 30',
+                    modalTitle: 'Send Client Email',
                     lblTemplateSelect: 'Choose Email Template',
                     lblTo: 'Recipient Email',
                     phTo: 'e.g. client@company.co.th',
@@ -3454,7 +3453,7 @@
                     btnResetTemplate: 'Reset to Template',
                     confirmDiscardManual: 'You have custom text edits. Switch template and regenerate the message?',
                     lblSubject: 'Email Subject',
-                    lblBody: 'Email Content & Layout (Standard TH Sarabun New 15pt)',
+                    lblBody: '(Standard TH Sarabun New 15pt)',
                     lblIncludeEptar: 'Include [EPTAR] Reinforcement',
                     btnModePreview: 'HTML Preview',
                     btnModeEdit: 'Edit Text',
