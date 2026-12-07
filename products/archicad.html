@@ -137,7 +137,8 @@
         .page-desc {
             color: var(--text-muted);
             font-size: 13.5px;
-            line-height: 1.55;
+            line-height: 1.5;
+            text-wrap: balance;
         }
 
         /* =========================================
@@ -523,6 +524,7 @@
             font-weight: 600;
             color: var(--text-main);
             line-height: 1.45;
+            text-wrap: balance;
         }
 
         .jump-highlight {
@@ -1009,16 +1011,25 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 8px;
+            flex-wrap: nowrap;
             font-size: 12px;
             color: var(--text-muted);
+        }
+
+        .compare-foot span {
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .compare-foot a {
             color: var(--accent-color);
             text-decoration: none;
             font-weight: 500;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .compare-foot a:hover {
@@ -1181,6 +1192,7 @@
             color: var(--text-main);
             margin-bottom: 2px;
             line-height: 1.35;
+            text-wrap: balance;
         }
 
         .app-info p {
@@ -1188,6 +1200,7 @@
             color: var(--text-muted);
             line-height: 1.45;
             margin: 0;
+            text-wrap: pretty;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -2102,6 +2115,10 @@
                 max-width: 100%;
                 -webkit-overflow-scrolling: touch;
             }
+            .compare-foot {
+                padding: 10px 14px;
+                font-size: 11.5px;
+            }
             .hero-logo-box {
                 width: 48px;
                 height: 48px;
@@ -2407,15 +2424,15 @@
                 docTitle: 'Archicad | CI-3D TOOLS',
                 back: 'กลับหน้าหลัก',
                 versionPill: 'เวอร์ชันล่าสุด 30',
-                heroDesc: 'ซอฟต์แวร์ออกแบบอาคาร 3 มิติมาตรฐานสากล พร้อมข้อมูลการขาย ตัวติดตั้ง และคู่มือ',
+                heroDesc: 'ซอฟต์แวร์ BIM ออกแบบอาคาร 3D พร้อมข้อมูลขายและคู่มือ',
                 glass: {
                     tabStory: 'เทคนิคการขาย',
                     tabScripts: 'สคริปต์ส่งไลน์',
                     storyLabel: 'แนวทางเล่าเรื่องและปิดการขายหน้างาน',
                     pillars: [
-                        { title: 'แก้ครั้งเดียวอัปเดตทั้งชุด', desc: 'ปรับโมเดล 3D แล้วแปลน รูปตัด รูปด้าน และ BOQ อัปเดตพร้อมกัน' },
-                        { title: 'อนุมัติไวผ่าน BIMx บนมือถือ', desc: 'เปิดโมเดล 3D คู่แบบ 2D ให้เจ้าของโครงการเดินดูหน้างานได้ทันที' },
-                        { title: 'Open BIM + Cloud License', desc: 'รองรับ IFC/DWG ครบ ล็อกอินย้ายเครื่องด้วย Graphisoft ID' }
+                        { title: 'แก้จุดเดียวอัปเดตทั้งชุด', desc: 'ปรับโมเดล 3D แล้วแปลน รูปตัด รูปด้าน และ BOQ อัปเดตพร้อมกัน' },
+                        { title: 'อนุมัติไวผ่าน BIMx', desc: 'เปิดโมเดล 3D คู่แบบ 2D ให้เจ้าของโครงการเดินดูบนมือถือได้ทันที' },
+                        { title: 'Open BIM + Cloud ID', desc: 'รองรับ IFC/DWG ครบ ล็อกอินย้ายเครื่องด้วย Graphisoft ID' }
                     ],
                     scriptSalesTitle: 'สคริปต์เทคนิคการขาย (พร้อมคัดลอกส่งไลน์)',
                     hintClose: 'กดพื้นที่ว่างหรือปุ่ม ESC เพื่อปิดหน้าต่าง',
@@ -2456,8 +2473,8 @@
                     ].join('\n'),
                     summaryItems: [
                         { label: 'ผู้พัฒนา', value: 'Graphisoft ประเทศฮังการี' },
-                        { label: 'เวอร์ชัน', value: 'Archicad 30 รองรับ Windows และ macOS' },
-                        { label: 'มาตรฐานไฟล์', value: 'Open BIM (IFC4x3), DWG และ BIMx' },
+                        { label: 'เวอร์ชัน', value: 'Archicad 30 (Windows / macOS)' },
+                        { label: 'มาตรฐานไฟล์', value: 'Open BIM (IFC4x3), DWG, BIMx' },
                         { label: 'สิทธิ์ใช้งาน', value: 'Cloud License ผ่าน Graphisoft ID' }
                     ],
                     salesTitle: 'เทคนิคการขาย',
@@ -2485,8 +2502,8 @@
                         `อ้างอิงจากเว็บไซต์ทางการ Graphisoft: ${OFFICIAL_PRICING_URL}`,
                         'แจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยครับ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ครับ'
                     ].join('\n'),
-                    compareRefLabel: 'อ้างอิงข้อมูลแผนการใช้งานอย่างเป็นทางการจาก Graphisoft Thailand',
-                    compareRefLinkText: 'ดูหน้าแผนการใช้งานทางการ',
+                    compareRefLabel: 'อ้างอิงจาก Graphisoft Thailand',
+                    compareRefLinkText: 'ดูแผนทางการ',
                     compareRefUrl: OFFICIAL_PRICING_URL,
                     compareCols: {
                         feature: 'รายการเปรียบเทียบ',
@@ -2505,7 +2522,7 @@
                         { feature: 'เครื่องมือ AI และระบบ MCP', studio: 'AI มาตรฐาน', collab: 'AI ขั้นสูง & Spaces', max: 'โควตาสูงสุด & MCP' },
                         { feature: 'เวอร์ชันภาษาที่ใช้งานได้', studio: 'Local', collab: 'Local + INT', max: 'ครบทุกภาษา' }
                     ],
-                    supportLabel: 'ฝ่ายสนับสนุนเทคนิค CI-3D',
+                    supportLabel: 'ทีมซัพพอร์ต CI-3D',
                     supportPhone: '090-198-6308',
                     supportEmail: 'support.ci3d@applicadthai.com'
                 },
@@ -2561,22 +2578,22 @@
                     items: [
                         {
                             iconType: 'text', iconValue: 'PPT', iconColor: 'icon-orange',
-                            title: 'สไลด์นำเสนอ Archicad สำหรับฝ่ายขาย',
-                            desc: 'ชุดสไลด์แนะนำจุดเด่นและภาพรวมผลิตภัณฑ์สำหรับนำเสนอลูกค้า',
+                            title: 'สไลด์นำเสนอ Archicad',
+                            desc: 'ชุดสไลด์จุดเด่นและภาพรวมสำหรับนำเสนอลูกค้า',
                             url: 'https://app-service.synology.me:8080/sharing/Qzi8ieSLD',
                             btnLabel: 'ดาวน์โหลด'
                         },
                         {
                             iconType: 'text', iconValue: 'CMP', iconColor: 'icon-red',
-                            title: 'ตารางเปรียบเทียบ Archicad กับ Revit และ SketchUp',
-                            desc: 'สรุปจุดเด่นและความสามารถเปรียบเทียบกับซอฟต์แวร์คู่แข่ง',
+                            title: 'เทียบ Archicad / Revit / SketchUp',
+                            desc: 'ตารางสรุปจุดเด่นเทียบซอฟต์แวร์คู่แข่ง',
                             url: 'https://app-service.synology.me:8080/sharing/Hjnj8gM4J',
                             btnLabel: 'ดาวน์โหลด'
                         },
                         {
                             iconType: 'text', iconValue: 'PLAN', iconColor: 'icon-blue',
-                            title: 'เอกสารเปรียบเทียบรุ่นและรูปแบบ Subscription',
-                            desc: 'ตารางเทียบสิทธิ์การใช้งานสำหรับอธิบายลูกค้าก่อนเสนอราคา',
+                            title: 'เอกสารเทียบรุ่นและ Subscription',
+                            desc: 'ตารางเทียบสิทธิ์การใช้งานก่อนเสนอราคา',
                             url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
                             btnLabel: 'เทียบสิทธิ์',
                             url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
@@ -2584,22 +2601,22 @@
                         },
                         {
                             iconType: 'text', iconValue: 'WEB', iconColor: 'icon-purple',
-                            title: 'หน้าเปรียบเทียบแผน Archicad ล่าสุดจาก Graphisoft',
-                            desc: 'อ้างอิงรายละเอียดแผน Studio, Collaborate และ Max ฉบับล่าสุด',
+                            title: 'แผนการใช้งานทางการ Graphisoft',
+                            desc: 'รายละเอียด Studio, Collaborate และ Max ล่าสุด',
                             url: OFFICIAL_PRICING_URL,
                             btnLabel: 'เปิดเว็บทางการ'
                         },
                         {
                             iconType: 'text', iconValue: 'TRN', iconColor: 'icon-green',
-                            title: 'โครงสร้างหลักสูตรอบรม Archicad',
-                            desc: 'รายละเอียดหัวข้อการฝึกอบรมสำหรับแนบใบเสนอราคาให้ลูกค้า',
+                            title: 'หลักสูตรอบรม Archicad',
+                            desc: 'หัวข้อฝึกอบรมสำหรับแนบใบเสนอราคา',
                             url: 'https://workdrive.zoho.com/folder/u03w6a0590bc870cb40dfaadbe3705715fb15',
                             btnLabel: 'เปิดโฟลเดอร์'
                         },
                         {
                             iconType: 'text', iconValue: 'SPEC', iconColor: 'icon-dark',
-                            title: 'สเปคคอมพิวเตอร์ที่แนะนำสำหรับ Archicad',
-                            desc: 'ข้อมูลสเปคเครื่องเบื้องต้นสำหรับส่งให้ลูกค้าตรวจสอบก่อนสั่งซื้อ',
+                            title: 'สเปคคอมพิวเตอร์ที่แนะนำ',
+                            desc: 'สเปคเครื่องเบื้องต้นสำหรับตรวจสอบก่อนสั่งซื้อ',
                             url: 'https://app-service.synology.me:8080/sharing/H2G7d12x7',
                             btnLabel: 'ดาวน์โหลด'
                         }
@@ -2615,110 +2632,110 @@
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 29 Tech Preview',
-                                    desc: 'รุ่นทดสอบเวอร์ชัน 29.0.0 INT',
+                                    desc: 'รุ่นทดสอบ 29.0.0 INT',
                                     meta: 'Windows',
                                     url: 'https://dl.graphisoft.com/tech-preview/29/INT/Archicad-29.0.0-Technology-Preview-INT.exe'
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 28 Pro (Windows)',
-                                    desc: 'รุ่นเต็มสำหรับทำงานทีมและ Teamwork',
+                                    desc: 'รุ่นเต็มรองรับงาน Teamwork',
                                     meta: 'Windows',
                                     url: 'https://app-service.synology.me:8080/sharing/oq3fVARkP'
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 28 Pro (macOS)',
-                                    desc: 'รุ่นเต็มรองรับ Mac Apple Silicon / Intel',
+                                    desc: 'รุ่นเต็มสำหรับ Apple Silicon / Intel',
                                     meta: 'macOS',
                                     url: 'https://app-service.synology.me:8080/sharing/1ezzsu7Gj'
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 28 Solo (Windows)',
-                                    desc: 'รุ่นมาตรฐานสำหรับผู้ใช้งานเดี่ยว',
+                                    desc: 'รุ่นมาตรฐานสำหรับใช้งานเดี่ยว',
                                     meta: 'Windows',
                                     url: 'https://app-service.synology.me:8080/sharing/Q75wUNyau'
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 28 Solo (macOS)',
-                                    desc: 'รุ่นมาตรฐานสำหรับผู้ใช้งานเดี่ยวบน Mac',
+                                    desc: 'รุ่นมาตรฐานใช้งานเดี่ยวบน Mac',
                                     meta: 'macOS',
                                     url: 'https://app-service.synology.me:8080/sharing/gxqOhIIRU'
                                 },
                                 {
                                     img: '../images/Archicad logo.png',
                                     title: 'Archicad 27 Pro',
-                                    desc: 'Build 3001 สำหรับโปรเจกต์เวอร์ชัน 27',
+                                    desc: 'Build 3001 สำหรับงานเวอร์ชัน 27',
                                     meta: 'Version 27',
                                     url: 'https://app-service.synology.me:8080/sharing/Kq0W2rTLF'
                                 },
                                 {
                                     img: '../images/Archicad logo.png',
                                     title: 'Archicad 27 Solo',
-                                    desc: 'รุ่นมาตรฐานสำหรับลูกค้าเวอร์ชัน 27',
+                                    desc: 'รุ่นมาตรฐานสำหรับเวอร์ชัน 27',
                                     meta: 'Version 27',
                                     url: 'https://app-service.synology.me:8080/sharing/g46fAcsiC'
                                 },
                                 {
                                     img: '../images/Archicad logo.png',
                                     title: 'Archicad 26 Solo',
-                                    desc: 'ตัวติดตั้งเวอร์ชัน 26 สำหรับบัญชีเดิม',
+                                    desc: 'ตัวติดตั้งเวอร์ชัน 26 (ลูกค้าเดิม)',
                                     meta: 'Version 26',
                                     url: 'https://app-service.synology.me:8080/sharing/45BpQZMPW'
                                 }
                             ]
                         },
                         {
-                            title: 'Template, Add-On และเครื่องมือจัดการ License',
+                            title: 'Template, Add-On และเครื่องมือ License',
                             items: [
                                 {
                                     img: '../images/new Template.png',
-                                    title: 'Template มาตรฐานงานไทย (.TPL)',
-                                    desc: 'ไฟล์ Template ตั้งต้นมาตรฐานรองรับ v18–v27',
+                                    title: 'Template มาตรฐานงานไทย',
+                                    desc: 'ไฟล์ Template ตั้งต้น v18–v27',
                                     meta: 'Template',
                                     url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/template-downloads'
                                 },
                                 {
                                     img: '../images/ThaiBIM 2.png',
                                     title: 'ThaiBIM Installer',
-                                    desc: 'Add-On ถอดปริมาณและมาตรฐานงานไทย',
+                                    desc: 'Add-On ถอดปริมาณงานไทย',
                                     meta: 'Add-On',
                                     url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/thaibim-downloads'
                                 },
                                 {
                                     img: '../images/Eptar.jpg',
                                     title: 'Eptar Reinforcement',
-                                    desc: 'Add-On เสริมเหล็กโครงสร้างคอนกรีต',
+                                    desc: 'Add-On เสริมเหล็กโครงสร้าง',
                                     meta: 'Add-On',
                                     url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/eptar-downloads'
                                 },
                                 {
                                     img: '../images/Product logo/MEP.png',
                                     title: 'MEP Designer',
-                                    desc: 'เครื่องมือออกแบบงานระบบ HVAC ประปา และไฟฟ้า',
+                                    desc: 'ออกแบบระบบ HVAC ประปา ไฟฟ้า',
                                     meta: 'MEP',
                                     url: OFFICIAL_MEP_URL
                                 },
                                 {
                                     img: '../images/Add-On.png',
-                                    title: 'Graphisoft Add-Ons & Goodies',
-                                    desc: 'คลังดาวน์โหลด Add-On และ Library ทางการจาก Graphisoft',
+                                    title: 'Graphisoft Add-Ons',
+                                    desc: 'คลัง Add-On และ Library ทางการ',
                                     meta: 'Official',
                                     url: OFFICIAL_ADDON_URL
                                 },
                                 {
                                     img: '../images/LMT.jpg',
-                                    title: 'License Manager Tool (LMT)',
-                                    desc: 'เครื่องมือดึงและฝากสิทธิ์ Softkey ระหว่างเครื่อง',
+                                    title: 'License Manager Tool',
+                                    desc: 'ดึงและฝากสิทธิ์ Softkey ระหว่างเครื่อง',
                                     meta: 'Licensing',
                                     url: OFFICIAL_LMT_URL
                                 },
                                 {
                                     textIcon: 'CM', iconColor: 'icon-dark',
                                     title: 'CodeMeter Driver',
-                                    desc: 'Driver ควบคุม Protection Key สำหรับ License รุ่นเดิม',
+                                    desc: 'Driver คีย์สำหรับ License รุ่นเดิม',
                                     meta: 'Driver',
                                     url: OFFICIAL_CODEMETER_URL
                                 }
@@ -2727,33 +2744,33 @@
                     ]
                 },
                 trial: {
-                    heading: 'สิทธิ์ทดลองใช้งานฟรี 30 วัน (Free Trial)',
+                    heading: 'ทดลองใช้งานฟรี 30 วัน (Free Trial)',
                     items: [
                         {
                             iconType: 'img', iconValue: '../images/Product logo/Archicad new logo.png',
-                            title: 'ลงทะเบียนทดลองใช้ Archicad 30 วัน',
-                            desc: 'สมัครรับสิทธิ์ Free Trial ผ่านบัญชี Graphisoft ID บนเว็บไซต์ทางการ',
+                            title: 'ลงทะเบียนทดลองใช้ 30 วัน',
+                            desc: 'สมัคร Free Trial ผ่านบัญชี Graphisoft ID',
                             url: 'https://www.graphisoft.com/en-th/trial/archicad/',
                             btnLabel: 'ลงทะเบียน'
                         },
                         {
                             iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'ขั้นตอนการขอสิทธิ์ทดลองใช้งานฟรี',
-                            desc: 'เอกสารสรุปขั้นตอนการขอสิทธิ์ Trial สำหรับส่งให้ลูกค้า',
+                            title: 'ขั้นตอนขอสิทธิ์ทดลองใช้งานฟรี',
+                            desc: 'เอกสารขั้นตอนขอ Trial สำหรับส่งลูกค้า',
                             url: 'https://app-service.synology.me:8080/sharing/1wguUt5AT',
                             btnLabel: 'เปิดเอกสาร'
                         },
                         {
                             iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'คู่มือการติดตั้งรุ่น Trial',
-                            desc: 'คำแนะนำการติดตั้งและเปิดใช้งานโหมด Trial ทีละขั้นตอน',
+                            title: 'คู่มือติดตั้งรุ่น Trial',
+                            desc: 'วิธีติดตั้งและเปิดใช้งานโหมด Trial',
                             url: 'https://drive.google.com/file/d/1Qg2WdFWrKMJ10HzVvSkm1IJVUWxFNUJr/view?usp=drive_link',
                             btnLabel: 'เปิดเอกสาร'
                         },
                         {
                             iconType: 'text', iconValue: 'ID', iconColor: 'icon-blue',
-                            title: 'คู่มือการสมัคร Graphisoft ID',
-                            desc: 'ขั้นตอนสร้างและยืนยันอีเมลบัญชีสำหรับผูกสิทธิ์ใช้งาน',
+                            title: 'คู่มือสมัคร Graphisoft ID',
+                            desc: 'ขั้นตอนสร้างและยืนยันบัญชีผู้ใช้',
                             url: 'https://app-service.synology.me:8080/sharing/Ylg7te9v0',
                             btnLabel: 'เปิดเอกสาร'
                         }
@@ -2765,36 +2782,36 @@
                     items: [
                         {
                             iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'คู่มือการติดตั้ง Archicad 28',
-                            desc: 'ขั้นตอนการติดตั้งโปรแกรมฉบับภาษาไทยอย่างละเอียด',
+                            title: 'คู่มือติดตั้ง Archicad 28',
+                            desc: 'ขั้นตอนติดตั้งโปรแกรมฉบับภาษาไทย',
                             url: 'https://app-service.synology.me:8080/sharing/BSUXwkc4g',
                             btnLabel: 'ดาวน์โหลด'
                         },
                         {
                             iconType: 'text', iconValue: 'KEY', iconColor: 'icon-blue',
                             title: 'วิธีดึงและฝากสิทธิ์ Softkey (LMT)',
-                            desc: 'ขั้นตอนจัดการ License ผ่าน License Manager Tool',
+                            desc: 'จัดการ License ผ่าน License Manager Tool',
                             url: 'https://app-service.synology.me:8080/sharing/boDN2oUNU',
                             btnLabel: 'ดาวน์โหลด'
                         },
                         {
                             iconType: 'text', iconValue: 'UPD', iconColor: 'icon-blue',
-                            title: 'วิธีคืนสิทธิ์ย้ายเครื่องและอัปเดตเวอร์ชัน',
-                            desc: 'ขั้นตอนคืนสิทธิ์ก่อนย้ายเครื่องและการอัปเดต Patch ล่าสุด',
+                            title: 'วิธีย้ายเครื่องและอัปเดตเวอร์ชัน',
+                            desc: 'คืนสิทธิ์ก่อนย้ายเครื่องและอัปเดต Patch',
                             url: 'https://app-service.synology.me:8080/sharing/qlc5rrwI0',
                             btnLabel: 'ดาวน์โหลด'
                         },
                         {
                             iconType: 'text', iconValue: 'CM', iconColor: 'icon-dark',
                             title: 'วิธีอัปเกรด CodeMeter Driver',
-                            desc: 'ขั้นตอนอัปเดต Driver และ Firmware สำหรับผู้ถือคีย์เดิม',
+                            desc: 'อัปเดต Driver และ Firmware คีย์เดิม',
                             url: 'https://app-service.synology.me:8080/sharing/V5lnEMwtN',
                             btnLabel: 'ดาวน์โหลด'
                         },
                         {
                             iconType: 'text', iconValue: 'ADD', iconColor: 'icon-orange',
-                            title: 'คู่มือติดตั้ง Add-On ThaiBIM และ Eptar',
-                            desc: 'เอกสารขั้นตอนการติดตั้งส่วนเสริมงานไทยและงานเสริมเหล็ก',
+                            title: 'คู่มือติดตั้ง ThaiBIM และ Eptar',
+                            desc: 'วิธีติดตั้ง Add-On งานไทยและเหล็กเสริม',
                             url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn',
                             btnLabel: 'คู่มือ ThaiBIM',
                             url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
@@ -2802,8 +2819,8 @@
                         },
                         {
                             iconType: 'text', iconValue: 'ZIP', iconColor: 'icon-green',
-                            title: 'คลังรวมคู่มือติดตั้งและแก้ไขปัญหา',
-                            desc: 'โฟลเดอร์รวมไฟล์เอกสารทางเทคนิคทั้งหมดสำหรับทีมซัพพอร์ต',
+                            title: 'คลังคู่มือติดตั้งและแก้ปัญหา',
+                            desc: 'รวมไฟล์เอกสารเทคนิคสำหรับซัพพอร์ต',
                             url: 'https://app-service.synology.me:8080/fsdownload/zWiSsbdKw/',
                             btnLabel: 'เปิดคลังไฟล์'
                         }
@@ -2840,14 +2857,14 @@
                 docTitle: 'Archicad | CI-3D TOOLS',
                 back: 'Back to Home',
                 versionPill: 'Latest v30',
-                heroDesc: 'Professional 3D BIM software for architecture with concise sales tools, installers, and guides.',
+                heroDesc: '3D BIM architectural software with sales tools & guides.',
                 glass: {
                     tabStory: 'Sales Techniques',
                     tabScripts: 'Chat Script',
                     storyLabel: 'Real-World Sales Narrative',
                     pillars: [
                         { title: 'One Edit, Full Sync', desc: 'Plans, sections, elevations, and BOQ update automatically from 3D' },
-                        { title: 'Faster Sign-Off via BIMx', desc: 'Walk clients through live 3D + 2D drawings right on mobile' },
+                        { title: 'Mobile BIMx Sign-Off', desc: 'Walk clients through live 3D + 2D drawings right on mobile' },
                         { title: 'Open BIM + Cloud ID', desc: 'Full IFC/DWG support with flexible Graphisoft ID licensing' }
                     ],
                     scriptSalesTitle: 'Sales Pitch Script (Ready for LINE / Chat)',
@@ -2889,8 +2906,8 @@
                     ].join('\n'),
                     summaryItems: [
                         { label: 'Developer', value: 'Graphisoft, Hungary' },
-                        { label: 'Version', value: 'Archicad 30 for Windows & macOS' },
-                        { label: 'Standards', value: 'Open BIM (IFC4x3), DWG & BIMx ready' },
+                        { label: 'Version', value: 'Archicad 30 (Windows / macOS)' },
+                        { label: 'Standards', value: 'Open BIM (IFC4x3), DWG, BIMx' },
                         { label: 'License', value: 'Cloud License via Graphisoft ID' }
                     ],
                     salesTitle: 'Sales Techniques',
@@ -2918,8 +2935,8 @@
                         `Official Graphisoft reference: ${OFFICIAL_PRICING_URL}`,
                         'Share your team size and workflow anytime and I will recommend the best-value plan for you.'
                     ].join('\n'),
-                    compareRefLabel: 'Based on official Graphisoft Thailand subscription plans',
-                    compareRefLinkText: 'View Official Plans',
+                    compareRefLabel: 'Official Graphisoft Thailand plans',
+                    compareRefLinkText: 'View Plans',
                     compareRefUrl: OFFICIAL_PRICING_URL,
                     compareCols: {
                         feature: 'Capability',
