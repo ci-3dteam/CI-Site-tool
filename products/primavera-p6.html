@@ -3,601 +3,993 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRIMAVERA P6 | CI-3D TOOLS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <title>Oracle Primavera P6 | CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261207_v5">
-
-    <style>
-        /* =========================================
-           MAIN LAYOUT
-           ========================================= */
-        .page-container { 
-            max-width: 1200px; 
-            margin: 30px auto 50px auto; 
-            padding: 0 40px; 
-            flex: 1; 
-            width: 100%;
-        }
-        
-        .header-section { margin-bottom: 40px; }
-        
-        .back-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: var(--accent-color); text-decoration: none;
-            font-weight: 500; font-size: 14px; transition: transform 0.2s;
-            margin-bottom: 16px;
-        }
-        .back-btn:hover { transform: translateX(-4px); }
-
-        .header-top-flex {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            flex-wrap: wrap; gap: 16px;
-        }
-
-        .page-title { font-size: 32px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
-        .page-desc { color: var(--text-muted); font-size: 15px; line-height: 1.6; max-width: 780px; }
-
-        .site-badge-bar {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-        }
-
-        .layout-grid { display: flex; gap: 40px; align-items: flex-start; }
-
-        /* =========================================
-           SIDEBAR
-           ========================================= */
-        .sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 100px; }
-        .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-        .sidebar-menu a {
-            display: block; padding: 10px 16px; color: var(--text-muted);
-            text-decoration: none; border-radius: 8px; font-size: 14px;
-            font-weight: 500; transition: all 0.2s ease;
-            border-left: 3px solid transparent;
-        }
-        .sidebar-menu a:hover { color: var(--accent-color); background-color: var(--dropdown-hover); }
-        .sidebar-menu a.active {
-            color: var(--accent-color); background-color: var(--dropdown-hover);
-            border-left: 4px solid var(--accent-color); font-weight: 600;
-        }
-
-        /* =========================================
-           CONTENT & FILTER
-           ========================================= */
-        .content-area { flex-grow: 1; min-width: 0; }
-        .content-section { display: none; }
-        .content-section.active-section { display: block; animation: slideFadeUp 0.3s ease forwards; }
-        @keyframes slideFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .section-header-flex { 
-            display: flex; justify-content: space-between; align-items: center; 
-            margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
-        }
-        
-        .section-title { 
-            font-size: 18px; font-weight: 600; color: var(--text-main); 
-            display: flex; align-items: center; gap: 8px; margin: 0; 
-        }
-        .section-title::before { content: ''; display: block; width: 4px; height: 18px; background: var(--accent-color); border-radius: 4px; }
-
-        .subsection-title {
-            font-size: 15px; font-weight: 600; color: var(--text-main);
-            margin: 28px 0 14px 0; padding-bottom: 8px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-        }
-        .subsection-title:first-of-type { margin-top: 0; }
-
-        .quick-filter {
-            background: var(--search-bg); border: 1px solid var(--border-color);
-            padding: 6px 12px; border-radius: 6px; font-size: 13px;
-            color: var(--text-main); outline: none; width: 240px; transition: 0.2s;
-        }
-        .quick-filter:focus { border-color: var(--accent-color); }
-
-        /* =========================================
-           CARDS & OVERVIEW STYLES
-           ========================================= */
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-        
-        .list-wrapper { 
-            display: flex; flex-direction: column; gap: 14px; max-width: 860px; 
-        }
-
-        .app-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 20px; cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-            transition: all 0.2s ease; position: relative;
-            display: flex; flex-direction: column; text-decoration: none; color: inherit;
-        }
-        .app-card:hover { transform: translateY(-4px); box-shadow: var(--hover-shadow); border-color: var(--accent-color); }
-        .app-card.static-card { cursor: default; }
-        .app-card.static-card:hover { transform: none; }
-
-        .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-        .app-icon {
-            width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 600; font-size: 13px; flex-shrink: 0;
-        }
-        
-        .icon-blue { background: var(--accent-color); }
-        .icon-dark { background: var(--text-muted); }
-        .icon-green { background: #10b981; }
-        .icon-orange { background: #f59e0b; }
-        .icon-red { background: #ef4444; }
-        .icon-purple { background: #6366f1; }
-
-        .app-info h3 { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
-        .app-info h4 { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
-        .app-info p { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin: 0; }
-
-        .app-footer {
-            display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: auto; gap: 8px;
-        }
-        .app-footer-text { font-size: 12px; color: var(--text-muted); font-weight: 400; }
-        
-        .btn-pill {
-            background-color: transparent; border: 1.5px solid var(--accent-color);
-            color: var(--accent-color); padding: 5px 14px; border-radius: 50px;
-            font-size: 12.5px; font-weight: 600; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px;
-            transition: all 0.2s ease; text-decoration: none; white-space: nowrap;
-        }
-        .btn-pill:hover { background-color: var(--accent-color); color: white; transform: scale(1.02); }
-
-        .badge-pending {
-            background-color: var(--search-bg); border: 1px dashed var(--border-color);
-            color: var(--text-muted); padding: 5px 12px; border-radius: 50px;
-            font-size: 12px; font-weight: 500; white-space: nowrap;
-        }
-
-        .copy-btn {
-            background: var(--search-bg); border: 1px solid transparent;
-            color: var(--text-muted); padding: 4px 10px; border-radius: 6px;
-            font-size: 12px; font-family: 'Prompt', sans-serif; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .copy-btn svg { width: 14px; height: 14px; }
-        .copy-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
-
-        .overview-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px; margin-bottom: 24px;
-        }
-        .info-panel {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 22px; margin-bottom: 20px;
-        }
-        .info-panel.warning-panel {
-            border-left: 4px solid #f59e0b;
-        }
-        .info-panel h3 {
-            font-size: 16px; font-weight: 600; color: var(--text-main);
-            margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        }
-        .info-list {
-            list-style: none; display: flex; flex-direction: column; gap: 10px;
-            font-size: 13.5px; color: var(--text-muted); line-height: 1.6;
-        }
-        .info-list li strong { color: var(--text-main); font-weight: 600; }
-
-        /* =========================================
-           TOAST NOTIFICATION 
-           ========================================= */
-        .toast {
-            position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%);
-            background-color: #10b981; color: white; padding: 10px 24px; border-radius: 50px;
-            font-size: 14px; font-weight: 500; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-            display: flex; align-items: center; gap: 8px; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 9999; pointer-events: none;
-        }
-        .toast.show { bottom: 40px; opacity: 1; }
-
-        /* =========================================
-           FAQ STYLES
-           ========================================= */
-        .faq-list { max-width: 860px; display: flex; flex-direction: column; gap: 14px; }
-        details { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 20px; transition: all 0.2s ease; }
-        details:hover { border-color: var(--accent-color); }
-        summary { font-size: 14px; font-weight: 500; color: var(--text-main); cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '+'; color: var(--text-muted); font-size: 18px; transition: 0.2s; flex-shrink: 0; }
-        details[open] summary::after { transform: rotate(45deg); color: var(--accent-color); }
-        details p { font-size: 13px; color: var(--text-muted); margin-top: 12px; line-height: 1.65; border-top: 1px solid var(--border-color); padding-top: 12px; }
-
-        @media (max-width: 992px) {
-            .layout-grid { flex-direction: column; gap: 20px; }
-            .sidebar { width: 100%; position: relative; top: 0; }
-            .sidebar-menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-            .sidebar-menu a { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
-            .sidebar-menu a.active { border-left: none; border-bottom: 2px solid var(--accent-color); }
-            .list-wrapper, .faq-list { max-width: 100%; }
-        }
-    </style>
+    <link rel="stylesheet" href="product-shell.css?v=20261208_v3">
 </head>
-
-<body>
+<body data-custom-page="true">
     <div id="navbar-placeholder"></div>
-    
-    <div class="page-container">
-        <div class="header-section">
-            <a href="../index.html" class="back-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                กลับหน้าหลัก
-            </a>
-            <div class="header-top-flex">
-                <div>
-                    <h1 class="page-title">PRIMAVERA P6</h1>
-                    <p class="page-desc">ซอฟต์แวร์มาตรฐานสากลสำหรับวางแผน บริหารโครงการก่อสร้าง ติดตามทรัพยากร และวิเคราะห์ความเสี่ยง</p>
-                </div>
-                <div class="site-badge-bar">
-                    <a href="https://sites.google.com/view/poducts-aec3d-tools/04-primavera" target="_blank" class="btn-pill">เปิดหน้า Google Site</a>
-                    <button class="copy-btn" onclick="copyToClipboard(event, 'https://sites.google.com/view/poducts-aec3d-tools/04-primavera')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                        Copy Google Site
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="layout-grid">
-            <aside class="sidebar">
-                <ul class="sidebar-menu">
-                    <li><a href="#tab-overview" class="active">ภาพรวม (Overview)</a></li>
-                    <li><a href="#tab-install">ดาวน์โหลด (Install)</a></li>
-                    <li><a href="#tab-trial">ทดลองใช้ (Trial)</a></li>
-                    <li><a href="#tab-docs">คู่มือ (Document)</a></li>
-                    <li><a href="#tab-faq">คำถามที่พบบ่อย (FAQ)</a></li>
-                </ul>
-            </aside>
-
-            <main class="content-area">
-
-                <!-- =========================================
-                     1. OVERVIEW
-                     ========================================= -->
-                <section id="tab-overview" class="content-section active-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">รายละเอียดข้อมูล Oracle Primavera P6 (Overview)</h2>
-                    </div>
-
-                    <div class="info-panel warning-panel">
-                        <h3>
-                            <span>ข้อกำหนดสำคัญก่อนการติดตั้ง (Request Install Primavera P6)</span>
-                            <button class="copy-btn" onclick="copyToClipboard(event, 'เนื่องจาก Primavera P6 ไม่มีวิธีการ Activate และควบคุมการใช้งานผ่าน User ดังนั้น เพื่อป้องกันความผิดพลาด ลูกค้าต้องเซ็นรับทราบในเอกสาร Request Install ก่อนดำเนินการติดต่อทีม Support เพื่อลงโปรแกรม Primavera P6')">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                คัดลอกเงื่อนไข
-                            </button>
-                        </h3>
-                        <ul class="info-list">
-                            <li><strong>เงื่อนไขการควบคุมสิทธิ์:</strong> เนื่องจาก Primavera P6 ไม่มีระบบ Activate ล็อกสิทธิ์และควบคุมการใช้งานผ่าน User อัตโนมัติ เพื่อป้องกันความผิดพลาดทางลิขสิทธิ์ <strong>ลูกค้าจำเป็นต้องลงนามในเอกสาร Request Install เพื่อเซ็นรับทราบเงื่อนไข</strong> ก่อนดำเนินการติดต่อทีม Support เพื่อติดตั้งโปรแกรม</li>
-                            <li><strong>การรับไฟล์ติดตั้ง:</strong> ไฟล์ตัวติดตั้ง Primavera P6 ให้ขอรับผ่านทางทีม <strong>Technical Support CI-3D</strong> หลังจากส่งเอกสาร Request Install เรียบร้อยแล้ว</li>
-                        </ul>
-                    </div>
-
-                    <div class="overview-grid">
-                        <div class="info-panel" style="margin-bottom:0;">
-                            <h3>
-                                <span>ขีดความสามารถหลัก (Core Capabilities)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'Oracle Primavera P6 (v24.x) คือ ซอฟต์แวร์ระดับโลกสำหรับการบริหารจัดการโครงการก่อสร้าง (Project Management) ที่มีความซับซ้อน โดดเด่นด้านการวางแผนงาน (Planning & Gantt Chart) การติดตามความคืบหน้าและทรัพยากร (Tracking) และการรายงานผลวิเคราะห์โครงการ (Report & Analysis)')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    คัดลอกคำอธิบาย
-                                </button>
-                            </h3>
-                            <ul class="info-list">
-                                <li><strong>ผู้พัฒนา:</strong> Oracle (เวอร์ชันอ้างอิง: Primavera P6 Professional 24.x)</li>
-                                <li><strong>1. Planning (การวางแผนงานโครงการ):</strong> วางแผนตารางเวลาโครงการขนาดใหญ่ด้วย Gantt Chart และวิเคราะห์เส้นทางวิกฤต (Critical Path Method)</li>
-                                <li><strong>2. Tracking (การติดตามความคืบหน้า):</strong> ติดตามความก้าวหน้าของงาน ต้นทุน และการจัดสรรทรัพยากรเทียบกับแผนงานหลัก (Baseline)</li>
-                                <li><strong>3. Report &amp; Analysis (รายงานและวิเคราะห์):</strong> ออกรายงานสรุปผลการดำเนินงานและวิเคราะห์ความเสี่ยงของโครงการ</li>
-                            </ul>
-                        </div>
-
-                        <div class="info-panel" style="margin-bottom:0;">
-                            <h3>ช่องทางติดต่อฝ่ายสนับสนุน (Technical Support CI-3D)</h3>
-                            <ul class="info-list">
-                                <li><strong>ติดต่อขอไฟล์ติดตั้งและบริการติดตั้ง:</strong> โทร +66 90 198 6308</li>
-                                <li><strong>อีเมล:</strong> <a href="mailto:support.ci3d@applicadthai.com" style="color:var(--accent-color);">support.ci3d@applicadthai.com</a></li>
-                                <li><strong>ที่อยู่:</strong> บริษัท แอพพลิแคด จำกัด (มหาชน) เลขที่ 69 ซอยสุขุมวิท 68 ถนนสุขุมวิท แขวงบางนาเหนือ เขตบางนา กรุงเทพฯ 10260</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- =========================================
-                     2. INSTALLATION & DOWNLOADS
-                     ========================================= -->
-                <section id="tab-install" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">เอกสารขอติดตั้งและดาวน์โหลด (Installation)</h2>
-                        <input type="text" class="quick-filter" id="filterInstall" placeholder="ค้นหา เช่น Request, Installer..." onkeyup="filterCards('tab-install', 'filterInstall')">
-                    </div>
-
-                    <div class="card-grid">
-                        <a href="https://app-service.synology.me:8080/sharing/SGrt431NM" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-orange">REQ</div>
-                                <div class="app-info">
-                                    <h3>เอกสาร Request Install Primavera P6</h3>
-                                    <p>แบบฟอร์มให้ลูกค้าเซ็นรับทราบเงื่อนไข</p>
-                                    <p>ก่อนดำเนินการติดต่อลงโปรแกรม</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Synology NAS</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/SGrt431NM')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <div class="app-card static-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/PRIMAVARA P6.png" alt="Primavera P6 Download">
-                                </div>
-                                <div class="app-info">
-                                    <h3>Primavera P6 Installer (ติดต่อ Support)</h3>
-                                    <p>รบกวนขอข้อมูลไฟล์ติดตั้งผ่านทางทีม Support</p>
-                                    <p>หลังลูกค้าลงนามเอกสาร Request แล้ว</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="badge-pending">รอเพิ่มลิงก์ (ขอผ่าน Support)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'support.ci3d@applicadthai.com')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Email
-                                </button>
-                            </div>
-                        </div>
-
-                        <a href="https://edelivery.oracle.com/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Logo BIM/P6.png" alt="Oracle eDelivery">
-                                </div>
-                                <div class="app-info">
-                                    <h3>Oracle Software Delivery Cloud</h3>
-                                    <p>พอร์ทัลทางการของ Oracle (eDelivery)</p>
-                                    <p>สำหรับดาวน์โหลดชุดติดตั้งด้วยบัญชี Oracle</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">edelivery.oracle.com</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://edelivery.oracle.com/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-                    </div>
-                </section>
-
-                <!-- =========================================
-                     3. FREE TRIAL
-                     ========================================= -->
-                <section id="tab-trial" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">สิทธิ์ทดลองใช้ (Free Trial)</h2>
-                    </div>
-                    <div class="list-wrapper">
-                        <div class="app-card static-card">
-                            <div class="app-header" style="margin-bottom: 0; flex-wrap: wrap;">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/PRIMAVARA P6.png" alt="Primavera P6 Trial">
-                                </div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="font-size: 16px;">เอกสารและลิงก์ขอทดลองใช้งาน Primavera P6 (จากฝ่ายขาย/ซัพพอร์ต)</h4>
-                                    <p>ในหน้า Google Site ปัจจุบันยังไม่ได้อัปเดตลิงก์เฉพาะของ Primavera P6 Trial (ติดต่อขอผ่านทีม Support)</p>
-                                </div>
-                                <span class="badge-pending">รอเพิ่มลิงก์</span>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card">
-                            <div class="app-header" style="margin-bottom: 0; flex-wrap: wrap;">
-                                <div class="app-icon icon-blue" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">ORC</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="font-size: 16px;">ดาวน์โหลดชุด Evaluation ผ่าน Oracle Software Delivery Cloud</h4>
-                                    <p>ลูกค้าสามารถสร้างบัญชี Oracle Account และค้นหา "Primavera P6 Professional Project Management" เพื่อดาวน์โหลดชุดประเมินผล (Standalone SQLite)</p>
-                                </div>
-                                <a href="https://edelivery.oracle.com/" target="_blank" class="btn-pill">Oracle eDelivery</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://edelivery.oracle.com/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- =========================================
-                     4. DOCUMENTATION
-                     ========================================= -->
-                <section id="tab-docs" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">เอกสารคู่มือและสื่อการขาย (Documentation)</h2>
-                        <input type="text" class="quick-filter" id="filterDocs" placeholder="ค้นหาคู่มือ, สเปค, อบรม..." onkeyup="filterCards('tab-docs', 'filterDocs')">
-                    </div>
-
-                    <div class="list-wrapper">
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-purple" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">SPEC</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">สเปคคอมพิวเตอร์ที่แนะนำ (Primavera P6 System Requirements)</h4>
-                                    <p>เอกสารความต้องการของระบบสำหรับติดตั้งใช้งาน Primavera P6 (Synology NAS)</p>
-                                </div>
-                                <a href="https://app-service.synology.me:8080/sharing/2iF0hpod6" target="_blank" class="btn-pill">ดาวน์โหลด</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/2iF0hpod6')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-green" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">TRN</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">Outline Training หลักสูตรอบรม Primavera P6</h4>
-                                    <p>รายละเอียดโครงสร้างหลักสูตรฝึกอบรมการใช้งาน Primavera P6 (Synology NAS)</p>
-                                </div>
-                                <a href="https://app-service.synology.me:8080/sharing/85a1PNERl" target="_blank" class="btn-pill">ดาวน์โหลด</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/85a1PNERl')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-orange" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">BRO</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">เอกสารนำเสนอและโบรชัวร์ Primavera P6 (Brochure &amp; Presentation)</h4>
-                                    <p>เอกสารโบรชัวร์และสไลด์นำเสนอจากหน้า Google Site (91QUMriQO / UgksUuPt9)</p>
-                                </div>
-                                <a href="https://app-service.synology.me:8080/sharing/91QUMriQO" target="_blank" class="btn-pill">Brochure 1</a>
-                                <a href="https://app-service.synology.me:8080/sharing/UgksUuPt9" target="_blank" class="btn-pill">Brochure 2</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/91QUMriQO')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">VDO</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">วิดีโอสอนใช้งาน Primavera Tutorial (YouTube Playlist)</h4>
-                                    <p>เพลย์ลิสต์วิดีโอแนะนำการใช้งาน Primavera P6 บนช่อง YouTube ของทีม</p>
-                                </div>
-                                <a href="https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo" target="_blank" class="btn-pill">ดูวิดีโอ</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-blue" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">DOC</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">Oracle Help Center - Primavera P6 Official Documentation</h4>
-                                    <p>คู่มือการใช้งานและคู่มือผู้ดูแลระบบฉบับทางการจาก Oracle (ทุกเวอร์ชัน)</p>
-                                </div>
-                                <a href="https://docs.oracle.com/en/industries/construction-engineering/primavera-p6/index.html" target="_blank" class="btn-pill">Oracle Docs</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://docs.oracle.com/en/industries/construction-engineering/primavera-p6/index.html')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-dark" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">Primavera P6 เอกสารประกอบการเรียน 2024 &amp; ตารางเปรียบเทียบฟีเจอร์</h4>
-                                    <p>รายการในหน้า Primavera Document บน Google Site ที่ยังไม่ได้ผูกลิงก์ไฟล์เฉพาะของ P6</p>
-                                </div>
-                                <span class="badge-pending">รอเพิ่มลิงก์</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- =========================================
-                     5. FAQ
-                     ========================================= -->
-                <section id="tab-faq" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">คำถามที่พบบ่อย (FAQ)</h2>
-                        <input type="text" class="quick-filter" id="filterFaq" placeholder="ค้นหาคำถามหรือคำตอบ..." onkeyup="filterCards('tab-faq', 'filterFaq')">
-                    </div>
-                    
-                    <div class="faq-list">
-                        <details>
-                            <summary>ทำไมต้องให้ลูกค้าเซ็นเอกสาร Request Install ก่อนติดตั้ง Primavera P6?</summary>
-                            <p>เนื่องจากซอฟต์แวร์ <strong>Oracle Primavera P6</strong> ไม่มีระบบ Activate ล็อกคีย์หรือจำกัดสิทธิ์การใช้งานผ่าน User อัตโนมัติภายในตัวโปรแกรม ดังนั้นเพื่อป้องกันความผิดพลาดด้านจำนวนสิทธิ์ตามสัญญา ลูกค้าจึงต้องลงนามในเอกสาร <strong>Request Install Primavera P6</strong> เพื่อรับทราบเงื่อนไขก่อนที่ทีม Support จะดำเนินการส่งไฟล์และติดตั้งให้</p>
-                        </details>
-                        <details>
-                            <summary>หากต้องการไฟล์ติดตั้ง Primavera P6 ต้องติดต่อช่องทางใด?</summary>
-                            <p>ให้ดาวน์โหลดแบบฟอร์ม <strong>Request Install</strong> จากหมวด <strong>ดาวน์โหลด (Install)</strong> ส่งให้ลูกค้าลงนาม จากนั้นติดต่อขอรับชุดติดตั้งผ่านทีม <strong>Technical Support CI-3D</strong> โทร <strong>+66 90 198 6308</strong> หรืออีเมล <a href="mailto:support.ci3d@applicadthai.com" style="color:var(--accent-color);">support.ci3d@applicadthai.com</a></p>
-                        </details>
-                        <details>
-                            <summary>การติดตั้ง Primavera P6 แบบใช้งานคนเดียว (Standalone) ใช้ฐานข้อมูลอะไร?</summary>
-                            <p>สำหรับการใช้งานแบบ Standalone บนเครื่องคอมพิวเตอร์ทั่วไป สามารถเลือกติดตั้งฐานข้อมูลแบบ <strong>P6 Pro Standalone (SQLite)</strong> ซึ่งติดตั้งและตั้งค่ารหัสผ่านผู้ดูแลได้ทันทีโดยไม่ต้องตั้งเซิร์ฟเวอร์ Oracle Database แยก</p>
-                        </details>
-                    </div>
-                </section>
-
-            </main>
-        </div>
-    </div>
-
-    <div id="copyToast" class="toast">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        คัดลอกข้อมูลสำเร็จ!
-    </div>
-
-    <footer>
-        Copyright &copy; 2026 CI3D Support. All rights reserved.
-    </footer>
+    <div id="productAppRoot"></div>
 
     <script src="../navbar.js?v=20261207_v5"></script>
+    <script>renderNavbar('../');</script>
     <script>
-        renderNavbar('../');
-    </script>
-
-    <script>
-        const menuLinks = document.querySelectorAll('.sidebar-menu a');
-        const sections = document.querySelectorAll('.content-section');
-        menuLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                menuLinks.forEach(item => item.classList.remove('active'));
-                sections.forEach(sec => sec.classList.remove('active-section'));
-                this.classList.add('active');
-                const targetId = this.getAttribute('href').substring(1);
-                const targetEl = document.getElementById(targetId);
-                if (targetEl) targetEl.classList.add('active-section');
-            });
-        });
-
-        function copyToClipboard(event, textToCopy) {
-            event.preventDefault(); 
-            event.stopPropagation(); 
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                const toast = document.getElementById('copyToast');
-                toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 2500); 
-            });
+window.PRODUCT_CONFIG = {
+    "id": "primavera-p6",
+    "brandName": "Oracle Primavera P6",
+    "logoSrc": "../images/Product logo/PRIMAVARA P6.png",
+    "logoAlt": "Oracle Primavera P6",
+    "officialUrl": "https://www.oracle.com/construction-engineering/primavera-p6/",
+    "support": {
+        "phoneTh": "090-198-6308",
+        "phoneEn": "+66 90 198 6308",
+        "email": "support.ci3d@applicadthai.com"
+    },
+    "summaryBanner": {
+        "subtitle": "Oracle Primavera (R25.12 & OPC) : Enterprise Project Planning, Controls & Cloud",
+        "tiers": [
+            {
+                "name": "P6 Pro (PPM)",
+                "tag": "Recommended Desktop",
+                "pts": [
+                    "Windows Standalone / DB",
+                    "CPM, WBS & Multi-Baseline",
+                    "Resource, S-Curve & EVM",
+                    "Perpetual / Native .XER"
+                ],
+                "hl": true
+            },
+            {
+                "name": "P6 EPPM",
+                "tag": "Web & On-Prem PMO",
+                "pts": [
+                    "Web + Windows + Mobile",
+                    "Role Permissions & EPS",
+                    "Portfolio & What-If View",
+                    "ERP Gateway Integration"
+                ],
+                "hl": false
+            },
+            {
+                "name": "P6 Cloud (SaaS)",
+                "tag": "Classic P6 on OCI",
+                "pts": [
+                    "Mega-Schedule (100K+ Acts)",
+                    "Deep CPM & Global Pool",
+                    "Enterprise ERP API Ready",
+                    "Works Alongside OPC"
+                ],
+                "hl": false
+            },
+            {
+                "name": "Primavera Cloud",
+                "tag": "100% Cloud-Native OPC",
+                "pts": [
+                    "Schedule + Lean Field App",
+                    "Built-in PMI Risk & Monte Carlo",
+                    "Workspace Resource Pool",
+                    "Free OIC 2M Msg/Month"
+                ],
+                "hl": false
+            }
+        ]
+    },
+    "presetLinks": {
+        "overview": [
+            "sales_0",
+            "sales_0_2",
+            "sales_1"
+        ],
+        "demo": [
+            "sales_0",
+            "sales_1",
+            "docs_1"
+        ],
+        "install": [
+            "install_0_0",
+            "install_0_1",
+            "docs_0",
+            "docs_3"
+        ],
+        "compare": [
+            "sales_1",
+            "sales_1_2",
+            "sales_0"
+        ]
+    },
+    "th": {
+        "docTitle": "Oracle Primavera P6 | CI-3D TOOLS",
+        "versionPill": "Primavera P6 R25.12",
+        "heroDesc": "ซอฟต์แวร์วางแผนและควบคุมตารางเวลาโครงการระดับองค์กร (PPM, EPPM, P6 Cloud & OPC) มาตรฐานสากลสำหรับงานก่อสร้างและ EPC",
+        "details": {
+            "summaryItems": [
+                {
+                    "label": "ผู้พัฒนา",
+                    "value": "Oracle Corporation (สหรัฐอเมริกา)"
+                },
+                {
+                    "label": "เวอร์ชันล่าสุด",
+                    "value": "Primavera P6 R25.12 & Primavera Cloud (OPC)"
+                },
+                {
+                    "label": "มาตรฐานและไฟล์หลัก",
+                    "value": "CPM, WBS, EVM, ไฟล์ .XER / .XML / MS Project"
+                },
+                {
+                    "label": "รูปแบบสิทธิ์",
+                    "value": "Perpetual / Cloud SaaS (เซ็น Request Install)"
+                }
+            ],
+            "summaryCopyText": "สรุปข้อมูล Oracle Primavera P6 (R25.12) และ Primavera Cloud (OPC) ค่ะ\n• ผู้พัฒนา : Oracle Corporation (สหรัฐอเมริกา)\n• 4 โซลูชันหลัก : P6 Professional (PPM ซื้อขาดบน Windows), P6 EPPM (Web/On-Prem PMO), P6 Cloud (P6 SaaS บน OCI) และ Oracle Primavera Cloud (OPC Cloud-native รวม Risk & Lean)\n• จุดเด่น : คุมตารางงานขนาดใหญ่แบบ CPM, Multi-Baseline, S-Curve/EVM, Claim Digger (Schedule Comparison) และมาตรฐานไฟล์ .XER\n• ขั้นตอนสำคัญก่อนติดตั้ง : ลูกค้าต้องลงนามเอกสาร Request Install Primavera P6 ก่อนทีมซัพพอร์ตจัดส่งไฟล์ติดตั้งค่ะ\n• ข้อมูลทางการ : https://www.oracle.com/construction-engineering/primavera-p6/",
+            "compareTitle": "ตารางเปรียบเทียบโซลูชัน Oracle Primavera (PPM / EPPM / P6 Cloud / OPC)",
+            "compareFeatureCol": "หัวข้อเปรียบเทียบ",
+            "compareCols": [
+                {
+                    "label": "P6 Pro (PPM)",
+                    "tag": "แนะนำ",
+                    "featured": true
+                },
+                {
+                    "label": "P6 EPPM",
+                    "tag": "Web On-Prem",
+                    "featured": false
+                },
+                {
+                    "label": "P6 Cloud",
+                    "tag": "P6 SaaS",
+                    "featured": false
+                },
+                {
+                    "label": "Primavera Cloud",
+                    "tag": "OPC ใหม่",
+                    "featured": false
+                }
+            ],
+            "compareRows": [
+                {
+                    "feature": "สถาปัตยกรรมและการติดตั้ง",
+                    "values": [
+                        "Windows (SQLite / DB)",
+                        "Web + Client + Server",
+                        "Classic P6 (คลาวด์ OCI)",
+                        "Cloud-native 100% อัปเดตทุกเดือน"
+                    ]
+                },
+                {
+                    "feature": "ตารางงาน CPM, WBS และ Multi-Baseline",
+                    "values": [
+                        true,
+                        true,
+                        "เด่นงานซับซ้อน 100K+ กิจกรรม",
+                        "Contract Schedule + CPM"
+                    ]
+                },
+                {
+                    "feature": "การจัดการทรัพยากร (Resource Management)",
+                    "values": [
+                        "ระดับโครงการ / DB",
+                        "Global ระดับองค์กร",
+                        "Global Pool & Curves",
+                        "ยืดหยุ่นระดับ Workspace/Project"
+                    ]
+                },
+                {
+                    "feature": "Portfolio, What-If & Executive Dashboard",
+                    "values": [
+                        false,
+                        true,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "บริหารความเสี่ยง (Risk & Monte Carlo)",
+                    "values": [
+                        false,
+                        "เสริม PRA",
+                        "เสริม PRA",
+                        "Built-in (PMI 6 ขั้นตอน)"
+                    ]
+                },
+                {
+                    "feature": "งานหน้างาน Lean / Last Planner & Mobile App",
+                    "values": [
+                        false,
+                        "Team Member",
+                        "Team Member",
+                        "Built-in ออนไลน์/ออฟไลน์"
+                    ]
+                },
+                {
+                    "feature": "การเชื่อมต่อ ERP / API / Integration",
+                    "values": [
+                        "XER / XML / Excel",
+                        "Primavera Gateway / API",
+                        "Enterprise API (SAP/EBS)",
+                        "OCI + OIC ฟรี 2 ล้านข้อความ/เดือน"
+                    ]
+                },
+                {
+                    "feature": "ทำงานร่วมกันข้ามระบบ (XER / MS Project)",
+                    "values": [
+                        true,
+                        true,
+                        "เชื่อมคู่กับ OPC ได้",
+                        "รับไฟล์ .XER จาก P6 ได้"
+                    ]
+                },
+                {
+                    "feature": "เหมาะสำหรับ",
+                    "values": [
+                        "Planner / โครงการเล็ก-กลาง",
+                        "PMO / องค์กรมี Server เอง",
+                        "องค์กรใหญ่คุมตารางเชิงลึก",
+                        "องค์กรยุคดิจิทัลเน้นคล่องตัว"
+                    ]
+                }
+            ],
+            "compareCopyText": "สรุปการเปรียบเทียบโซลูชัน Oracle Primavera 4 รูปแบบ (อ้างอิงเอกสาร CI-3D) ค่ะ\n• P6 Professional (PPM : แนะนำสำหรับ Planner) : โปรแกรม Windows Desktop ทำงานแบบ Standalone (SQLite) หรือแชร์ DB ได้ ซื้อขาด เหมาะกับโครงการเล็ก-กลางที่เน้นคุมแผน CPM, Resource และ S-Curve\n• P6 EPPM (On-Premise) : เข้าผ่าน Web/Client คุมหลายโครงการด้วย EPS, กำหนดสิทธิ์รายตำแหน่ง (Site Engineer/Planner/ผู้บริหาร), Portfolio What-If และเชื่อมต่อ ERP ผ่าน Primavera Gateway\n• P6 Cloud (P6 SaaS) : ยกระบบ P6 คลาสสิกขึ้นคลาวด์ OCI แข็งแกร่งด้านตารางงานระดับหมื่น-แสนกิจกรรมและ Enterprise ERP API ใช้คู่กับ OPC ได้\n• Oracle Primavera Cloud (OPC) : แพลตฟอร์ม Cloud-native 100% รวม Scheduling, Lean/Last Planner, Mobile App ออฟไลน์, Built-in Risk (PMI 6 ขั้นตอน + Monte Carlo) และแถม OIC ฟรี 2 ล้านข้อความ/เดือน รองรับไฟล์ .XER จาก P6 ค่ะ\n• ข้อมูลทางการ : https://www.oracle.com/construction-engineering/primavera-p6/",
+            "compareRefLabel": "อ้างอิงจาก Oracle & คู่มือเปรียบเทียบ CI-3D",
+            "compareRefLinkText": "ดูข้อมูลทางการ",
+            "compareRefUrl": "https://www.oracle.com/construction-engineering/primavera-p6/"
+        },
+        "glass": {
+            "storyLabel": "แนวทางเล่าเรื่องและปิดการขายหน้างาน",
+            "salesStoryHtml": "<strong>Primavera P6</strong> คือมาตรฐานส่งแผน <strong>.XER</strong> ในสัญญา TOR โครงการใหญ่ เลือกให้ตรงโจทย์: <strong>P6 Pro</strong> สำหรับ Planner เครื่องเดี่ยว, <strong>EPPM / P6 Cloud</strong> สำหรับทีม PMO คุมแผนซับซ้อน และ <strong>OPC</strong> สำหรับ Cloud-native รวม Risk และงานหน้างานในที่เดียวค่ะ",
+            "pillars": [
+                {
+                    "title": "มาตรฐาน .XER & Claim Digger",
+                    "desc": "ส่งแผนตรง TOR และใช้ Schedule Comparison เทียบ Baseline วิเคราะห์ความล่าช้าได้ชัดเจน"
+                },
+                {
+                    "title": "ครบทั้ง PPM, EPPM, P6 Cloud และ OPC",
+                    "desc": "P6 Cloud เด่นตารางงานใหญ่ ส่วน OPC รวม Lean/Last Planner และ Risk (Monte Carlo) ใช้คู่กันได้"
+                },
+                {
+                    "title": "แยกจุดขายชัดจาก Site Around",
+                    "desc": "P6 เด่น CPM, Resource และ S-Curve; หากลูกค้าเน้น Document Control / Inspection แนะนำคู่ Site Around"
+                }
+            ],
+            "salesCopyText": "แนะนำโซลูชัน Oracle Primavera P6 (R25.12) และ Oracle Primavera Cloud (OPC) มาตรฐานสากลด้านการวางแผนโครงการค่ะ\n• P6 Pro (PPM) : ติดตั้งบน Windows แบบ Standalone (SQLite) หรือ DB Server เหมาะกับ Planner คุมแผน CPM, Resource, S-Curve และไฟล์ .XER\n• P6 EPPM & P6 Cloud : คุมหลายโครงการผ่าน Web/OCI พร้อม EPS, Dashboard ผู้บริหาร, What-If Analysis และเชื่อม ERP (SAP/Oracle)\n• Oracle Primavera Cloud (OPC) : Cloud-native 100% รวม Scheduling, Lean/Last Planner, Mobile App และ Built-in Risk (Monte Carlo) รองรับไฟล์ .XER จาก P6\n• บริการครบวงจร : พร้อมอบรมการใช้งานและดูแลขั้นตอนเอกสาร Request Install โดยทีม CI-3D ค่ะ\nหากต้องการตารางเทียบ PPM/EPPM หรือ P6 Cloud vs OPC หรือนัด Demo แจ้งวันเวลาที่สะดวกได้เลยนะคะ"
+        },
+        "email": {
+            "subjects": {
+                "overview": "แจ้งข้อมูลเพิ่มเติม Oracle Primavera P6 (R25.12) & Primavera Cloud (OPC) : AppliCAD",
+                "demo": "ยืนยันนัดหมายเข้าพบเพื่อ Demo การใช้งาน Oracle Primavera P6 : บมจ. แอพพลิแคด",
+                "install": "ส่งแบบฟอร์ม Request Install และคู่มือการติดตั้ง Oracle Primavera P6 : CI-3D Support",
+                "compare": "สรุปตารางเปรียบเทียบ Oracle Primavera (PPM / EPPM / P6 Cloud / OPC) : บมจ. แอพพลิแคด"
+            },
+            "overviewHeadline": "Oracle Primavera P6 (R25.12) & OPC : มาตรฐานสากลด้านการวางแผนและควบคุมโครงการ",
+            "overviewIntro": "Oracle Primavera ช่วยให้ทีมวางแผนและผู้บริหารควบคุมตารางเวลา ทรัพยากร ต้นทุน ความเสี่ยง และความก้าวหน้าโครงการได้อย่างแม่นยำ ครอบคลุมตั้งแต่ P6 Professional (PPM), P6 EPPM, P6 Cloud ไปจนถึง Oracle Primavera Cloud (OPC) ค่ะ",
+            "overviewHighlights": [
+                {
+                    "title": "วางแผน CPM, Multi-Baseline และ Claim Digger (Schedule Comparison)",
+                    "desc": "รองรับโครงการขนาดใหญ่ระดับหมื่น-แสนกิจกรรม พร้อมเปรียบเทียบแผนแม่บทและวิเคราะห์ผลกระทบความล่าช้าได้อย่างแม่นยำ"
+                },
+                {
+                    "title": "บริหารทรัพยากร งบประมาณ S-Curve และ Earned Value (EVM)",
+                    "desc": "จัดสรรแรงงาน เครื่องจักร ต้นทุนจริงเทียบแผนงาน พร้อม EPS และ Executive Dashboard สำหรับผู้บริหารในรุ่น EPPM / Cloud"
+                },
+                {
+                    "title": "ต่อยอดสู่คลาวด์ยุคใหม่ด้วย P6 Cloud (SaaS) & Oracle Primavera Cloud (OPC)",
+                    "desc": "P6 Cloud เด่นงานตารางเวลาเชิงลึก ส่วน OPC รวม Lean Construction, Mobile App และ Built-in Risk (PMI/Monte Carlo) พร้อมรองรับไฟล์ .XER จาก P6"
+                }
+            ],
+            "overviewCards": [
+                {
+                    "title": "P6 Pro (PPM)",
+                    "desc": "Windows Desktop (SQLite/DB) คุม CPM, Resource & .XER"
+                },
+                {
+                    "title": "P6 EPPM / P6 Cloud",
+                    "desc": "Web PMO, EPS, Dashboard, What-If และเชื่อม ERP"
+                },
+                {
+                    "title": "Primavera Cloud (OPC)",
+                    "desc": "Cloud-native 100% รวม Schedule, Lean Field & Risk ในตัว"
+                }
+            ],
+            "overviewFeaturesTitle": "ความสามารถเด่นของ Oracle Primavera P6 & OPC :",
+            "overviewFeatures": [
+                "วางแผนตารางเวลา Critical Path Method (CPM) และโครงสร้าง WBS/EPS สำหรับโครงการขนาดใหญ่",
+                "บันทึกและเปรียบเทียบหลาย Baseline พร้อม Schedule Comparison (Claim Digger) วิเคราะห์ความเปลี่ยนแปลงทุกมิติ",
+                "บริหารทรัพยากร งบประมาณ สร้าง S-Curve / EVA-Curve และรายงาน Earned Value Management (EVM)",
+                "ทำงานร่วมกับไฟล์มาตรฐาน .XER, .XML, Microsoft Project และ Microsoft Excel ได้อย่างสมบูรณ์",
+                "เลือกรูปแบบได้ตั้งแต่ Standalone (SQLite), Shared DB, Web EPPM, P6 Cloud จนถึง Cloud-native OPC (รวม Risk & Lean)"
+            ],
+            "demoSummary": "ในการ Demo ทีมผู้เชี่ยวชาญจาก AppliCAD จะสาธิตการสร้าง WBS/CPM, การผูกทรัพยากรและ S-Curve, การอัปเดตเทียบ Multi-Baseline รวมถึงเปรียบเทียบเวิร์กโฟลว์ระหว่าง P6 PPM, EPPM, P6 Cloud และ OPC ให้เหมาะกับองค์กรค่ะ",
+            "installSteps": [
+                {
+                    "title": "ลงนามเอกสาร Request Install (สำคัญ)",
+                    "desc": "ดาวน์โหลดแบบฟอร์ม Request Install Primavera P6 ให้ผู้มีอำนาจลงนามรับทราบเงื่อนไขสิทธิ์การใช้งานก่อนดำเนินการ"
+                },
+                {
+                    "title": "ตรวจสอบสเปคคอมพิวเตอร์",
+                    "desc": "ตรวจสอบความต้องการฮาร์ดแวร์และ Windows 64-bit จากเอกสาร System Requirements"
+                },
+                {
+                    "title": "รับชุดติดตั้งจาก Support หรือ Oracle eDelivery",
+                    "desc": "ส่งเอกสารที่ลงนามแล้วให้ทีม Support CI-3D เพื่อจัดส่งตัวติดตั้ง หรือดาวน์โหลดผ่านบัญชี Oracle Software Delivery Cloud"
+                },
+                {
+                    "title": "เลือกฐานข้อมูลการติดตั้ง",
+                    "desc": "ใช้งานเครื่องเดียวเลือก P6 Pro Standalone (SQLite) หรือเชื่อมต่อ SQL Server / Oracle Database สำหรับทำงานร่วมกันหลายเครื่อง"
+                }
+            ],
+            "compareIntro": "ขอส่งตารางเปรียบเทียบโซลูชัน Oracle Primavera ทั้ง 4 รูปแบบ (P6 Professional, P6 EPPM, P6 Cloud และ Primavera Cloud OPC) เพื่อช่วยเลือกรุ่นที่เหมาะกับโครงสร้างองค์กรค่ะ"
+        },
+        "install": {
+            "heading": "ดาวน์โหลด",
+            "filterPlaceholder": "ค้นหาไฟล์...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "request",
+                                    "color": "blue",
+                                    "tabLabel": "ขั้นตอนขอติดตั้ง",
+                                    "title": "เอกสารบังคับก่อนติดตั้ง Primavera P6",
+                                    "items": [
+                                                {
+                                                            "logoType": "word",
+                                                            "title": "แบบฟอร์ม Request Install Primavera P6",
+                                                            "desc": "เอกสารให้ลูกค้าลงนามรับทราบก่อนดำเนินการติดตั้งโปรแกรม",
+                                                            "btnLabel": "ดาวน์โหลดฟอร์ม",
+                                                            "btnPrimary": true,
+                                                            "url": "https://app-service.synology.me:8080/sharing/SGrt431NM"
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/PRIMAVARA P6.png",
+                                                            "title": "ขอรับไฟล์ติดตั้งผ่านทีม Support CI-3D",
+                                                            "desc": "ส่งเอกสาร Request ที่ลงนามแล้วเพื่อรับลิงก์ตัวติดตั้ง",
+                                                            "btnLabel": "อีเมลทีม Support",
+                                                            "url": "mailto:support.ci3d@applicadthai.com?subject=Request%20Install%20Primavera%20P6"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "oracle",
+                                    "color": "amber",
+                                    "tabLabel": "Oracle Portal",
+                                    "title": "พอร์ทัลดาวน์โหลดทางการ Oracle",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Oracle Software Delivery Cloud (eDelivery)",
+                                                            "desc": "ดาวน์โหลด P6 Professional R25.12 ผ่านบัญชี Oracle",
+                                                            "btnLabel": "เปิด eDelivery",
+                                                            "url": "https://edelivery.oracle.com/"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "trial": {
+            "heading": "การขอประเมินผลและสาธิต (Demo)",
+            "filterPlaceholder": "ค้นหา...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "eval",
+                                    "color": "blue",
+                                    "tabLabel": "Evaluation & Demo",
+                                    "title": "ช่องทางขอ Evaluation และนัด Demo",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/PRIMAVARA P6.png",
+                                                            "title": "Oracle Software Delivery Cloud (Evaluation)",
+                                                            "desc": "ดาวน์โหลดชุดทดสอบตามเงื่อนไข Oracle Account",
+                                                            "url": "https://edelivery.oracle.com/",
+                                                            "btnLabel": "เปิด eDelivery",
+                                                            "btnPrimary": true
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "ข้อมูลทางการ Oracle P6 & ติดต่อนัด Demo",
+                                                            "desc": "ดูข้อมูลโซลูชันหรือติดต่อทีม CI-3D เพื่อนัดสาธิต",
+                                                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/",
+                                                            "btnLabel": "เว็บ Oracle",
+                                                            "url2": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6",
+                                                            "btnLabel2": "ติดต่อ CI-3D"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "docs": {
+            "heading": "คู่มือและวิธีการติดตั้ง",
+            "filterPlaceholder": "ค้นหาคู่มือ...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "spec",
+                                    "color": "blue",
+                                    "tabLabel": "สเปค & คู่มือ",
+                                    "title": "สเปคเครื่องและคู่มือทางการ",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "System Requirements Primavera P6",
+                                                            "desc": "สเปคคอมพิวเตอร์ที่แนะนำก่อนติดตั้งใช้งาน",
+                                                            "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
+                                                            "btnLabel": "ดาวน์โหลด"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Oracle Help Center : P6 Professional Docs",
+                                                            "desc": "คู่มือการใช้งานและติดตั้งจาก Oracle อย่างเป็นทางการ",
+                                                            "url": "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-professional/",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "learn",
+                                    "color": "purple",
+                                    "tabLabel": "อบรม & วิดีโอ",
+                                    "title": "หลักสูตรอบรมและวิดีโอสอนใช้งาน",
+                                    "items": [
+                                                {
+                                                            "logoType": "word",
+                                                            "title": "Outline Training หลักสูตรอบรม Primavera P6",
+                                                            "desc": "โครงสร้างหัวข้ออบรมสำหรับแนบใบเสนอราคา",
+                                                            "url": "https://app-service.synology.me:8080/sharing/85a1PNERl",
+                                                            "btnLabel": "ดาวน์โหลด"
+                                                },
+                                                {
+                                                            "logoType": "video",
+                                                            "title": "Primavera P6 Tutorial & เอกสารเรียน 2024",
+                                                            "desc": "เพลย์ลิสต์ YouTube สอนวางแผนโครงการตั้งแต่เริ่มต้น",
+                                                            "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo",
+                                                            "btnLabel": "Playlist สอน",
+                                                            "url2": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7",
+                                                            "btnLabel2": "วิดีโอ 2024"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "sales": {
+            "heading": "เอกสารฝ่ายขาย",
+            "filterPlaceholder": "ค้นหาเอกสาร...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "brochure",
+                                    "color": "blue",
+                                    "tabLabel": "โบรชัวร์ & สไลด์",
+                                    "title": "โบรชัวร์และเอกสารนำเสนอขาย P6",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Primavera P6 Brochure (ชุดที่ 1 และ 2)",
+                                                            "desc": "เอกสารสรุปจุดเด่นและการบริหารโครงการก่อสร้าง",
+                                                            "url": "https://app-service.synology.me:8080/sharing/91QUMriQO",
+                                                            "btnLabel": "Brochure 1",
+                                                            "btnPrimary": true,
+                                                            "url2": "https://app-service.synology.me:8080/sharing/UgksUuPt9",
+                                                            "btnLabel2": "Brochure 2"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "official",
+                                    "color": "green",
+                                    "tabLabel": "เว็บทางการ Oracle",
+                                    "title": "หน้าผลิตภัณฑ์ P6 และ Primavera Cloud (OPC)",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Oracle Primavera P6 & Primavera Cloud (OPC)",
+                                                            "desc": "หน้าข้อมูลทางการสำหรับเทียบโซลูชัน Desktop / Cloud",
+                                                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/",
+                                                            "btnLabel": "Primavera P6",
+                                                            "url2": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/",
+                                                            "btnLabel2": "Primavera Cloud"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "faq": {
+            "heading": "คำถามที่พบบ่อย",
+            "filterPlaceholder": "ค้นหาคำถามหรือคำตอบ...",
+            "items": [
+                {
+                    "q": "ทำไมต้องให้ลูกค้าเซ็นเอกสาร Request Install ก่อนติดตั้ง Primavera P6?",
+                    "a": "เนื่องจากซอฟต์แวร์ Oracle Primavera P6 ไม่มีระบบ Activate ล็อกคีย์หรือจำกัดจำนวนสิทธิ์ผ่าน User อัตโนมัติภายในตัวโปรแกรม ดังนั้นเพื่อป้องกันความคลาดเคลื่อนด้านจำนวนสิทธิ์ตามสัญญา ลูกค้าจึงต้องลงนามในเอกสาร Request Install Primavera P6 เพื่อรับทราบเงื่อนไขก่อนที่ทีม Support จะจัดส่งไฟล์และดำเนินการติดตั้งค่ะ"
+                },
+                {
+                    "q": "P6 PPM (Professional) กับ P6 EPPM ต่างกันอย่างไร และต้องมี Server เองไหม?",
+                    "a": "P6 PPM เป็น Windows Client ที่ติดตั้งแบบ Standalone (SQLite ไม่ต้องต่อเน็ต) หรือเชื่อมฐานข้อมูลกลาง (SQL Server / Oracle DB) เหมาะกับโครงการเล็ก-กลาง ส่วน P6 EPPM เข้าใช้งานได้ผ่าน Web Browser, Windows Client และ Mobile ต้องมี Database + Application/Web Server (เช่น WebLogic) เหมาะกับองค์กรขนาดกลาง-ใหญ่ที่ต้องการกำหนด Role แยกสิทธิ์ ดู Portfolio What-If และเชื่อมระบบ Oracle Suite ค่ะ"
+                },
+                {
+                    "q": "P6 Cloud (P6 SaaS) ต่างจาก Oracle Primavera Cloud (OPC) อย่างไร?",
+                    "a": "P6 Cloud คือการยกระบบ P6 คลาสสิกขึ้นรันบนคลาวด์ OCI แข็งแกร่งด้านตารางงานซับซ้อนระดับหมื่น-แสนกิจกรรม (CPM) และเชื่อม ERP API แต่ไม่มี Risk Monte Carlo หรือ Lean ในตัว ส่วน OPC เป็นแพลตฟอร์ม Cloud-native แท้ 100% อัปเดตรายเดือน รวม Scheduling, Lean/Last Planner, Mobile App ออนไลน์/ออฟไลน์, Built-in Risk มาตรฐาน PMI ครบ 6 ขั้นตอน และแถม OIC ฟรี 2 ล้านข้อความ/เดือน ทั้งสองระบบออกแบบให้ทำงานร่วมกันผ่านไฟล์ .XER ได้สมบูรณ์ค่ะ"
+                },
+                {
+                    "q": "ระหว่าง Primavera P6 กับ Site Around ควรแนะนำลูกค้าอย่างไร?",
+                    "a": "Primavera P6 เหมาะกับโครงการกลาง-ใหญ่ที่เน้นคุมตารางเวลาเชิงลึก CPM, Multi-Baseline, Resource Loading, S-Curve/EVM และส่งไฟล์ .XER ตาม TOR แต่ไม่มี Document Control และแบบฟอร์ม Inspection ในตัว ส่วน Site Around เหมาะกับงานหน้างานที่ต้องการ Document Control, RFI, Inspection (ITP), เมนูภาษาไทย และใช้งานผ่านเว็บ/มือถือได้ทันที โดยหลายองค์กรใช้งานร่วมกันค่ะ"
+                },
+                {
+                    "q": "การติดตั้ง Primavera P6 แบบ Standalone ใช้ฐานข้อมูลอะไร และขอรับไฟล์ได้ที่ไหน?",
+                    "a": "สำหรับการใช้งานเครื่องเดียวเลือกติดตั้งฐานข้อมูลแบบ P6 Pro Standalone (SQLite) ได้ทันทีโดยไม่ต้องมี Server แยก เมื่อลูกค้าลงนามเอกสาร Request Install แล้วสามารถส่งให้ทีม Support CI-3D (โทร 090-198-6308 / support.ci3d@applicadthai.com) หรือดาวน์โหลดผ่าน Oracle eDelivery ค่ะ"
+                },
+                {
+                    "q": "Primavera P6 นำเข้าและส่งออกไฟล์ร่วมกับ Microsoft Project (.mpp / .xml) ได้หรือไม่?",
+                    "a": "แลกเปลี่ยนไฟล์ได้ผ่านรูปแบบมาตรฐาน XML ค่ะ (แนะนำบันทึกจาก MS Project เป็น XML ก่อนนำเข้า P6 หรือ OPC) โดยหลังนำเข้าควรตรวจสอบปฏิทินวันหยุด (Calendars) และทรัพยากรประเภท Non-labor เพื่อความแม่นยำ 100% ค่ะ"
+                },
+                {
+                    "q": "Primavera P6 ใช้งานบน Windows 11 หรือเครื่อง Mac (Apple Silicon) ได้หรือไม่?",
+                    "a": "P6 Professional เวอร์ชันล่าสุดรองรับ Windows 11 (64-bit) เต็มรูปแบบค่ะ แต่ไม่มีตัวติดตั้ง Native บน macOS ผู้ใช้ Mac สามารถเข้าใช้งานผ่านเว็บเบราว์เซอร์ได้ทันทีหากใช้รุ่น P6 EPPM / P6 Cloud / OPC หรือรัน P6 Professional ผ่าน Windows VM (Parallels Desktop) ค่ะ"
+                },
+                {
+                    "q": "หากองค์กรใช้ P6 อยู่แล้ว อยากขยับไป Oracle Primavera Cloud (OPC) ต้องทิ้งข้อมูลเดิมไหม?",
+                    "a": "ไม่ต้องทิ้งค่ะ Oracle มีเครื่องมือ Migrate Project Data ย้ายโครงสร้างโครงการและ Baseline จาก P6 เข้า OPC ได้โดยตรง อีกทั้งทั้งสองระบบทำงานร่วมกันแบบ Hybrid ผ่านไฟล์ .XER ได้ (เช่น ใช้ P6 ทำแผนหลัก และใช้ OPC คุมงานหน้างานและความเสี่ยง) ค่ะ"
+                },
+                {
+                    "q": "ฟีเจอร์ Schedule Comparison (Claim Digger) ใน Primavera P6 ช่วยงานโครงการอย่างไร?",
+                    "a": "Schedule Comparison ช่วยเปรียบเทียบไฟล์แผนงาน 2 เวอร์ชัน (เช่น แผนอัปเดตล่าสุดเทียบกับแผน Baseline) เพื่อสรุปทุกกิจกรรมที่ถูกเพิ่ม ลบ หรือเปลี่ยนระยะเวลาและความสัมพันธ์ ซึ่งเป็นเครื่องมือสำคัญสำหรับวิเคราะห์ความล่าช้าและทำรายงานขยายระยะเวลาสัญญา (EOT / Forensic Scheduling) ค่ะ"
+                },
+                {
+                    "q": "ทำไมโครงการก่อสร้างขนาดใหญ่และงาน EPC มักระบุให้ใช้ Primavera P6 แทน Microsoft Project?",
+                    "a": "เพราะ P6 รองรับกิจกรรมระดับหลายหมื่นถึงแสนรายการโดยไม่หน่วง, จัดการหลาย Baseline พร้อมกันได้ไม่จำกัด, ทำ Cross-Project CPM และ Enterprise Resource Pool ข้ามโครงการได้แม่นยำ และเป็นมาตรฐานไฟล์ .XER ที่เจ้าของโครงการและที่ปรึกษาส่วนใหญ่กำหนดไว้ในสัญญา TOR ค่ะ"
+                }
+            ]
         }
-
-        function filterCards(sectionId, inputId) {
-            const filter = document.getElementById(inputId).value.toLowerCase();
-            const section = document.getElementById(sectionId);
-            
-            const cards = section.querySelectorAll('.app-card');
-            cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                card.style.display = text.indexOf(filter) > -1 ? "flex" : "none";
-            });
-
-            const faqs = section.querySelectorAll('details');
-            faqs.forEach(faq => {
-                const text = faq.innerText.toLowerCase();
-                faq.style.display = text.indexOf(filter) > -1 ? "block" : "none";
-            });
+    },
+    "en": {
+        "docTitle": "Oracle Primavera P6 | CI-3D TOOLS",
+        "versionPill": "Primavera P6 R25.12",
+        "heroDesc": "Enterprise CPM project planning and portfolio solutions (PPM, EPPM, P6 Cloud & OPC) trusted across construction and EPC projects.",
+        "details": {
+            "summaryItems": [
+                {
+                    "label": "Developer",
+                    "value": "Oracle Corporation (USA)"
+                },
+                {
+                    "label": "Latest Version",
+                    "value": "Primavera P6 R25.12 & Primavera Cloud (OPC)"
+                },
+                {
+                    "label": "Core Formats",
+                    "value": "CPM, WBS, EVM, .XER / .XML / MS Project"
+                },
+                {
+                    "label": "Licensing",
+                    "value": "Perpetual (PPM/EPPM) & Cloud SaaS (Request Install Required)"
+                }
+            ],
+            "summaryCopyText": "Oracle Primavera P6 (R25.12) & Primavera Cloud (OPC) Summary\n• Developer : Oracle Corporation (USA)\n• 4 Core Solutions : P6 Pro (Windows PPM), P6 EPPM (Web/On-Prem PMO), P6 Cloud (Classic P6 SaaS on OCI), and Oracle Primavera Cloud (Cloud-Native OPC with Risk & Lean)\n• Strengths : Large-scale CPM, Multi-Baseline, S-Curve/EVM, Claim Digger Schedule Comparison, and native .XER format\n• Pre-Install Note : Signed Request Install form required prior to installer delivery\n• Official Page : https://www.oracle.com/construction-engineering/primavera-p6/",
+            "compareTitle": "Oracle Primavera Solutions Comparison (PPM / EPPM / P6 Cloud / OPC)",
+            "compareFeatureCol": "Capability",
+            "compareCols": [
+                {
+                    "label": "P6 Pro (PPM)",
+                    "tag": "Recommended",
+                    "featured": true
+                },
+                {
+                    "label": "P6 EPPM",
+                    "tag": "Web On-Prem",
+                    "featured": false
+                },
+                {
+                    "label": "P6 Cloud",
+                    "tag": "P6 SaaS",
+                    "featured": false
+                },
+                {
+                    "label": "Primavera Cloud",
+                    "tag": "Modern OPC",
+                    "featured": false
+                }
+            ],
+            "compareRows": [
+                {
+                    "feature": "Architecture & Deployment",
+                    "values": [
+                        "Windows (SQLite / DB)",
+                        "Web + Client + Server",
+                        "Classic P6 on OCI Cloud",
+                        "100% Cloud-Native SaaS"
+                    ]
+                },
+                {
+                    "feature": "CPM Scheduling, WBS & Multi-Baseline",
+                    "values": [
+                        true,
+                        true,
+                        "100K+ Activity Mega-Schedules",
+                        "Contract Schedule + CPM"
+                    ]
+                },
+                {
+                    "feature": "Resource Management Scope",
+                    "values": [
+                        "Project / Shared DB",
+                        "Enterprise Global Pool",
+                        "Global Pool & Curves",
+                        "Flexible Workspace/Project"
+                    ]
+                },
+                {
+                    "feature": "Portfolio, What-If & Executive Dashboards",
+                    "values": [
+                        false,
+                        true,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Quantitative Risk & Monte Carlo",
+                    "values": [
+                        false,
+                        "Requires PRA",
+                        "Requires PRA",
+                        "Built-in (6-Step PMI)"
+                    ]
+                },
+                {
+                    "feature": "Field Lean / Last Planner & Mobile App",
+                    "values": [
+                        false,
+                        "Team Member",
+                        "Team Member",
+                        "Built-in Online/Offline"
+                    ]
+                },
+                {
+                    "feature": "ERP Integration & API Platform",
+                    "values": [
+                        "XER / XML / Excel",
+                        "Primavera Gateway / API",
+                        "Enterprise API (SAP/EBS)",
+                        "OCI + Free OIC (2M Msg/mo)"
+                    ]
+                },
+                {
+                    "feature": "Cross-Platform Interoperability (.XER)",
+                    "values": [
+                        true,
+                        true,
+                        "Pairs Seamlessly with OPC",
+                        "Imports P6 .XER & MS Project"
+                    ]
+                },
+                {
+                    "feature": "Best Suited For",
+                    "values": [
+                        "Planners / Small-Mid Projects",
+                        "On-Premise Enterprise PMO",
+                        "Complex Mega-Project Controls",
+                        "Agile Digital-First Teams"
+                    ]
+                }
+            ],
+            "compareCopyText": "Oracle Primavera 4-Solution Comparison\n• P6 Pro (PPM : Recommended for Planners) : Windows desktop CPM planning (SQLite Standalone or shared DB) with full resource, S-curve, and .XER support.\n• P6 EPPM (On-Premise) : Web + desktop multi-project PMO governance with EPS, role permissions, What-If portfolios, and ERP Gateway.\n• P6 Cloud (P6 SaaS) : Classic P6 hosted on OCI for massive 100K+ activity schedules and enterprise ERP APIs; pairs seamlessly with OPC.\n• Oracle Primavera Cloud (OPC) : 100% cloud-native platform uniting scheduling, Lean/Last Planner, offline mobile app, built-in PMI Risk (Monte Carlo), and 2M free OIC messages/month.\n• Official Page : https://www.oracle.com/construction-engineering/primavera-p6/",
+            "compareRefLabel": "Source : Oracle Official & CI-3D Guide",
+            "compareRefLinkText": "Official Site",
+            "compareRefUrl": "https://www.oracle.com/construction-engineering/primavera-p6/"
+        },
+        "glass": {
+            "storyLabel": "Real-World Sales Narrative",
+            "salesStoryHtml": "<strong>Oracle Primavera P6</strong> is the contract-standard <strong>.XER</strong> scheduling benchmark for major tenders. Match the right tier: <strong>P6 Pro (PPM)</strong> for standalone planners, <strong>EPPM / P6 Cloud</strong> for complex enterprise PMOs, and <strong>OPC</strong> for cloud-native scheduling, Lean field apps, and built-in Monte Carlo risk.",
+            "pillars": [
+                {
+                    "title": "Contract-Standard .XER & Claim Digger",
+                    "desc": "Meet tender .XER requirements and run forensic Schedule Comparison across multiple baselines effortlessly."
+                },
+                {
+                    "title": "Clear Positioning : PPM, EPPM, P6 Cloud & OPC",
+                    "desc": "P6 Cloud excels at massive CPM schedules while OPC adds cloud-native Lean field apps and built-in PMI Risk."
+                },
+                {
+                    "title": "Complements Site Around Cleanly",
+                    "desc": "P6 leads in deep CPM, resource loading, and EVM; pair with Site Around when clients also need Document Control and ITP inspections."
+                }
+            ],
+            "salesCopyText": "Oracle Primavera P6 (R25.12) & Primavera Cloud (OPC) : Global Project Controls Standard\n• P6 Pro (PPM) : Windows Standalone (SQLite) or DB Server for CPM, resources, S-curves, and native .XER.\n• P6 EPPM & P6 Cloud : Multi-project web PMO with EPS, executive dashboards, What-If portfolios, and ERP APIs.\n• Oracle Primavera Cloud (OPC) : 100% cloud-native scheduling, Lean/Last Planner, mobile app, and built-in Monte Carlo Risk.\n• Local CI-3D Support : Training, demos, and Request Install onboarding."
+        },
+        "email": {
+            "subjects": {
+                "overview": "Oracle Primavera P6 (R25.12) & Primavera Cloud (OPC) Overview | AppliCAD",
+                "demo": "Demo Confirmation : Oracle Primavera P6 | AppliCAD Public Company Limited",
+                "install": "Oracle Primavera P6 Request Install Form & Setup Guide : CI-3D Support",
+                "compare": "Oracle Primavera Comparison (PPM / EPPM / P6 Cloud / OPC) : AppliCAD"
+            },
+            "overviewHeadline": "Oracle Primavera P6 (R25.12) & OPC : Enterprise Project Controls",
+            "overviewIntro": "Oracle Primavera equips planners and executives to control complex schedules, resources, costs, and risks across P6 Professional (PPM), P6 EPPM, P6 Cloud, and Oracle Primavera Cloud (OPC).",
+            "overviewHighlights": [
+                {
+                    "title": "CPM Scheduling, Multi-Baseline & Claim Digger",
+                    "desc": "Handle tens of thousands of activities and perform forensic variance analysis across multiple baselines."
+                },
+                {
+                    "title": "Resource Loading, S-Curves & Earned Value (EVM)",
+                    "desc": "Track labor, equipment, budgets, and enterprise portfolio dashboards with EPS governance."
+                },
+                {
+                    "title": "Cloud Scalability : P6 Cloud (SaaS) & Primavera Cloud (OPC)",
+                    "desc": "Pair deep P6 Cloud scheduling with OPC cloud-native Lean field workflows, built-in PMI Risk, and native .XER exchange."
+                }
+            ],
+            "overviewCards": [
+                {
+                    "title": "P6 Pro (PPM)",
+                    "desc": "Windows desktop CPM, resources, S-curves & .XER"
+                },
+                {
+                    "title": "P6 EPPM / P6 Cloud",
+                    "desc": "Multi-project web PMO, EPS, What-If & ERP APIs"
+                },
+                {
+                    "title": "Primavera Cloud (OPC)",
+                    "desc": "Cloud-native schedule, Lean field & Monte Carlo risk"
+                }
+            ],
+            "overviewFeaturesTitle": "Key Capabilities in Oracle Primavera P6 & OPC :",
+            "overviewFeatures": [
+                "Critical Path Method (CPM) scheduling and multi-level WBS / EPS structures",
+                "Unlimited baselines with Schedule Comparison (Claim Digger) for delay analysis",
+                "Resource leveling, cost loading, S-curve / EVA-curve, and Earned Value (EVM)",
+                "Native .XER, .XML, Microsoft Project, and Microsoft Excel interoperability",
+                "Deployment options from Standalone SQLite and On-Prem EPPM to P6 Cloud and Cloud-native OPC"
+            ],
+            "demoSummary": "During the live demo, AppliCAD specialists will cover WBS/CPM setup, resource & S-curve tracking, baseline updates, and compare P6 PPM, EPPM, P6 Cloud, and OPC for your organization.",
+            "installSteps": [
+                {
+                    "title": "Sign Request Install Form (Mandatory)",
+                    "desc": "Download and sign the Request Install Primavera P6 form acknowledging license terms prior to setup."
+                },
+                {
+                    "title": "Verify System Requirements",
+                    "desc": "Review the hardware and Windows 64-bit requirements document."
+                },
+                {
+                    "title": "Obtain Installer via Support or Oracle eDelivery",
+                    "desc": "Return the signed form to CI-3D Support or download via Oracle Software Delivery Cloud."
+                },
+                {
+                    "title": "Select Database Mode",
+                    "desc": "Choose P6 Pro Standalone (SQLite) for single-user PCs or connect to SQL Server / Oracle Database for multi-user teams."
+                }
+            ],
+            "compareIntro": "Below is a side-by-side comparison of P6 Professional (PPM), P6 EPPM, P6 Cloud (SaaS), and Oracle Primavera Cloud (OPC) to help select the ideal deployment model."
+        },
+        "install": {
+            "heading": "Downloads",
+            "filterPlaceholder": "Search files...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "request",
+                                    "color": "blue",
+                                    "tabLabel": "Install Request",
+                                    "title": "Mandatory Pre-Install Form",
+                                    "items": [
+                                                {
+                                                            "logoType": "word",
+                                                            "title": "Request Install Primavera P6 Form",
+                                                            "desc": "Required client acknowledgement form prior to installation",
+                                                            "btnLabel": "Download Form",
+                                                            "btnPrimary": true,
+                                                            "url": "https://app-service.synology.me:8080/sharing/SGrt431NM"
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/PRIMAVARA P6.png",
+                                                            "title": "Request Installer via CI-3D Support",
+                                                            "desc": "Send signed Request Form to receive installer package",
+                                                            "btnLabel": "Email Support",
+                                                            "url": "mailto:support.ci3d@applicadthai.com?subject=Request%20Install%20Primavera%20P6"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "oracle",
+                                    "color": "amber",
+                                    "tabLabel": "Oracle Portal",
+                                    "title": "Official Oracle Delivery Portal",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Oracle Software Delivery Cloud (eDelivery)",
+                                                            "desc": "Download P6 Professional R25.12 via Oracle account",
+                                                            "btnLabel": "Open eDelivery",
+                                                            "url": "https://edelivery.oracle.com/"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "trial": {
+            "heading": "Evaluation & Demo",
+            "filterPlaceholder": "Search...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "eval",
+                                    "color": "blue",
+                                    "tabLabel": "Evaluation & Demo",
+                                    "title": "Evaluation & Demo Channels",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/PRIMAVARA P6.png",
+                                                            "title": "Oracle Software Delivery Cloud",
+                                                            "desc": "Download evaluation builds via Oracle account",
+                                                            "url": "https://edelivery.oracle.com/",
+                                                            "btnLabel": "Open eDelivery",
+                                                            "btnPrimary": true
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Official Oracle P6 & Book Demo",
+                                                            "desc": "Product details or schedule a live demo with CI-3D",
+                                                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/",
+                                                            "btnLabel": "Oracle Site",
+                                                            "url2": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6",
+                                                            "btnLabel2": "Contact CI-3D"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "docs": {
+            "heading": "Manuals & Setup",
+            "filterPlaceholder": "Search manuals...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "spec",
+                                    "color": "blue",
+                                    "tabLabel": "Specs & Docs",
+                                    "title": "Hardware Specs & Official Manuals",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Primavera P6 System Requirements",
+                                                            "desc": "Recommended hardware specs for P6 workstations",
+                                                            "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
+                                                            "btnLabel": "Download"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Oracle Help Center : P6 Professional",
+                                                            "desc": "Official installation and user documentation",
+                                                            "url": "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-professional/",
+                                                            "btnLabel": "Open Docs"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "learn",
+                                    "color": "purple",
+                                    "tabLabel": "Training & Videos",
+                                    "title": "Course Outline & Video Tutorials",
+                                    "items": [
+                                                {
+                                                            "logoType": "word",
+                                                            "title": "Primavera P6 Training Outline",
+                                                            "desc": "Course curriculum ready for client proposals",
+                                                            "url": "https://app-service.synology.me:8080/sharing/85a1PNERl",
+                                                            "btnLabel": "Download"
+                                                },
+                                                {
+                                                            "logoType": "video",
+                                                            "title": "Primavera P6 Tutorials & 2024 Video",
+                                                            "desc": "YouTube training playlist for project scheduling",
+                                                            "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo",
+                                                            "btnLabel": "Playlist",
+                                                            "url2": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7",
+                                                            "btnLabel2": "2024 Video"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "sales": {
+            "heading": "Sales Materials",
+            "filterPlaceholder": "Search documents...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "brochure",
+                                    "color": "blue",
+                                    "tabLabel": "Brochures",
+                                    "title": "Primavera P6 Brochures",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Primavera P6 Brochures (Set 1 & 2)",
+                                                            "desc": "Project management overview brochures",
+                                                            "url": "https://app-service.synology.me:8080/sharing/91QUMriQO",
+                                                            "btnLabel": "Brochure 1",
+                                                            "btnPrimary": true,
+                                                            "url2": "https://app-service.synology.me:8080/sharing/UgksUuPt9",
+                                                            "btnLabel2": "Brochure 2"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "official",
+                                    "color": "green",
+                                    "tabLabel": "Oracle Official",
+                                    "title": "P6 & Oracle Primavera Cloud (OPC)",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Oracle Primavera P6 & Primavera Cloud",
+                                                            "desc": "Official pages for desktop and cloud editions",
+                                                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/",
+                                                            "btnLabel": "Primavera P6",
+                                                            "url2": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/",
+                                                            "btnLabel2": "Primavera Cloud"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "faq": {
+            "heading": "Frequently Asked Questions",
+            "filterPlaceholder": "Search questions or answers...",
+            "items": [
+                {
+                    "q": "Why must clients sign the Request Install form before Primavera P6 installation?",
+                    "a": "Oracle Primavera P6 does not enforce automatic online activation keys inside the software. Requiring a signed Request Install form ensures clear license count compliance prior to file delivery and installation."
+                },
+                {
+                    "q": "How do P6 PPM (Professional) and P6 EPPM differ, and is a server required?",
+                    "a": "P6 PPM runs on Windows Desktop either Standalone (SQLite, offline-capable) or connected to a shared SQL/Oracle database for small-to-medium projects. P6 EPPM adds web/mobile access, role-based permissions, What-If portfolios, and Oracle Suite integration, requiring on-premise Database and Application/Web servers."
+                },
+                {
+                    "q": "What is the difference between P6 Cloud (P6 SaaS) and Oracle Primavera Cloud (OPC)?",
+                    "a": "P6 Cloud hosts classic enterprise P6 on OCI for massive 100K+ activity CPM schedules and ERP APIs (requires add-on PRA for quantitative risk). OPC is a 100% cloud-native platform updated monthly that combines scheduling, Lean/Last Planner, offline mobile apps, built-in 6-step PMI Risk (Monte Carlo), and 2M free OIC messages/month. Both interoperate seamlessly via .XER files."
+                },
+                {
+                    "q": "When should teams choose Primavera P6 vs. Site Around?",
+                    "a": "Primavera P6 excels at deep CPM scheduling, multi-baseline variance, resource loading, S-curves, and contract .XER submissions, while Site Around focuses on cloud Document Control, RFIs, ITP field inspections, and Thai UI workflows. Many organizations use both together."
+                },
+                {
+                    "q": "Which database is used for Standalone P6 and how do we obtain the installer?",
+                    "a": "Single-user workstations use P6 Pro Standalone (SQLite) with no separate server needed. After signing the Request Install form, submit it to CI-3D Support (+66 90 198 6308 / support.ci3d@applicadthai.com) or download via Oracle eDelivery."
+                },
+                {
+                    "q": "Can Primavera P6 import and export schedules with Microsoft Project?",
+                    "a": "Yes, via standard MS Project XML format (recommended over legacy .mpp). After importing into P6 or OPC, planners should verify calendar exceptions and non-labor resource mappings for clean alignment."
+                },
+                {
+                    "q": "Does Primavera P6 support Windows 11 and Apple Silicon Macs?",
+                    "a": "Current P6 Professional releases are fully certified for Windows 11 (64-bit). There is no native macOS desktop app; Mac users can access P6 EPPM, P6 Cloud, or OPC directly in a web browser, or run P6 Pro inside a Windows VM such as Parallels Desktop."
+                },
+                {
+                    "q": "Does moving to Oracle Primavera Cloud (OPC) require abandoning existing P6 projects?",
+                    "a": "No. Oracle provides structured P6-to-OPC migration flows for projects and baselines, and many organizations run P6 and OPC side by side using native .XER interoperability."
+                },
+                {
+                    "q": "How does Schedule Comparison (Claim Digger) help with delay and EOT analysis?",
+                    "a": "Schedule Comparison compares two schedule snapshots (such as latest update vs. Baseline) to pinpoint every added, deleted, or modified activity and logic change for forensic delay and Extension of Time (EOT) reviews."
+                },
+                {
+                    "q": "Why do large construction and EPC tenders specify Primavera P6 over MS Project?",
+                    "a": "P6 handles tens to hundreds of thousands of activities reliably, supports unlimited baselines, cross-project CPM, and enterprise resource pools, and produces contract-standard .XER files mandated by major project owners."
+                }
+            ]
         }
+    }
+};
     </script>
-    <script src="../cms-data.js"></script>
+    <script src="../cms-overrides.js?v=20261208"></script>
+    <script src="product-shell.js?v=20261208_v3"></script>
+    <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

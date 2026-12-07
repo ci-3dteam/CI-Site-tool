@@ -3,530 +3,617 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BLUEBEAM | CI-3D TOOLS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <title>Bluebeam Revu 21 | CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261207_v5">
-
-    <style>
-        /* =========================================
-           MAIN LAYOUT
-           ========================================= */
-        .page-container { 
-            max-width: 1200px; 
-            margin: 30px auto 50px auto; 
-            padding: 0 40px; 
-            flex: 1; 
-            width: 100%;
-        }
-        
-        .header-section { margin-bottom: 40px; }
-        
-        .back-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: var(--accent-color); text-decoration: none;
-            font-weight: 500; font-size: 14px; transition: transform 0.2s;
-            margin-bottom: 16px;
-        }
-        .back-btn:hover { transform: translateX(-4px); }
-
-        .page-title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
-        .page-title-logo { width: 48px; height: 48px; border-radius: 12px; background: #ffffff; padding: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); object-fit: contain; border: 1px solid var(--border-color); }
-        .page-title { font-size: 32px; font-weight: 700; color: var(--text-main); margin: 0; }
-        .page-desc { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
-
-        .layout-grid { display: flex; gap: 40px; align-items: flex-start; }
-
-        /* =========================================
-           SIDEBAR
-           ========================================= */
-        .sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 100px; }
-        .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-        .sidebar-menu a {
-            display: block; padding: 10px 16px; color: var(--text-muted);
-            text-decoration: none; border-radius: 8px; font-size: 14px;
-            font-weight: 500; transition: all 0.2s ease;
-            border-left: 3px solid transparent;
-        }
-        .sidebar-menu a:hover { color: var(--accent-color); background-color: var(--dropdown-hover); }
-        .sidebar-menu a.active {
-            color: var(--accent-color); background-color: var(--dropdown-hover);
-            border-left: 4px solid var(--accent-color); font-weight: 600;
-        }
-
-        /* =========================================
-           CONTENT & FILTER
-           ========================================= */
-        .content-area { flex-grow: 1; min-width: 0; }
-        .content-section { display: none; }
-        .content-section.active-section { display: block; animation: slideFadeUp 0.3s ease forwards; }
-        @keyframes slideFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .section-header-flex { 
-            display: flex; justify-content: space-between; align-items: center; 
-            margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
-        }
-        
-        .section-title { 
-            font-size: 18px; font-weight: 600; color: var(--text-main); 
-            display: flex; align-items: center; gap: 8px; margin: 0; 
-        }
-        .section-title::before { content: ''; display: block; width: 4px; height: 18px; background: var(--accent-color); border-radius: 4px; }
-
-        .quick-filter {
-            background: var(--search-bg); border: 1px solid var(--border-color);
-            padding: 6px 12px; border-radius: 6px; font-size: 13px;
-            color: var(--text-main); outline: none; width: 220px; transition: 0.2s;
-        }
-        .quick-filter:focus { border-color: var(--accent-color); }
-
-        /* =========================================
-           CARDS STYLES
-           ========================================= */
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        
-        .list-wrapper { 
-            display: flex; flex-direction: column; gap: 20px; max-width: 760px; 
-        }
-
-        .app-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 20px; cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-            transition: all 0.2s ease; position: relative;
-            display: flex; flex-direction: column; text-decoration: none; color: inherit;
-        }
-        .app-card:hover { transform: translateY(-4px); box-shadow: var(--hover-shadow); border-color: var(--accent-color); }
-        .app-card.pending-card { cursor: default; border-style: dashed; opacity: 0.92; }
-        .app-card.pending-card:hover { transform: none; border-color: #f59e0b; }
-
-        .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-        .app-icon {
-            width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 600; font-size: 14px; flex-shrink: 0;
-        }
-        
-        .icon-blue { background: var(--accent-color); }
-        .icon-dark { background: var(--text-muted); }
-        .icon-green { background: #10b981; }
-        .icon-orange { background: #f59e0b; }
-        .icon-red { background: #ef4444; }
-
-        .app-info h3 { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
-        .app-info h4 { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
-        .app-info p { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0; }
-
-        .app-footer {
-            display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: auto; gap: 8px;
-        }
-        .app-footer-text { font-size: 12px; color: var(--text-muted); font-weight: 400; }
-        
-        .pending-badge {
-            display: inline-flex; align-items: center; gap: 4px;
-            background: rgba(245, 158, 11, 0.12); color: #d97706;
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            padding: 4px 10px; border-radius: 50px; font-size: 12px; font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .overview-box {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 24px; margin-bottom: 24px; max-width: 760px;
-        }
-        .overview-box h3 { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 10px; }
-        .overview-box p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; }
-        .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .feature-tag {
-            background: var(--search-bg); border: 1px solid var(--border-color);
-            color: var(--text-main); padding: 4px 12px; border-radius: 50px;
-            font-size: 12px; font-weight: 500;
-        }
-
-        .btn-pill {
-            background-color: transparent; border: 1.5px solid var(--accent-color);
-            color: var(--accent-color); padding: 6px 18px; border-radius: 50px;
-            font-size: 13px; font-weight: 600; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px;
-            transition: all 0.2s ease; text-decoration: none; white-space: nowrap;
-        }
-        .btn-pill:hover { background-color: var(--accent-color); color: white; transform: scale(1.02); }
-
-        .copy-btn {
-            background: var(--search-bg); border: 1px solid transparent;
-            color: var(--text-muted); padding: 4px 10px; border-radius: 6px;
-            font-size: 12px; font-family: 'Prompt', sans-serif; cursor: pointer;
-            display: flex; align-items: center; gap: 4px; transition: all 0.2s ease; white-space: nowrap;
-        }
-        .copy-btn svg { width: 14px; height: 14px; }
-        .copy-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
-
-        /* =========================================
-           TOAST NOTIFICATION 
-           ========================================= */
-        .toast {
-            position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%);
-            background-color: #10b981; color: white; padding: 10px 24px; border-radius: 50px;
-            font-size: 14px; font-weight: 500; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-            display: flex; align-items: center; gap: 8px; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 9999; pointer-events: none;
-        }
-        .toast.show { bottom: 40px; opacity: 1; }
-
-        /* =========================================
-           FAQ STYLES
-           ========================================= */
-        .faq-list, #dynamic-faqs { max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
-        .faq-list { margin-bottom: 16px; }
-        details { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 20px; transition: all 0.2s ease; }
-        details:hover { border-color: var(--accent-color); }
-        summary { font-size: 14px; font-weight: 500; color: var(--text-main); cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '+'; color: var(--text-muted); font-size: 18px; transition: 0.2s; }
-        details[open] summary::after { transform: rotate(45deg); color: var(--accent-color); }
-        details p { font-size: 13px; color: var(--text-muted); margin-top: 12px; line-height: 1.6; border-top: 1px solid var(--border-color); padding-top: 12px; }
-
-        @media (max-width: 992px) {
-            .layout-grid { flex-direction: column; gap: 20px; }
-            .sidebar { width: 100%; position: relative; top: 0; }
-            .sidebar-menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-            .sidebar-menu a { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
-            .sidebar-menu a.active { border-left: none; border-bottom: 2px solid var(--accent-color); }
-            .list-wrapper, .overview-box, .faq-list, #dynamic-faqs { max-width: 100%; }
-        }
-    </style>
+    <link rel="stylesheet" href="product-shell.css?v=20261208_v3">
 </head>
-
-<body>
+<body data-custom-page="true">
     <div id="navbar-placeholder"></div>
-    
-    <div class="page-container">
-        <div class="header-section">
-            <a href="../index.html" class="back-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                กลับหน้าหลัก
-            </a>
-            <div class="page-title-row">
-                <img src="../images/Product logo/BLUEBEAM.png" alt="BLUEBEAM" class="page-title-logo">
-                <h1 class="page-title">BLUEBEAM</h1>
-            </div>
-            <p class="page-desc">โซลูชันจัดการไฟล์ PDF สำหรับตรวจแบบ ถอดปริมาณ (Takeoff) และประสานงานก่อสร้างแบบเรียลไทม์</p>
-        </div>
-
-        <div class="layout-grid">
-            <aside class="sidebar">
-                <ul class="sidebar-menu">
-                    <li><a href="#tab-overview" class="active">ภาพรวม (Overview)</a></li>
-                    <li><a href="#tab-install">ดาวน์โหลด (Install)</a></li>
-                    <li><a href="#tab-trial">ทดลองใช้ (Trial)</a></li>
-                    <li><a href="#tab-docs">คู่มือ (Document)</a></li>
-                    <li><a href="#tab-faq">คำถามที่พบบ่อย (FAQ)</a></li>
-                </ul>
-            </aside>
-
-            <main class="content-area">
-                
-                <section id="tab-overview" class="content-section active-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">รายละเอียดโปรแกรมเบื้องต้น (Overview)</h2>
-                    </div>
-                    <div class="overview-box">
-                        <h3>Bluebeam Revu 21 — ผู้พัฒนา: Bluebeam</h3>
-                        <p>Bluebeam Revu คือ โปรแกรมจัดการไฟล์ PDF ที่ออกแบบมาเพื่องานสถาปัตยกรรม วิศวกรรม และการก่อสร้าง (AEC) โดยเฉพาะ มีเครื่องมือทำเครื่องหมายตรวจแบบ (PDF Markup) เครื่องมือวัดระยะและถอดปริมาณงานจากแบบแปลน (Quantity Takeoff) และระบบทำงานร่วมกันแบบเรียลไทม์ผ่าน Bluebeam Studio ช่วยให้การสื่อสารในโปรเจกต์ก่อสร้างรวดเร็วและแม่นยำ</p>
-                        <div class="feature-tags">
-                            <span class="feature-tag">PDF Markup &amp; Drawing Comparison</span>
-                            <span class="feature-tag">Quantity Takeoff &amp; Estimation</span>
-                            <span class="feature-tag">Bluebeam Studio Collaboration</span>
-                            <span class="feature-tag">Plans: Basics / Core / Complete</span>
-                        </div>
-                        <div class="app-footer" style="margin-top: 18px;">
-                            <span class="app-footer-text">ข้อมูลจากฐานข้อมูล CI-3D และระบบ 8Baht Tools</span>
-                            <button class="copy-btn" onclick="copyToClipboard(event, 'ชื่อ: Bluebeam Revu 21\nจุดเด่น: PDF Markup, Quantity Takeoff, Project Dashboard\nรายละเอียด: โปรแกรมจัดการไฟล์ PDF ที่ออกแบบมาเพื่องานก่อสร้างโดยเฉพาะ มีเครื่องมือวัดและถอดปริมาณ (Takeoff) ช่วยให้สื่อสารในโปรเจกต์ก่อสร้างได้รวดเร็วขึ้น')">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                คัดลอกข้อมูลซอฟต์แวร์
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="card-grid">
-                        <a href="https://8bahtapp.github.io/th/other/#bluebeam" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/BLUEBEAM.png" alt="Bluebeam">
-                                </div>
-                                <div class="app-info">
-                                    <h3>หน้าข้อมูล Bluebeam 21 (8Baht Tools)</h3>
-                                    <p>รวมลิงก์ติดตั้ง การเปิดใช้งาน และตารางเปรียบเทียบแผน Basics / Core / Complete</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">8Baht Tools Portal</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://8bahtapp.github.io/th/other/#bluebeam')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <div class="app-card pending-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-orange">SITE</div>
-                                <div class="app-info">
-                                    <h3>หน้า Bluebeam บน Google Sites</h3>
-                                    <p>ยังไม่มีการ์ดหรือหน้าย่อยของ Bluebeam บน sites.google.com/view/poducts-aec3d-tools</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="pending-badge">รอเพิ่มลิงก์</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-install" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">ดาวน์โหลดและติดตั้ง</h2>
-                        <input type="text" class="quick-filter" id="filterInstall" placeholder="ค้นหา เช่น Revu 21, Activate..." onkeyup="filterCards('tab-install', 'filterInstall')">
-                    </div>
-                    <div class="card-grid">
-                        <a href="https://www.bluebeam.com/download/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/BLUEBEAM.png" alt="Bluebeam 21">
-                                </div>
-                                <div class="app-info">
-                                    <h3>Bluebeam Revu 21 (เวอร์ชันล่าสุด)</h3>
-                                    <p>ตัวติดตั้งหลักสำหรับใบอนุญาตเช่าใช้ (ใช้ร่วมกันทุกแผน Basics, Core, Complete)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Windows (64-bit)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.bluebeam.com/download/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://support.bluebeam.com/revu/licensing/gateway-user-guide.html" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-blue">ACT</div>
-                                <div class="app-info">
-                                    <h3>การเปิดใช้งานสิทธิ์ (Bluebeam Gateway &amp; BBID)</h3>
-                                    <p>คู่มือการตั้งค่าผู้ใช้และล็อกอินเข้าใช้งานด้วย Bluebeam ID (BBID)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Licensing Guide</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://support.bluebeam.com/revu/licensing/gateway-user-guide.html')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://8baht.com/help" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-green">SUP</div>
-                                <div class="app-info">
-                                    <h3>คัดลอกชุดข้อความส่งลูกค้า (Download + Activate)</h3>
-                                    <p>รวมลิงก์ดาวน์โหลด ลิงก์วิธี Activate และลิงก์บริการช่วยเหลือในคลิกเดียว</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">ชุดข้อความพร้อมส่ง</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'Bluebeam 21\nDownload: https://www.bluebeam.com/download/\nActivate: https://support.bluebeam.com/revu/licensing/gateway-user-guide.html\nบริการช่วยเหลือ: https://8baht.com/help')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    คัดลอกชุดลิงก์
-                                </button>
-                            </div>
-                        </a>
-                    </div>
-                </section>
-
-                <section id="tab-trial" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">สิทธิ์ทดลองใช้ (Trial)</h2>
-                    </div>
-                    <div class="list-wrapper">
-                        <div class="app-card" style="cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0;">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/BLUEBEAM.png" alt="Bluebeam Revu 21">
-                                </div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="font-size: 16px;">ทดลองใช้งาน Bluebeam Revu 21 ฟรี (14 วัน)</h4>
-                                    <p>ลงทะเบียนสร้างบัญชี Bluebeam ID (BBID) เพื่อรับสิทธิ์ทดลองใช้งานฟีเจอร์ระดับ Complete</p>
-                                </div>
-                                <a href="https://www.bluebeam.com/try-it-free" target="_blank" class="btn-pill">หน้าลงทะเบียน</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.bluebeam.com/try-it-free')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-docs" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">เอกสารคู่มือ (Document)</h2>
-                        <input type="text" class="quick-filter" id="filterDocs" placeholder="ค้นหาคู่มือ..." onkeyup="filterCards('tab-docs', 'filterDocs')">
-                    </div>
-                    <div class="list-wrapper">
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">ตารางเปรียบเทียบแผน Bluebeam Revu 21 (Basics vs Core vs Complete)</h4>
-                                    <p>เอกสาร PDF เปรียบเทียบฟีเจอร์แต่ละแพ็กเกจ (จาก Google Drive ในระบบ 8Baht Tools)</p>
-                                </div>
-                                <button class="btn-pill" onclick="window.open('https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view', '_blank')">เปิดดู PDF</button>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-blue" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">DOC</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">คู่มือการจัดการสิทธิ์ใช้งาน Bluebeam Gateway User Guide</h4>
-                                    <p>วิธีเพิ่มผู้ใช้งาน กำหนดสิทธิ์ Subscription และจัดการบัญชีองค์กร</p>
-                                </div>
-                                <button class="btn-pill" onclick="window.open('https://support.bluebeam.com/revu/licensing/gateway-user-guide.html', '_blank')">เปิดดูคู่มือ</button>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://support.bluebeam.com/revu/licensing/gateway-user-guide.html')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-green" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">SUP</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">ศูนย์ช่วยเหลือทางการ Bluebeam Support Center</h4>
-                                    <p>รวมคู่มือการใช้งานและการแก้ไขปัญหาการติดตั้ง Bluebeam Revu</p>
-                                </div>
-                                <button class="btn-pill" onclick="window.open('https://support.bluebeam.com/home.html', '_blank')">เปิดศูนย์ช่วยเหลือ</button>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://support.bluebeam.com/home.html')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card pending-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-orange" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">คู่มือการติดตั้งและใช้งาน Bluebeam Revu 21 ภาษาไทย</h4>
-                                    <p>ยังไม่มีลิงก์ไฟล์คู่มือภาษาไทยบน Google Sites ของโปรเจกต์</p>
-                                </div>
-                                <span class="pending-badge">รอเพิ่มลิงก์</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-faq" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">คำถามที่พบบ่อย (FAQ)</h2>
-                        <input type="text" class="quick-filter" id="filterFaq" placeholder="ค้นหาคำถามหรือคำตอบ..." onkeyup="filterCards('tab-faq', 'filterFaq')">
-                    </div>
-                    <div class="faq-list">
-                        <details>
-                            <summary>Bluebeam Revu 21 มีแผนการใช้งาน (Subscription Plans) อะไรบ้าง?</summary>
-                            <p>แบ่งออกเป็น 3 แผนหลัก ได้แก่ Basics (งานอ่าน แก้ไข และทำ Markup PDF พื้นฐาน), Core (เพิ่มเครื่องมือวัดพื้นที่/ปริมาตรงานก่อสร้าง, Overlay/Compare Drawings และ Bluebeam Studio) และ Complete (เพิ่ม Dynamic Fill, Quantity Link เชื่อม Excel และระบบ Scripting/Batch Automation) โดยทั้ง 3 แผนใช้ไฟล์ติดตั้งตัวเดียวกัน</p>
-                        </details>
-                        <details>
-                            <summary>การเปิดใช้งาน (Activate) Bluebeam Revu 21 ทำอย่างไร?</summary>
-                            <p>Bluebeam Revu 21 เปลี่ยนมาใช้ระบบล็อกอินด้วยบัญชี Bluebeam ID (BBID) แทนการใช้ Serial Number แบบเดิม ผู้ดูแลระบบ (Org Admin) จะกำหนดสิทธิ์ให้ผู้ใช้งานผ่านระบบ Bluebeam Gateway จากนั้นผู้ใช้สามารถล็อกอินเข้าโปรแกรมโดยเลือก Region ให้ตรงกับที่ลงทะเบียนไว้</p>
-                        </details>
-                        <details>
-                            <summary>หากเปิดโปรแกรมแล้วอยู่ในโหมดอ่านอย่างเดียว (Read-Only Mode) ต้องแก้ไขอย่างไร?</summary>
-                            <p>ให้ตรวจสอบการล็อกอินที่มุมขวาบนของโปรแกรมว่าได้ลงชื่อเข้าใช้ด้วยอีเมล Bluebeam ID ที่ได้รับการจัดสรรสิทธิ์ Subscription (Seat) ในระบบ Bluebeam Gateway แล้วหรือไม่ และตรวจสอบว่าเลือกเซิร์ฟเวอร์ Region ตรงกับบัญชีที่สร้างไว้</p>
-                        </details>
-                    </div>
-                    <div id="dynamic-faqs"></div>
-                </section>
-
-            </main>
-        </div>
-    </div>
-
-    <div id="copyToast" class="toast">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        คัดลอกลิงก์สำเร็จ!
-    </div>
-
-    <footer>
-        Copyright &copy; 2026 CI3D Support. All rights reserved.
-    </footer>
-
+    <div id="productAppRoot"></div>
     <script src="../navbar.js?v=20261207_v5"></script>
+    <script>renderNavbar('../');</script>
     <script>
-        renderNavbar('../');
-    </script>
-
-    <script>
-        // ระบบสลับแท็บ
-        const menuLinks = document.querySelectorAll('.sidebar-menu a');
-        const sections = document.querySelectorAll('.content-section');
-        menuLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                menuLinks.forEach(item => item.classList.remove('active'));
-                sections.forEach(sec => sec.classList.remove('active-section'));
-                this.classList.add('active');
-                const targetSec = document.getElementById(this.getAttribute('href').substring(1));
-                if (targetSec) targetSec.classList.add('active-section');
-            });
-        });
-
-        // ฟังก์ชัน Copy Link
-        function copyToClipboard(event, textToCopy) {
-            event.preventDefault(); 
-            event.stopPropagation(); 
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                const toast = document.getElementById('copyToast');
-                toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 2500); 
-            });
-        }
-
-        // ฟังก์ชัน Quick Filter (รองรับการ์ดปกติ h3/h4/p และ FAQ)
-        function filterCards(sectionId, inputId) {
-            const filter = document.getElementById(inputId).value.toLowerCase();
-            const section = document.getElementById(sectionId);
-            if (!section) return;
-            
-            const cards = section.querySelectorAll('.app-card');
-            cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                if (text.indexOf(filter) > -1) {
-                    card.style.display = "flex";
-                } else {
-                    card.style.display = "none";
+    window.PRODUCT_CONFIG = {
+        id: 'bluebeam',
+        brandName: 'Bluebeam Revu 21',
+        logoSrc: '../images/Product logo/BLUEBEAM.png',
+        logoAlt: 'Bluebeam Revu 21',
+        officialUrl: 'https://www.bluebeam.com/',
+        support: {
+            phoneTh: '090-198-6308',
+            phoneEn: '+66 90 198 6308',
+            email: 'support.ci3d@applicadthai.com'
+        },
+        summaryBanner: {
+            subtitle: 'Bluebeam Revu 21 : PDF Markup, Takeoff & Studio Collaboration',
+            tiers: [
+                {
+                    name: 'Basics',
+                    tag: 'Essential PDF',
+                    pts: ['PDF Create & Markup', 'Length & Area Measure', 'Join Studio Sessions', 'Web & Mobile Access'],
+                    hl: false
+                },
+                {
+                    name: 'Core',
+                    tag: 'Design Review',
+                    pts: ['Overlay & Compare', 'Full Takeoff Tools', 'Host Studio Sessions', 'CAD Plug-ins'],
+                    hl: false
+                },
+                {
+                    name: 'Complete',
+                    tag: 'Recommended',
+                    pts: ['Dynamic Fill Takeoff', 'Quantity Link to Excel', 'Batch Link & Slip Sheet', 'Custom Scripting'],
+                    hl: true
+                },
+                {
+                    name: 'Max',
+                    tag: 'AI & BIM',
+                    pts: ['AI Drawing Review', 'MCP AI Integration', 'Magic Markups & Stitch', 'Revit Studio Sync'],
+                    hl: false
                 }
-            });
-
-            const faqs = section.querySelectorAll('details');
-            faqs.forEach(faq => {
-                const text = faq.innerText.toLowerCase();
-                if (text.indexOf(filter) > -1) {
-                    faq.style.display = "block";
-                } else {
-                    faq.style.display = "none";
-                }
-            });
+            ]
+        },
+        presetLinks: {
+            overview: ['sales_0', 'sales_1', 'trial_0'],
+            demo: ['sales_0', 'trial_0'],
+            install: ['install_0_0', 'docs_0', 'docs_1'],
+            compare: ['sales_0', 'sales_2']
+        },
+        th: {
+            docTitle: 'Bluebeam Revu 21 | CI-3D TOOLS',
+            versionPill: 'Revu 21',
+            heroDesc: 'ซอฟต์แวร์ PDF สำหรับงานก่อสร้าง ตรวจแบบ Markup เทียบแบบ Overlay ถอดปริมาณ Takeoff และประสานงานผ่าน Bluebeam Studio',
+            details: {
+                summaryItems: [
+                    { label: 'ผู้พัฒนา', value: 'Bluebeam, Inc. (สหรัฐอเมริกา)' },
+                    { label: 'เวอร์ชันล่าสุด', value: 'Bluebeam Revu 21 (Windows + Web & Mobile)' },
+                    { label: 'มาตรฐานไฟล์', value: 'PDF / 3D PDF / CAD Plug-ins / Excel Quantity Link' },
+                    { label: 'สิทธิ์ใช้งาน', value: 'Annual Subscription (Named User ผ่าน Bluebeam ID)' }
+                ],
+                summaryCopyText: [
+                    'สรุปข้อมูลสำคัญ Bluebeam Revu 21 :',
+                    '• ผู้พัฒนา : Bluebeam, Inc. (เครือ Nemetschek Group สหรัฐอเมริกา)',
+                    '• เวอร์ชันล่าสุด : Bluebeam Revu 21 (Windows Desktop + Bluebeam Web & Mobile)',
+                    '• แผนการใช้งาน : Basics, Core, Complete และ Max (เลือกผสมแผนในองค์กรเดียวกันได้)',
+                    '• จุดเด่นหลัก : ตรวจแบบ PDF Markup, เทียบแบบ Overlay/Compare, ถอดปริมาณ Quantity Takeoff เชื่อม Excel และทำงานร่วมกันผ่าน Bluebeam Studio',
+                    '• สิทธิ์ใช้งาน : Subscription รายปี ล็อกอินด้วยบัญชี Bluebeam ID (BBID) ได้สูงสุด 3 อุปกรณ์',
+                    'สนใจทดลองใช้งานฟรี 14 วัน หรือขอใบเสนอราคา แจ้งได้เลยนะคะ'
+                ].join('\n'),
+                compareTitle: 'ตารางเปรียบเทียบแผน Bluebeam Revu 21 ล่าสุด',
+                compareFeatureCol: 'ความสามารถหลัก',
+                compareCols: [
+                    { label: 'Basics', tag: 'พื้นฐาน' },
+                    { label: 'Core', tag: 'ตรวจแบบ' },
+                    { label: 'Complete', tag: 'แนะนำ', featured: true },
+                    { label: 'Max', tag: 'AI & BIM' }
+                ],
+                compareRows: [
+                    { feature: 'สร้าง แก้ไข และทำ PDF Markup พร้อม Tool Chest', values: [true, true, true, true] },
+                    { feature: 'ใช้งาน Bluebeam Web & Mobile และคลาวด์ไม่จำกัดพื้นที่', values: [true, true, true, true] },
+                    { feature: 'วัดระยะ ความยาว และพื้นที่ (Length & Area)', values: [true, true, true, true] },
+                    { feature: 'วัดเส้นรอบรูป ปริมาตร นับจำนวน (Count) และมุม', values: [false, true, true, true] },
+                    { feature: 'เทียบแบบซ้อนทับ (Overlay & Compare Drawings)', values: [false, true, true, true] },
+                    { feature: 'Bluebeam Studio (ประชุมตรวจแบบและแชร์โฟลเดอร์)', values: ['เข้าร่วมได้', 'สร้าง/คุมห้องได้', 'สร้าง/คุมห้องได้', 'สร้าง/คุมห้องได้'] },
+                    { feature: 'ปลั๊กอินแปลง PDF จาก CAD / BIM (Revit, AutoCAD, Navisworks)', values: [false, true, true, true] },
+                    { feature: 'Dynamic Fill และ Quantity Link เชื่อมข้อมูลไป Excel แบบเรียลไทม์', values: [false, false, true, true] },
+                    { feature: 'Batch Link, Batch Slip Sheet และ Scripting อัตโนมัติ', values: [false, false, true, true] },
+                    { feature: 'AI Drawing Review, MCP, Magic Markups และ Revit Studio Sync', values: [false, false, false, true] }
+                ],
+                compareRefLabel: 'อ้างอิงจาก Bluebeam Official',
+                compareRefUrl: 'https://www.bluebeam.com/pricing/',
+                compareRefLinkText: 'ดูแผนทางการ',
+                compareCopyText: [
+                    'สรุปการเปรียบเทียบแผน Bluebeam Revu 21 เพื่อประกอบการพิจารณาค่ะ :',
+                    '• Basics : เหมาะกับผู้ตรวจดูแบบทั่วไป ทำ Markup พื้นฐาน วัดความยาว/พื้นที่ และเข้าร่วม Studio Session ได้',
+                    '• Core : เพิ่มเครื่องมือวัดครบ (ปริมาตร, นับจำนวน), เทียบแบบ Overlay/Compare, ปลั๊กอิน CAD และสร้าง/ดูแลห้อง Studio เองได้',
+                    '• Complete (แนะนำ) : เพิ่ม Dynamic Fill, Quantity Link เชื่อมค่าถอดปริมาณเข้า Excel อัตโนมัติ, Batch Link และ Batch Slip Sheet',
+                    '• Max : แผนระดับองค์กรที่เพิ่ม AI Drawing Review, การเชื่อมต่อ MCP, Magic Markups และเชื่อมต่อ Studio กับ Revit',
+                    'ทุกแผนใช้ไฟล์ติดตั้ง Revu 21 ตัวเดียวกันและสามารถเลือกผสมแผนตามตำแหน่งงานในองค์กรได้ค่ะ'
+                ].join('\n')
+            },
+            glass: {
+                storyLabel: 'แนวทางเล่าเรื่องและปิดการขายหน้างาน',
+                salesStoryHtml: 'ชี้ให้ลูกค้าเห็นว่า <strong>PDF คือภาษากลางของทุกฝ่ายในไซต์ก่อสร้าง</strong> ค่ะ <strong>Bluebeam Revu 21</strong> เปลี่ยนการตรวจแบบกระดาษและการนับปริมาณด้วยมือให้เร็วขึ้นหลายเท่า ด้วย <strong>Overlay Compare</strong> หาจุดแก้แบบในไม่กี่วินาที และ <strong>Quantity Link</strong> ดึงยอดเข้า Excel โดยตรง โดยองค์กรสามารถจัดแผน <strong>Basics / Core / Complete / Max</strong> ผสมกันให้คุ้มงบที่สุดค่ะ',
+                pillars: [
+                    { title: 'ตรวจแบบและเทียบ Revision ไวในไม่กี่วินาที', desc: 'ใช้ Overlay และ Compare Drawings จับจุดแก้ไขระหว่างแบบเก่าและแบบใหม่ได้แม่นยำไม่พลาดรายละเอียด' },
+                    { title: 'ถอดปริมาณเชื่อม Excel อัตโนมัติ (Complete)', desc: 'Dynamic Fill และ Quantity Link ส่งค่าพื้นที่ ความยาว และจำนวนเข้าตาราง BOQ ใน Excel แบบเรียลไทม์' },
+                    { title: 'ประสานงานเรียลไทม์ผ่าน Bluebeam Studio', desc: 'ทุกฝ่ายคอมเมนต์บน PDF ไฟล์เดียวกันได้พร้อมกันทั้งบน Windows, Web และ Mobile ผ่าน Bluebeam ID' }
+                ],
+                salesCopyText: [
+                    'แนะนำ Bluebeam Revu 21 ซอฟต์แวร์ PDF มาตรฐานงานก่อสร้างสำหรับตรวจแบบและถอดปริมาณค่ะ :',
+                    '• ตรวจแบบแม่นยำ : ทำ Markup ตามมาตรฐาน AEC พร้อมเทียบแบบ Overlay/Compare หาจุดแก้ไขได้ทันที',
+                    '• ถอดปริมาณไวขึ้น : แผน Complete มี Dynamic Fill และ Quantity Link เชื่อมตัวเลขเข้าตาราง Excel อัตโนมัติ',
+                    '• ทำงานร่วมกันบนคลาวด์ : ประชุมตรวจแบบพร้อมกันผ่าน Bluebeam Studio ทั้งบนคอม เว็บ และมือถือ',
+                    '• จัดงบยืดหยุ่น : เลือกผสมแผน Basics / Core / Complete / Max ตามบทบาทของแต่ละตำแหน่งงานได้',
+                    'หากต้องการลิงก์ทดลองใช้ฟรี 14 วัน หรือตารางเปรียบเทียบแผน แจ้งได้เลยนะคะ'
+                ].join('\n')
+            },
+            email: {
+                subjects: {
+                    overview: 'แจ้งข้อมูลเพิ่มเติมโปรแกรม Bluebeam Revu 21 พร้อมจุดเด่นและเอกสารแนบ : AppliCAD',
+                    demo: 'ยืนยันนัดหมายเข้าพบเพื่อ Demo การใช้งาน Bluebeam Revu 21 : บมจ. แอพพลิแคด',
+                    install: 'ส่งลิงก์ดาวน์โหลด Bluebeam Revu 21 และคู่มือเปิดใช้งาน BBID : CI-3D Support',
+                    compare: 'สรุปตารางเปรียบเทียบแผน Bluebeam Revu 21 (Basics / Core / Complete / Max) : บมจ. แอพพลิแคด'
+                },
+                overviewHeadline: 'Bluebeam Revu 21 : โซลูชันตรวจแบบ PDF ถอดปริมาณ และประสานงานก่อสร้าง',
+                overviewIntro: 'Bluebeam Revu 21 คือซอฟต์แวร์จัดการไฟล์ PDF ที่ออกแบบมาเพื่อสายงานสถาปัตยกรรม วิศวกรรม และก่อสร้างโดยเฉพาะ ช่วยลดเวลาตรวจแบบ เทียบแบบ Revision และถอดปริมาณงานเข้า Excel ได้อย่างแม่นยำค่ะ',
+                overviewHighlights: [
+                    { title: 'PDF Markup & Drawing Comparison', desc: 'ทำเครื่องหมายตรวจแบบด้วยชุดสัญลักษณ์ Tool Chest และเทียบแบบซ้อนทับ Overlay/Compare ได้ในคลิกเดียว' },
+                    { title: 'Quantity Takeoff & Quantity Link', desc: 'วัดความยาว พื้นที่ ปริมาตร และนับจำนวน พร้อมส่งยอดเชื่อมเข้า Microsoft Excel แบบอัตโนมัติในแผน Complete' },
+                    { title: 'Bluebeam Studio & Multi-Device', desc: 'ทำงานร่วมกันบนไฟล์เดียวกันแบบเรียลไทม์ ครอบคลุมทั้ง Windows Desktop, Bluebeam Web และ Mobile ด้วย Bluebeam ID เดียว' }
+                ],
+                overviewCards: [
+                    { title: 'Basics / Core', desc: 'Markup ตรวจแบบ เทียบแบบ และสร้างห้อง Studio' },
+                    { title: 'Complete', desc: 'Dynamic Fill, Quantity Link เชื่อม Excel และ Batch Tools' },
+                    { title: 'Max (AI)', desc: 'AI Drawing Review, MCP และเชื่อมต่อ Revit Studio' }
+                ],
+                overviewFeaturesTitle: 'ความสามารถเด่นของ Bluebeam Revu 21 มีดังนี้ :',
+                overviewFeatures: [
+                    'ไฟล์ติดตั้งเดียวรองรับทุกแผน Subscription (Basics, Core, Complete และ Max)',
+                    'ระบบจัดการสิทธิ์ด้วยบัญชี Bluebeam ID (BBID) ผ่าน Bluebeam Gateway ไม่ต้องจำ Serial Number',
+                    'เครื่องมือ Overlay และ Compare Drawings ช่วยตรวจสอบการแก้ไขแบบระหว่างเวอร์ชันได้ทันที',
+                    'Dynamic Fill และ Quantity Link ช่วยถอดปริมาณ BOQ เชื่อมตรงเข้าไฟล์ Excel',
+                    'รวมพื้นที่คลาวด์ไม่จำกัดและคอร์สเรียน Bluebeam University ในทุกแผน'
+                ],
+                demoSummary: 'AppliCAD ให้บริการซอฟต์แวร์ด้านการออกแบบและงานก่อสร้างมากว่า 30 ปี ดูแลลูกค้ากว่า 10,000 ราย พร้อมทีมวิศวกรดูแลตั้งแต่การติดตั้ง การตั้งค่า Bluebeam Gateway ไปจนถึงการอบรมการใช้งานค่ะ',
+                installSteps: [
+                    { title: 'ดาวน์โหลดตัวติดตั้ง Bluebeam Revu 21', desc: 'ใช้ไฟล์ติดตั้งมาตรฐาน Windows 64-bit ตัวเดียวกันสำหรับทุกแผน (Basics / Core / Complete / Max)' },
+                    { title: 'สร้างและรับสิทธิ์ Bluebeam ID (BBID)', desc: 'ผู้ดูแลองค์กรกำหนดสิทธิ์ให้ผู้ใช้ผ่าน Bluebeam Gateway ตามอีเมลที่ลงทะเบียนไว้' },
+                    { title: 'ล็อกอินเข้าใช้งานในโปรแกรม', desc: 'เปิด Revu 21 เลือก Region ให้ตรงกับบัญชี แล้วลงชื่อเข้าใช้ด้วยอีเมล BBID เพื่อปลดล็อกฟีเจอร์ตามแผน' }
+                ],
+                compareIntro: 'ขอส่งตารางเปรียบเทียบแผนการใช้งาน Bluebeam Revu 21 ทั้ง 4 แผน เพื่อช่วยเลือกแผนที่ตรงกับการใช้งานของแต่ละทีมค่ะ :'
+            },
+            install: {
+            "heading": "ดาวน์โหลด",
+            "filterPlaceholder": "ค้นหาไฟล์...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "core",
+                                    "color": "blue",
+                                    "tabLabel": "โปรแกรมหลัก",
+                                    "title": "ตัวติดตั้ง Bluebeam Revu 21",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/BLUEBEAM.png",
+                                                            "title": "Bluebeam Revu 21",
+                                                            "desc": "ตัวติดตั้งล่าสุด (Windows 64-bit)",
+                                                            "btnLabel": "Windows",
+                                                            "btnPrimary": true,
+                                                            "url": "https://www.bluebeam.com/download/"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "license",
+                                    "color": "amber",
+                                    "tabLabel": "License & Support",
+                                    "title": "ระบบจัดการสิทธิ์และศูนย์ช่วยเหลือ",
+                                    "items": [
+                                                {
+                                                            "logoType": "key",
+                                                            "title": "Bluebeam Gateway & BBID",
+                                                            "desc": "คู่มือเปิดใช้งานและจัดการสิทธิ์ Subscription",
+                                                            "btnLabel": "เปิดคู่มือ",
+                                                            "url": "https://support.bluebeam.com/revu/licensing/gateway-user-guide.html"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "ศูนย์บริการช่วยเหลือ 8Baht Help",
+                                                            "desc": "แจ้งเคลียร์สิทธิ์และคู่มือแก้ปัญหาการใช้งาน",
+                                                            "btnLabel": "เปิดศูนย์ช่วยเหลือ",
+                                                            "url": "https://8baht.com/help"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            trial: {
+            "heading": "ทดลองใช้งานฟรี 14 วัน",
+            "filterPlaceholder": "ค้นหา...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "register",
+                                    "color": "blue",
+                                    "tabLabel": "ลงทะเบียน",
+                                    "title": "ลงทะเบียนทดลองใช้งาน Bluebeam Revu 21",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/BLUEBEAM.png",
+                                                            "title": "ลงทะเบียนทดลองใช้ฟรี 14 วัน",
+                                                            "desc": "ใช้งานครบฟีเจอร์ Complete พร้อม Studio Cloud",
+                                                            "url": "https://www.bluebeam.com/trials/",
+                                                            "btnLabel": "ลงทะเบียน",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        }
+            ]
+},
+            docs: {
+            "heading": "คู่มือและวิธีการติดตั้ง",
+            "filterPlaceholder": "ค้นหาคู่มือ...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "license",
+                                    "color": "blue",
+                                    "tabLabel": "คู่มือ License",
+                                    "title": "การจัดการสิทธิ์ Bluebeam ID",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Bluebeam Gateway User Guide",
+                                                            "desc": "คู่มือจัดการสิทธิ์และการกำหนดผู้ใช้งาน",
+                                                            "url": "https://support.bluebeam.com/revu/licensing/gateway-user-guide.html",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "support",
+                                    "color": "green",
+                                    "tabLabel": "ศูนย์ช่วยเหลือ",
+                                    "title": "ศูนย์ความรู้ทางการ",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Bluebeam Support Center",
+                                                            "desc": "คู่มือการใช้งาน แก้ปัญหา และสเปคเครื่อง",
+                                                            "url": "https://support.bluebeam.com/home.html",
+                                                            "btnLabel": "เปิดเว็บทางการ"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            sales: {
+            "heading": "เอกสารฝ่ายขาย",
+            "filterPlaceholder": "ค้นหาเอกสาร...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "compare",
+                                    "color": "blue",
+                                    "tabLabel": "ตารางเปรียบเทียบ",
+                                    "title": "เอกสารเปรียบเทียบแผน Revu 21",
+                                    "items": [
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "ตารางเปรียบเทียบแผน Bluebeam Revu 21",
+                                                            "desc": "เทียบฟีเจอร์ Basics / Core / Complete",
+                                                            "url": "https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view",
+                                                            "btnLabel": "เปิดเอกสาร",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "portal",
+                                    "color": "green",
+                                    "tabLabel": "เว็บทางการ & ข้อมูล",
+                                    "title": "ข้อมูลแผนและราคาอ้างอิง",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "แผนและราคาทางการ Bluebeam Pricing",
+                                                            "desc": "ตรวจสอบแผน Basics, Core, Complete และ Max ล่าสุด",
+                                                            "url": "https://www.bluebeam.com/pricing/",
+                                                            "btnLabel": "เปิดเว็บทางการ"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "ข้อมูล Bluebeam Revu 21 (8Baht Portal)",
+                                                            "desc": "สรุปข้อมูลและการดูแลสิทธิ์สำหรับลูกค้าไทย",
+                                                            "url": "https://8bahtapp.github.io/th/other/#bluebeam",
+                                                            "btnLabel": "เปิดหน้าข้อมูล"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            faq: {
+                heading: 'คำถามที่พบบ่อย',
+                filterPlaceholder: 'ค้นหาคำถาม เช่น แผน, Activate, Read-Only...',
+                items: [
+                    { q: 'Bluebeam Revu 21 มีแผนการใช้งาน (Subscription Plans) อะไรบ้าง?', a: 'ปัจจุบันมี 4 แผน ได้แก่ Basics (ตรวจอ่าน แก้ไข และทำ Markup พื้นฐาน), Core (เพิ่มเครื่องมือวัดครบ, Overlay/Compare, ปลั๊กอิน CAD และสร้างห้อง Studio), Complete (เพิ่ม Dynamic Fill, Quantity Link เชื่อม Excel และ Batch Automation) และ Max (เพิ่ม AI Drawing Review, MCP และ Revit Studio Sync) โดยทุกแผนใช้ไฟล์ติดตั้งตัวเดียวกันค่ะ' },
+                    { q: 'การเปิดใช้งาน (Activate) Bluebeam Revu 21 ทำอย่างไร?', a: 'Revu 21 ใช้ระบบล็อกอินด้วยบัญชี Bluebeam ID (BBID) แทน Serial Number โดยผู้ดูแลระบบองค์กร (Org Admin) จะจัดสรรสิทธิ์ใน Bluebeam Gateway จากนั้นผู้ใช้เปิดโปรแกรม เลือก Region ให้ตรงกับบัญชี และลงชื่อเข้าใช้ได้ทันทีค่ะ' },
+                    { q: 'หากเปิดโปรแกรมแล้วขึ้นโหมดอ่านอย่างเดียว (Read-Only Mode) ต้องแก้ไขอย่างไร?', a: 'ตรวจสอบที่มุมขวาบนว่าลงชื่อเข้าใช้ด้วยอีเมล BBID ที่ได้รับจัดสรร Seat ใน Bluebeam Gateway แล้วหรือยัง และตรวจสอบว่าเลือก Region เซิร์ฟเวอร์ตรงกับตอนลงทะเบียนบัญชีค่ะ' },
+                    { q: '1 สิทธิ์ Bluebeam ID ใช้งานบนคอมพิวเตอร์หรืออุปกรณ์อื่นได้กี่เครื่อง?', a: 'ผู้ใช้ 1 บัญชีสามารถลงชื่อเข้าใช้งาน Bluebeam Revu 21 และ Bluebeam Web/Mobile ได้สูงสุด 3 อุปกรณ์ โดยยังคงผูกสิทธิ์แบบ Named User ตามชื่อผู้ใช้งานค่ะ' },
+                    { q: 'Bluebeam Revu 21 ใช้งานบนเครื่อง Mac (Apple Silicon M1-M4) ได้หรือไม่?', a: 'ปัจจุบันไม่มีแอป macOS แบบ Native แล้วค่ะ แต่ตั้งแต่ Revu 21.6 รองรับ ARM ทำให้ผู้ใช้ Mac ชิป M1-M4 รัน Revu 21 ผ่าน Windows 11 ARM บน Parallels Desktop ได้ลื่นไหล หรือใช้งาน Bluebeam Web & Mobile ผ่านเบราว์เซอร์ได้ทันทีค่ะ' },
+                    { q: 'ไม่มีอินเทอร์เน็ตที่ไซต์ก่อสร้าง สามารถใช้งาน Revu 21 แบบออฟไลน์ได้กี่วัน?', a: 'ผู้ใช้แบบ Subscription ปกติสามารถทำงานแบบออฟไลน์ต่อเนื่องได้สูงสุด 14 วัน (และซิงค์ไฟล์ Studio Projects ลงเครื่องล่วงหน้าได้) ก่อนต้องต่อเน็ตเพื่อยืนยันสิทธิ์อีกครั้ง ส่วนองค์กรที่มีระบบปิด 100% สามารถขอรุ่นพิเศษ Revu Offline ได้ค่ะ' },
+                    { q: 'ผู้รับเหมาหรือลูกค้าที่ไม่ได้ซื้อ Bluebeam สามารถเข้าร่วมตรวจแบบใน Bluebeam Studio ได้ไหม?', a: 'เข้าร่วมได้ฟรีค่ะ เพียงสร้างบัญชี Bluebeam ID ฟรี เมื่อได้รับคำเชิญเข้า Studio Session แขกรับเชิญสามารถเปิดดูและใช้เครื่องมือ Markup คอมเมนต์บนแบบในห้องนั้นได้ทันทีโดยไม่ต้องซื้อ License ค่ะ' },
+                    { q: 'แผน Bluebeam Max (AI) เพิ่มความสามารถอะไรจากแผน Complete บ้าง?', a: 'แผน Max เพิ่มชุดเครื่องมือ AI สำหรับงานก่อสร้าง ได้แก่ AI Drawing Review (ตรวจจับจุดผิดพลาดและแบบที่ขาด), AI Smart Overlay, AI Multi-View Stitching, Magic Markups, เชื่อม Studio เข้ากับ Revit โดยตรง และรองรับการเชื่อมต่อ AI ผ่าน MCP ค่ะ' },
+                    { q: 'Quantity Link เชื่อมข้อมูลถอดปริมาณเข้า Excel ทำงานอย่างไร และอยู่ในแผนไหน?', a: 'Quantity Link (มีในแผน Complete และ Max) ช่วยผูกค่าการวัดความยาว พื้นที่ ปริมาตร และจำนวนนับบนไฟล์ PDF เข้ากับเซลล์ตาราง BOQ ใน Microsoft Excel โดยตรง เมื่อแก้ Markup บนแบบ ตัวเลขใน Excel จะอัปเดตตามอัตโนมัติค่ะ' },
+                    { q: 'ผู้ใช้งาน Revu 20 รุ่นซื้อขาด (Perpetual) เดิม ควรอัปเกรดเป็น Revu 21 หรือไม่?', a: 'Revu 20 ยุติการจำหน่ายและพัฒนาฟีเจอร์ใหม่แล้ว การเปลี่ยนมาใช้ Revu 21 Subscription จะได้ฟีเจอร์ล่าสุดอย่าง Bluebeam Web & Mobile, พื้นที่คลาวด์ไม่จำกัด, รองรับ Windows 11 ARM และอัปเดตความปลอดภัยต่อเนื่องค่ะ' }
+                ]
+            }
+        },
+        en: {
+            docTitle: 'Bluebeam Revu 21 | CI-3D TOOLS',
+            versionPill: 'Revu 21',
+            heroDesc: 'AEC-focused PDF markup, drawing comparison, quantity takeoff, and real-time Studio collaboration across desktop, web, and mobile.',
+            details: {
+                summaryItems: [
+                    { label: 'Developer', value: 'Bluebeam, Inc. (USA)' },
+                    { label: 'Latest Version', value: 'Bluebeam Revu 21 (Windows + Web & Mobile)' },
+                    { label: 'File Standards', value: 'PDF / 3D PDF / CAD Plug-ins / Excel Quantity Link' },
+                    { label: 'Licensing', value: 'Annual Subscription (Named User via BBID)' }
+                ],
+                summaryCopyText: [
+                    'Bluebeam Revu 21 Key Summary :',
+                    '• Developer : Bluebeam, Inc. (Nemetschek Group, USA)',
+                    '• Latest Version : Bluebeam Revu 21 (Windows Desktop + Web & Mobile)',
+                    '• Plans : Basics, Core, Complete, and Max (mix-and-match across roles)',
+                    '• Core Strengths : PDF Markup, Overlay/Compare, Excel Quantity Link Takeoff, and Bluebeam Studio',
+                    '• Licensing : Annual Named-User Subscription signed in with Bluebeam ID (up to 3 devices)',
+                    'Let us know if you would like a 14-day free trial link or quotation.'
+                ].join('\n'),
+                compareTitle: 'Bluebeam Revu 21 Subscription Plan Comparison',
+                compareFeatureCol: 'Capability',
+                compareCols: [
+                    { label: 'Basics', tag: 'Essential' },
+                    { label: 'Core', tag: 'Review' },
+                    { label: 'Complete', tag: 'Recommended', featured: true },
+                    { label: 'Max', tag: 'AI & BIM' }
+                ],
+                compareRows: [
+                    { feature: 'PDF Creation, Editing, Markup & Tool Chest', values: [true, true, true, true] },
+                    { feature: 'Bluebeam Web & Mobile + Unlimited Cloud Storage', values: [true, true, true, true] },
+                    { feature: 'Length & Area Measurements', values: [true, true, true, true] },
+                    { feature: 'Perimeter, Count, Angle & Volume Takeoff', values: [false, true, true, true] },
+                    { feature: 'Drawing Overlay & Batch Compare', values: [false, true, true, true] },
+                    { feature: 'Bluebeam Studio Sessions & Projects', values: ['Join Only', 'Host & Manage', 'Host & Manage', 'Host & Manage'] },
+                    { feature: 'CAD / BIM Plug-ins (Revit, AutoCAD, Navisworks)', values: [false, true, true, true] },
+                    { feature: 'Dynamic Fill & Real-Time Quantity Link to Excel', values: [false, false, true, true] },
+                    { feature: 'Batch Link, Batch Slip Sheet & Custom Scripting', values: [false, false, true, true] },
+                    { feature: 'AI Drawing Review, MCP, Magic Markups & Revit Studio', values: [false, false, false, true] }
+                ],
+                compareRefLabel: 'Source : Bluebeam Official',
+                compareRefUrl: 'https://www.bluebeam.com/pricing/',
+                compareRefLinkText: 'View Official Plans',
+                compareCopyText: [
+                    'Bluebeam Revu 21 Subscription Plan Comparison :',
+                    '• Basics : Essential PDF creation, markups, basic length/area measurements, and joining Studio Sessions.',
+                    '• Core : Adds specialty markups, full measurements, Overlay/Compare, CAD plug-ins, and Studio hosting.',
+                    '• Complete (Recommended) : Adds Dynamic Fill, live Quantity Link to Excel, Batch Link, Batch Slip Sheet, and scripting.',
+                    '• Max : Adds AI drawing review & comparison, MCP AI integration, Magic Markups, and Revit-connected Studio.',
+                    'All tiers share one installer and can be mixed across project roles.'
+                ].join('\n')
+            },
+            glass: {
+                storyLabel: 'Real-World Sales Narrative',
+                salesStoryHtml: 'Position PDF as the <strong>universal language across every construction stakeholder</strong>. <strong>Bluebeam Revu 21</strong> replaces slow paper markups and manual counting with <strong>Overlay Compare</strong> and live <strong>Excel Quantity Link</strong>, while letting organizations mix <strong>Basics, Core, Complete, and Max</strong> by role.',
+                pillars: [
+                    { title: 'Spot Drawing Revisions in Seconds', desc: 'Overlay and Compare Drawings highlight every revision difference across PDF sets cleanly.' },
+                    { title: 'Live Excel Quantity Takeoff (Complete)', desc: 'Dynamic Fill and Quantity Link push measured lengths, areas, and counts straight into Excel BOQs.' },
+                    { title: 'Real-Time Bluebeam Studio Collaboration', desc: 'Designers, QS teams, and site engineers review the exact same PDF live on desktop, web, and mobile.' }
+                ],
+                salesCopyText: [
+                    'Introducing Bluebeam Revu 21 : the construction industry standard for PDF review and takeoff :',
+                    '• Faster Design Reviews : AEC markup Tool Chest and instant Overlay/Compare revision checking.',
+                    '• Automated Takeoff : Complete includes Dynamic Fill and real-time Quantity Link to Microsoft Excel.',
+                    '• Live Collaboration : Host multi-discipline review sessions in Bluebeam Studio across desktop, web, and mobile.',
+                    '• Right-Sized Plans : Mix Basics, Core, Complete, and Max seats across your organization.',
+                    'Reply anytime for a 14-day free trial or official plan comparison PDF.'
+                ].join('\n')
+            },
+            email: {
+                subjects: {
+                    overview: 'Bluebeam Revu 21 : Product Overview & Key Features | AppliCAD',
+                    demo: 'Demo Confirmation : Bluebeam Revu 21 | AppliCAD Public Company Limited',
+                    install: 'Bluebeam Revu 21 Download Links & BBID Setup Guide : CI-3D Support',
+                    compare: 'Bluebeam Revu 21 Plan Comparison (Basics / Core / Complete / Max) : AppliCAD'
+                },
+                overviewHeadline: 'Bluebeam Revu 21 : Construction PDF Markup, Takeoff & Collaboration',
+                overviewIntro: 'Bluebeam Revu 21 streamlines drawing reviews, revision comparisons, quantity takeoff, and live project collaboration across Windows desktop, web, and mobile.',
+                overviewHighlights: [
+                    { title: 'PDF Markup & Overlay Compare', desc: 'Standardize drawing reviews with reusable Tool Chest symbols and instant revision overlays.' },
+                    { title: 'Dynamic Fill & Excel Quantity Link', desc: 'Calculate areas, volumes, and counts and sync takeoff totals directly into Microsoft Excel.' },
+                    { title: 'Bluebeam Studio & Flexible Tiers', desc: 'Collaborate in real time with unlimited cloud storage and mix Basics, Core, Complete, and Max seats.' }
+                ],
+                overviewCards: [
+                    { title: 'Basics / Core', desc: 'PDF markup, drawing compare, and Studio hosting' },
+                    { title: 'Complete', desc: 'Dynamic Fill, Excel Quantity Link, and Batch tools' },
+                    { title: 'Max (AI)', desc: 'AI drawing review, MCP integration, and Revit sync' }
+                ],
+                overviewFeaturesTitle: 'Key Capabilities Included in Bluebeam Revu 21 :',
+                overviewFeatures: [
+                    'Single unified Windows 64-bit installer for Basics, Core, Complete, and Max',
+                    'Simple Named-User login via Bluebeam ID (BBID) and Bluebeam Gateway',
+                    'Overlay & Compare Drawings for rapid revision verification',
+                    'Dynamic Fill and Quantity Link connecting measurements directly to Excel',
+                    'Unlimited cloud storage and Bluebeam University courses included in every tier'
+                ],
+                demoSummary: 'AppliCAD has delivered AEC software solutions for over 30 years across 10,000+ organizations, supported by local engineers for Bluebeam Gateway setup, training, and technical support.',
+                installSteps: [
+                    { title: 'Download Bluebeam Revu 21', desc: 'Install the unified Windows 64-bit package used across Basics, Core, Complete, and Max.' },
+                    { title: 'Assign License via Bluebeam Gateway', desc: 'Your Org Admin assigns a subscription seat to your email address (Bluebeam ID).' },
+                    { title: 'Sign In with BBID', desc: 'Launch Revu 21, select your assigned server region, and sign in to unlock your plan features.' }
+                ],
+                compareIntro: 'Here is a side-by-side comparison of Bluebeam Revu 21 plans (Basics, Core, Complete, and Max) to help match each team role :'
+            },
+            install: {
+            "heading": "Downloads",
+            "filterPlaceholder": "Search files...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "core",
+                                    "color": "blue",
+                                    "tabLabel": "Installer",
+                                    "title": "Bluebeam Revu 21 Installer",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/BLUEBEAM.png",
+                                                            "title": "Bluebeam Revu 21",
+                                                            "desc": "Latest desktop installer (Windows 64-bit)",
+                                                            "btnLabel": "Windows",
+                                                            "btnPrimary": true,
+                                                            "url": "https://www.bluebeam.com/download/"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "license",
+                                    "color": "amber",
+                                    "tabLabel": "License & Support",
+                                    "title": "Licensing & Help Center",
+                                    "items": [
+                                                {
+                                                            "logoType": "key",
+                                                            "title": "Bluebeam Gateway & BBID",
+                                                            "desc": "Subscription activation and license management",
+                                                            "btnLabel": "Open Guide",
+                                                            "url": "https://support.bluebeam.com/revu/licensing/gateway-user-guide.html"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "8Baht Help Center",
+                                                            "desc": "Local license reset and technical assistance",
+                                                            "btnLabel": "Open Help",
+                                                            "url": "https://8baht.com/help"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            trial: {
+            "heading": "14-Day Free Trial",
+            "filterPlaceholder": "Search...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "register",
+                                    "color": "blue",
+                                    "tabLabel": "Registration",
+                                    "title": "Bluebeam Revu 21 Free Trial",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/BLUEBEAM.png",
+                                                            "title": "Register 14-Day Free Trial",
+                                                            "desc": "Full Complete edition trial with Studio Cloud",
+                                                            "url": "https://www.bluebeam.com/trials/",
+                                                            "btnLabel": "Register",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        }
+            ]
+},
+            docs: {
+            "heading": "Manuals & Setup",
+            "filterPlaceholder": "Search manuals...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "license",
+                                    "color": "blue",
+                                    "tabLabel": "Licensing",
+                                    "title": "Bluebeam ID & Licensing",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Bluebeam Gateway User Guide",
+                                                            "desc": "Seat assignment and BBID management guide",
+                                                            "url": "https://support.bluebeam.com/revu/licensing/gateway-user-guide.html",
+                                                            "btnLabel": "Open Guide"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "support",
+                                    "color": "green",
+                                    "tabLabel": "Support",
+                                    "title": "Official Support Knowledge Base",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Bluebeam Support Center",
+                                                            "desc": "Tutorials, troubleshooting and system specs",
+                                                            "url": "https://support.bluebeam.com/home.html",
+                                                            "btnLabel": "Open Site"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            sales: {
+            "heading": "Sales Materials",
+            "filterPlaceholder": "Search documents...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "compare",
+                                    "color": "blue",
+                                    "tabLabel": "Comparison",
+                                    "title": "Revu 21 Plan Comparison",
+                                    "items": [
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "Bluebeam Revu 21 Plan Comparison",
+                                                            "desc": "Basics vs Core vs Complete feature sheet",
+                                                            "url": "https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view",
+                                                            "btnLabel": "Open Doc",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "portal",
+                                    "color": "green",
+                                    "tabLabel": "Official & Portal",
+                                    "title": "Official Pricing & Local Info",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Official Bluebeam Pricing",
+                                                            "desc": "Live reference for Basics, Core, Complete & Max",
+                                                            "url": "https://www.bluebeam.com/pricing/",
+                                                            "btnLabel": "Open Site"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Bluebeam Revu 21 (8Baht Portal)",
+                                                            "desc": "Local overview and licensing support info",
+                                                            "url": "https://8bahtapp.github.io/th/other/#bluebeam",
+                                                            "btnLabel": "Open Portal"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            faq: {
+                heading: 'Frequently Asked Questions',
+                filterPlaceholder: 'Search plans, BBID, Read-Only...',
+                items: [
+                    { q: 'What subscription plans are available for Bluebeam Revu 21?', a: 'Revu 21 offers four plans : Basics (essential PDF markup and basic measurements), Core (full measurements, Overlay/Compare, CAD plug-ins, and Studio hosting), Complete (Dynamic Fill, live Excel Quantity Link, and Batch automation), and Max (AI drawing review, MCP integration, and Revit Studio sync). All plans share one installer.' },
+                    { q: 'How do users activate Bluebeam Revu 21?', a: 'Revu 21 uses Bluebeam ID (BBID) sign-in instead of legacy serial numbers. An Org Admin assigns a seat in Bluebeam Gateway, and the user signs in inside Revu 21 using the matching server region.' },
+                    { q: 'Why does Revu 21 open in Read-Only mode and how is it fixed?', a: 'Verify at the top-right corner that you are signed in with the exact BBID email assigned an active seat in Bluebeam Gateway and that the selected server region matches your account.' },
+                    { q: 'How many devices can one Bluebeam ID use?', a: 'Each Named-User BBID subscription supports sign-in across up to three devices including Windows desktop, Bluebeam on web, and mobile.' },
+                    { q: 'Can Bluebeam Revu 21 run on Apple Silicon Macs (M1-M4)?', a: 'There is no native macOS Revu app, but since Revu 21.6 supports Windows ARM, Apple Silicon Mac users can run Revu 21 smoothly inside Parallels Desktop (Windows 11 ARM) or use Bluebeam on Web and Mobile directly.' },
+                    { q: 'How long can Bluebeam Revu 21 work offline on a jobsite?', a: 'Standard BBID subscriptions work offline for up to 14 consecutive days before requiring online reauthentication, and Studio Project files can be cached locally. Air-gapped organizations can opt for the specialized Revu Offline configuration.' },
+                    { q: 'Can clients or subcontractors without a paid plan join a Bluebeam Studio Session?', a: 'Yes. Anyone invited to a Studio Session can sign in with a free Bluebeam ID and actively markup and comment inside that Session without holding a paid subscription.' },
+                    { q: 'What AI and BIM capabilities are exclusive to the Bluebeam Max plan?', a: 'Bluebeam Max adds AI Drawing Review, AI Smart Overlay comparisons, AI Multi-View Stitching, Magic Markups, Connected Studio Sessions with Revit, and MCP integration to connect Revu with AI assistants.' },
+                    { q: 'How does Quantity Link to Excel work, and which plan includes it?', a: 'Included in Complete and Max, Quantity Link binds PDF length, area, volume, and count measurements directly into live Microsoft Excel BOQ spreadsheets that update automatically whenever markups change.' },
+                    { q: 'Why should legacy Revu 20 Perpetual users upgrade to Revu 21?', a: 'Revu 20 is discontinued for new sales and feature updates. Moving to Revu 21 Subscription unlocks Bluebeam Web & Mobile, unlimited cloud storage, Windows 11 ARM support, and continuous feature and security updates.' }
+                ]
+            }
         }
+    };
     </script>
-
-    
-    <script src="../cms-data.js"></script>
+    <script src="../cms-overrides.js?v=20261208"></script>
+    <script src="product-shell.js?v=20261208_v3"></script>
+    <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

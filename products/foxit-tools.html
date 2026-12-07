@@ -3,589 +3,666 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOXIT TOOLS | CI-3D TOOLS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <title>Foxit Tools | CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261207_v5">
-
-    <style>
-        /* =========================================
-           MAIN LAYOUT
-           ========================================= */
-        .page-container { 
-            max-width: 1200px; 
-            margin: 30px auto 50px auto; 
-            padding: 0 40px; 
-            flex: 1; 
-            width: 100%;
-        }
-        
-        .header-section { margin-bottom: 40px; }
-        
-        .back-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: var(--accent-color); text-decoration: none;
-            font-weight: 500; font-size: 14px; transition: transform 0.2s;
-            margin-bottom: 16px;
-        }
-        .back-btn:hover { transform: translateX(-4px); }
-
-        .page-title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
-        .page-title-logo { width: 48px; height: 48px; border-radius: 12px; background: #ffffff; padding: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); object-fit: contain; border: 1px solid var(--border-color); }
-        .page-title { font-size: 32px; font-weight: 700; color: var(--text-main); margin: 0; }
-        .page-desc { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
-
-        .layout-grid { display: flex; gap: 40px; align-items: flex-start; }
-
-        /* =========================================
-           SIDEBAR
-           ========================================= */
-        .sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 100px; }
-        .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-        .sidebar-menu a {
-            display: block; padding: 10px 16px; color: var(--text-muted);
-            text-decoration: none; border-radius: 8px; font-size: 14px;
-            font-weight: 500; transition: all 0.2s ease;
-            border-left: 3px solid transparent;
-        }
-        .sidebar-menu a:hover { color: var(--accent-color); background-color: var(--dropdown-hover); }
-        .sidebar-menu a.active {
-            color: var(--accent-color); background-color: var(--dropdown-hover);
-            border-left: 4px solid var(--accent-color); font-weight: 600;
-        }
-
-        /* =========================================
-           CONTENT & FILTER
-           ========================================= */
-        .content-area { flex-grow: 1; min-width: 0; }
-        .content-section { display: none; }
-        .content-section.active-section { display: block; animation: slideFadeUp 0.3s ease forwards; }
-        @keyframes slideFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .section-header-flex { 
-            display: flex; justify-content: space-between; align-items: center; 
-            margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
-        }
-        
-        .section-title { 
-            font-size: 18px; font-weight: 600; color: var(--text-main); 
-            display: flex; align-items: center; gap: 8px; margin: 0; 
-        }
-        .section-title::before { content: ''; display: block; width: 4px; height: 18px; background: var(--accent-color); border-radius: 4px; }
-
-        .quick-filter {
-            background: var(--search-bg); border: 1px solid var(--border-color);
-            padding: 6px 12px; border-radius: 6px; font-size: 13px;
-            color: var(--text-main); outline: none; width: 220px; transition: 0.2s;
-        }
-        .quick-filter:focus { border-color: var(--accent-color); }
-
-        /* =========================================
-           CARDS STYLES
-           ========================================= */
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        
-        .list-wrapper { 
-            display: flex; flex-direction: column; gap: 20px; max-width: 760px; 
-        }
-
-        .app-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 20px; cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-            transition: all 0.2s ease; position: relative;
-            display: flex; flex-direction: column; text-decoration: none; color: inherit;
-        }
-        .app-card:hover { transform: translateY(-4px); box-shadow: var(--hover-shadow); border-color: var(--accent-color); }
-        .app-card.pending-card { cursor: default; border-style: dashed; opacity: 0.92; }
-        .app-card.pending-card:hover { transform: none; border-color: #f59e0b; }
-
-        .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-        .app-icon {
-            width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 600; font-size: 14px; flex-shrink: 0;
-        }
-        
-        .icon-blue { background: var(--accent-color); }
-        .icon-dark { background: var(--text-muted); }
-        .icon-green { background: #10b981; }
-        .icon-orange { background: #f59e0b; }
-        .icon-red { background: #ef4444; }
-
-        .app-info h3 { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
-        .app-info h4 { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
-        .app-info p { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0; }
-
-        .app-footer {
-            display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: auto; gap: 8px;
-        }
-        .app-footer-text { font-size: 12px; color: var(--text-muted); font-weight: 400; }
-        
-        .pending-badge {
-            display: inline-flex; align-items: center; gap: 4px;
-            background: rgba(245, 158, 11, 0.12); color: #d97706;
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            padding: 4px 10px; border-radius: 50px; font-size: 12px; font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .overview-box {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 24px; margin-bottom: 24px; max-width: 760px;
-        }
-        .overview-box h3 { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 10px; }
-        .overview-box p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; }
-        .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .feature-tag {
-            background: var(--search-bg); border: 1px solid var(--border-color);
-            color: var(--text-main); padding: 4px 12px; border-radius: 50px;
-            font-size: 12px; font-weight: 500;
-        }
-
-        .btn-pill {
-            background-color: transparent; border: 1.5px solid var(--accent-color);
-            color: var(--accent-color); padding: 6px 18px; border-radius: 50px;
-            font-size: 13px; font-weight: 600; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px;
-            transition: all 0.2s ease; text-decoration: none; white-space: nowrap;
-        }
-        .btn-pill:hover { background-color: var(--accent-color); color: white; transform: scale(1.02); }
-
-        .copy-btn {
-            background: var(--search-bg); border: 1px solid transparent;
-            color: var(--text-muted); padding: 4px 10px; border-radius: 6px;
-            font-size: 12px; font-family: 'Prompt', sans-serif; cursor: pointer;
-            display: flex; align-items: center; gap: 4px; transition: all 0.2s ease; white-space: nowrap;
-        }
-        .copy-btn svg { width: 14px; height: 14px; }
-        .copy-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
-
-        /* =========================================
-           TOAST NOTIFICATION 
-           ========================================= */
-        .toast {
-            position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%);
-            background-color: #10b981; color: white; padding: 10px 24px; border-radius: 50px;
-            font-size: 14px; font-weight: 500; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-            display: flex; align-items: center; gap: 8px; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 9999; pointer-events: none;
-        }
-        .toast.show { bottom: 40px; opacity: 1; }
-
-        /* =========================================
-           FAQ STYLES
-           ========================================= */
-        .faq-list, #dynamic-faqs { max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
-        .faq-list { margin-bottom: 16px; }
-        details { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 20px; transition: all 0.2s ease; }
-        details:hover { border-color: var(--accent-color); }
-        summary { font-size: 14px; font-weight: 500; color: var(--text-main); cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '+'; color: var(--text-muted); font-size: 18px; transition: 0.2s; }
-        details[open] summary::after { transform: rotate(45deg); color: var(--accent-color); }
-        details p { font-size: 13px; color: var(--text-muted); margin-top: 12px; line-height: 1.6; border-top: 1px solid var(--border-color); padding-top: 12px; }
-
-        @media (max-width: 992px) {
-            .layout-grid { flex-direction: column; gap: 20px; }
-            .sidebar { width: 100%; position: relative; top: 0; }
-            .sidebar-menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-            .sidebar-menu a { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
-            .sidebar-menu a.active { border-left: none; border-bottom: 2px solid var(--accent-color); }
-            .list-wrapper, .overview-box, .faq-list, #dynamic-faqs { max-width: 100%; }
-        }
-    </style>
+    <link rel="stylesheet" href="product-shell.css?v=20261208_v3">
 </head>
-
-<body>
+<body data-custom-page="true">
     <div id="navbar-placeholder"></div>
-    
-    <div class="page-container">
-        <div class="header-section">
-            <a href="../index.html" class="back-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                กลับหน้าหลัก
-            </a>
-            <div class="page-title-row">
-                <img src="../images/Product logo/Foxit Tools.png" alt="FOXIT TOOLS" class="page-title-logo">
-                <h1 class="page-title">FOXIT TOOLS</h1>
-            </div>
-            <p class="page-desc">โปรแกรมจัดการ แก้ไข และลงนามเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร (Perpetual & Subscription)</p>
-        </div>
-
-        <div class="layout-grid">
-            <aside class="sidebar">
-                <ul class="sidebar-menu">
-                    <li><a href="#tab-overview" class="active">ภาพรวม (Overview)</a></li>
-                    <li><a href="#tab-install">ดาวน์โหลด (Install)</a></li>
-                    <li><a href="#tab-trial">ทดลองใช้ (Trial)</a></li>
-                    <li><a href="#tab-docs">คู่มือ (Document)</a></li>
-                    <li><a href="#tab-faq">คำถามที่พบบ่อย (FAQ)</a></li>
-                </ul>
-            </aside>
-
-            <main class="content-area">
-                
-                <section id="tab-overview" class="content-section active-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">รายละเอียดโปรแกรมเบื้องต้น (Overview)</h2>
-                    </div>
-                    <div class="overview-box">
-                        <h3>Foxit PDF Editor (Perpetual v14 &amp; Subscription v2026) — ผู้พัฒนา: Foxit</h3>
-                        <p>Foxit PDF Editor คือ โปรแกรมจัดการและแก้ไขเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร ทำงานรวดเร็วและใช้ทรัพยากรเครื่องน้อย รองรับการแก้ไขข้อความและรูปภาพโดยตรง การจัดหน้า การแปลงไฟล์ การเซ็นเอกสารอิเล็กทรอนิกส์ และระบบรักษาความปลอดภัยของเอกสาร มีให้เลือกทั้งรูปแบบใบอนุญาตซื้อขาด (Perpetual เวอร์ชัน 14) และใบอนุญาตเช่าใช้รายปี (Subscription เวอร์ชัน 2026)</p>
-                        <div class="feature-tags">
-                            <span class="feature-tag">Edit &amp; Organize PDF</span>
-                            <span class="feature-tag">Security &amp; Digital Signature</span>
-                            <span class="feature-tag">Perpetual (v14) &amp; Subscription (v2026)</span>
-                            <span class="feature-tag">Lightweight &amp; Fast Performance</span>
-                        </div>
-                        <div class="app-footer" style="margin-top: 18px;">
-                            <span class="app-footer-text">ข้อมูลจาก Google Sites (Ci-3D HOME) และ 8Baht Tools (Foxit)</span>
-                            <button class="copy-btn" onclick="copyToClipboard(event, 'ชื่อ: Foxit PDF Editor (Perpetual v14 / Subscription v2026)\nจุดเด่น: Edit & Organize, Security Tools, Collaboration\nรายละเอียด: โปรแกรมจัดการและแก้ไข PDF ที่ทำงานรวดเร็วและใช้ทรัพยากรเครื่องน้อย มีฟังก์ชันครบครันสำหรับการทำงานเอกสารในระดับองค์กร')">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                คัดลอกข้อมูลซอฟต์แวร์
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="card-grid">
-                        <a href="https://8bahtapp.github.io/th/foxit/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/Foxit Tools.png" alt="Foxit Tools">
-                                </div>
-                                <div class="app-info">
-                                    <h3>ศูนย์รวมข้อมูล Foxit Tools (8Baht Tools)</h3>
-                                    <p>หน้าเว็บสาธารณะรวมลิงก์ติดตั้ง ทดลองใช้ เอกสารเปรียบเทียบ และ FAQ</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">เปิดได้ทันที</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://8bahtapp.github.io/th/foxit/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://sites.google.com/view/8baht--tools/foxit?authuser=0" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-blue">SITE</div>
-                                <div class="app-info">
-                                    <h3>Google Sites: Foxit Tools (ลิงก์จาก Ci-3D HOME)</h3>
-                                    <p>หน้า Google Sites ที่เชื่อมจากการ์ด Foxit Tools บนหน้าหลัก (ต้องล็อกอินบัญชีที่มีสิทธิ์)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="pending-badge">รอเพิ่มลิงก์สาธารณะ (ต้องใช้สิทธิ์ภายใน)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://sites.google.com/view/8baht--tools/foxit?authuser=0')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-                    </div>
-                </section>
-
-                <section id="tab-install" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">ดาวน์โหลดและติดตั้ง</h2>
-                        <input type="text" class="quick-filter" id="filterInstall" placeholder="ค้นหา เช่น Perpetual, Subscription, V13..." onkeyup="filterCards('tab-install', 'filterInstall')">
-                    </div>
-                    <div class="card-grid">
-                        <a href="https://8bahtapp.github.io/docs/foxit/perpetual/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/Foxit Tools.png" alt="Foxit Perpetual">
-                                </div>
-                                <div class="app-info">
-                                    <h3>Foxit - Perpetual (ซื้อขาด v14)</h3>
-                                    <p>เปิดใช้งานด้วย License Key (หากออเดอร์มีหลายสิทธิ์จะใช้คีย์เดียวกัน)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">ลิงก์ติดตั้ง &amp; คู่มือ</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'Foxit - Perpetual\nดาวน์โหลดติดตั้ง: https://8bahtapp.github.io/docs/foxit/perpetual/\nบริการช่วยเหลือ: https://8baht.com/help')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://8bahtapp.github.io/docs/foxit/subscription/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/Foxit Tools.png" alt="Foxit Subscription">
-                                </div>
-                                <div class="app-info">
-                                    <h3>Foxit - Subscription (เช่าใช้ v2026)</h3>
-                                    <p>ใบอนุญาตเช่าใช้รายปี เปิดใช้งานด้วยการล็อกอินอีเมลผู้ใช้งาน</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">ลิงก์ติดตั้ง &amp; คู่มือ</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'Foxit - Subscription\nดาวน์โหลดติดตั้ง: https://8bahtapp.github.io/docs/foxit/subscription/\nบริการช่วยเหลือ: https://8baht.com/help')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://8bahtapp.github.io/docs/foxit/older/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-dark">V13</div>
-                                <div class="app-info">
-                                    <h3>Foxit 13 (Perpetual เวอร์ชันก่อนหน้า)</h3>
-                                    <p>ตัวติดตั้งสำหรับลูกค้าที่ถือสิทธิ์ซื้อขาดเวอร์ชัน 13</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">เวอร์ชันก่อนหน้า</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'Foxit 13\nดาวน์โหลด: https://8bahtapp.github.io/docs/foxit/older/\nบริการช่วยเหลือ: https://8baht.com/help')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://8bahtapp.github.io/docs/foxit/older/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-dark">V11-12</div>
-                                <div class="app-info">
-                                    <h3>Foxit V11 - V12 (Perpetual เวอร์ชันก่อนหน้า)</h3>
-                                    <p>ตัวติดตั้งสำหรับลูกค้าที่ถือสิทธิ์ซื้อขาดเวอร์ชัน 11 และ 12</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">เวอร์ชันก่อนหน้า</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'Foxit V11 - V12\nดาวน์โหลด: https://8bahtapp.github.io/docs/foxit/older/\nบริการช่วยเหลือ: https://8baht.com/help')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-                    </div>
-                </section>
-
-                <section id="tab-trial" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">สิทธิ์ทดลองใช้ (Trial)</h2>
-                    </div>
-                    <div class="list-wrapper">
-                        <div class="app-card" style="cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0;">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/Foxit Tools.png" alt="Foxit Perpetual Trial">
-                                </div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="font-size: 16px;">Foxit Perpetual - Trial (ทดลองใช้ 14 วัน)</h4>
-                                    <p>ดาวน์โหลดตัวติดตั้งทดลองใช้ Foxit PDF Editor (v14.0.4 Setup .exe สำหรับ Windows 64-bit)</p>
-                                </div>
-                                <a href="https://cdn01.foxitsoftware.com/product/phantomPDF/desktop/win/14.0.4/FoxitPDFEditor1404_L10N_Setup_Website_x64.exe" target="_blank" class="btn-pill">ดาวน์โหลด .EXE</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://cdn01.foxitsoftware.com/product/phantomPDF/desktop/win/14.0.4/FoxitPDFEditor1404_L10N_Setup_Website_x64.exe')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card" style="cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0;">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/Foxit Tools.png" alt="Foxit Subscription Trial">
-                                </div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="font-size: 16px;">Foxit Subscription - Trial (ทดลองใช้ 14 วัน)</h4>
-                                    <p>ลงทะเบียนทดลองใช้ Foxit PDF Editor+ (Subscription) บนหน้าเว็บไซต์ทางการ</p>
-                                </div>
-                                <a href="https://www.foxit.com/downloads/" target="_blank" class="btn-pill">หน้าดาวน์โหลด</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.foxit.com/downloads/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-docs" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">เอกสารคู่มือและแนวทางแก้ไข (Document &amp; Knowledge Base)</h2>
-                        <input type="text" class="quick-filter" id="filterDocs" placeholder="ค้นหาคู่มือ..." onkeyup="filterCards('tab-docs', 'filterDocs')">
-                    </div>
-                    <div class="list-wrapper">
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">เปรียบเทียบแผน Foxit PDF Editor</h4>
-                                    <p>เอกสารเปรียบเทียบฟีเจอร์และรูปแบบสิทธิ์การใช้งาน (Google Drive)</p>
-                                </div>
-                                <button class="btn-pill" onclick="window.open('https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing', '_blank')">เปิดดู PDF</button>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">Foxit PDF Editor Data Sheets</h4>
-                                    <p>เอกสารข้อมูลจำเพาะทางเทคนิคของผลิตภัณฑ์ (Google Drive)</p>
-                                </div>
-                                <button class="btn-pill" onclick="window.open('https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing', '_blank')">เปิดดู PDF</button>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">Foxit PDF Editor Solution</h4>
-                                    <p>เอกสารแนะนำโซลูชันการใช้งานสำหรับองค์กร (Google Drive)</p>
-                                </div>
-                                <button class="btn-pill" onclick="window.open('https://drive.google.com/file/d/1p81JFl7r4tsPdoatf_dPsu1dP6u_MRE1/view?usp=sharing', '_blank')">เปิดดู PDF</button>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://drive.google.com/file/d/1p81JFl7r4tsPdoatf_dPsu1dP6u_MRE1/view?usp=sharing')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">ตารางเปรียบเทียบแผน Subscription vs Perpetual</h4>
-                                    <p>ตารางเปรียบเทียบความแตกต่างระหว่าง Foxit PDF Editor และ Editor+ (Google Drive)</p>
-                                </div>
-                                <button class="btn-pill" onclick="window.open('https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view', '_blank')">เปิดดู PDF</button>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-blue" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">KB</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">วิธี Deactivate สิทธิ์การใช้งาน Foxit Perpetual ก่อนย้ายเครื่อง</h4>
-                                    <p>คู่มือขั้นตอนการถอนสิทธิ์ออกจากเครื่องเดิมเพื่อย้ายไปติดตั้งเครื่องใหม่</p>
-                                </div>
-                                <button class="btn-pill" onclick="window.open('https://8bahtapp.github.io/docs/foxit/manage/#decivate', '_blank')">เปิดดูคู่มือ</button>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://8bahtapp.github.io/docs/foxit/manage/#decivate')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-faq" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">คำถามที่พบบ่อย (FAQ)</h2>
-                        <input type="text" class="quick-filter" id="filterFaq" placeholder="ค้นหาคำถามหรือคำตอบ..." onkeyup="filterCards('tab-faq', 'filterFaq')">
-                    </div>
-                    <div class="faq-list">
-                        <details>
-                            <summary>Foxit ปัจจุบันเป็นเวอร์ชันอะไร?</summary>
-                            <p>Foxit Perpetual (ใบอนุญาตซื้อขาด) ปัจจุบันคือ เวอร์ชัน 14 ส่วน Foxit Subscription (ใบอนุญาตเช่าใช้) ปัจจุบันคือ เวอร์ชัน 2026 สามารถตรวจสอบประวัติการอัปเดตได้ที่ https://www.foxit.com/pdf-editor/version-history.html</p>
-                        </details>
-                        <details>
-                            <summary>Foxit PDF Editor มีแผนการใช้งานอะไรบ้าง?</summary>
-                            <p>แบบ Subscription (เช่าใช้) มี 2 แผน คือ Foxit PDF Editor และ Foxit PDF Editor+ ส่วนแบบ Perpetual (ซื้อขาด) มีแผน Foxit PDF Editor สามารถดูตารางเปรียบเทียบได้ในแท็บคู่มือ (Document)</p>
-                        </details>
-                        <details>
-                            <summary>Foxit Perpetual หากคอมพิวเตอร์เสียหรือต้องการย้ายเครื่องต้องทำอย่างไร?</summary>
-                            <p>Foxit Perpetual จำเป็นต้อง Deactivate ทุกครั้งก่อนลบโปรแกรมหรือย้ายไปใช้งานที่เครื่องอื่น หากเครื่องเดิมเสียไม่สามารถ Deactivate ได้ โปรดเปิดเคสที่ https://8baht.com/help โดยแจ้ง License Key (SN) พร้อมกับชื่อเครื่องคอมพิวเตอร์เดิม</p>
-                        </details>
-                    </div>
-                    <div id="dynamic-faqs"></div>
-                </section>
-
-            </main>
-        </div>
-    </div>
-
-    <div id="copyToast" class="toast">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        คัดลอกลิงก์สำเร็จ!
-    </div>
-
-    <footer>
-        Copyright &copy; 2026 CI3D Support. All rights reserved.
-    </footer>
+    <div id="productAppRoot"></div>
 
     <script src="../navbar.js?v=20261207_v5"></script>
+    <script>renderNavbar('../');</script>
     <script>
-        renderNavbar('../');
-    </script>
-
-    <script>
-        // ระบบสลับแท็บ
-        const menuLinks = document.querySelectorAll('.sidebar-menu a');
-        const sections = document.querySelectorAll('.content-section');
-        menuLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                menuLinks.forEach(item => item.classList.remove('active'));
-                sections.forEach(sec => sec.classList.remove('active-section'));
-                this.classList.add('active');
-                const targetSec = document.getElementById(this.getAttribute('href').substring(1));
-                if (targetSec) targetSec.classList.add('active-section');
-            });
-        });
-
-        // ฟังก์ชัน Copy Link
-        function copyToClipboard(event, textToCopy) {
-            event.preventDefault(); 
-            event.stopPropagation(); 
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                const toast = document.getElementById('copyToast');
-                toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 2500); 
-            });
-        }
-
-        // ฟังก์ชัน Quick Filter (รองรับการ์ดปกติ h3/h4/p และ FAQ)
-        function filterCards(sectionId, inputId) {
-            const filter = document.getElementById(inputId).value.toLowerCase();
-            const section = document.getElementById(sectionId);
-            if (!section) return;
-            
-            const cards = section.querySelectorAll('.app-card');
-            cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                if (text.indexOf(filter) > -1) {
-                    card.style.display = "flex";
-                } else {
-                    card.style.display = "none";
+    window.PRODUCT_CONFIG = {
+        id: 'foxit-tools',
+        brandName: 'Foxit PDF Editor',
+        logoSrc: '../images/Product logo/Foxit Tools.png',
+        logoAlt: 'Foxit PDF Editor',
+        officialUrl: 'https://www.foxit.com/pdf-editor/',
+        support: {
+            phoneTh: '090-198-6308',
+            phoneEn: '+66 90 198 6308',
+            email: 'support.ci3d@applicadthai.com'
+        },
+        summaryBanner: {
+            subtitle: 'Foxit PDF Editor : Fast Enterprise PDF Editing, OCR, eSign & AI Workspace',
+            tiers: [
+                {
+                    name: 'PDF Editor (Perpetual)',
+                    tag: 'v14 One-Time',
+                    pts: ['One-Time Desktop License', 'Edit, Convert & OCR PDF', 'Password & Digital Sign', 'License Key Activation'],
+                    hl: false
+                },
+                {
+                    name: 'PDF Editor (Sub)',
+                    tag: 'v2026 Annual',
+                    pts: ['Windows, macOS & Web', 'AI Assistant & DMS Cloud', 'Always Latest Updates', 'Admin Console Control'],
+                    hl: false
+                },
+                {
+                    name: 'PDF Editor+ (Sub)',
+                    tag: 'Recommended',
+                    pts: ['Desktop + Web + Mobile', 'Foxit eSign Included', 'AI Smart Redact (PII)', 'Up to 150 GB Cloud'],
+                    hl: true
                 }
-            });
-
-            const faqs = section.querySelectorAll('details');
-            faqs.forEach(faq => {
-                const text = faq.innerText.toLowerCase();
-                if (text.indexOf(filter) > -1) {
-                    faq.style.display = "block";
-                } else {
-                    faq.style.display = "none";
-                }
-            });
+            ]
+        },
+        presetLinks: {
+            overview: ['sales_0', 'sales_1', 'trial_1'],
+            demo: ['sales_2', 'trial_1'],
+            install: ['install_0_0', 'install_0_1', 'docs_0'],
+            compare: ['sales_0', 'sales_3']
+        },
+        th: {
+            docTitle: 'Foxit Tools | CI-3D TOOLS',
+            versionPill: 'v2026 / v14',
+            heroDesc: 'โปรแกรมจัดการ แก้ไข แปลงไฟล์ OCR และลงนามเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร มีทั้งแบบซื้อขาดและเช่าใช้รายปี',
+            details: {
+                summaryItems: [
+                    { label: 'ผู้พัฒนา', value: 'Foxit Software Inc. (สหรัฐอเมริกา)' },
+                    { label: 'เวอร์ชันล่าสุด', value: 'Subscription v2026.2 / Perpetual v14' },
+                    { label: 'มาตรฐานไฟล์', value: 'PDF / PDF-A / MS Office / OCR / eSign' },
+                    { label: 'สิทธิ์ใช้งาน', value: 'Perpetual (ซื้อขาด) และ Subscription (รายปี)' }
+                ],
+                summaryCopyText: [
+                    'สรุปข้อมูลสำคัญ Foxit PDF Editor :',
+                    '• ผู้พัฒนา : Foxit Software Inc. (สหรัฐอเมริกา)',
+                    '• เวอร์ชันล่าสุด : แบบเช่าใช้ Subscription v2026.2 และแบบซื้อขาด Perpetual v14 (Native 64-bit)',
+                    '• จุดเด่นหลัก : เปิดไฟล์ไว ใช้ทรัพยากรเครื่องน้อย แก้ไขข้อความ/รูปภาพ แปลงไฟล์ Office, OCR, AI Assistant และลงนาม eSign',
+                    '• แผนการใช้งาน : Perpetual v14 (ซื้อขาดบน Desktop), Subscription PDF Editor และ Subscription PDF Editor+ (ครบทุกอุปกรณ์ + eSign)',
+                    'สนใจทดลองใช้งานฟรี 14 วัน หรือขอใบเสนอราคาเปรียบเทียบแผน แจ้งได้เลยนะคะ'
+                ].join('\n'),
+                compareTitle: 'ตารางเปรียบเทียบแผน Foxit PDF Editor ล่าสุด',
+                compareFeatureCol: 'รายการเปรียบเทียบ',
+                compareCols: [
+                    { label: 'PDF Editor (Perpetual)', tag: 'ซื้อขาด v14' },
+                    { label: 'PDF Editor (Sub)', tag: 'รายปี v2026' },
+                    { label: 'PDF Editor+ (Sub)', tag: 'แนะนำ', featured: true }
+                ],
+                compareRows: [
+                    { feature: 'รูปแบบสิทธิ์การใช้งาน', values: ['ซื้อขาด (Desktop)', 'เช่าใช้รายปี (Named User)', 'เช่าใช้รายปี (Named User)'] },
+                    { feature: 'แพลตฟอร์มที่รองรับ', values: ['Windows หรือ macOS', 'Windows / macOS / Web', 'Desktop + Web + Mobile'] },
+                    { feature: 'แก้ไขข้อความ รูปภาพ จัดหน้า และแปลง MS Office', values: [true, true, true] },
+                    { feature: 'สแกนข้อความ OCR, สร้างฟอร์ม และเทียบเอกสาร', values: [true, true, true] },
+                    { feature: 'การเข้ารหัส ป้องกันเอกสาร และ Digital Signature', values: [true, true, true] },
+                    { feature: 'อัปเดตเวอร์ชันใหม่และฟีเจอร์ตลอดอายุสิทธิ์', values: [false, true, true] },
+                    { feature: 'Foxit AI Assistant & AI Workspace', values: ['จำกัดเฉพาะรุ่น Desktop', 'รวมเครดิตรายเดือน', 'รวมเต็มรูปแบบ + AI Redact'] },
+                    { feature: 'ระบบเซ็นเอกสารออนไลน์ Foxit eSign', values: [false, false, true] },
+                    { feature: 'AI Smart Redact ปกปิดข้อมูลส่วนบุคคลอัตโนมัติ', values: [false, false, true] },
+                    { feature: 'พื้นที่จัดเก็บบน Foxit Cloud / DMS', values: ['ไม่มีพื้นที่คลาวด์เสริม', '20 GB Cloud', 'สูงสุด 150 GB Cloud'] }
+                ],
+                compareRefLabel: 'อ้างอิงจาก Foxit Official',
+                compareRefUrl: 'https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/',
+                compareRefLinkText: 'ดูแผนทางการ',
+                compareCopyText: [
+                    'สรุปการเปรียบเทียบแผน Foxit PDF Editor เพื่อประกอบการพิจารณาค่ะ :',
+                    '• PDF Editor (Perpetual v14) : ซื้อขาดจ่ายครั้งเดียว ใช้งานบน Desktop ด้วย License Key เหมาะกับองค์กรที่เน้นตัดงบรายปีและใช้ฟังก์ชันหลักครบ',
+                    '• PDF Editor (Subscription v2026) : เช่าใช้รายปี ใช้งานได้ทั้ง Windows, macOS และ Web พร้อมรับอัปเดตเวอร์ชันใหม่และ AI Assistant',
+                    '• PDF Editor+ (Subscription v2026 แนะนำ) : ครบทุกแพลตฟอร์ม (Desktop, Web, iOS/Android) เพิ่ม Foxit eSign, AI Smart Redact และ Cloud สูงสุด 150 GB',
+                    'แจ้งจำนวนผู้ใช้งานและรูปแบบที่สนใจ (ซื้อขาดหรือรายปี) ได้เลยนะคะ เดี๋ยวจัดทำใบเสนอราคาให้ค่ะ'
+                ].join('\n')
+            },
+            glass: {
+                storyLabel: 'แนวทางเล่าเรื่องและปิดการขายหน้างาน',
+                salesStoryHtml: 'ลูกค้าองค์กรจำนวนมากกำลังมองหาทางเลือกที่ <strong>คุ้มค่ากว่าและเปิดไฟล์ไวกว่า</strong> โดยไม่ต้องเปลี่ยนพฤติกรรมการใช้งานค่ะ จุดขายสำคัญของ <strong>Foxit PDF Editor</strong> คือเมนู Ribbon คุ้นมือเหมือน Microsoft Office, มีทั้งรุ่น <strong>Perpetual v14 ซื้อขาด</strong> สำหรับองค์กรที่ไม่ต้องการจ่ายรายปี และรุ่น <strong>Editor+ v2026</strong> ที่รวม AI Assistant + Foxit eSign ครบในสิทธิ์เดียวค่ะ',
+                pillars: [
+                    { title: 'เปิดไฟล์ใหญ่ไว กินสเปคเครื่องน้อย', desc: 'สถาปัตยกรรม 64-bit แท้ เปิดแบบ PDF และเอกสารหลายร้อยหน้าได้ลื่นไหล เมนูคุ้นมือแบบ Microsoft Office' },
+                    { title: 'เลือกได้ทั้งซื้อขาด (v14) และรายปี (v2026)', desc: 'ตอบโจทย์ทั้งฝ่ายจัดซื้อที่ต้องการงบซื้อขาดครั้งเดียว และทีมยุคใหม่ที่ต้องการ Cloud, Mobile และอัปเดตตลอด' },
+                    { title: 'AI Assistant + Foxit eSign ครบจบในชุดเดียว', desc: 'รุ่น Editor+ ช่วยสรุปเอกสารด้วย AI ปิดบังข้อมูลลับด้วย AI Smart Redact และส่งเซ็นออนไลน์ถูกกฎหมายได้ทันที' }
+                ],
+                salesCopyText: [
+                    'แนะนำ Foxit PDF Editor โปรแกรมจัดการและแก้ไขไฟล์ PDF ระดับองค์กรที่ทำงานไวและคุ้มค่ากว่าเดิมค่ะ :',
+                    '• ใช้งานง่ายคุ้นมือ : หน้าตา Ribbon คล้าย Microsoft Office แก้ไขข้อความ แปลงไฟล์ Word/Excel และทำ OCR ได้แม่นยำ',
+                    '• ยืดหยุ่นตามงบองค์กร : เลือกได้ทั้งแบบซื้อขาด Perpetual v14 และแบบรายปี Subscription v2026',
+                    '• ครบเครื่องในรุ่น Editor+ : ใช้งานได้ทั้งคอม เว็บ มือถือ พร้อม Foxit eSign และ AI Smart Redact ปกปิดข้อมูลลับอัตโนมัติ',
+                    '• ควบคุมสิทธิ์ง่าย : รุ่นองค์กรจัดการผู้ใช้งานผ่าน Admin Console และรองรับมาตรฐานความปลอดภัยระดับสากล',
+                    'สนใจทดลองใช้ฟรี 14 วัน หรือขอใบเสนอราคาเปรียบเทียบแผน แจ้งได้เลยนะคะ'
+                ].join('\n')
+            },
+            email: {
+                subjects: {
+                    overview: 'แจ้งข้อมูลเพิ่มเติมโปรแกรม Foxit PDF Editor (Perpetual v14 / Subscription v2026) : AppliCAD',
+                    demo: 'ยืนยันนัดหมายเข้าพบเพื่อ Demo การใช้งาน Foxit PDF Editor & Editor+ : บมจ. แอพพลิแคด',
+                    install: 'ส่งลิงก์ดาวน์โหลด Foxit PDF Editor และคู่มือการติดตั้ง/จัดการสิทธิ์ : CI-3D Support',
+                    compare: 'สรุปตารางเปรียบเทียบแผน Foxit PDF Editor (Perpetual vs Subscription / Editor+) : บมจ. แอพพลิแคด'
+                },
+                overviewHeadline: 'Foxit PDF Editor : โซลูชันจัดการ แก้ไข และลงนามเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร',
+                overviewIntro: 'Foxit PDF Editor คือซอฟต์แวร์จัดการเอกสาร PDF ระดับองค์กรที่ทำงานรวดเร็ว ใช้ทรัพยากรเครื่องน้อย และรองรับการแก้ไข แปลงไฟล์ OCR พร้อมระบบ AI Assistant และ Foxit eSign โดยมีให้เลือกทั้งแบบซื้อขาด (Perpetual v14) และแบบเช่าใช้รายปี (Subscription v2026) ค่ะ',
+                overviewHighlights: [
+                    { title: 'Edit, Convert & High-Accuracy OCR', desc: 'แก้ไขข้อความและรูปภาพใน PDF ได้เหมือน Word แปลงไฟล์ไปกลับ Microsoft Office และสแกนข้อความ OCR ได้แม่นยำ' },
+                    { title: 'AI Workspace & AI Smart Redact', desc: 'สรุปและวิเคราะห์เอกสารหลายไฟล์พร้อมกันด้วย Foxit AI และปิดบังข้อมูลส่วนบุคคลอัตโนมัติในรุ่น Editor+' },
+                    { title: 'Enterprise Security & Foxit eSign', desc: 'เข้ารหัสเอกสาร กำหนดสิทธิ์การเข้าถึง รองรับ Microsoft Purview/MIP และส่งเซ็นอิเล็กทรอนิกส์ได้ทันที' }
+                ],
+                overviewCards: [
+                    { title: 'Perpetual v14', desc: 'ซื้อขาดครั้งเดียว ใช้ License Key บน Desktop' },
+                    { title: 'PDF Editor (Sub)', desc: 'รายปี Win/Mac/Web พร้อมอัปเดตและ AI' },
+                    { title: 'PDF Editor+ (Sub)', desc: 'ครบทุกอุปกรณ์ + Foxit eSign + AI Smart Redact' }
+                ],
+                overviewFeaturesTitle: 'ความสามารถเด่นของ Foxit PDF Editor มีดังนี้ :',
+                overviewFeatures: [
+                    'ทำงานแบบ Native 64-bit เปิดเอกสาร PDF ขนาดใหญ่ได้รวดเร็วและเสถียร',
+                    'หน้าตาแบบ Ribbon คล้าย Microsoft Office ลดเวลาเรียนรู้ของพนักงานทั้งองค์กร',
+                    'รองรับการแก้ไขข้อความ จัดหน้า รวม/แยกไฟล์ สร้างฟอร์ม และเปรียบเทียบเอกสาร',
+                    'มีฟีเจอร์ Foxit AI Assistant ช่วยสรุป แปล และค้นหาข้อมูลภายในเอกสาร PDF',
+                    'รุ่น Editor+ เพิ่มแอป iOS/Android, ระบบเซ็นเอกสาร Foxit eSign และ AI Smart Redact'
+                ],
+                demoSummary: 'AppliCAD ให้บริการซอฟต์แวร์สำหรับองค์กรมากว่า 30 ปี ดูแลลูกค้ากว่า 10,000 ราย พร้อมทีมซัพพอร์ตภาษาไทยช่วยดูแลการติดตั้ง การจัดการ License และให้คำปรึกษาเลือกแผนที่คุ้มค่าที่สุดค่ะ',
+                installSteps: [
+                    { title: 'เลือกตัวติดตั้งให้ตรงกับประเภทสิทธิ์', desc: 'แยกไฟล์ติดตั้งระหว่างรุ่น Perpetual v14 (ใช้ License Key) และรุ่น Subscription v2026 (ล็อกอินด้วยอีเมล)' },
+                    { title: 'ติดตั้งและเปิดใช้งานสิทธิ์', desc: 'รันตัวติดตั้งจนเสร็จ แล้วกรอก License Key (Perpetual) หรือลงชื่อเข้าใช้ด้วย Foxit Account (Subscription)' },
+                    { title: 'การย้ายเครื่องสำหรับรุ่นซื้อขาด (Perpetual)', desc: 'ต้องกด Deactivate สิทธิ์ออกจากเครื่องเดิมทุกครั้งก่อนลบโปรแกรมหรือย้ายไปติดตั้งบนเครื่องใหม่' }
+                ],
+                compareIntro: 'ขอส่งตารางเปรียบเทียบความแตกต่างระหว่าง Foxit PDF Editor แบบซื้อขาด (Perpetual v14) และแบบเช่าใช้รายปี (Subscription / Editor+ v2026) เพื่อประกอบการพิจารณาค่ะ :'
+            },
+            install: {
+            "heading": "ดาวน์โหลด",
+            "filterPlaceholder": "ค้นหาไฟล์...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "current",
+                                    "color": "blue",
+                                    "tabLabel": "เวอร์ชันล่าสุด",
+                                    "title": "ตัวติดตั้ง Foxit PDF Editor รุ่นปัจจุบัน",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit Subscription (v2026)",
+                                                            "desc": "PDF Editor / Editor+ พร้อม AI Assistant & eSign",
+                                                            "btnLabel": "คู่มือ 8Baht",
+                                                            "url": "https://8bahtapp.github.io/docs/foxit/subscription/",
+                                                            "btnLabel2": "ดาวน์โหลด",
+                                                            "url2": "https://www.foxit.com/downloads/",
+                                                            "btn2Primary": true
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit Perpetual (ซื้อขาด v14)",
+                                                            "desc": "ตัวติดตั้งรุ่นซื้อขาด 64-bit สำหรับองค์กร",
+                                                            "btnLabel": "8Baht Help",
+                                                            "url": "https://8baht.com/help",
+                                                            "btnLabel2": "ดาวน์โหลด v14",
+                                                            "url2": "https://8bahtapp.github.io/docs/foxit/perpetual/",
+                                                            "btn2Primary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "legacy",
+                                    "color": "amber",
+                                    "tabLabel": "เวอร์ชันเดิม",
+                                    "title": "ตัวติดตั้งเวอร์ชันก่อนหน้า (ลูกค้าสิทธิ์เดิม)",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit 13 & V11–V12 (Perpetual เดิม)",
+                                                            "desc": "รวมตัวติดตั้งสำหรับลูกค้าที่ถือ License รุ่นเก่า",
+                                                            "btnLabel": "ดาวน์โหลดรุ่นเดิม",
+                                                            "url": "https://8bahtapp.github.io/docs/foxit/older/"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            trial: {
+            "heading": "ทดลองใช้งานฟรี 14 วัน",
+            "filterPlaceholder": "ค้นหา...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "trial",
+                                    "color": "blue",
+                                    "tabLabel": "รุ่นทดลองใช้",
+                                    "title": "ดาวน์โหลดชุดทดลองใช้ฟรี 14 วัน",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit Subscription (PDF Editor+) ฟรี 14 วัน",
+                                                            "desc": "ทดลองใช้ครบทั้ง Desktop, Web, Mobile และ AI",
+                                                            "url": "https://www.foxit.com/downloads/",
+                                                            "btnLabel": "ดาวน์โหลด",
+                                                            "btnPrimary": true
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit Perpetual v14 ฟรี 14 วัน",
+                                                            "desc": "ไฟล์ติดตั้งตรง (.exe 64-bit) สำหรับทดสอบบน Windows",
+                                                            "url": "https://cdn01.foxitsoftware.com/product/phantomPDF/desktop/win/14.0.4/FoxitPDFEditor1404_L10N_Setup_Website_x64.exe",
+                                                            "btnLabel": "Windows"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            docs: {
+            "heading": "คู่มือและวิธีการติดตั้ง",
+            "filterPlaceholder": "ค้นหาคู่มือ...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "license",
+                                    "color": "blue",
+                                    "tabLabel": "จัดการสิทธิ์",
+                                    "title": "การย้ายเครื่องและเคลียร์สิทธิ์",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "วิธี Deactivate สิทธิ์ Foxit Perpetual ก่อนย้ายเครื่อง",
+                                                            "desc": "ขั้นตอนถอนสิทธิ์จากเครื่องเก่าเพื่อย้ายไปเครื่องใหม่",
+                                                            "url": "https://8bahtapp.github.io/docs/foxit/manage/#decivate",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "ศูนย์บริการช่วยเหลือและแจ้งเคลียร์สิทธิ์ (8Baht Help)",
+                                                            "desc": "ติดต่อทีมงานเมื่อเครื่องเสียหรือย้ายสิทธิ์ไม่ได้",
+                                                            "url": "https://8baht.com/help",
+                                                            "btnLabel": "เปิดศูนย์ช่วยเหลือ"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "history",
+                                    "color": "green",
+                                    "tabLabel": "ประวัติอัปเดต",
+                                    "title": "ประวัติการอัปเดตเวอร์ชัน",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Foxit Version History",
+                                                            "desc": "ตรวจสอบรายการอัปเดตและแพตช์ความปลอดภัยล่าสุด",
+                                                            "url": "https://www.foxit.com/pdf-editor/version-history/",
+                                                            "btnLabel": "ดูประวัติเวอร์ชัน"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            sales: {
+            "heading": "เอกสารฝ่ายขาย",
+            "filterPlaceholder": "ค้นหาเอกสาร...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "compare",
+                                    "color": "blue",
+                                    "tabLabel": "ตารางเปรียบเทียบ",
+                                    "title": "ตารางเปรียบเทียบ Subscription vs Perpetual",
+                                    "items": [
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "ตารางเปรียบเทียบ Subscription vs Perpetual",
+                                                            "desc": "เปรียบเทียบฟีเจอร์และความคุ้มค่าก่อนเสนอราคา",
+                                                            "url": "https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view",
+                                                            "btnLabel": "ชุดที่ 1",
+                                                            "btnPrimary": true,
+                                                            "url2": "https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing",
+                                                            "btnLabel2": "ชุดที่ 2"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "ตารางเปรียบเทียบผลิตภัณฑ์ Foxit ทางการ",
+                                                            "desc": "All-Products Feature Comparison Datasheet ล่าสุด",
+                                                            "url": "https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/",
+                                                            "btnLabel": "เปิดเว็บทางการ"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "datasheet",
+                                    "color": "green",
+                                    "tabLabel": "Data Sheet & ข้อมูล",
+                                    "title": "เอกสารแนะนำผลิตภัณฑ์และพอร์ทัล 8Baht",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Foxit PDF Editor Data Sheets & Solution",
+                                                            "desc": "เอกสารสรุปจุดเด่นสำหรับส่งลูกค้าองค์กร",
+                                                            "url": "https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing",
+                                                            "btnLabel": "Data Sheet",
+                                                            "url2": "https://drive.google.com/file/d/1p81JFl7r4tsPdoatf_dPsu1dP6u_MRE1/view?usp=sharing",
+                                                            "btnLabel2": "Solution"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "ศูนย์ข้อมูล Foxit Tools (8Baht Portal)",
+                                                            "desc": "หน้าสรุปรวมข้อมูลผลิตภัณฑ์และบริการหลังการขาย",
+                                                            "url": "https://8bahtapp.github.io/th/foxit/",
+                                                            "btnLabel": "เปิดหน้าข้อมูล"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            faq: {
+                heading: 'คำถามที่พบบ่อย',
+                filterPlaceholder: 'ค้นหาคำถาม เช่น เวอร์ชัน, ซื้อขาด, ย้ายเครื่อง...',
+                items: [
+                    { q: 'Foxit PDF Editor ปัจจุบันเป็นเวอร์ชันอะไร?', a: 'แบบซื้อขาด (Perpetual) ปัจจุบันคือเวอร์ชัน 14 ส่วนแบบเช่าใช้รายปี (Subscription) ปัจจุบันคือเวอร์ชัน 2026 (v2026.2) โดยสามารถตรวจสอบรายละเอียดการอัปเดตได้จากหน้า Version History บน foxit.com ค่ะ' },
+                    { q: 'Foxit PDF Editor และ Foxit PDF Editor+ แตกต่างกันอย่างไร?', a: 'ทั้งสองรุ่นแก้ไข PDF, แปลง MS Office, ทำ OCR และใช้ AI Assistant ได้เหมือนกัน แต่รุ่น Editor+ เพิ่มแอปบนมือถือ iOS/Android, ระบบเซ็นเอกสารออนไลน์ Foxit eSign, AI Smart Redact และพื้นที่ Cloud สูงสุด 150 GB ค่ะ' },
+                    { q: 'Foxit Perpetual หากคอมพิวเตอร์เสียหรือต้องการย้ายเครื่องต้องทำอย่างไร?', a: 'รุ่นซื้อขาดต้องกด Deactivate สิทธิ์ออกจากเครื่องเดิมก่อนย้ายเครื่องทุกครั้ง หากเครื่องเดิมเสียไม่สามารถกด Deactivate ได้ ให้เปิดเคสที่ https://8baht.com/help พร้อมแจ้ง License Key (SN) และชื่อเครื่องเดิมค่ะ' },
+                    { q: 'ทำไมบางองค์กรถึงเลือกแบบ Perpetual แทน Subscription?', a: 'องค์กรที่เน้นตัดงบลงทุนครั้งเดียวและใช้งานเฉพาะบนเครื่อง Desktop โดยไม่ต้องใช้แอปมือถือหรือ eSign มักเลือก Perpetual v14 แต่หากต้องการอัปเดตเวอร์ชันใหม่ต่อเนื่องและฟีเจอร์ AI/Cloud ครบ แนะนำ Subscription ค่ะ' },
+                    { q: 'Foxit PDF Editor เทียบกับ Adobe Acrobat แล้วคุ้มค่าและเปิดไฟล์แทนกันได้ 100% ไหม?', a: 'เปิด แก้ไข คอมเมนต์ เซ็นเอกสาร และแปลงไฟล์ PDF มาตรฐานสากลร่วมกับ Adobe Acrobat ได้ 100% ค่ะ โดยจุดเด่นของ Foxit คือเปิดไฟล์เร็ว กินทรัพยากรเครื่องน้อยกว่า ประหยัดงบประมาณองค์กรได้ราว 30-40% และยังมีรุ่นซื้อขาด (Perpetual) ให้เลือกซึ่ง Adobe ยกเลิกไปแล้วค่ะ' },
+                    { q: 'ระบบ AI Assistant ของ Foxit ปลอดภัยกับเอกสารความลับองค์กรหรือไม่ และ Local AI (BYOM) คืออะไร?', a: 'ปลอดภัยสูงค่ะ เพราะ Foxit รองรับโหมด On-Device / Local AI ที่รันโมเดลขนาดเล็ก (SLM) ในเครื่องแบบออฟไลน์ 100% โดยไม่ส่งไฟล์ขึ้นคลาวด์ และรองรับ BYOM (Bring Your Own Model) ให้ฝ่าย IT เชื่อมต่อโมเดลเฉพาะขององค์กรได้ เหมาะกับงานกฎหมาย การเงิน และภาครัฐค่ะ' },
+                    { q: 'Foxit รองรับการทำ OCR แปลงไฟล์สแกนภาษาไทยเป็นข้อความและไฟล์ Word/Excel แม่นยำไหม?', a: 'รองรับภาษาไทยเต็มรูปแบบค่ะ สามารถทำ OCR แปลงเอกสารสแกนหรือรูปภาพ PDF ให้ค้นหาข้อความ แก้ไข และส่งออกเป็น Microsoft Word / Excel / PowerPoint พร้อมเครื่องมือตรวจแก้คำที่ระบบไม่แน่ใจ (Suspect OCR) ค่ะ' },
+                    { q: 'Foxit eSign ในรุ่น PDF Editor+ มีผลทางกฎหมายและจำกัดจำนวนซองเอกสารหรือไม่?', a: 'Foxit eSign รองรับการส่งเซ็นเอกสารอิเล็กทรอนิกส์พร้อมบันทึกประวัติ Audit Trail และใบรับรองดิจิทัลตามมาตรฐานสากล (ในแพ็กเกจ Editor+ รวมโควต้าส่งเซ็นมาตรฐาน เช่น 150 ซอง/ปี) ช่วยลดค่าใช้จ่ายไม่ต้องซื้อระบบ eSign แยกต่างหากค่ะ' },
+                    { q: 'Foxit PDF Editor ใช้งานบนเครื่อง Mac (macOS) และมือถือได้ไหม?', a: 'รองรับค่ะ ทั้งรุ่น Perpetual v14 และ Subscription มีตัวติดตั้งสำหรับ Windows และ macOS ส่วนรุ่น PDF Editor+ (Subscription) เพิ่มแอป Foxit PDF Editor Mobile บน iOS/Android และใช้งานผ่านเว็บเบราว์เซอร์ครบทุกอุปกรณ์ค่ะ' },
+                    { q: 'หากองค์กรซื้อหลายสิทธิ์ มีระบบ Admin Console สำหรับโอนย้าย License ระหว่างพนักงานไหม?', a: 'มีค่ะ สำหรับแบบ Subscription องค์กรสามารถบริหารจัดการสิทธิ์ผ่าน Foxit Admin Console เพื่อเพิ่ม ลบ หรือโยกย้าย License เมื่อพนักงานเข้า-ออกงานได้ทันทีจากส่วนกลางโดยไม่ต้องเดินไปปลดล็อกทีละเครื่องค่ะ' }
+                ]
+            }
+        },
+        en: {
+            docTitle: 'Foxit Tools | CI-3D TOOLS',
+            versionPill: 'v2026 / v14',
+            heroDesc: 'Fast, lightweight enterprise PDF editing, OCR, eSign, and AI workspace available in Perpetual and Subscription plans.',
+            details: {
+                summaryItems: [
+                    { label: 'Developer', value: 'Foxit Software Inc. (USA)' },
+                    { label: 'Latest Version', value: 'Subscription v2026.2 / Perpetual v14' },
+                    { label: 'Standards', value: 'PDF / PDF-A / MS Office / OCR / eSign' },
+                    { label: 'Licensing', value: 'Perpetual (One-Time) & Annual Subscription' }
+                ],
+                summaryCopyText: [
+                    'Foxit PDF Editor Key Summary :',
+                    '• Developer : Foxit Software Inc. (USA)',
+                    '• Latest Versions : Subscription v2026.2 and Perpetual v14 (Native 64-bit)',
+                    '• Core Capabilities : Fast PDF editing, Office conversion, OCR, AI Assistant, security, and Foxit eSign',
+                    '• Available Plans : Perpetual v14 (Desktop one-time), Subscription PDF Editor, and Subscription PDF Editor+ (Mobile + eSign + AI Redact)',
+                    'Let us know if you need a 14-day trial or volume pricing comparison.'
+                ].join('\n'),
+                compareTitle: 'Latest Foxit PDF Editor Plan Comparison',
+                compareFeatureCol: 'Capability',
+                compareCols: [
+                    { label: 'PDF Editor (Perpetual)', tag: 'v14 One-Time' },
+                    { label: 'PDF Editor (Sub)', tag: 'v2026 Annual' },
+                    { label: 'PDF Editor+ (Sub)', tag: 'Recommended', featured: true }
+                ],
+                compareRows: [
+                    { feature: 'License Model', values: ['One-Time (Desktop)', 'Annual Subscription', 'Annual Subscription'] },
+                    { feature: 'Supported Platforms', values: ['Windows or macOS', 'Windows / macOS / Web', 'Desktop + Web + Mobile'] },
+                    { feature: 'Edit Text/Images, Organize & Convert Office', values: [true, true, true] },
+                    { feature: 'OCR Recognition, Forms & Document Compare', values: [true, true, true] },
+                    { feature: 'Encryption, Permissions & Digital Signatures', values: [true, true, true] },
+                    { feature: 'Continuous Major Feature Updates', values: [false, true, true] },
+                    { feature: 'Foxit AI Assistant & AI Workspace', values: ['Desktop Baseline', 'Monthly AI Credits', 'Full AI + Smart Redact'] },
+                    { feature: 'Built-in Foxit eSign Workflows', values: [false, false, true] },
+                    { feature: 'AI Smart Redact for PII Data', values: [false, false, true] },
+                    { feature: 'Foxit Cloud / DMS Storage', values: ['No Expanded Cloud', '20 GB Cloud', 'Up to 150 GB Cloud'] }
+                ],
+                compareRefLabel: 'Source : Foxit Official',
+                compareRefUrl: 'https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/',
+                compareRefLinkText: 'Official Datasheet',
+                compareCopyText: [
+                    'Foxit PDF Editor Plan Comparison :',
+                    '• PDF Editor (Perpetual v14) : One-time desktop license activated by License Key, ideal for CapEx budgets',
+                    '• PDF Editor (Subscription v2026) : Annual plan across Windows, macOS, and Web with continuous updates and AI Assistant',
+                    '• PDF Editor+ (Subscription v2026 Recommended) : Adds iOS/Android apps, Foxit eSign, AI Smart Redact, and up to 150 GB Cloud',
+                    'Share your seat count and preferred license model for a formal quotation.'
+                ].join('\n')
+            },
+            glass: {
+                storyLabel: 'Field Sales Pitch & Positioning',
+                salesStoryHtml: 'Many organizations want a <strong>faster, more cost-effective PDF standard</strong> without retraining staff. <strong>Foxit PDF Editor</strong> offers a familiar Microsoft Office Ribbon UI, flexible <strong>Perpetual v14 one-time licensing</strong> for strict CapEx budgets, and <strong>Editor+ v2026</strong> bundling AI Assistant, Smart Redact, and Foxit eSign in one seat.',
+                pillars: [
+                    { title: 'Lightweight 64-Bit Speed', desc: 'Opens large PDF drawing sets and multi-hundred-page contracts quickly with an Office-style Ribbon UI.' },
+                    { title: 'Perpetual v14 or Subscription v2026', desc: 'Matches both one-time purchase procurement and modern cross-device cloud subscription teams.' },
+                    { title: 'Built-in AI Assistant & Foxit eSign', desc: 'Editor+ combines multi-document AI summaries, automated PII redaction, and legally binding eSignatures.' }
+                ],
+                salesCopyText: [
+                    'Hello! Meet Foxit PDF Editor, the fast and cost-effective enterprise PDF solution :',
+                    '• Familiar Office UI : Edit PDFs, convert Word/Excel, and run high-accuracy OCR with minimal training',
+                    '• Flexible Licensing : Choose one-time Perpetual v14 or always-updated Subscription v2026',
+                    '• All-in-One Editor+ : Includes desktop, web, mobile apps, Foxit eSign, and AI Smart Redact',
+                    '• Centralized Admin : Manage seats and enterprise security policies from one console',
+                    'Let us know if you would like a 14-day free trial or plan comparison quotation.'
+                ].join('\n')
+            },
+            email: {
+                subjects: {
+                    overview: 'Foxit PDF Editor Overview (Perpetual v14 / Subscription v2026) : AppliCAD',
+                    demo: 'Demo Confirmation : Foxit PDF Editor & Editor+ : AppliCAD Public Company Limited',
+                    install: 'Foxit PDF Editor Download Links & Licensing Guides : CI-3D Support',
+                    compare: 'Foxit PDF Editor Plan Comparison (Perpetual vs Subscription / Editor+) : AppliCAD'
+                },
+                overviewHeadline: 'Foxit PDF Editor : Fast Enterprise PDF Editing, OCR, eSign & AI Workspace',
+                overviewIntro: 'Foxit PDF Editor delivers lightweight, high-speed PDF editing, conversion, OCR, security, and eSign capabilities for organizations, available in both Perpetual (v14) and Annual Subscription (v2026) plans.',
+                overviewHighlights: [
+                    { title: 'Edit, Convert & Precision OCR', desc: 'Edit text and layouts directly, convert seamlessly to Office formats, and digitize scans with OCR.' },
+                    { title: 'AI Workspace & Smart Redact', desc: 'Summarize multi-document projects with AI Assistant and batch-redact sensitive PII data in Editor+.' },
+                    { title: 'Enterprise Security & eSign', desc: 'Apply encryption, Microsoft Purview/MIP sensitivity labels, and legally binding eSignatures.' }
+                ],
+                overviewCards: [
+                    { title: 'Perpetual v14', desc: 'One-time Desktop license via License Key' },
+                    { title: 'PDF Editor (Sub)', desc: 'Annual Win/Mac/Web + updates & AI' },
+                    { title: 'PDF Editor+ (Sub)', desc: 'All devices + eSign + AI Smart Redact' }
+                ],
+                overviewFeaturesTitle: 'Key Capabilities of Foxit PDF Editor :',
+                overviewFeatures: [
+                    'Native 64-bit desktop performance for large PDF files and technical documents',
+                    'Familiar Microsoft Office Ribbon interface for rapid team adoption',
+                    'Full editing, page organization, form creation, and document comparison',
+                    'Integrated Foxit AI Assistant for summarizing and querying PDF documents',
+                    'Editor+ adds mobile iOS/Android apps, Foxit eSign, AI Smart Redact, and 150 GB Cloud'
+                ],
+                demoSummary: 'AppliCAD has served over 10,000 organizations in Thailand for 30+ years, providing licensing guidance, deployment support, and dedicated local technical assistance.',
+                installSteps: [
+                    { title: 'Select Matching Installer Track', desc: 'Use the Perpetual v14 installer for License Key orders or Subscription v2026 for email-based accounts.' },
+                    { title: 'Install & Activate License', desc: 'Complete setup and enter your License Key (Perpetual) or sign in with your Foxit Account (Subscription).' },
+                    { title: 'Moving a Perpetual License', desc: 'Always deactivate the license on the old workstation before uninstalling or transferring to a new PC.' }
+                ],
+                compareIntro: 'Please review the comparison between Foxit PDF Editor Perpetual (v14), Subscription PDF Editor, and Subscription PDF Editor+ below :'
+            },
+            install: {
+            "heading": "Downloads",
+            "filterPlaceholder": "Search files...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "current",
+                                    "color": "blue",
+                                    "tabLabel": "Latest Releases",
+                                    "title": "Current Foxit PDF Editor Installers",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit Subscription (v2026)",
+                                                            "desc": "PDF Editor / Editor+ with AI Assistant & eSign",
+                                                            "btnLabel": "8Baht Guide",
+                                                            "url": "https://8bahtapp.github.io/docs/foxit/subscription/",
+                                                            "btnLabel2": "Download",
+                                                            "url2": "https://www.foxit.com/downloads/",
+                                                            "btn2Primary": true
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit Perpetual (v14)",
+                                                            "desc": "One-time purchase 64-bit enterprise installer",
+                                                            "btnLabel": "8Baht Help",
+                                                            "url": "https://8baht.com/help",
+                                                            "btnLabel2": "Download v14",
+                                                            "url2": "https://8bahtapp.github.io/docs/foxit/perpetual/",
+                                                            "btn2Primary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "legacy",
+                                    "color": "amber",
+                                    "tabLabel": "Legacy Versions",
+                                    "title": "Previous Perpetual Versions",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit 13 & V11–V12 (Legacy Perpetual)",
+                                                            "desc": "Archive installers for existing legacy licenses",
+                                                            "btnLabel": "Download Legacy",
+                                                            "url": "https://8bahtapp.github.io/docs/foxit/older/"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            trial: {
+            "heading": "14-Day Free Trial",
+            "filterPlaceholder": "Search...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "trial",
+                                    "color": "blue",
+                                    "tabLabel": "Trial Downloads",
+                                    "title": "14-Day Free Trials",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit Subscription (PDF Editor+) 14-Day Trial",
+                                                            "desc": "Desktop, Web, Mobile & AI Assistant included",
+                                                            "url": "https://www.foxit.com/downloads/",
+                                                            "btnLabel": "Download",
+                                                            "btnPrimary": true
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/Foxit Tools.png",
+                                                            "title": "Foxit Perpetual v14 14-Day Trial",
+                                                            "desc": "Direct Windows 64-bit setup executable (.exe)",
+                                                            "url": "https://cdn01.foxitsoftware.com/product/phantomPDF/desktop/win/14.0.4/FoxitPDFEditor1404_L10N_Setup_Website_x64.exe",
+                                                            "btnLabel": "Windows"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            docs: {
+            "heading": "Manuals & Setup",
+            "filterPlaceholder": "Search manuals...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "license",
+                                    "color": "blue",
+                                    "tabLabel": "License Transfer",
+                                    "title": "Deactivation & License Support",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "How to Deactivate Foxit Perpetual",
+                                                            "desc": "Release license before moving to a new computer",
+                                                            "url": "https://8bahtapp.github.io/docs/foxit/manage/#decivate",
+                                                            "btnLabel": "Open Guide"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "8Baht Help Center",
+                                                            "desc": "Support and license reset requests",
+                                                            "url": "https://8baht.com/help",
+                                                            "btnLabel": "Open Help"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "history",
+                                    "color": "green",
+                                    "tabLabel": "Release Notes",
+                                    "title": "Version Update History",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Foxit Version History",
+                                                            "desc": "Latest feature updates and security patches",
+                                                            "url": "https://www.foxit.com/pdf-editor/version-history/",
+                                                            "btnLabel": "View History"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            sales: {
+            "heading": "Sales Materials",
+            "filterPlaceholder": "Search documents...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "compare",
+                                    "color": "blue",
+                                    "tabLabel": "Comparisons",
+                                    "title": "Subscription vs Perpetual Comparison",
+                                    "items": [
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "Subscription vs Perpetual Comparison",
+                                                            "desc": "Plan comparison matrices for quotations",
+                                                            "url": "https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view",
+                                                            "btnLabel": "Sheet 1",
+                                                            "btnPrimary": true,
+                                                            "url2": "https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing",
+                                                            "btnLabel2": "Sheet 2"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Official Foxit Feature Comparison",
+                                                            "desc": "All-products official feature datasheet",
+                                                            "url": "https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/",
+                                                            "btnLabel": "Open Site"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "datasheet",
+                                    "color": "green",
+                                    "tabLabel": "Data Sheets",
+                                    "title": "Brochures & Local Portal",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Foxit PDF Editor Data Sheets & Solution",
+                                                            "desc": "Enterprise overview brochures",
+                                                            "url": "https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing",
+                                                            "btnLabel": "Data Sheet",
+                                                            "url2": "https://drive.google.com/file/d/1p81JFl7r4tsPdoatf_dPsu1dP6u_MRE1/view?usp=sharing",
+                                                            "btnLabel2": "Solution"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Foxit Tools Info (8Baht Portal)",
+                                                            "desc": "Thai product overview and support hub",
+                                                            "url": "https://8bahtapp.github.io/th/foxit/",
+                                                            "btnLabel": "Open Portal"
+                                                }
+                                    ]
+                        }
+            ]
+},
+            faq: {
+                heading: 'Frequently Asked Questions',
+                filterPlaceholder: 'Search questions about versions, perpetual, transfer...',
+                items: [
+                    { q: 'What are the latest versions of Foxit PDF Editor?', a: 'Perpetual (one-time) is currently on Version 14, while Subscription (annual) tracks the Version 2026 (v2026.2) release stream.' },
+                    { q: 'What is the difference between Foxit PDF Editor and PDF Editor+?', a: 'Both include desktop/web editing, Office conversion, OCR, and AI Assistant. Editor+ adds full mobile apps (iOS/Android), built-in Foxit eSign, AI Smart Redact, and up to 150 GB cloud storage.' },
+                    { q: 'How do I transfer a Perpetual license if a computer fails?', a: 'Always deactivate Perpetual licenses before moving PCs. If the original PC cannot boot, open a support case at https://8baht.com/help with your License Key (SN) and previous computer name.' },
+                    { q: 'When should a client choose Perpetual vs. Subscription?', a: 'Choose Perpetual v14 for one-time desktop budgets without mobile/eSign needs, or Subscription v2026/Editor+ for continuous major upgrades, AI Workspace, cloud sync, and eSign.' },
+                    { q: 'How does Foxit PDF Editor compare to Adobe Acrobat in compatibility and cost?', a: 'Foxit is 100% ISO PDF compatible with Adobe Acrobat while running faster with a lighter footprint, typically reducing licensing costs by 30-40%, and still offering a true Perpetual option that Adobe retired.' },
+                    { q: 'Is Foxit AI safe for confidential documents, and what is Local AI / BYOM?', a: 'Yes. Foxit v14/v2026 supports On-Device Local AI (offline Small Language Models) so confidential PDFs never leave your PC, plus BYOM (Bring Your Own Model) settings for enterprise compliance.' },
+                    { q: 'Does Foxit OCR accurately convert scanned Thai PDFs to Word or Excel?', a: 'Yes. Foxit includes multi-language OCR with strong Thai language support, Suspect OCR verification, and accurate conversion from scanned PDFs to searchable PDF, Word, Excel, and PowerPoint.' },
+                    { q: 'Is Foxit eSign legally binding and included in PDF Editor+?', a: 'Yes. Foxit eSign (bundled in PDF Editor+ with an annual envelope allowance such as 150/year) provides tracked, audit-logged electronic signatures and digital certificate support without needing a costly third-party signing tool.' },
+                    { q: 'Does Foxit PDF Editor work on macOS and mobile devices?', a: 'Yes. Both Windows and macOS desktop installers are supported, and PDF Editor+ Subscription additionally includes full iOS, Android, and Web PDF editing.' },
+                    { q: 'Can IT admins reassign licenses centrally when staff change?', a: 'Yes. Subscription plans include the centralized Foxit Admin Console so IT administrators can assign, revoke, or transfer seats across employees in seconds.' }
+                ]
+            }
         }
+    };
     </script>
-
-    
-    <script src="../cms-data.js"></script>
+    <script src="../cms-overrides.js?v=20261208"></script>
+    <script src="product-shell.js?v=20261208_v3"></script>
+    <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

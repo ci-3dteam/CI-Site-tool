@@ -377,19 +377,370 @@
         .quick-filter {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 7px 14px;
+            padding: 7px 12px;
             border-radius: 9px;
             font-size: 13px;
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
             outline: none;
-            width: 240px;
+            width: 200px;
+            max-width: 100%;
+            box-sizing: border-box;
+            flex-shrink: 0;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .quick-filter:focus {
             border-color: var(--accent-color);
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Option 1: Downloads Segmented Sub-Tabs */
+        .dl-sub-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 18px;
+        }
+
+        .dl-sub-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+        }
+
+        .dl-sub-tab:hover {
+            color: var(--text-main);
+            background: var(--dropdown-hover);
+        }
+
+        .dl-sub-tab.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+        }
+
+        .dl-sub-cnt {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.07);
+            color: inherit;
+        }
+
+        [data-theme="dark"] .dl-sub-cnt {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .dl-sub-tab.active .dl-sub-cnt {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .dl-group-block {
+            margin-bottom: 18px;
+        }
+
+        .dl-group-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .dl-group-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0 0 10px 0;
+        }
+
+        .dl-group-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dl-group-dot.blue { background: #2563eb; }
+        .dl-group-dot.green { background: #059669; }
+        .dl-group-dot.purple { background: #7c3aed; }
+        .dl-group-dot.amber { background: #d97706; }
+
+        .dl-group-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .dl-group-pill.blue { background: rgba(37, 99, 235, 0.1); color: #2563eb; }
+        .dl-group-pill.green { background: rgba(5, 150, 105, 0.1); color: #059669; }
+        .dl-group-pill.purple { background: rgba(124, 58, 237, 0.1); color: #7c3aed; }
+        .dl-group-pill.amber { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+
+        [data-theme="dark"] .dl-group-pill.blue { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+        [data-theme="dark"] .dl-group-pill.green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+        [data-theme="dark"] .dl-group-pill.purple { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+        [data-theme="dark"] .dl-group-pill.amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+
+        .meta-pill.pill-pro {
+            background: rgba(37, 99, 235, 0.11);
+            color: #1d4ed8;
+        }
+
+        .meta-pill.pill-solo {
+            background: rgba(15, 118, 110, 0.1);
+            color: #0f766e;
+        }
+
+        .btn-pill.btn-os-primary {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .btn-pill.btn-os-primary:hover {
+            filter: brightness(1.06);
+            color: #ffffff;
+        }
+
+        /* Unified Expandable Card Container & Version Drawer */
+        .dl-card-wrap {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dl-card-wrap:hover,
+        .dl-card-wrap.open {
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .dl-card-wrap > .row-card {
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .dl-card-wrap > .row-card:hover {
+            border-color: transparent;
+            box-shadow: none;
+        }
+
+        .dl-drawer-toggle {
+            background: rgba(37, 99, 235, 0.07);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            color: var(--accent-color);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            transition: all 0.16s ease;
+        }
+
+        .dl-drawer-toggle:hover {
+            background: rgba(37, 99, 235, 0.14);
+        }
+
+        .dl-drawer-toggle svg {
+            width: 13px;
+            height: 13px;
+            transition: transform 0.2s ease;
+        }
+
+        .dl-card-wrap.open .dl-drawer-toggle {
+            background: rgba(37, 99, 235, 0.14);
+        }
+
+        .dl-card-wrap.open .dl-drawer-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        [data-theme="dark"] .dl-drawer-toggle {
+            background: rgba(59, 130, 246, 0.14);
+            border-color: rgba(96, 165, 250, 0.3);
+            color: #93c5fd;
+        }
+
+        .dl-drawer {
+            display: none;
+            background: var(--search-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 13px 16px 15px;
+        }
+
+        .dl-card-wrap.open .dl-drawer {
+            display: block;
+        }
+
+        .dl-ver-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .dl-ver-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 0;
+            transition: border-color 0.16s ease;
+        }
+
+        .dl-ver-item:hover {
+            border-color: var(--accent-color);
+        }
+
+        .dl-ver-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .dl-ver-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.3;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .dl-ver-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.35;
+            margin-top: 1px;
+        }
+
+        .dl-latest-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .dl-ver-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .dl-mini-btn {
+            background: transparent;
+            border: 1.2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.16s ease;
+        }
+
+        .dl-mini-btn:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .dl-mini-btn.primary {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .dl-mini-btn.primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .dl-mini-copy {
+            background: var(--search-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            width: 26px;
+            height: 26px;
+            padding: 0;
+            border-radius: 7px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.16s ease;
+        }
+
+        .dl-mini-copy svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .dl-mini-copy:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .dl-sub-res-wrap {
+            margin-top: 11px;
+            padding-top: 11px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .dl-sub-res-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+        }
+
+        [data-theme="dark"] .meta-pill.pill-pro {
+            background: rgba(59, 130, 246, 0.22);
+            color: #93c5fd;
+        }
+
+        [data-theme="dark"] .meta-pill.pill-solo {
+            background: rgba(20, 184, 166, 0.2);
+            color: #5eead4;
         }
 
         /* =========================================
@@ -1210,12 +1561,20 @@
             background: #ffffff;
             border: 1px solid rgba(15, 23, 42, 0.08);
             padding: 5px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
 
-        .icon-frame.img-frame img {
+        [data-theme="dark"] .icon-frame.img-frame {
+            background: #ffffff;
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .icon-frame.img-frame img,
+        .icon-frame.img-frame svg {
             width: 100%;
             height: 100%;
             object-fit: contain;
+            display: block;
         }
 
         .icon-blue { background: #2563eb; }
@@ -2453,10 +2812,12 @@
             transform: translateX(-50%);
             background-color: #10b981;
             color: #ffffff;
-            padding: 10px 22px;
+            padding: 9px 18px;
             border-radius: 999px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 500;
+            white-space: nowrap;
+            max-width: calc(100vw - 24px);
             box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
             display: flex;
             align-items: center;
@@ -2590,6 +2951,12 @@
             .row-actions {
                 width: 100%;
                 justify-content: flex-start;
+            }
+            .dl-ver-grid {
+                grid-template-columns: 1fr;
+            }
+            .dl-ver-item {
+                flex-wrap: wrap;
             }
             .quick-filter {
                 width: 100%;
@@ -2877,6 +3244,7 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
+    <script src="../cms-overrides.js?v=20261208"></script>
     <script src="../navbar.js?v=20261207_v5"></script>
     <script>
         renderNavbar('../');
@@ -2886,6 +3254,32 @@
         const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
         const MAIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
         const SPARK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        const CHEVRON_DOWN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+
+        // Crisp rounded-square app logos rendered inside the same white .icon-frame.img-frame as Archicad
+        const LOGO_SVGS = {
+            pdf: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#DC2626"/><path d="M24 2v8a2 2 0 0 0 2 2h12" fill="rgba(255,255,255,0.22)"/><path d="M13 15.5c2.2 0 3.4-2.8 4.6-2.8 1.4 0 .6 4.8-2.2 7.8 3.6-1.4 8.5-2.2 10.6-.6 1.5 1.1.4 3.1-1.9 2.6-2.7-.6-5.7-3.4-7.2-5.9-1.1 2.9-2.8 6-4.5 6.8-1.4.7-2.4-.5-1.5-1.9.8-1.2 2.4-2.2 4.1-2.9" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/><text x="20" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Prompt,Arial,sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.4">PDF</text></svg>',
+            word: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#2B579A"/><rect x="22" y="10" width="11" height="2.6" rx="1.3" fill="rgba(255,255,255,0.34)"/><rect x="22" y="16" width="11" height="2.6" rx="1.3" fill="rgba(255,255,255,0.34)"/><rect x="22" y="22" width="11" height="2.6" rx="1.3" fill="rgba(255,255,255,0.34)"/><rect x="22" y="28" width="8" height="2.6" rx="1.3" fill="rgba(255,255,255,0.34)"/><rect x="5" y="9" width="19" height="22" rx="4.5" fill="#1E4079"/><text x="14.5" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Prompt,Arial,sans-serif" font-size="14" font-weight="800">W</text></svg>',
+            excel: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1D6F42"/><rect x="22" y="10" width="11" height="5" rx="1.4" fill="rgba(255,255,255,0.28)"/><rect x="22" y="17.5" width="11" height="5" rx="1.4" fill="rgba(255,255,255,0.28)"/><rect x="22" y="25" width="11" height="5" rx="1.4" fill="rgba(255,255,255,0.28)"/><rect x="5" y="9" width="19" height="22" rx="4.5" fill="#14532D"/><text x="14.5" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Prompt,Arial,sans-serif" font-size="14.5" font-weight="800">X</text></svg>',
+            ppt: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#D24726"/><circle cx="27" cy="20" r="8" fill="rgba(255,255,255,0.24)"/><path d="M27 20V12a8 8 0 0 1 8 8h-8z" fill="rgba(255,255,255,0.45)"/><rect x="5" y="9" width="19" height="22" rx="4.5" fill="#A93319"/><text x="14.5" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Prompt,Arial,sans-serif" font-size="14.5" font-weight="800">P</text></svg>',
+            cm: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#334155"/><circle cx="20" cy="14" r="4" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2"/><text x="20" y="26.5" text-anchor="middle" fill="#FFFFFF" font-family="Prompt,Arial,sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.3">CM</text></svg>',
+            web: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#4F46E5"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="2"/><ellipse cx="20" cy="20" rx="5" ry="10.5" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><line x1="9.5" y1="20" x2="30.5" y2="20" stroke="#FFFFFF" stroke-width="1.8"/></svg>',
+            folder: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#0D9488"/><path d="M10 14a2 2 0 0 1 2-2h5.2l2.1 2.5H28a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V14z" fill="#FFFFFF"/></svg>',
+            video: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#EF4444"/><polygon points="16.5,13 28,20 16.5,27" fill="#FFFFFF"/></svg>'
+        };
+
+        function renderCardLogo(item) {
+            if (item.img) {
+                return `<div class="icon-frame img-frame"><img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}"></div>`;
+            }
+            if (item.logoType && LOGO_SVGS[item.logoType]) {
+                return `<div class="icon-frame img-frame" aria-hidden="true">${LOGO_SVGS[item.logoType]}</div>`;
+            }
+            if (item.iconType === 'img' && item.iconValue) {
+                return `<div class="icon-frame img-frame"><img src="${escapeHtml(item.iconValue)}" alt="${escapeHtml(item.title)}"></div>`;
+            }
+            return `<div class="icon-frame ${escapeHtml(item.iconColor || 'icon-dark')}">${escapeHtml(item.textIcon || item.iconValue || '')}</div>`;
+        }
 
         const OFFICIAL_PRICING_URL = 'https://www.graphisoft.com/en-th/pricing/';
         const OFFICIAL_MEP_URL = 'https://www.graphisoft.com/en-th/plans-and-products/mep-designer/';
@@ -2912,10 +3306,10 @@
                     hintClose: 'กดพื้นที่ว่างหรือปุ่ม ESC เพื่อปิดหน้าต่าง',
                     btnCopySales: 'คัดลอกเทคนิคส่งไลน์'
                 },
-                toastCopied: 'คัดลอกลิงก์เรียบร้อยแล้ว',
-                toastScriptCopied: 'คัดลอกสคริปต์ส่งไลน์เรียบร้อยแล้ว',
-                toastEmailCopied: 'คัดลอกข้อความอีเมลเรียบร้อยแล้ว',
-                toastEmlDone: 'สร้างไฟล์อีเมลมาตรฐาน (.eml) เรียบร้อยแล้ว',
+                toastCopied: 'คัดลอกลิงก์แล้ว',
+                toastScriptCopied: 'คัดลอกสคริปต์แล้ว',
+                toastEmailCopied: 'คัดลอกอีเมลแล้ว',
+                toastEmlDone: 'สร้างไฟล์ .eml แล้ว',
                 copyBtn: 'คัดลอกส่งไลน์',
                 copyLinkBtn: 'คัดลอกลิงก์',
                 nav: {
@@ -3049,169 +3443,272 @@
                 },
                 sales: {
                     heading: 'เอกสารฝ่ายขาย',
-                    filterPlaceholder: 'ค้นหาสไลด์ ตารางเปรียบเทียบ สเปค...',
-                    items: [
+                    filterPlaceholder: 'ค้นหาเอกสาร...',
+                    allTabLabel: 'ทั้งหมด',
+                    unitLabel: 'รายการ',
+                    groups: [
                         {
-                            iconType: 'text', iconValue: 'PPT', iconColor: 'icon-orange',
-                            title: 'สไลด์นำเสนอ Archicad',
-                            desc: 'ชุดสไลด์จุดเด่นและภาพรวมสำหรับนำเสนอลูกค้า',
-                            url: 'https://app-service.synology.me:8080/sharing/Qzi8ieSLD',
-                            btnLabel: 'ดาวน์โหลด'
+                            id: 'pitch',
+                            color: 'blue',
+                            tabLabel: 'สไลด์ & เปรียบเทียบ',
+                            title: 'สไลด์และตารางเปรียบเทียบ',
+                            items: [
+                                {
+                                    logoType: 'ppt',
+                                    title: 'สไลด์นำเสนอ Archicad',
+                                    desc: 'Presentation Deck จุดเด่นและภาพรวมนำเสนอลูกค้า',
+                                    url: 'https://app-service.synology.me:8080/sharing/Qzi8ieSLD',
+                                    btnLabel: 'ดาวน์โหลด'
+                                },
+                                {
+                                    logoType: 'excel',
+                                    title: 'เทียบ Archicad / Revit / SketchUp',
+                                    desc: 'ตารางเปรียบเทียบจุดเด่นเทียบคู่แข่ง',
+                                    url: 'https://app-service.synology.me:8080/sharing/Hjnj8gM4J',
+                                    btnLabel: 'ดาวน์โหลด'
+                                },
+                                {
+                                    logoType: 'excel',
+                                    title: 'เอกสารเทียบรุ่นและ Subscription',
+                                    desc: 'ตารางเทียบสิทธิ์การใช้งานก่อนเสนอราคา',
+                                    url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
+                                    btnLabel: 'เทียบสิทธิ์',
+                                    url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
+                                    btnLabel2: 'Subscription'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'CMP', iconColor: 'icon-red',
-                            title: 'เทียบ Archicad / Revit / SketchUp',
-                            desc: 'ตารางสรุปจุดเด่นเทียบซอฟต์แวร์คู่แข่ง',
-                            url: 'https://app-service.synology.me:8080/sharing/Hjnj8gM4J',
-                            btnLabel: 'ดาวน์โหลด'
+                            id: 'ref',
+                            color: 'green',
+                            tabLabel: 'อบรม & สเปค',
+                            title: 'อบรม สเปค และแผนทางการ',
+                            items: [
+                                {
+                                    logoType: 'word',
+                                    title: 'หลักสูตรอบรม Archicad',
+                                    desc: 'Course Outline สำหรับแนบใบเสนอราคา',
+                                    url: 'https://workdrive.zoho.com/folder/u03w6a0590bc870cb40dfaadbe3705715fb15',
+                                    btnLabel: 'เปิดโฟลเดอร์'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'สเปคคอมพิวเตอร์ที่แนะนำ',
+                                    desc: 'Hardware Spec ตรวจสอบก่อนสั่งซื้อ',
+                                    url: 'https://app-service.synology.me:8080/sharing/H2G7d12x7',
+                                    btnLabel: 'ดาวน์โหลด'
+                                },
+                                {
+                                    logoType: 'web',
+                                    title: 'แผนการใช้งานทางการ Graphisoft',
+                                    desc: 'รายละเอียด Studio, Collaborate และ Max ล่าสุด',
+                                    url: OFFICIAL_PRICING_URL,
+                                    btnLabel: 'เปิดเว็บทางการ'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'PLAN', iconColor: 'icon-blue',
-                            title: 'เอกสารเทียบรุ่นและ Subscription',
-                            desc: 'ตารางเทียบสิทธิ์การใช้งานก่อนเสนอราคา',
-                            url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
-                            btnLabel: 'เทียบสิทธิ์',
-                            url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
-                            btnLabel2: 'Subscription'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'WEB', iconColor: 'icon-purple',
-                            title: 'แผนการใช้งานทางการ Graphisoft',
-                            desc: 'รายละเอียด Studio, Collaborate และ Max ล่าสุด',
-                            url: OFFICIAL_PRICING_URL,
-                            btnLabel: 'เปิดเว็บทางการ'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'TRN', iconColor: 'icon-green',
-                            title: 'หลักสูตรอบรม Archicad',
-                            desc: 'หัวข้อฝึกอบรมสำหรับแนบใบเสนอราคา',
-                            url: 'https://workdrive.zoho.com/folder/u03w6a0590bc870cb40dfaadbe3705715fb15',
-                            btnLabel: 'เปิดโฟลเดอร์'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'SPEC', iconColor: 'icon-dark',
-                            title: 'สเปคคอมพิวเตอร์ที่แนะนำ',
-                            desc: 'สเปคเครื่องเบื้องต้นสำหรับตรวจสอบก่อนสั่งซื้อ',
-                            url: 'https://app-service.synology.me:8080/sharing/H2G7d12x7',
-                            btnLabel: 'ดาวน์โหลด'
+                            id: 'eptar',
+                            color: 'purple',
+                            tabLabel: 'เอกสาร Eptar',
+                            title: 'เอกสารการขาย Eptar Reinforcement',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Eptar Main Features Compare',
+                                    desc: 'ตารางเปรียบเทียบฟีเจอร์ Eptar Reinforcement (v5.0 / v6.0)',
+                                    url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view',
+                                    btnLabel: 'v5.0',
+                                    url2: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing',
+                                    btnLabel2: 'v6.0',
+                                    btn2Primary: true
+                                },
+                                {
+                                    logoType: 'word',
+                                    title: 'ข้อมูลรายละเอียด Eptar Reinforcement 4.0',
+                                    desc: 'เอกสารสรุปความสามารถและรายละเอียดผลิตภัณฑ์',
+                                    url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view',
+                                    btnLabel: 'เปิดเอกสาร'
+                                }
+                            ]
                         }
                     ]
                 },
                 install: {
-                    heading: 'ดาวน์โหลดตัวติดตั้งและ Add-On',
-                    filterPlaceholder: 'ค้นหา v29, v28, ThaiBIM, Eptar...',
+                    heading: 'ดาวน์โหลด',
+                    filterPlaceholder: 'ค้นหาไฟล์...',
+                    allTabLabel: 'ทั้งหมด',
+                    unitLabel: 'รายการ',
                     groups: [
                         {
-                            title: 'ตัวติดตั้งโปรแกรมหลัก',
+                            id: 'core',
+                            color: 'blue',
+                            tabLabel: 'โปรแกรมหลัก',
+                            title: 'โปรแกรมหลัก (Archicad)',
                             items: [
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 29 Tech Preview',
-                                    desc: 'รุ่นทดสอบ 29.0.0 INT',
-                                    meta: 'Windows',
+                                    desc: 'Installer v29.0.0 INT (รุ่นทดสอบ)',
+                                    btnLabel: 'Windows',
+                                    btnPrimary: true,
                                     url: 'https://dl.graphisoft.com/tech-preview/29/INT/Archicad-29.0.0-Technology-Preview-INT.exe'
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'Archicad 28 Pro (Windows)',
-                                    desc: 'รุ่นเต็มรองรับงาน Teamwork',
-                                    meta: 'Windows',
-                                    url: 'https://app-service.synology.me:8080/sharing/oq3fVARkP'
+                                    title: 'Archicad 28 Professional',
+                                    desc: 'Full Version รองรับ Teamwork',
+                                    btnLabel: 'macOS',
+                                    url: 'https://app-service.synology.me:8080/sharing/1ezzsu7Gj',
+                                    btnLabel2: 'Windows',
+                                    url2: 'https://app-service.synology.me:8080/sharing/oq3fVARkP',
+                                    btn2Primary: true
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'Archicad 28 Pro (macOS)',
-                                    desc: 'รุ่นเต็มสำหรับ Apple Silicon / Intel',
-                                    meta: 'macOS',
-                                    url: 'https://app-service.synology.me:8080/sharing/1ezzsu7Gj'
+                                    title: 'Archicad 28 Solo',
+                                    desc: 'Standalone สำหรับใช้งานเดี่ยว',
+                                    btnLabel: 'macOS',
+                                    url: 'https://app-service.synology.me:8080/sharing/gxqOhIIRU',
+                                    btnLabel2: 'Windows',
+                                    url2: 'https://app-service.synology.me:8080/sharing/Q75wUNyau',
+                                    btn2Primary: true
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'Archicad 28 Solo (Windows)',
-                                    desc: 'รุ่นมาตรฐานสำหรับใช้งานเดี่ยว',
-                                    meta: 'Windows',
-                                    url: 'https://app-service.synology.me:8080/sharing/Q75wUNyau'
-                                },
-                                {
-                                    img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'Archicad 28 Solo (macOS)',
-                                    desc: 'รุ่นมาตรฐานใช้งานเดี่ยวบน Mac',
-                                    meta: 'macOS',
-                                    url: 'https://app-service.synology.me:8080/sharing/gxqOhIIRU'
-                                },
-                                {
-                                    img: '../images/Archicad logo.png',
-                                    title: 'Archicad 27 Pro',
-                                    desc: 'Build 3001 สำหรับงานเวอร์ชัน 27',
-                                    meta: 'Version 27',
+                                    title: 'Archicad 27 Professional',
+                                    desc: 'Installer Build 3001',
                                     url: 'https://app-service.synology.me:8080/sharing/Kq0W2rTLF'
                                 },
                                 {
-                                    img: '../images/Archicad logo.png',
+                                    img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 27 Solo',
-                                    desc: 'รุ่นมาตรฐานสำหรับเวอร์ชัน 27',
-                                    meta: 'Version 27',
+                                    desc: 'Installer Standalone',
                                     url: 'https://app-service.synology.me:8080/sharing/g46fAcsiC'
                                 },
                                 {
-                                    img: '../images/Archicad logo.png',
+                                    img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 26 Solo',
-                                    desc: 'ตัวติดตั้งเวอร์ชัน 26 (ลูกค้าเดิม)',
-                                    meta: 'Version 26',
+                                    desc: 'Installer สำหรับเปิดไฟล์งานเดิม',
                                     url: 'https://app-service.synology.me:8080/sharing/45BpQZMPW'
                                 }
                             ]
                         },
                         {
-                            title: 'Template, Add-On และเครื่องมือ License',
+                            id: 'template',
+                            color: 'green',
+                            tabLabel: 'Template & ThaiBIM',
+                            title: 'Template & ThaiBIM',
                             items: [
                                 {
+                                    id: 'tpl_thai',
                                     img: '../images/new Template.png',
-                                    title: 'Template มาตรฐานงานไทย',
-                                    desc: 'ไฟล์ Template ตั้งต้น v18–v27',
-                                    meta: 'Template',
-                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/template-downloads'
+                                    title: 'Template งานไทย',
+                                    desc: 'Standard Template (Archicad 19–27)',
+                                    btnLabel: 'ดาวน์โหลด v27',
+                                    btnPrimary: true,
+                                    url: 'https://app-service.synology.me:8080/sharing/YbxYm3NJj',
+                                    drawerLabel: '9 เวอร์ชัน',
+                                    subItems: [
+                                        { title: 'Template Archicad 27', sub: 'เวอร์ชันล่าสุด', latest: true, url: 'https://app-service.synology.me:8080/sharing/YbxYm3NJj' },
+                                        { title: 'Template Archicad 26', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/3LQ9V1qGR' },
+                                        { title: 'Template Archicad 25', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/C3mb5EQNy' },
+                                        { title: 'Template Archicad 24', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/Scjqlcymg' },
+                                        { title: 'Template Archicad 23', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/RmBDPfowD' },
+                                        { title: 'Template Archicad 22', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/WiFk5vl6n' },
+                                        { title: 'Template Archicad 21', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/endUhlZDk' },
+                                        { title: 'Template Archicad 20', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/wpZQFPG39' },
+                                        { title: 'Template Archicad 19', sub: 'รุ่นเดิม', url: 'https://app-service.synology.me:8080/sharing/XlWXV5LnE' }
+                                    ]
                                 },
                                 {
+                                    id: 'thaibim_pkg',
                                     img: '../images/ThaiBIM 2.png',
                                     title: 'ThaiBIM Installer',
-                                    desc: 'Add-On ถอดปริมาณงานไทย',
-                                    meta: 'Add-On',
-                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/thaibim-downloads'
-                                },
+                                    desc: 'Object & Add-On ถอด BOQ ไทย (Archicad 23–26)',
+                                    btnLabel: 'ดาวน์โหลด v26',
+                                    btnPrimary: true,
+                                    url: 'https://app-service.synology.me:8080/sharing/OuNw09Jyb',
+                                    drawerLabel: '4 เวอร์ชัน & คู่มือ',
+                                    subItems: [
+                                        { title: 'ThaiBIM Archicad 26', sub: 'For Softkey (ล่าสุด)', latest: true, url: 'https://app-service.synology.me:8080/sharing/OuNw09Jyb' },
+                                        { title: 'ThaiBIM Archicad 25', sub: 'Add-On & Object', url: 'https://app-service.synology.me:8080/sharing/S57aYUH0z' },
+                                        { title: 'ThaiBIM Archicad 24', sub: 'Add-On & Object', url: 'https://app-service.synology.me:8080/sharing/xjoX9R63d' },
+                                        { title: 'ThaiBIM Archicad 23', sub: 'Add-On & Object', url: 'https://app-service.synology.me:8080/sharing/4BmEeBOgT' }
+                                    ],
+                                    subResourcesTitle: 'คู่มือและวิดีโอสอนใช้งาน ThaiBIM',
+                                    subResources: [
+                                        { title: 'คู่มือติดตั้ง Add-On ThaiBIM', sub: 'เอกสาร PDF ขั้นตอนการติดตั้ง', btnLabel: 'เปิดคู่มือ', url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn' },
+                                        { title: 'รายการบอกให้ BIM (37 EP)', sub: 'YouTube Playlist สอนใช้งาน', btnLabel: 'เปิดวิดีโอ', url: 'https://youtube.com/playlist?list=PLOlTyskhMTyaH24xNyIjzTnfe1ftFR96w&si=h_efmFZ1MAjXFFgf' }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: 'addon',
+                            color: 'purple',
+                            tabLabel: 'Add-On',
+                            title: 'Add-On เสริม',
+                            items: [
                                 {
-                                    img: '../images/Eptar.jpg',
+                                    id: 'eptar_pkg',
+                                    img: '../images/Logo BIM/Eptar.jpg',
                                     title: 'Eptar Reinforcement',
-                                    desc: 'Add-On เสริมเหล็กโครงสร้าง',
-                                    meta: 'Add-On',
-                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/eptar-downloads'
+                                    desc: 'Add-On เสริมเหล็ก Rebar 3D (Archicad 20–28)',
+                                    btnLabel: 'ดาวน์โหลด v7.0',
+                                    btnPrimary: true,
+                                    url: 'https://www.eptar.hu/cad_content/download_manager.php?eid=895',
+                                    drawerLabel: '10 เวอร์ชัน & คู่มือ',
+                                    subItems: [
+                                        { title: 'Eptar Reinforcement 7.0', sub: 'Archicad 23–28 (ล่าสุด 2025)', latest: true, btnLabel: 'Windows', btnPrimary: true, url: 'https://www.eptar.hu/cad_content/download_manager.php?eid=895' },
+                                        { title: 'Eptar Reinforcement 6.1.2', sub: 'Archicad 23–28', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/Qib1z44ZX' },
+                                        { title: 'Eptar Reinforcement 6.0.0', sub: 'Archicad 23–28', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ' },
+                                        { title: 'Eptar Reinforcement 5.1.0', sub: 'Archicad 23–27', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/tn0tPSseQ' },
+                                        { title: 'Eptar Reinforcement 5.0', sub: 'Archicad 23–27 (v5.0.6 / v5.0.4)', btnLabel: 'macOS', url: 'https://app-service.synology.me:8080/sharing/NBstbSLAq', btnLabel2: 'Windows', url2: 'https://app-service.synology.me:8080/sharing/TSXN6kdp6', btn2Primary: true },
+                                        { title: 'Eptar Reinforcement 4.5.0', sub: 'Archicad 24–26', btnLabel: 'macOS', url: 'https://app-service.synology.me:8080/sharing/JfNTmVVIC', btnLabel2: 'Windows', url2: 'https://app-service.synology.me:8080/sharing/gQW5fjgSY', btn2Primary: true },
+                                        { title: 'Eptar Reinforcement 3.5.0', sub: 'Archicad 24–25', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/y9z5Ziie3' },
+                                        { title: 'Eptar Reinforcement 3.1.0', sub: 'Archicad 23–24', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/TBeUg11sg' },
+                                        { title: 'Eptar Reinforcement 2.1.0', sub: 'Archicad 22–23', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/OO9NLEfHL' },
+                                        { title: 'Eptar Reinforcement 2.0.08', sub: 'Archicad 20–22', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/MF3f3rkq5' }
+                                    ],
+                                    subResourcesTitle: 'คู่มือติดตั้งและเอกสารเปรียบเทียบ Eptar',
+                                    subResources: [
+                                        { title: 'คู่มือติดตั้ง & Registration 7.0 / 6.0', sub: 'วิธีติดตั้งและลงทะเบียนใช้งาน', btnLabel: 'v6.0', url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view', btnLabel2: 'v7.0', url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ', btn2Primary: true },
+                                        { title: 'คู่มือติดตั้ง & Registration 3.5', sub: 'คู่มือรุ่นเดิม', btnLabel: 'เปิดคู่มือ', url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view' },
+                                        { title: 'Features Compare 6.0 / 5.0', sub: 'เอกสารเปรียบเทียบฟีเจอร์', btnLabel: 'v5.0', url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view', btnLabel2: 'v6.0', url2: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing', btn2Primary: true },
+                                        { title: 'รายละเอียด Eptar 4.0', sub: 'เอกสารข้อมูลผลิตภัณฑ์', btnLabel: 'เปิดเอกสาร', url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view' }
+                                    ]
                                 },
                                 {
                                     img: '../images/Product logo/MEP.png',
                                     title: 'MEP Designer',
-                                    desc: 'ออกแบบระบบ HVAC ประปา ไฟฟ้า',
-                                    meta: 'MEP',
+                                    desc: 'งานระบบ HVAC, ประปา, ไฟฟ้า',
                                     url: OFFICIAL_MEP_URL
                                 },
                                 {
                                     img: '../images/Add-On.png',
                                     title: 'Graphisoft Add-Ons',
-                                    desc: 'คลัง Add-On และ Library ทางการ',
-                                    meta: 'Official',
+                                    desc: 'คลัง Add-On & Library ทางการ',
                                     url: OFFICIAL_ADDON_URL
-                                },
+                                }
+                            ]
+                        },
+                        {
+                            id: 'license',
+                            color: 'amber',
+                            tabLabel: 'License & Driver',
+                            title: 'เครื่องมือ License & Driver',
+                            items: [
                                 {
                                     img: '../images/LMT.jpg',
-                                    title: 'License Manager Tool',
-                                    desc: 'ดึงและฝากสิทธิ์ Softkey ระหว่างเครื่อง',
-                                    meta: 'Licensing',
+                                    title: 'License Manager Tool (LMT)',
+                                    desc: 'Upload / Download Softkey',
                                     url: OFFICIAL_LMT_URL
                                 },
                                 {
-                                    textIcon: 'CM', iconColor: 'icon-dark',
+                                    logoType: 'cm',
                                     title: 'CodeMeter Driver',
-                                    desc: 'Driver คีย์สำหรับ License รุ่นเดิม',
-                                    meta: 'Driver',
+                                    desc: 'Driver สำหรับ Key รุ่นเดิม',
                                     url: OFFICIAL_CODEMETER_URL
                                 }
                             ]
@@ -3220,90 +3717,158 @@
                 },
                 trial: {
                     heading: 'ทดลองใช้งานฟรี 30 วัน (Free Trial)',
-                    items: [
+                    filterPlaceholder: 'ค้นหา...',
+                    allTabLabel: 'ทั้งหมด',
+                    unitLabel: 'รายการ',
+                    groups: [
                         {
-                            iconType: 'img', iconValue: '../images/Product logo/Archicad new logo.png',
-                            title: 'ลงทะเบียนทดลองใช้ 30 วัน',
-                            desc: 'สมัคร Free Trial ผ่านบัญชี Graphisoft ID',
-                            url: 'https://www.graphisoft.com/en-th/trial/archicad/',
-                            btnLabel: 'ลงทะเบียน'
+                            id: 'register',
+                            color: 'blue',
+                            tabLabel: 'ลงทะเบียน',
+                            title: 'ลงทะเบียนและบัญชีใช้งาน',
+                            items: [
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'ลงทะเบียนทดลองใช้ 30 วัน',
+                                    desc: 'สมัคร Free Trial ผ่านบัญชี Graphisoft ID',
+                                    url: 'https://www.graphisoft.com/en-th/trial/archicad/',
+                                    btnLabel: 'ลงทะเบียน',
+                                    btnPrimary: true
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'คู่มือสมัคร Graphisoft ID',
+                                    desc: 'ขั้นตอนสร้างและยืนยันบัญชีผู้ใช้',
+                                    url: 'https://app-service.synology.me:8080/sharing/Ylg7te9v0',
+                                    btnLabel: 'เปิดเอกสาร'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'ขั้นตอนขอสิทธิ์ทดลองใช้งานฟรี',
-                            desc: 'เอกสารขั้นตอนขอ Trial สำหรับส่งลูกค้า',
-                            url: 'https://app-service.synology.me:8080/sharing/1wguUt5AT',
-                            btnLabel: 'เปิดเอกสาร'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'คู่มือติดตั้งรุ่น Trial',
-                            desc: 'วิธีติดตั้งและเปิดใช้งานโหมด Trial',
-                            url: 'https://drive.google.com/file/d/1Qg2WdFWrKMJ10HzVvSkm1IJVUWxFNUJr/view?usp=drive_link',
-                            btnLabel: 'เปิดเอกสาร'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'ID', iconColor: 'icon-blue',
-                            title: 'คู่มือสมัคร Graphisoft ID',
-                            desc: 'ขั้นตอนสร้างและยืนยันบัญชีผู้ใช้',
-                            url: 'https://app-service.synology.me:8080/sharing/Ylg7te9v0',
-                            btnLabel: 'เปิดเอกสาร'
+                            id: 'guide',
+                            color: 'green',
+                            tabLabel: 'คู่มือทดลองใช้',
+                            title: 'เอกสารและคู่มือติดตั้ง Trial',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'ขั้นตอนขอสิทธิ์ทดลองใช้งานฟรี',
+                                    desc: 'เอกสารขั้นตอนขอ Trial สำหรับส่งลูกค้า',
+                                    url: 'https://app-service.synology.me:8080/sharing/1wguUt5AT',
+                                    btnLabel: 'เปิดเอกสาร'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'คู่มือติดตั้งรุ่น Trial',
+                                    desc: 'วิธีติดตั้งและเปิดใช้งานโหมด Trial',
+                                    url: 'https://drive.google.com/file/d/1Qg2WdFWrKMJ10HzVvSkm1IJVUWxFNUJr/view?usp=drive_link',
+                                    btnLabel: 'เปิดเอกสาร'
+                                }
+                            ]
                         }
                     ]
                 },
                 docs: {
                     heading: 'คู่มือและวิธีการติดตั้ง',
-                    filterPlaceholder: 'ค้นหาคู่มือติดตั้ง Softkey, CodeMeter...',
-                    items: [
+                    filterPlaceholder: 'ค้นหาคู่มือ...',
+                    allTabLabel: 'ทั้งหมด',
+                    unitLabel: 'รายการ',
+                    groups: [
                         {
-                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'คู่มือติดตั้ง Archicad 28',
-                            desc: 'ขั้นตอนติดตั้งโปรแกรมฉบับภาษาไทย',
-                            url: 'https://app-service.synology.me:8080/sharing/BSUXwkc4g',
-                            btnLabel: 'ดาวน์โหลด'
+                            id: 'setup',
+                            color: 'blue',
+                            tabLabel: 'ติดตั้ง & อัปเดต',
+                            title: 'ติดตั้งและอัปเดตโปรแกรม',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'คู่มือติดตั้ง Archicad 28',
+                                    desc: 'ขั้นตอนติดตั้งโปรแกรมฉบับภาษาไทย',
+                                    url: 'https://app-service.synology.me:8080/sharing/BSUXwkc4g',
+                                    btnLabel: 'ดาวน์โหลด'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'วิธีย้ายเครื่องและอัปเดตเวอร์ชัน',
+                                    desc: 'คืนสิทธิ์ก่อนย้ายเครื่องและอัปเดต Patch',
+                                    url: 'https://app-service.synology.me:8080/sharing/qlc5rrwI0',
+                                    btnLabel: 'ดาวน์โหลด'
+                                },
+                                {
+                                    logoType: 'folder',
+                                    title: 'คลังคู่มือติดตั้งและแก้ปัญหา',
+                                    desc: 'รวมไฟล์เอกสารเทคนิคสำหรับซัพพอร์ต',
+                                    url: 'https://app-service.synology.me:8080/fsdownload/zWiSsbdKw/',
+                                    btnLabel: 'เปิดคลังไฟล์'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'KEY', iconColor: 'icon-blue',
-                            title: 'วิธีดึงและฝากสิทธิ์ Softkey (LMT)',
-                            desc: 'จัดการ License ผ่าน License Manager Tool',
-                            url: 'https://app-service.synology.me:8080/sharing/boDN2oUNU',
-                            btnLabel: 'ดาวน์โหลด'
+                            id: 'license',
+                            color: 'amber',
+                            tabLabel: 'License & Driver',
+                            title: 'จัดการสิทธิ์ License & Driver',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'วิธีดึงและฝากสิทธิ์ Softkey (LMT)',
+                                    desc: 'จัดการ License ผ่าน License Manager Tool',
+                                    url: 'https://app-service.synology.me:8080/sharing/boDN2oUNU',
+                                    btnLabel: 'ดาวน์โหลด'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'วิธีอัปเกรด CodeMeter Driver',
+                                    desc: 'อัปเดต Driver และ Firmware คีย์เดิม',
+                                    url: 'https://app-service.synology.me:8080/sharing/V5lnEMwtN',
+                                    btnLabel: 'ดาวน์โหลด'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'UPD', iconColor: 'icon-blue',
-                            title: 'วิธีย้ายเครื่องและอัปเดตเวอร์ชัน',
-                            desc: 'คืนสิทธิ์ก่อนย้ายเครื่องและอัปเดต Patch',
-                            url: 'https://app-service.synology.me:8080/sharing/qlc5rrwI0',
-                            btnLabel: 'ดาวน์โหลด'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'CM', iconColor: 'icon-dark',
-                            title: 'วิธีอัปเกรด CodeMeter Driver',
-                            desc: 'อัปเดต Driver และ Firmware คีย์เดิม',
-                            url: 'https://app-service.synology.me:8080/sharing/V5lnEMwtN',
-                            btnLabel: 'ดาวน์โหลด'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'ADD', iconColor: 'icon-orange',
-                            title: 'คู่มือติดตั้ง ThaiBIM และ Eptar',
-                            desc: 'วิธีติดตั้ง Add-On งานไทยและเหล็กเสริม',
-                            url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn',
-                            btnLabel: 'คู่มือ ThaiBIM',
-                            url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
-                            btnLabel2: 'คู่มือ Eptar'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'ZIP', iconColor: 'icon-green',
-                            title: 'คลังคู่มือติดตั้งและแก้ปัญหา',
-                            desc: 'รวมไฟล์เอกสารเทคนิคสำหรับซัพพอร์ต',
-                            url: 'https://app-service.synology.me:8080/fsdownload/zWiSsbdKw/',
-                            btnLabel: 'เปิดคลังไฟล์'
+                            id: 'addon',
+                            color: 'purple',
+                            tabLabel: 'Add-On & วิดีโอ',
+                            title: 'คู่มือ Add-On (ThaiBIM / Eptar) & วิดีโอ',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'คู่มือติดตั้ง Add-On ThaiBIM',
+                                    desc: 'ขั้นตอนติดตั้ง Add-On งานไทยบน Archicad',
+                                    url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn',
+                                    btnLabel: 'ดาวน์โหลด'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'คู่มือติดตั้ง Eptar Reinforcement 7.0 / 6.0',
+                                    desc: 'วิธีติดตั้งและลงทะเบียน (Registration)',
+                                    url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view',
+                                    btnLabel: 'v6.0',
+                                    url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
+                                    btnLabel2: 'v7.0',
+                                    btn2Primary: true
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'คู่มือติดตั้ง Eptar Reinforcement 3.5',
+                                    desc: 'วิธีติดตั้งและลงทะเบียนสำหรับรุ่นเดิม',
+                                    url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view',
+                                    btnLabel: 'ดาวน์โหลด'
+                                },
+                                {
+                                    logoType: 'video',
+                                    title: 'รายการบอกให้ BIM (37 EP)',
+                                    desc: 'เพลย์ลิสต์ YouTube สอนใช้งาน ThaiBIM & Archicad',
+                                    url: 'https://youtube.com/playlist?list=PLOlTyskhMTyaH24xNyIjzTnfe1ftFR96w&si=h_efmFZ1MAjXFFgf',
+                                    btnLabel: 'เปิดวิดีโอ'
+                                }
+                            ]
                         }
                     ]
                 },
                 faq: {
                     heading: 'คำถามที่พบบ่อย',
-                    filterPlaceholder: 'ค้นหาคำถามหรือคำตอบ...',
+                    filterPlaceholder: 'ค้นหาคำถาม...',
                     items: [
                         {
                             q: 'รุ่น Studio, Collaborate และ Max แตกต่างกันอย่างไร?',
@@ -3323,7 +3888,27 @@
                         },
                         {
                             q: 'รุ่นเดิมอย่าง Archicad Solo ยังมีจำหน่ายหรือไม่?',
-                            a: 'Graphisoft ปรับแพ็กเกจใหม่เป็น Subscription 3 ระดับคือ Studio, Collaborate และ Max แทนรุ่น Solo เดิม ทำให้ผู้ใช้งานเดี่ยวในรุ่น Studio ได้ฟีเจอร์เต็มรูปแบบโดยไม่ถูกตัดความสามารถหลัก'
+                            a: 'Graphisoft ปรับแพ็กเกจใหม่เป็น Subscription 3 ระดับคือ Studio, Collaborate และ Max แทนรุ่น Solo เดิม ทำให้ผู้ใช้งานเดี่ยวในรุ่น Studio ได้ฟีเจอร์เต็มรูปแบบโดยไม่ถูกตัดความสามารถหลักค่ะ'
+                        },
+                        {
+                            q: 'AI Visualizer และ AI Assistant ใน Archicad 29-30 ทำงานอย่างไร ต้องใช้การ์ดจอแรงไหม?',
+                            a: 'AI Visualizer รุ่นใหม่ทำงานบนระบบคลาวด์เต็มรูปแบบ (ไม่กิน VRAM การ์ดจอในเครื่อง) ช่วยสร้างภาพเรนเดอร์จากโมเดลได้ทันที ส่วน AI Assistant เป็นผู้ช่วยในตัวโปรแกรมที่ช่วยค้นหาข้อมูลโมเดลและแนะนำขั้นตอนทำงาน โดยทั้งสองฟีเจอร์รวมอยู่ในแผน Subscription ค่ะ'
+                        },
+                        {
+                            q: 'Archicad 30 รองรับเครื่อง Mac ชิป Apple Silicon (M1-M4) และ BIMcloud บน macOS หรือไม่?',
+                            a: 'ตัวโปรแกรม Archicad รันแบบ Native บน Mac ชิป M1-M4 ได้เต็มประสิทธิภาพค่ะ แต่สำหรับระบบเซิร์ฟเวอร์ BIMcloud / BIMcloud Basic แบบติดตั้งเอง (On-Premise) ทาง Graphisoft ทยอยยุติการรองรับบน macOS แล้ว จึงแนะนำให้ทีมที่ใช้ Mac ติดตั้ง BIMcloud บน Windows Server หรือใช้งาน BIMcloud SaaS แทนค่ะ'
+                        },
+                        {
+                            q: 'Archicad ทำงานร่วมกับทีมที่ใช้ Revit, AutoCAD และไฟล์ IFC ได้ดีแค่ไหน?',
+                            a: 'Archicad รองรับมาตรฐาน OpenBIM (IFC4 / IDS / BCF) รวมถึงนำเข้า-ส่งออกไฟล์ RVT (Revit) และ DWG/DXF โดยตรง ช่วยให้สถาปนิกทำงานร่วมกับวิศวกรโครงสร้างและงานระบบต่างค่ายได้ราบรื่นค่ะ'
+                        },
+                        {
+                            q: 'BIMcloud Basic กับ BIMcloud SaaS ต่างกันอย่างไร และควรเลือกแบบไหน?',
+                            a: 'BIMcloud Basic ฟรีในรุ่น Studio เหมาะกับทีมที่ทำงานในเครือข่าย LAN ออฟฟิศเดียวกันและตั้งเซิร์ฟเวอร์เอง ส่วน BIMcloud SaaS (รวมใน Collaborate และ Max) ทำงานผ่านคลาวด์ได้จากทุกที่ ไม่ต้องดูแลเซิร์ฟเวอร์ รองรับทีมงานนอกสถานที่และแบ่งสิทธิ์ละเอียดค่ะ'
+                        },
+                        {
+                            q: 'ลูกค้าที่ใช้ License ซื้อขาด (Perpetual) รุ่นเก่า สามารถย้ายมาเป็น Subscription และเปิดไฟล์เดิมได้ไหม?',
+                            a: 'เปิดไฟล์โครงการเดิมได้ค่ะ โดยแนะนำให้ตรวจอัปเดต Template และ Global Libraries ตามคู่มือ Migration Guide ส่วนการเปลี่ยนจาก Perpetual เดิมมาเป็นแผน Subscription สามารถปรึกษาทีมขาย CI-3D เพื่อรับเงื่อนไขราคาพิเศษสำหรับลูกค้าเดิมค่ะ'
                         }
                     ]
                 }
@@ -3346,10 +3931,10 @@
                     hintClose: 'Click outside or press ESC to close',
                     btnCopySales: 'Copy Sales Script'
                 },
-                toastCopied: 'Link copied to clipboard',
-                toastScriptCopied: 'Client chat script copied',
-                toastEmailCopied: 'Email draft copied',
-                toastEmlDone: 'Standard HTML email draft (.eml) downloaded',
+                toastCopied: 'Link copied',
+                toastScriptCopied: 'Script copied',
+                toastEmailCopied: 'Email copied',
+                toastEmlDone: '.eml draft created',
                 copyBtn: 'Copy Script',
                 copyLinkBtn: 'Copy Link',
                 nav: {
@@ -3483,169 +4068,272 @@
                 },
                 sales: {
                     heading: 'Sales Materials',
-                    filterPlaceholder: 'Filter decks, comparisons, specs...',
-                    items: [
+                    filterPlaceholder: 'Search documents...',
+                    allTabLabel: 'All',
+                    unitLabel: 'items',
+                    groups: [
                         {
-                            iconType: 'text', iconValue: 'PPT', iconColor: 'icon-orange',
-                            title: 'Archicad Sales Presentation Deck',
-                            desc: 'Client-ready overview slides covering key BIM benefits',
-                            url: 'https://app-service.synology.me:8080/sharing/Qzi8ieSLD',
-                            btnLabel: 'Download'
+                            id: 'pitch',
+                            color: 'blue',
+                            tabLabel: 'Decks & Compare',
+                            title: 'Presentations & Comparisons',
+                            items: [
+                                {
+                                    logoType: 'ppt',
+                                    title: 'Archicad Presentation Deck',
+                                    desc: 'Client-ready overview slides covering BIM highlights',
+                                    url: 'https://app-service.synology.me:8080/sharing/Qzi8ieSLD',
+                                    btnLabel: 'Download'
+                                },
+                                {
+                                    logoType: 'excel',
+                                    title: 'Archicad vs Revit vs SketchUp',
+                                    desc: 'Side-by-side competitive feature comparison matrix',
+                                    url: 'https://app-service.synology.me:8080/sharing/Hjnj8gM4J',
+                                    btnLabel: 'Download'
+                                },
+                                {
+                                    logoType: 'excel',
+                                    title: 'Editions & Subscription Reference',
+                                    desc: 'Licensing breakdown sheets for quotations',
+                                    url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
+                                    btnLabel: 'Editions',
+                                    url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
+                                    btnLabel2: 'Subscription'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'CMP', iconColor: 'icon-red',
-                            title: 'Archicad vs Revit vs SketchUp Comparison',
-                            desc: 'Side-by-side competitive feature matrix for proposals',
-                            url: 'https://app-service.synology.me:8080/sharing/Hjnj8gM4J',
-                            btnLabel: 'Download'
+                            id: 'ref',
+                            color: 'green',
+                            tabLabel: 'Training & Specs',
+                            title: 'Training, Specs & Official Plans',
+                            items: [
+                                {
+                                    logoType: 'word',
+                                    title: 'Archicad Training Courses',
+                                    desc: 'Course outlines ready to attach with proposals',
+                                    url: 'https://workdrive.zoho.com/folder/u03w6a0590bc870cb40dfaadbe3705715fb15',
+                                    btnLabel: 'Open Folder'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Recommended Hardware Specs',
+                                    desc: 'System requirements for pre-sales hardware checks',
+                                    url: 'https://app-service.synology.me:8080/sharing/H2G7d12x7',
+                                    btnLabel: 'Download'
+                                },
+                                {
+                                    logoType: 'web',
+                                    title: 'Official Graphisoft Plans',
+                                    desc: 'Live official reference for Studio, Collaborate & Max',
+                                    url: OFFICIAL_PRICING_URL,
+                                    btnLabel: 'Open Site'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'PLAN', iconColor: 'icon-blue',
-                            title: 'Edition & Subscription Reference Sheets',
-                            desc: 'Licensing breakdown charts for customer quotations',
-                            url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
-                            btnLabel: 'Editions',
-                            url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
-                            btnLabel2: 'Subscription'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'WEB', iconColor: 'icon-purple',
-                            title: 'Official Graphisoft Plans & Pricing',
-                            desc: 'Live official reference for Studio, Collaborate, and Max',
-                            url: OFFICIAL_PRICING_URL,
-                            btnLabel: 'Open Site'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'TRN', iconColor: 'icon-green',
-                            title: 'Archicad Training Course Outlines',
-                            desc: 'Curriculum files ready to attach with client proposals',
-                            url: 'https://workdrive.zoho.com/folder/u03w6a0590bc870cb40dfaadbe3705715fb15',
-                            btnLabel: 'Open Folder'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'SPEC', iconColor: 'icon-dark',
-                            title: 'Recommended Hardware Specifications',
-                            desc: 'System requirement sheet for pre-sales hardware checks',
-                            url: 'https://app-service.synology.me:8080/sharing/H2G7d12x7',
-                            btnLabel: 'Download'
+                            id: 'eptar',
+                            color: 'purple',
+                            tabLabel: 'Eptar Docs',
+                            title: 'Eptar Reinforcement Sales Materials',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Eptar Main Features Compare',
+                                    desc: 'Feature comparison sheets (v5.0 / v6.0)',
+                                    url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view',
+                                    btnLabel: 'v5.0',
+                                    url2: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing',
+                                    btnLabel2: 'v6.0',
+                                    btn2Primary: true
+                                },
+                                {
+                                    logoType: 'word',
+                                    title: 'Eptar Reinforcement 4.0 Overview',
+                                    desc: 'Product specification and feature details',
+                                    url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view',
+                                    btnLabel: 'Open Doc'
+                                }
+                            ]
                         }
                     ]
                 },
                 install: {
-                    heading: 'Downloads & Add-Ons',
-                    filterPlaceholder: 'Filter v29, v28, ThaiBIM, Eptar...',
+                    heading: 'Downloads',
+                    filterPlaceholder: 'Search files...',
+                    allTabLabel: 'All',
+                    unitLabel: 'items',
                     groups: [
                         {
-                            title: 'Main Installers',
+                            id: 'core',
+                            color: 'blue',
+                            tabLabel: 'Installers',
+                            title: 'Archicad Installers',
                             items: [
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 29 Tech Preview',
-                                    desc: 'Archicad 29.0.0 INT installer for Windows',
-                                    meta: 'Windows',
+                                    desc: 'v29.0.0 INT preview installer',
+                                    btnLabel: 'Windows',
+                                    btnPrimary: true,
                                     url: 'https://dl.graphisoft.com/tech-preview/29/INT/Archicad-29.0.0-Technology-Preview-INT.exe'
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'Archicad 28 Pro (Windows)',
-                                    desc: 'Main Professional installer for Windows',
-                                    meta: 'Windows',
-                                    url: 'https://app-service.synology.me:8080/sharing/oq3fVARkP'
+                                    title: 'Archicad 28 Professional',
+                                    desc: 'Full version with Teamwork',
+                                    btnLabel: 'macOS',
+                                    url: 'https://app-service.synology.me:8080/sharing/1ezzsu7Gj',
+                                    btnLabel2: 'Windows',
+                                    url2: 'https://app-service.synology.me:8080/sharing/oq3fVARkP',
+                                    btn2Primary: true
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'Archicad 28 Pro (macOS)',
-                                    desc: 'Main Professional installer for macOS',
-                                    meta: 'macOS',
-                                    url: 'https://app-service.synology.me:8080/sharing/1ezzsu7Gj'
+                                    title: 'Archicad 28 Solo',
+                                    desc: 'Standalone single-user edition',
+                                    btnLabel: 'macOS',
+                                    url: 'https://app-service.synology.me:8080/sharing/gxqOhIIRU',
+                                    btnLabel2: 'Windows',
+                                    url2: 'https://app-service.synology.me:8080/sharing/Q75wUNyau',
+                                    btn2Primary: true
                                 },
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'Archicad 28 Solo (Windows)',
-                                    desc: 'Standard Solo installer for Windows',
-                                    meta: 'Windows',
-                                    url: 'https://app-service.synology.me:8080/sharing/Q75wUNyau'
-                                },
-                                {
-                                    img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'Archicad 28 Solo (macOS)',
-                                    desc: 'Standard Solo installer for macOS',
-                                    meta: 'macOS',
-                                    url: 'https://app-service.synology.me:8080/sharing/gxqOhIIRU'
-                                },
-                                {
-                                    img: '../images/Archicad logo.png',
-                                    title: 'Archicad 27 Pro',
-                                    desc: 'Build 3001 installer for v27 projects',
-                                    meta: 'Version 27',
+                                    title: 'Archicad 27 Professional',
+                                    desc: 'Build 3001 installer',
                                     url: 'https://app-service.synology.me:8080/sharing/Kq0W2rTLF'
                                 },
                                 {
-                                    img: '../images/Archicad logo.png',
+                                    img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 27 Solo',
-                                    desc: 'Standard Solo installer for v27 accounts',
-                                    meta: 'Version 27',
+                                    desc: 'Standalone installer',
                                     url: 'https://app-service.synology.me:8080/sharing/g46fAcsiC'
                                 },
                                 {
-                                    img: '../images/Archicad logo.png',
+                                    img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 26 Solo',
-                                    desc: 'Archicad 26 installer for legacy accounts',
-                                    meta: 'Version 26',
+                                    desc: 'Installer for legacy projects',
                                     url: 'https://app-service.synology.me:8080/sharing/45BpQZMPW'
                                 }
                             ]
                         },
                         {
-                            title: 'Templates, Add-Ons & Licensing Tools',
+                            id: 'template',
+                            color: 'green',
+                            tabLabel: 'Template & ThaiBIM',
+                            title: 'Template & ThaiBIM',
                             items: [
                                 {
+                                    id: 'tpl_thai',
                                     img: '../images/new Template.png',
-                                    title: 'Standard Templates (.TPL)',
-                                    desc: 'Localized architectural templates for v18–v27',
-                                    meta: 'Template',
-                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/template-downloads'
+                                    title: 'Thai Standard Template',
+                                    desc: 'Standard Template (Archicad 19–27)',
+                                    btnLabel: 'Download v27',
+                                    btnPrimary: true,
+                                    url: 'https://app-service.synology.me:8080/sharing/YbxYm3NJj',
+                                    drawerLabel: '9 versions',
+                                    subItems: [
+                                        { title: 'Template Archicad 27', sub: 'Latest release', latest: true, url: 'https://app-service.synology.me:8080/sharing/YbxYm3NJj' },
+                                        { title: 'Template Archicad 26', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/3LQ9V1qGR' },
+                                        { title: 'Template Archicad 25', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/C3mb5EQNy' },
+                                        { title: 'Template Archicad 24', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/Scjqlcymg' },
+                                        { title: 'Template Archicad 23', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/RmBDPfowD' },
+                                        { title: 'Template Archicad 22', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/WiFk5vl6n' },
+                                        { title: 'Template Archicad 21', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/endUhlZDk' },
+                                        { title: 'Template Archicad 20', sub: 'Standard Template', url: 'https://app-service.synology.me:8080/sharing/wpZQFPG39' },
+                                        { title: 'Template Archicad 19', sub: 'Legacy version', url: 'https://app-service.synology.me:8080/sharing/XlWXV5LnE' }
+                                    ]
                                 },
                                 {
+                                    id: 'thaibim_pkg',
                                     img: '../images/ThaiBIM 2.png',
                                     title: 'ThaiBIM Installer',
-                                    desc: 'Thai quantity takeoff and standard add-on',
-                                    meta: 'Add-On',
-                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/thaibim-downloads'
-                                },
+                                    desc: 'Thai Objects & BOQ Add-On (Archicad 23–26)',
+                                    btnLabel: 'Download v26',
+                                    btnPrimary: true,
+                                    url: 'https://app-service.synology.me:8080/sharing/OuNw09Jyb',
+                                    drawerLabel: '4 versions & guide',
+                                    subItems: [
+                                        { title: 'ThaiBIM Archicad 26', sub: 'For Softkey (Latest)', latest: true, url: 'https://app-service.synology.me:8080/sharing/OuNw09Jyb' },
+                                        { title: 'ThaiBIM Archicad 25', sub: 'Add-On & Objects', url: 'https://app-service.synology.me:8080/sharing/S57aYUH0z' },
+                                        { title: 'ThaiBIM Archicad 24', sub: 'Add-On & Objects', url: 'https://app-service.synology.me:8080/sharing/xjoX9R63d' },
+                                        { title: 'ThaiBIM Archicad 23', sub: 'Add-On & Objects', url: 'https://app-service.synology.me:8080/sharing/4BmEeBOgT' }
+                                    ],
+                                    subResourcesTitle: 'ThaiBIM Setup Manual & Training Playlist',
+                                    subResources: [
+                                        { title: 'ThaiBIM Add-On Setup Manual', sub: 'Step-by-step PDF guide', btnLabel: 'Open Manual', url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn' },
+                                        { title: 'Bok Hai BIM Video Series (37 EP)', sub: 'YouTube training playlist', btnLabel: 'Watch', url: 'https://youtube.com/playlist?list=PLOlTyskhMTyaH24xNyIjzTnfe1ftFR96w&si=h_efmFZ1MAjXFFgf' }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: 'addon',
+                            color: 'purple',
+                            tabLabel: 'Add-Ons',
+                            title: 'Add-Ons & Extensions',
+                            items: [
                                 {
-                                    img: '../images/Eptar.jpg',
+                                    id: 'eptar_pkg',
+                                    img: '../images/Logo BIM/Eptar.jpg',
                                     title: 'Eptar Reinforcement',
-                                    desc: 'Concrete reinforcement modeling add-on',
-                                    meta: 'Add-On',
-                                    url: 'https://sites.google.com/view/poducts-aec3d-tools/01-archicad-bim/eptar-downloads'
+                                    desc: '3D concrete Rebar Add-On (Archicad 20–28)',
+                                    btnLabel: 'Download v7.0',
+                                    btnPrimary: true,
+                                    url: 'https://www.eptar.hu/cad_content/download_manager.php?eid=895',
+                                    drawerLabel: '10 versions & docs',
+                                    subItems: [
+                                        { title: 'Eptar Reinforcement 7.0', sub: 'Archicad 23–28 (Latest 2025)', latest: true, btnLabel: 'Windows', btnPrimary: true, url: 'https://www.eptar.hu/cad_content/download_manager.php?eid=895' },
+                                        { title: 'Eptar Reinforcement 6.1.2', sub: 'Archicad 23–28', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/Qib1z44ZX' },
+                                        { title: 'Eptar Reinforcement 6.0.0', sub: 'Archicad 23–28', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ' },
+                                        { title: 'Eptar Reinforcement 5.1.0', sub: 'Archicad 23–27', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/tn0tPSseQ' },
+                                        { title: 'Eptar Reinforcement 5.0', sub: 'Archicad 23–27 (v5.0.6 / v5.0.4)', btnLabel: 'macOS', url: 'https://app-service.synology.me:8080/sharing/NBstbSLAq', btnLabel2: 'Windows', url2: 'https://app-service.synology.me:8080/sharing/TSXN6kdp6', btn2Primary: true },
+                                        { title: 'Eptar Reinforcement 4.5.0', sub: 'Archicad 24–26', btnLabel: 'macOS', url: 'https://app-service.synology.me:8080/sharing/JfNTmVVIC', btnLabel2: 'Windows', url2: 'https://app-service.synology.me:8080/sharing/gQW5fjgSY', btn2Primary: true },
+                                        { title: 'Eptar Reinforcement 3.5.0', sub: 'Archicad 24–25', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/y9z5Ziie3' },
+                                        { title: 'Eptar Reinforcement 3.1.0', sub: 'Archicad 23–24', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/TBeUg11sg' },
+                                        { title: 'Eptar Reinforcement 2.1.0', sub: 'Archicad 22–23', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/OO9NLEfHL' },
+                                        { title: 'Eptar Reinforcement 2.0.08', sub: 'Archicad 20–22', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/MF3f3rkq5' }
+                                    ],
+                                    subResourcesTitle: 'Eptar Setup Manuals & Feature Comparisons',
+                                    subResources: [
+                                        { title: 'Install & Registration 7.0 / 6.0', sub: 'Setup & activation guides', btnLabel: 'v6.0', url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view', btnLabel2: 'v7.0', url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ', btn2Primary: true },
+                                        { title: 'Install & Registration 3.5', sub: 'Legacy setup guide', btnLabel: 'Open Manual', url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view' },
+                                        { title: 'Features Compare 6.0 / 5.0', sub: 'Feature comparison sheets', btnLabel: 'v5.0', url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view', btnLabel2: 'v6.0', url2: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing', btn2Primary: true },
+                                        { title: 'Eptar 4.0 Overview', sub: 'Product details document', btnLabel: 'Open Doc', url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view' }
+                                    ]
                                 },
                                 {
                                     img: '../images/Product logo/MEP.png',
                                     title: 'MEP Designer',
-                                    desc: 'HVAC, plumbing, and electrical modeling tools',
-                                    meta: 'MEP',
+                                    desc: 'HVAC, plumbing & electrical tools',
                                     url: OFFICIAL_MEP_URL
                                 },
                                 {
                                     img: '../images/Add-On.png',
-                                    title: 'Graphisoft Add-Ons & Goodies',
-                                    desc: 'Official extensions and library downloads',
-                                    meta: 'Official',
+                                    title: 'Graphisoft Add-Ons',
+                                    desc: 'Official Add-Ons & Libraries',
                                     url: OFFICIAL_ADDON_URL
-                                },
+                                }
+                            ]
+                        },
+                        {
+                            id: 'license',
+                            color: 'amber',
+                            tabLabel: 'License & Driver',
+                            title: 'License & Driver Tools',
+                            items: [
                                 {
                                     img: '../images/LMT.jpg',
                                     title: 'License Manager Tool (LMT)',
-                                    desc: 'Upload and download software keys across machines',
-                                    meta: 'Licensing',
+                                    desc: 'Upload / download Softkey',
                                     url: OFFICIAL_LMT_URL
                                 },
                                 {
-                                    textIcon: 'CM', iconColor: 'icon-dark',
+                                    logoType: 'cm',
                                     title: 'CodeMeter Driver',
-                                    desc: 'Protection key driver for legacy licenses',
-                                    meta: 'Driver',
+                                    desc: 'Driver for legacy keys',
                                     url: OFFICIAL_CODEMETER_URL
                                 }
                             ]
@@ -3654,84 +4342,152 @@
                 },
                 trial: {
                     heading: '30-Day Free Trial',
-                    items: [
+                    filterPlaceholder: 'Search...',
+                    allTabLabel: 'All',
+                    unitLabel: 'items',
+                    groups: [
                         {
-                            iconType: 'img', iconValue: '../images/Product logo/Archicad new logo.png',
-                            title: 'Register for 30-Day Official Trial',
-                            desc: 'Activate a free 30-day trial with a Graphisoft ID account',
-                            url: 'https://www.graphisoft.com/en-th/trial/archicad/',
-                            btnLabel: 'Register'
+                            id: 'register',
+                            color: 'blue',
+                            tabLabel: 'Registration',
+                            title: 'Trial Registration & Account',
+                            items: [
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'Register for 30-Day Official Trial',
+                                    desc: 'Activate a free 30-day trial via Graphisoft ID',
+                                    url: 'https://www.graphisoft.com/en-th/trial/archicad/',
+                                    btnLabel: 'Register',
+                                    btnPrimary: true
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Graphisoft ID Registration Guide',
+                                    desc: 'How to create and verify a Graphisoft ID',
+                                    url: 'https://app-service.synology.me:8080/sharing/Ylg7te9v0',
+                                    btnLabel: 'Open'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'Free Trial Request Guide',
-                            desc: 'Step-by-step instructions ready to share with prospects',
-                            url: 'https://app-service.synology.me:8080/sharing/1wguUt5AT',
-                            btnLabel: 'Open'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'Trial Installation Manual',
-                            desc: 'Walkthrough for installing and launching Trial mode',
-                            url: 'https://drive.google.com/file/d/1Qg2WdFWrKMJ10HzVvSkm1IJVUWxFNUJr/view?usp=drive_link',
-                            btnLabel: 'Open'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'ID', iconColor: 'icon-blue',
-                            title: 'Graphisoft ID Registration Guide',
-                            desc: 'How to create and verify a Graphisoft ID for licensing',
-                            url: 'https://app-service.synology.me:8080/sharing/Ylg7te9v0',
-                            btnLabel: 'Open'
+                            id: 'guide',
+                            color: 'green',
+                            tabLabel: 'Trial Guides',
+                            title: 'Trial Request & Setup Manuals',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Free Trial Request Guide',
+                                    desc: 'Step-by-step instructions to share with clients',
+                                    url: 'https://app-service.synology.me:8080/sharing/1wguUt5AT',
+                                    btnLabel: 'Open'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Trial Installation Manual',
+                                    desc: 'Walkthrough for installing and launching Trial mode',
+                                    url: 'https://drive.google.com/file/d/1Qg2WdFWrKMJ10HzVvSkm1IJVUWxFNUJr/view?usp=drive_link',
+                                    btnLabel: 'Open'
+                                }
+                            ]
                         }
                     ]
                 },
                 docs: {
                     heading: 'Manuals & Setup',
-                    filterPlaceholder: 'Filter install, Softkey, CodeMeter...',
-                    items: [
+                    filterPlaceholder: 'Search manuals...',
+                    allTabLabel: 'All',
+                    unitLabel: 'items',
+                    groups: [
                         {
-                            iconType: 'text', iconValue: 'PDF', iconColor: 'icon-red',
-                            title: 'Archicad 28 Installation Manual',
-                            desc: 'Complete step-by-step desktop setup instructions',
-                            url: 'https://app-service.synology.me:8080/sharing/BSUXwkc4g',
-                            btnLabel: 'Download'
+                            id: 'setup',
+                            color: 'blue',
+                            tabLabel: 'Install & Update',
+                            title: 'Installation & Updates',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Archicad 28 Installation Manual',
+                                    desc: 'Step-by-step desktop setup instructions',
+                                    url: 'https://app-service.synology.me:8080/sharing/BSUXwkc4g',
+                                    btnLabel: 'Download'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'License Return & Version Update',
+                                    desc: 'Transfer keys safely and install patches',
+                                    url: 'https://app-service.synology.me:8080/sharing/qlc5rrwI0',
+                                    btnLabel: 'Download'
+                                },
+                                {
+                                    logoType: 'folder',
+                                    title: 'Support Documentation Archive',
+                                    desc: 'All technical setup and troubleshooting files',
+                                    url: 'https://app-service.synology.me:8080/fsdownload/zWiSsbdKw/',
+                                    btnLabel: 'Open Archive'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'KEY', iconColor: 'icon-blue',
-                            title: 'Softkey Download & Upload Guide (LMT)',
-                            desc: 'Manage standalone software keys via License Manager Tool',
-                            url: 'https://app-service.synology.me:8080/sharing/boDN2oUNU',
-                            btnLabel: 'Download'
+                            id: 'license',
+                            color: 'amber',
+                            tabLabel: 'License & Driver',
+                            title: 'License & Driver Management',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Softkey Download & Upload (LMT)',
+                                    desc: 'Manage standalone keys via License Manager Tool',
+                                    url: 'https://app-service.synology.me:8080/sharing/boDN2oUNU',
+                                    btnLabel: 'Download'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'CodeMeter Driver Upgrade Guide',
+                                    desc: 'Driver and firmware update steps for legacy keys',
+                                    url: 'https://app-service.synology.me:8080/sharing/V5lnEMwtN',
+                                    btnLabel: 'Download'
+                                }
+                            ]
                         },
                         {
-                            iconType: 'text', iconValue: 'UPD', iconColor: 'icon-blue',
-                            title: 'License Return & Version Update Guide',
-                            desc: 'Transfer keys safely and install official software updates',
-                            url: 'https://app-service.synology.me:8080/sharing/qlc5rrwI0',
-                            btnLabel: 'Download'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'CM', iconColor: 'icon-dark',
-                            title: 'CodeMeter Driver Upgrade Guide',
-                            desc: 'Driver and firmware update steps for hardware key users',
-                            url: 'https://app-service.synology.me:8080/sharing/V5lnEMwtN',
-                            btnLabel: 'Download'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'ADD', iconColor: 'icon-orange',
-                            title: 'ThaiBIM & Eptar Setup Manuals',
-                            desc: 'Installation instructions for ThaiBIM and Eptar add-ons',
-                            url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn',
-                            btnLabel: 'ThaiBIM Guide',
-                            url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
-                            btnLabel2: 'Eptar Guide'
-                        },
-                        {
-                            iconType: 'text', iconValue: 'ZIP', iconColor: 'icon-green',
-                            title: 'Full Support Documentation Archive',
-                            desc: 'All technical installation and troubleshooting files',
-                            url: 'https://app-service.synology.me:8080/fsdownload/zWiSsbdKw/',
-                            btnLabel: 'Open Archive'
+                            id: 'addon',
+                            color: 'purple',
+                            tabLabel: 'Add-Ons & Videos',
+                            title: 'Add-On Manuals (ThaiBIM / Eptar) & Videos',
+                            items: [
+                                {
+                                    logoType: 'pdf',
+                                    title: 'ThaiBIM Add-On Setup Manual',
+                                    desc: 'Installation guide for ThaiBIM on Archicad',
+                                    url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn',
+                                    btnLabel: 'Download'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Eptar Reinforcement 7.0 / 6.0 Manual',
+                                    desc: 'Installation and registration steps',
+                                    url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view',
+                                    btnLabel: 'v6.0',
+                                    url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
+                                    btnLabel2: 'v7.0',
+                                    btn2Primary: true
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Eptar Reinforcement 3.5 Manual',
+                                    desc: 'Legacy setup and registration guide',
+                                    url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view',
+                                    btnLabel: 'Download'
+                                },
+                                {
+                                    logoType: 'video',
+                                    title: 'Bok Hai BIM Video Series (37 EP)',
+                                    desc: 'YouTube training playlist for ThaiBIM & Archicad',
+                                    url: 'https://youtube.com/playlist?list=PLOlTyskhMTyaH24xNyIjzTnfe1ftFR96w&si=h_efmFZ1MAjXFFgf',
+                                    btnLabel: 'Watch'
+                                }
+                            ]
                         }
                     ]
                 },
@@ -3758,6 +4514,26 @@
                         {
                             q: 'Is Archicad Solo still available for new purchases?',
                             a: 'Graphisoft transitioned new subscriptions to Studio, Collaborate, and Max so individual architects on Studio receive the full professional feature set without core restrictions.'
+                        },
+                        {
+                            q: 'How do AI Visualizer and AI Assistant work in Archicad 29-30, and do they need a heavy GPU?',
+                            a: 'The latest AI Visualizer runs in the cloud without heavy local VRAM requirements, turning 3D models into concept renders in seconds. AI Assistant helps query model data and streamline daily tasks directly inside active Subscription plans.'
+                        },
+                        {
+                            q: 'Does Archicad 30 run natively on Apple Silicon Macs (M1-M4), and what about BIMcloud on macOS?',
+                            a: 'Archicad desktop runs natively on Apple Silicon M1-M4 Macs at full speed. However, Graphisoft is phasing out on-premise macOS BIMcloud servers, so Mac offices should host BIMcloud on Windows Server or move to BIMcloud SaaS.'
+                        },
+                        {
+                            q: 'How well does Archicad collaborate with Revit, AutoCAD, and OpenBIM IFC teams?',
+                            a: 'Archicad supports native OpenBIM workflows (IFC4, IDS, BCF) plus direct RVT (Revit) and DWG/DXF exchange, enabling seamless multidisciplinary coordination with structural and MEP engineers.'
+                        },
+                        {
+                            q: 'What is the difference between BIMcloud Basic and BIMcloud SaaS?',
+                            a: 'BIMcloud Basic (included in Studio) is self-hosted for local LAN office teams. BIMcloud SaaS (included in Collaborate and Max) is fully cloud-hosted for remote Teamwork access anywhere with zero server maintenance.'
+                        },
+                        {
+                            q: 'Can legacy Perpetual users migrate to Subscription and open older project files?',
+                            a: 'Yes. Legacy projects open cleanly in newer releases by following the official Migration Guide for office templates and Global Libraries. Existing Perpetual customers can contact CI-3D sales for transition options.'
                         }
                     ]
                 }
@@ -3793,35 +4569,143 @@
             return escapeHtml(val);
         }
 
-        function renderRowItem(item, copyLabel) {
-            const iconHtml = item.iconType === 'img'
-                ? `<div class="icon-frame img-frame"><img src="${escapeHtml(item.iconValue)}" alt="${escapeHtml(item.title)}"></div>`
-                : `<div class="icon-frame ${escapeHtml(item.iconColor || 'icon-blue')}">${escapeHtml(item.iconValue)}</div>`;
+        function renderSubItemRow(sub, defaultBtnLabel, copyLabel) {
+            const btn1Label = sub.btnLabel || defaultBtnLabel;
+            const btn1Cls = sub.btnPrimary ? 'dl-mini-btn primary' : 'dl-mini-btn';
+            const btn2Html = sub.url2
+                ? `<a href="${escapeHtml(sub.url2)}" target="_blank" rel="noopener" class="${sub.btn2Primary ? 'dl-mini-btn primary' : 'dl-mini-btn'}">${escapeHtml(sub.btnLabel2)}</a>`
+                : '';
+            const copyPayload = sub.url2
+                ? `${sub.title}\n${sub.btnLabel2} : ${sub.url2}\n${btn1Label} : ${sub.url}`
+                : sub.url;
+            return `
+                <div class="dl-ver-item" data-subsearch="${escapeAttr((sub.title + ' ' + (sub.sub || '') + ' ' + btn1Label + ' ' + (sub.btnLabel2 || '')).toLowerCase())}">
+                    <div class="dl-ver-info">
+                        <div class="dl-ver-title">${sub.latest ? '<span class="dl-latest-dot" aria-hidden="true"></span>' : ''}<span>${escapeHtml(sub.title)}</span></div>
+                        ${sub.sub ? `<div class="dl-ver-sub">${escapeHtml(sub.sub)}</div>` : ''}
+                    </div>
+                    <div class="dl-ver-actions">
+                        <a href="${escapeHtml(sub.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
+                        ${btn2Html}
+                        <button type="button" class="dl-mini-copy" title="${escapeAttr(copyLabel)}" aria-label="${escapeAttr(copyLabel)}" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">${COPY_ICON}</button>
+                    </div>
+                </div>
+            `;
+        }
 
-            const btn2 = item.url2
-                ? `<a href="${escapeHtml(item.url2)}" target="_blank" rel="noopener" class="btn-pill">${escapeHtml(item.btnLabel2)}</a>`
+        function renderGroupedCard(item, defaultBtnLabel, copyLabel) {
+            const iconHtml = renderCardLogo(item);
+            const btn1Label = item.btnLabel || defaultBtnLabel;
+            const btn1Cls = item.btnPrimary ? 'btn-pill btn-os-primary' : 'btn-pill';
+            const btn2Html = item.url2
+                ? `<a href="${escapeHtml(item.url2)}" target="_blank" rel="noopener" class="${item.btn2Primary ? 'btn-pill btn-os-primary' : 'btn-pill'}">${escapeHtml(item.btnLabel2)}</a>`
+                : '';
+            const copyPayload = item.url2
+                ? `${item.title}\n${item.btnLabel2} : ${item.url2}\n${btn1Label} : ${item.url}`
+                : item.url;
+            const hasDrawer = Array.isArray(item.subItems) && item.subItems.length > 0;
+            const drawerToggleHtml = hasDrawer
+                ? `<button type="button" class="dl-drawer-toggle" onclick="toggleInstallDrawer(this)" aria-expanded="false"><span>${escapeHtml(item.drawerLabel || (item.subItems.length + ' versions'))}</span>${CHEVRON_DOWN_ICON}</button>`
                 : '';
 
-            return `
+            const rowHtml = `
                 <div class="row-card">
                     <div class="row-left">
                         ${iconHtml}
                         <div class="app-info">
-                            <h4>${escapeHtml(item.title)}</h4>
+                            <h4><span>${escapeHtml(item.title)}</span></h4>
                             <p>${escapeHtml(item.desc)}</p>
                         </div>
                     </div>
                     <div class="row-actions">
-                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn-pill">${escapeHtml(item.btnLabel)}</a>
-                        ${btn2}
-                        <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(item.url)}')">
+                        ${drawerToggleHtml}
+                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
+                        ${btn2Html}
+                        <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">
                             ${COPY_ICON}
                             <span>${escapeHtml(copyLabel)}</span>
                         </button>
                     </div>
                 </div>
             `;
+
+            if (!hasDrawer) {
+                return `<div class="dl-card-wrap" data-has-drawer="0">${rowHtml}</div>`;
+            }
+
+            const subResourcesHtml = (Array.isArray(item.subResources) && item.subResources.length > 0)
+                ? `
+                    <div class="dl-sub-res-wrap">
+                        <div class="dl-sub-res-label">${escapeHtml(item.subResourcesTitle || '')}</div>
+                        <div class="dl-ver-grid">
+                            ${item.subResources.map(sr => renderSubItemRow(sr, defaultBtnLabel, copyLabel)).join('')}
+                        </div>
+                    </div>
+                `
+                : '';
+
+            return `
+                <div class="dl-card-wrap" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
+                    ${rowHtml}
+                    <div class="dl-drawer">
+                        <div class="dl-ver-grid">
+                            ${item.subItems.map(sub => renderSubItemRow(sub, defaultBtnLabel, copyLabel)).join('')}
+                        </div>
+                        ${subResourcesHtml}
+                    </div>
+                </div>
+            `;
         }
+
+        function renderGroupedTabSection(tabKey, sectionId, dataObj, defaultBtnLabel, copyLabel) {
+            if (!window.__activeGroupCats) window.__activeGroupCats = {};
+            if (!window.__activeGroupCats[tabKey]) window.__activeGroupCats[tabKey] = 'all';
+            const activeCat = window.__activeGroupCats[tabKey];
+            const totalCount = dataObj.groups.reduce((sum, g) => sum + g.items.length, 0);
+            const filterInputId = `filter_${tabKey}`;
+
+            document.getElementById(sectionId).innerHTML = `
+                <div class="section-header-flex">
+                    <h2 class="section-title">${escapeHtml(dataObj.heading)}</h2>
+                    <input type="text" class="quick-filter" id="${filterInputId}" placeholder="${escapeHtml(dataObj.filterPlaceholder || '')}" oninput="filterGroupedTab('${tabKey}', '${sectionId}')">
+                </div>
+                <div class="dl-sub-tabs" role="tablist">
+                    <button type="button" class="dl-sub-tab ${activeCat === 'all' ? 'active' : ''}" data-cat="all" onclick="setGroupedTabCategory('${tabKey}', '${sectionId}', 'all')">
+                        <span>${escapeHtml(dataObj.allTabLabel || 'ทั้งหมด')}</span>
+                        <span class="dl-sub-cnt">${totalCount}</span>
+                    </button>
+                    ${dataObj.groups.map(g => `
+                        <button type="button" class="dl-sub-tab ${activeCat === g.id ? 'active' : ''}" data-cat="${escapeHtml(g.id)}" onclick="setGroupedTabCategory('${tabKey}', '${sectionId}', '${escapeAttr(g.id)}')">
+                            <span>${escapeHtml(g.tabLabel || g.title)}</span>
+                            <span class="dl-sub-cnt">${g.items.length}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="dl-groups-container">
+                    ${dataObj.groups.map(group => `
+                        <div class="dl-group-block" data-group-id="${escapeHtml(group.id)}">
+                            <div class="dl-group-head">
+                                <span class="dl-group-dot ${escapeHtml(group.color || 'blue')}"></span>
+                                <span>${escapeHtml(group.title)}</span>
+                                <span class="dl-group-pill ${escapeHtml(group.color || 'blue')}">${group.items.length} ${escapeHtml(dataObj.unitLabel || '')}</span>
+                            </div>
+                            <div class="list-wrapper">
+                                ${group.items.map(item => renderGroupedCard(item, defaultBtnLabel, copyLabel)).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            filterGroupedTab(tabKey, sectionId);
+        }
+
+        function toggleInstallDrawer(btn) {
+            const wrap = btn.closest('.dl-card-wrap');
+            if (!wrap) return;
+            const isOpen = wrap.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        window.toggleInstallDrawer = toggleInstallDrawer;
 
         function jumpToSection(elId) {
             const target = document.getElementById(elId);
@@ -3945,74 +4829,11 @@
                 </div>
             `;
 
-            // 2. Downloads Tab (Matching Trial Tab row-card layout — single-line readable rows)
-            document.getElementById('tab-install').innerHTML = `
-                <div class="section-header-flex">
-                    <h2 class="section-title">${escapeHtml(d.install.heading)}</h2>
-                    <input type="text" class="quick-filter" id="filterInstall" placeholder="${escapeHtml(d.install.filterPlaceholder)}" onkeyup="filterItems('tab-install', 'filterInstall')">
-                </div>
-                ${d.install.groups.map(group => `
-                    <div class="subsection-title"><span>${escapeHtml(group.title)}</span></div>
-                    <div class="list-wrapper">
-                        ${group.items.map(item => {
-                            const iconHtml = item.img
-                                ? `<div class="icon-frame img-frame"><img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}"></div>`
-                                : `<div class="icon-frame ${escapeHtml(item.iconColor || 'icon-dark')}">${escapeHtml(item.textIcon)}</div>`;
-                            const metaBadge = item.meta ? `<span class="meta-pill">${escapeHtml(item.meta)}</span>` : '';
-                            return `
-                                <div class="row-card">
-                                    <div class="row-left">
-                                        ${iconHtml}
-                                        <div class="app-info">
-                                            <h4><span>${escapeHtml(item.title)}</span>${metaBadge}</h4>
-                                            <p>${escapeHtml(item.desc)}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row-actions">
-                                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn-pill">${escapeHtml(d.email.downloadBtnLabel)}</a>
-                                        <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(item.url)}')">
-                                            ${COPY_ICON}
-                                            <span>${escapeHtml(d.copyLinkBtn)}</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                `).join('')}
-            `;
-
-            // 3. Trial Tab
-            document.getElementById('tab-trial').innerHTML = `
-                <div class="section-header-flex">
-                    <h2 class="section-title">${escapeHtml(d.trial.heading)}</h2>
-                </div>
-                <div class="list-wrapper">
-                    ${d.trial.items.map(item => renderRowItem(item, d.copyLinkBtn)).join('')}
-                </div>
-            `;
-
-            // 4. Docs Tab
-            document.getElementById('tab-docs').innerHTML = `
-                <div class="section-header-flex">
-                    <h2 class="section-title">${escapeHtml(d.docs.heading)}</h2>
-                    <input type="text" class="quick-filter" id="filterDocs" placeholder="${escapeHtml(d.docs.filterPlaceholder)}" onkeyup="filterItems('tab-docs', 'filterDocs')">
-                </div>
-                <div class="list-wrapper">
-                    ${d.docs.items.map(item => renderRowItem(item, d.copyLinkBtn)).join('')}
-                </div>
-            `;
-
-            // 5. Sales Materials Tab
-            document.getElementById('tab-sales').innerHTML = `
-                <div class="section-header-flex">
-                    <h2 class="section-title">${escapeHtml(d.sales.heading)}</h2>
-                    <input type="text" class="quick-filter" id="filterSales" placeholder="${escapeHtml(d.sales.filterPlaceholder)}" onkeyup="filterItems('tab-sales', 'filterSales')">
-                </div>
-                <div class="list-wrapper">
-                    ${d.sales.items.map(item => renderRowItem(item, d.copyLinkBtn)).join('')}
-                </div>
-            `;
+            // 2-5. Unified Option 1 Layout (Segmented Sub-Tabs + White-Framed Logos) for Downloads, Trial, Docs & Sales
+            renderGroupedTabSection('install', 'tab-install', d.install, d.email.downloadBtnLabel, d.copyLinkBtn);
+            renderGroupedTabSection('trial', 'tab-trial', d.trial, d.email.downloadBtnLabel, d.copyLinkBtn);
+            renderGroupedTabSection('docs', 'tab-docs', d.docs, d.email.downloadBtnLabel, d.copyLinkBtn);
+            renderGroupedTabSection('sales', 'tab-sales', d.sales, d.email.downloadBtnLabel, d.copyLinkBtn);
 
             // 6. FAQ Tab
             document.getElementById('tab-faq').innerHTML = `
@@ -4032,9 +4853,9 @@
 
             // Update sidebar counts
             document.getElementById('countInstall').textContent = d.install.groups.reduce((sum, g) => sum + g.items.length, 0);
-            document.getElementById('countTrial').textContent = d.trial.items.length;
-            document.getElementById('countDocs').textContent = d.docs.items.length;
-            document.getElementById('countSales').textContent = d.sales.items.length;
+            document.getElementById('countTrial').textContent = d.trial.groups.reduce((sum, g) => sum + g.items.length, 0);
+            document.getElementById('countDocs').textContent = d.docs.groups.reduce((sum, g) => sum + g.items.length, 0);
+            document.getElementById('countSales').textContent = d.sales.groups.reduce((sum, g) => sum + g.items.length, 0);
             document.getElementById('countFaq').textContent = d.faq.items.length;
 
             syncEmailModalLabels();
@@ -4122,6 +4943,75 @@
             const text = PAGE_DATA[currentLang].details[key] || '';
             if (text) writeTextSafe(text, PAGE_DATA[currentLang].toastScriptCopied);
         }
+
+        // Unified Grouped Sub-Tab + Search + Smart Drawer Auto-Expand
+        function setGroupedTabCategory(tabKey, sectionId, cat) {
+            if (!window.__activeGroupCats) window.__activeGroupCats = {};
+            window.__activeGroupCats[tabKey] = cat || 'all';
+            const sec = document.getElementById(sectionId);
+            if (sec) {
+                sec.querySelectorAll('.dl-sub-tab').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-cat') === window.__activeGroupCats[tabKey]);
+                });
+            }
+            filterGroupedTab(tabKey, sectionId, true);
+        }
+        window.setGroupedTabCategory = setGroupedTabCategory;
+
+        function filterGroupedTab(tabKey, sectionId, fromSubTabClick) {
+            const sec = document.getElementById(sectionId);
+            if (!sec) return;
+            const input = document.getElementById(`filter_${tabKey}`);
+            const filter = (input ? input.value : '').toLowerCase().trim();
+            const activeCat = (window.__activeGroupCats && window.__activeGroupCats[tabKey]) || 'all';
+
+            sec.querySelectorAll('.dl-group-block').forEach(groupEl => {
+                const gid = groupEl.getAttribute('data-group-id');
+                const catMatch = (activeCat === 'all' || activeCat === gid);
+                if (!catMatch) {
+                    groupEl.style.display = 'none';
+                    return;
+                }
+                let visibleCount = 0;
+                groupEl.querySelectorAll('.dl-card-wrap').forEach(wrap => {
+                    const hasDrawer = wrap.getAttribute('data-has-drawer') === '1';
+                    const mainRow = wrap.querySelector(':scope > .row-card');
+                    const mainText = (mainRow ? mainRow.innerText : '').toLowerCase();
+                    const subEls = [...wrap.querySelectorAll('.dl-ver-item')];
+
+                    if (!filter) {
+                        wrap.style.display = 'block';
+                        subEls.forEach(se => { se.style.display = 'flex'; });
+                        if (hasDrawer && fromSubTabClick) {
+                            const autoOpen = (activeCat !== 'all');
+                            wrap.classList.toggle('open', autoOpen);
+                            const tog = wrap.querySelector('.dl-drawer-toggle');
+                            if (tog) tog.setAttribute('aria-expanded', autoOpen ? 'true' : 'false');
+                        }
+                        visibleCount++;
+                    } else {
+                        const mainMatch = mainText.indexOf(filter) > -1;
+                        let subMatches = 0;
+                        subEls.forEach(se => {
+                            const sText = (se.getAttribute('data-subsearch') || se.innerText || '').toLowerCase();
+                            const ok = mainMatch || sText.indexOf(filter) > -1;
+                            se.style.display = ok ? 'flex' : 'none';
+                            if (sText.indexOf(filter) > -1) subMatches++;
+                        });
+                        const showCard = mainMatch || subMatches > 0;
+                        wrap.style.display = showCard ? 'block' : 'none';
+                        if (hasDrawer && showCard) {
+                            wrap.classList.add('open');
+                            const tog = wrap.querySelector('.dl-drawer-toggle');
+                            if (tog) tog.setAttribute('aria-expanded', 'true');
+                        }
+                        if (showCard) visibleCount++;
+                    }
+                });
+                groupEl.style.display = visibleCount > 0 ? 'block' : 'none';
+            });
+        }
+        window.filterGroupedTab = filterGroupedTab;
 
         // Quick filter helper
         function filterItems(sectionId, inputId) {
@@ -4368,62 +5258,51 @@
         function getAllPageLinks(lang) {
             const d = PAGE_DATA[lang];
             const list = [];
-            let idx = 0;
 
-            d.install.groups.forEach((g, gi) => {
-                g.items.forEach((item, ii) => {
-                    list.push({
-                        id: `install_${gi}_${ii}`,
-                        cat: 'install',
-                        label: item.title,
-                        url: item.url
+            const pushGrouped = (groups, cat, useGroupIdx) => {
+                let flatIdx = 0;
+                groups.forEach((g, gi) => {
+                    g.items.forEach((item, ii) => {
+                        const baseId = useGroupIdx ? `${cat}_${gi}_${ii}` : `${cat}_${flatIdx}`;
+                        if (item.url2 && item.btn2Primary) {
+                            // Put primary (Windows / latest) first in email selector, secondary (macOS) second
+                            list.push({
+                                id: `${baseId}_2`,
+                                cat,
+                                label: `${item.title} (${item.btnLabel2})`,
+                                url: item.url2
+                            });
+                            list.push({
+                                id: baseId,
+                                cat,
+                                label: `${item.title} (${item.btnLabel})`,
+                                url: item.url
+                            });
+                        } else {
+                            list.push({
+                                id: baseId,
+                                cat,
+                                label: item.url2 ? `${item.title} (${item.btnLabel})` : item.title,
+                                url: item.url
+                            });
+                            if (item.url2) {
+                                list.push({
+                                    id: `${baseId}_2`,
+                                    cat,
+                                    label: `${item.title} (${item.btnLabel2})`,
+                                    url: item.url2
+                                });
+                            }
+                        }
+                        flatIdx++;
                     });
-                    idx++;
                 });
-            });
+            };
 
-            d.trial.items.forEach((item, ii) => {
-                list.push({
-                    id: `trial_${ii}`,
-                    cat: 'trial',
-                    label: item.title,
-                    url: item.url
-                });
-            });
-
-            d.docs.items.forEach((item, ii) => {
-                list.push({
-                    id: `docs_${ii}`,
-                    cat: 'docs',
-                    label: item.url2 ? `${item.title} (${item.btnLabel})` : item.title,
-                    url: item.url
-                });
-                if (item.url2) {
-                    list.push({
-                        id: `docs_${ii}_2`,
-                        cat: 'docs',
-                        label: `${item.title} (${item.btnLabel2})`,
-                        url: item.url2
-                    });
-                }
-            });
-
-            d.sales.items.forEach((item, ii) => {
-                list.push({
-                    id: `sales_${ii}`,
-                    cat: 'sales',
-                    label: item.url2 ? `${item.title} (${item.btnLabel})` : item.title,
-                    url: item.url
-                });
-                if (item.url2) {
-                    list.push({
-                        id: `sales_${ii}_2`,
-                        cat: 'sales',
-                        label: `${item.title} (${item.btnLabel2})`,
-                        url: item.url2
-                    });
-                }
-            });
+            pushGrouped(d.install.groups, 'install', true);
+            pushGrouped(d.trial.groups, 'trial', false);
+            pushGrouped(d.docs.groups, 'docs', false);
+            pushGrouped(d.sales.groups, 'sales', false);
 
             return list;
         }
@@ -4438,15 +5317,15 @@
             if (tplId === 'overview') {
                 selectedPageLinkIds.add('sales_0');   // Presentation Deck
                 selectedPageLinkIds.add('trial_0');   // 30-day Free Trial
-                selectedPageLinkIds.add('sales_5');   // Hardware Specs
+                selectedPageLinkIds.add('sales_4');   // Hardware Specs
             } else if (tplId === 'install') {
-                selectedPageLinkIds.add('install_0_1'); // Archicad 28 Pro Win
-                selectedPageLinkIds.add('install_0_2'); // Archicad 28 Pro Mac
-                selectedPageLinkIds.add('docs_0');      // Install Manual
-                selectedPageLinkIds.add('docs_1');      // LMT Softkey Guide
+                selectedPageLinkIds.add('install_0_1_2'); // Archicad 28 Professional (Windows)
+                selectedPageLinkIds.add('install_0_1');   // Archicad 28 Professional (macOS)
+                selectedPageLinkIds.add('docs_0');        // Install Manual
+                selectedPageLinkIds.add('docs_3');        // LMT Softkey Guide
             } else if (tplId === 'compare') {
                 selectedPageLinkIds.add('sales_2');     // Editions sheet
-                selectedPageLinkIds.add('sales_3');     // Official Graphisoft Pricing
+                selectedPageLinkIds.add('sales_5');     // Official Graphisoft Pricing
                 selectedPageLinkIds.add('sales_1');     // Archicad vs Revit/SketchUp
             } else if (tplId === 'demo') {
                 selectedPageLinkIds.add('sales_0');     // Presentation Deck
@@ -5765,6 +6644,30 @@
             }
         });
 
+        function applyAdminOverridesToArchicad() {
+            let store = null;
+            try {
+                const raw = localStorage.getItem('ci3d_admin_overrides_v3');
+                if (raw) store = JSON.parse(raw);
+            } catch (e) {}
+            if (!store && window.CI3D_ADMIN_OVERRIDES) store = window.CI3D_ADMIN_OVERRIDES;
+            if (!store || !store.products || !store.products.archicad) return;
+            const pOv = store.products.archicad;
+            ['th', 'en'].forEach(lang => {
+                const d = PAGE_DATA[lang];
+                if (!d) return;
+                const lOv = pOv[lang] || pOv;
+                ['install', 'trial', 'docs', 'sales'].forEach(tabKey => {
+                    if (lOv[tabKey] && Array.isArray(lOv[tabKey].groups)) {
+                        d[tabKey] = Object.assign({}, d[tabKey] || {}, { groups: lOv[tabKey].groups });
+                    }
+                });
+                if (Array.isArray(lOv.faq)) {
+                    d.faq = Object.assign({}, d.faq || {}, { items: lOv.faq });
+                }
+            });
+        }
+        applyAdminOverridesToArchicad();
         renderPage();
     </script>
 

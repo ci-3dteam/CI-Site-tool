@@ -3,739 +3,1128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROTA | CI-3D TOOLS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <title>ProtaStructure | CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261207_v5">
-
-    <style>
-        /* =========================================
-           MAIN LAYOUT
-           ========================================= */
-        .page-container { 
-            max-width: 1200px; 
-            margin: 30px auto 50px auto; 
-            padding: 0 40px; 
-            flex: 1; 
-            width: 100%;
-        }
-        
-        .header-section { margin-bottom: 40px; }
-        
-        .back-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: var(--accent-color); text-decoration: none;
-            font-weight: 500; font-size: 14px; transition: transform 0.2s;
-            margin-bottom: 16px;
-        }
-        .back-btn:hover { transform: translateX(-4px); }
-
-        .header-top-flex {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            flex-wrap: wrap; gap: 16px;
-        }
-
-        .page-title { font-size: 32px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
-        .page-desc { color: var(--text-muted); font-size: 15px; line-height: 1.6; max-width: 780px; }
-
-        .site-badge-bar {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-        }
-
-        .layout-grid { display: flex; gap: 40px; align-items: flex-start; }
-
-        /* =========================================
-           SIDEBAR
-           ========================================= */
-        .sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 100px; }
-        .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-        .sidebar-menu a {
-            display: block; padding: 10px 16px; color: var(--text-muted);
-            text-decoration: none; border-radius: 8px; font-size: 14px;
-            font-weight: 500; transition: all 0.2s ease;
-            border-left: 3px solid transparent;
-        }
-        .sidebar-menu a:hover { color: var(--accent-color); background-color: var(--dropdown-hover); }
-        .sidebar-menu a.active {
-            color: var(--accent-color); background-color: var(--dropdown-hover);
-            border-left: 4px solid var(--accent-color); font-weight: 600;
-        }
-
-        /* =========================================
-           CONTENT & FILTER
-           ========================================= */
-        .content-area { flex-grow: 1; min-width: 0; }
-        .content-section { display: none; }
-        .content-section.active-section { display: block; animation: slideFadeUp 0.3s ease forwards; }
-        @keyframes slideFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .section-header-flex { 
-            display: flex; justify-content: space-between; align-items: center; 
-            margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
-        }
-        
-        .section-title { 
-            font-size: 18px; font-weight: 600; color: var(--text-main); 
-            display: flex; align-items: center; gap: 8px; margin: 0; 
-        }
-        .section-title::before { content: ''; display: block; width: 4px; height: 18px; background: var(--accent-color); border-radius: 4px; }
-
-        .subsection-title {
-            font-size: 15px; font-weight: 600; color: var(--text-main);
-            margin: 28px 0 14px 0; padding-bottom: 8px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-        }
-        .subsection-title:first-of-type { margin-top: 0; }
-
-        .quick-filter {
-            background: var(--search-bg); border: 1px solid var(--border-color);
-            padding: 6px 12px; border-radius: 6px; font-size: 13px;
-            color: var(--text-main); outline: none; width: 240px; transition: 0.2s;
-        }
-        .quick-filter:focus { border-color: var(--accent-color); }
-
-        /* =========================================
-           CARDS & OVERVIEW STYLES
-           ========================================= */
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-        
-        .list-wrapper { 
-            display: flex; flex-direction: column; gap: 14px; max-width: 860px; 
-        }
-
-        .app-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 20px; cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-            transition: all 0.2s ease; position: relative;
-            display: flex; flex-direction: column; text-decoration: none; color: inherit;
-        }
-        .app-card:hover { transform: translateY(-4px); box-shadow: var(--hover-shadow); border-color: var(--accent-color); }
-        .app-card.static-card { cursor: default; }
-        .app-card.static-card:hover { transform: none; }
-
-        .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-        .app-icon {
-            width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 600; font-size: 13px; flex-shrink: 0;
-        }
-        
-        .icon-blue { background: var(--accent-color); }
-        .icon-dark { background: var(--text-muted); }
-        .icon-green { background: #10b981; }
-        .icon-orange { background: #f59e0b; }
-        .icon-red { background: #ef4444; }
-        .icon-purple { background: #6366f1; }
-
-        .app-info h3 { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
-        .app-info h4 { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
-        .app-info p { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin: 0; }
-
-        .app-footer {
-            display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: auto; gap: 8px;
-        }
-        .app-footer-text { font-size: 12px; color: var(--text-muted); font-weight: 400; }
-        
-        .btn-pill {
-            background-color: transparent; border: 1.5px solid var(--accent-color);
-            color: var(--accent-color); padding: 5px 14px; border-radius: 50px;
-            font-size: 12.5px; font-weight: 600; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px;
-            transition: all 0.2s ease; text-decoration: none; white-space: nowrap;
-        }
-        .btn-pill:hover { background-color: var(--accent-color); color: white; transform: scale(1.02); }
-
-        .copy-btn {
-            background: var(--search-bg); border: 1px solid transparent;
-            color: var(--text-muted); padding: 4px 10px; border-radius: 6px;
-            font-size: 12px; font-family: 'Prompt', sans-serif; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .copy-btn svg { width: 14px; height: 14px; }
-        .copy-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
-
-        .overview-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px; margin-bottom: 24px;
-        }
-        .info-panel {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 22px; margin-bottom: 20px;
-        }
-        .info-panel h3 {
-            font-size: 16px; font-weight: 600; color: var(--text-main);
-            margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        }
-        .info-list {
-            list-style: none; display: flex; flex-direction: column; gap: 10px;
-            font-size: 13.5px; color: var(--text-muted); line-height: 1.6;
-        }
-        .info-list li strong { color: var(--text-main); font-weight: 600; }
-
-        /* =========================================
-           TOAST NOTIFICATION 
-           ========================================= */
-        .toast {
-            position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%);
-            background-color: #10b981; color: white; padding: 10px 24px; border-radius: 50px;
-            font-size: 14px; font-weight: 500; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-            display: flex; align-items: center; gap: 8px; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 9999; pointer-events: none;
-        }
-        .toast.show { bottom: 40px; opacity: 1; }
-
-        /* =========================================
-           FAQ STYLES
-           ========================================= */
-        .faq-list { max-width: 860px; display: flex; flex-direction: column; gap: 14px; }
-        details { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 20px; transition: all 0.2s ease; }
-        details:hover { border-color: var(--accent-color); }
-        summary { font-size: 14px; font-weight: 500; color: var(--text-main); cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '+'; color: var(--text-muted); font-size: 18px; transition: 0.2s; flex-shrink: 0; }
-        details[open] summary::after { transform: rotate(45deg); color: var(--accent-color); }
-        details p { font-size: 13px; color: var(--text-muted); margin-top: 12px; line-height: 1.65; border-top: 1px solid var(--border-color); padding-top: 12px; }
-
-        @media (max-width: 992px) {
-            .layout-grid { flex-direction: column; gap: 20px; }
-            .sidebar { width: 100%; position: relative; top: 0; }
-            .sidebar-menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-            .sidebar-menu a { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
-            .sidebar-menu a.active { border-left: none; border-bottom: 2px solid var(--accent-color); }
-            .list-wrapper, .faq-list { max-width: 100%; }
-        }
-    </style>
+    <link rel="stylesheet" href="product-shell.css?v=20261208_v3">
 </head>
-
-<body>
+<body data-custom-page="true">
     <div id="navbar-placeholder"></div>
-    
-    <div class="page-container">
-        <div class="header-section">
-            <a href="../index.html" class="back-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                กลับหน้าหลัก
-            </a>
-            <div class="header-top-flex">
-                <div>
-                    <h1 class="page-title">PROTA (ProtaStructure)</h1>
-                    <p class="page-desc">ซอฟต์แวร์วิศวกรรม BIM สำหรับวิเคราะห์ ออกแบบ และเขียนแบบขยายโครงสร้างคอนกรีตและเหล็กอัตโนมัติ</p>
-                </div>
-                <div class="site-badge-bar">
-                    <a href="https://sites.google.com/view/poducts-aec3d-tools/02-prota-stucture" target="_blank" class="btn-pill">เปิดหน้า Google Site</a>
-                    <button class="copy-btn" onclick="copyToClipboard(event, 'https://sites.google.com/view/poducts-aec3d-tools/02-prota-stucture')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                        Copy Google Site
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="layout-grid">
-            <aside class="sidebar">
-                <ul class="sidebar-menu">
-                    <li><a href="#tab-overview" class="active">ภาพรวม (Overview)</a></li>
-                    <li><a href="#tab-install">ดาวน์โหลด (Install)</a></li>
-                    <li><a href="#tab-trial">ทดลองใช้ (Trial)</a></li>
-                    <li><a href="#tab-docs">คู่มือ (Document)</a></li>
-                    <li><a href="#tab-faq">คำถามที่พบบ่อย (FAQ)</a></li>
-                </ul>
-            </aside>
-
-            <main class="content-area">
-
-                <!-- =========================================
-                     1. OVERVIEW
-                     ========================================= -->
-                <section id="tab-overview" class="content-section active-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">รายละเอียดข้อมูล ProtaStructure และรูปแบบ License (Overview)</h2>
-                    </div>
-
-                    <div class="overview-grid">
-                        <div class="info-panel" style="margin-bottom:0;">
-                            <h3>
-                                <span>ขีดความสามารถหลัก (Core Capabilities)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'ProtaStructure คือ ซอฟต์แวร์ BIM วิเคราะห์และออกแบบโครงสร้างครบวงจร สำหรับงานคอนกรีตเสริมเหล็กและโครงสร้างเหล็ก สามารถถอดแบบและสร้าง Detail Drawing ได้อัตโนมัติ มาพร้อม ProtaStructure, ProtaDetails และ ProtaSteel')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    คัดลอกคำอธิบาย
-                                </button>
-                            </h3>
-                            <ul class="info-list">
-                                <li><strong>ผู้พัฒนา:</strong> Prota Software (เวอร์ชันล่าสุด: ProtaStructure 2026 / 2025 Build 8.0.295)</li>
-                                <li><strong>1. วิเคราะห์และออกแบบ 3 มิติ:</strong> วิเคราะห์โครงสร้างคอนกรีตและเหล็กตามมาตรฐานสากลและแรงแผ่นดินไหว</li>
-                                <li><strong>2. เขียนแบบ RC อัตโนมัติ (ProtaDetails):</strong> สร้างแบบขยายเหล็กเสริมคอนกรีตพร้อมถอดปริมาณวัสดุอัตโนมัติ</li>
-                                <li><strong>3. ออกแบบจุดต่อเหล็ก (ProtaSteel):</strong> วิเคราะห์รอยต่อโครงสร้างเหล็กและสร้างแบบ Shop Drawings</li>
-                                <li><strong>4. เชื่อมต่อระบบ BIM:</strong> รับ-ส่งโมเดลทำงานร่วมกับ Autodesk Revit, IFC และไฟล์ CAD (DXF/DWG)</li>
-                            </ul>
-                        </div>
-
-                        <div class="info-panel" style="margin-bottom:0;">
-                            <h3>
-                                <span>ข้อมูลรูปแบบสิทธิ์การใช้งาน (License Info)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'รายละเอียด License ของ ProtaStructure:\n- ชุดโปรแกรม: Standalone Suite (มาพร้อม ProtaStructure, ProtaDetails, ProtaSteel)\n- รูปแบบ License: Serial Number (ใช้อีเมลลูกค้าในการสั่งซื้อและลงทะเบียน)\n- การย้ายเครื่อง: สามารถย้ายเครื่องใช้งานได้ (ระบบเปิดก่อน ใช้ก่อน)')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    คัดลอกข้อมูล License
-                                </button>
-                            </h3>
-                            <ul class="info-list">
-                                <li><strong>ชุดซอฟต์แวร์:</strong> Standalone Suite (รวม <strong>ProtaStructure, ProtaDetails และ ProtaSteel</strong> ในสิทธิ์เดียว)</li>
-                                <li><strong>การเปิดใช้งาน:</strong> ใช้รหัส <strong>Serial Number</strong> ผูกกับอีเมลของลูกค้าที่ใช้ในการสั่งซื้อ</li>
-                                <li><strong>การย้ายเครื่อง:</strong> ย้ายเครื่องได้ตามหลัก <strong>เปิดก่อน ใช้ก่อน</strong> (ปิดโปรแกรมเครื่องเดิมแล้วเปิดเครื่องใหม่ได้ทันที)</li>
-                                <li><strong>การตั้งค่าที่แนะนำ:</strong> ตั้งค่ารันโปรแกรมแบบ <strong>Run as Administrator</strong> เพื่อให้อ่านคีย์และบันทึกไฟล์ได้สมบูรณ์</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="info-panel">
-                        <h3>ช่องทางติดต่อฝ่ายสนับสนุน (Technical Support CI-3D)</h3>
-                        <ul class="info-list">
-                            <li><strong>โทรศัพท์:</strong> +66 90 198 6308 | <strong>อีเมล:</strong> <a href="mailto:support.ci3d@applicadthai.com" style="color:var(--accent-color);">support.ci3d@applicadthai.com</a></li>
-                            <li><strong>ศูนย์รวมบทความช่วยเหลือ (AppliCAD Zendesk):</strong> <a href="https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ" target="_blank" style="color:var(--accent-color);">ProtaStructure Knowledge Base &amp; FAQ</a></li>
-                        </ul>
-                    </div>
-                </section>
-
-                <!-- =========================================
-                     2. INSTALLATION & DOWNLOADS
-                     ========================================= -->
-                <section id="tab-install" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">ดาวน์โหลดและติดตั้ง (Installation)</h2>
-                        <input type="text" class="quick-filter" id="filterInstall" placeholder="ค้นหา เช่น 2026, 2025, Revit, Steel..." onkeyup="filterCards('tab-install', 'filterInstall')">
-                    </div>
-
-                    <div class="subsection-title">
-                        <span>ตัวติดตั้ง ProtaStructure Suite &amp; ปลั๊กอินเชื่อมโยง BIM</span>
-                        <a href="https://sites.google.com/view/poducts-aec3d-tools/02-prota-stucture/prota-downloads" target="_blank" class="btn-pill">ดูหน้ารวมบน Google Site</a>
-                    </div>
-
-                    <div class="card-grid">
-                        <a href="https://app-service.synology.me:8080/sharing/FEfgzgq4M" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/PROTA.png" alt="ProtaStructure 2026/2025">
-                                </div>
-                                <div class="app-info">
-                                    <h3>ProtaStructure 2026 / 2025</h3>
-                                    <p>Build 8.0.295 (เวอร์ชันล่าสุด)</p>
-                                    <p>รวม Structure, Details, Steel</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Synology NAS (Win)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/FEfgzgq4M')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://app-service.synology.me:8080/sharing/Kq0W2rTLF" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/PROTA.png" alt="ProtaStructure 2024">
-                                </div>
-                                <div class="app-info">
-                                    <h3>ProtaStructure 2024 (V7.0)</h3>
-                                    <p>ตัวติดตั้งเวอร์ชัน 2024</p>
-                                    <p>สำหรับโครงการที่ล็อกเวอร์ชันเดิม</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Synology NAS (Win)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/Kq0W2rTLF')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://app-service.synology.me:8080/sharing/sXlgpDiTT" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-blue">ST</div>
-                                <div class="app-info">
-                                    <h3>Prota Steel Viewer 2024</h3>
-                                    <p>โปรแกรมเปิดดูโมเดลและจุดต่อเหล็ก</p>
-                                    <p>(เวอร์ชัน 2021: sharing/zAU0XoacS)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Synology NAS</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/sXlgpDiTT')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://app-service.synology.me:8080/sharing/zAU0XoacS" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-dark">ST</div>
-                                <div class="app-info">
-                                    <h3>Prota Steel Viewer 2021</h3>
-                                    <p>โปรแกรมเปิดดูโมเดลและจุดต่อโครงสร้างเหล็ก</p>
-                                    <p>(สำหรับโปรเจกต์เวอร์ชัน 2021)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Synology NAS</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/zAU0XoacS')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://app-service.synology.me:8080/sharing/hPuTA733h" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-green">RVT</div>
-                                <div class="app-info">
-                                    <h3>Prota BIM For Revit 2024</h3>
-                                    <p>ปลั๊กอินรับ-ส่งโมเดลกับ Autodesk Revit 2024</p>
-                                    <p>(สำหรับเวอร์ชัน 2024)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Synology NAS</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/hPuTA733h')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://app-service.synology.me:8080/sharing/eC5bTULdL" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-dark">RVT</div>
-                                <div class="app-info">
-                                    <h3>Prota BIM For Revit 2023</h3>
-                                    <p>ปลั๊กอินรับ-ส่งโมเดลกับ Autodesk Revit 2023</p>
-                                    <p>(สำหรับเวอร์ชัน 2023)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Synology NAS</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/eC5bTULdL')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://protasoftware.com/downloads/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Prota DOC.png" alt="Prota Official Downloads">
-                                </div>
-                                <div class="app-info">
-                                    <h3>Prota Software Official Downloads</h3>
-                                    <p>ศูนย์ดาวน์โหลดตัวติดตั้งและอัปเดต</p>
-                                    <p>จากเว็บไซต์ทางการ Prota Software</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">protasoftware.com</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://protasoftware.com/downloads/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-                    </div>
-                </section>
-
-                <!-- =========================================
-                     3. FREE TRIAL
-                     ========================================= -->
-                <section id="tab-trial" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">สิทธิ์ทดลองใช้และขั้นตอนลงทะเบียน (Free Trial)</h2>
-                    </div>
-                    <div class="list-wrapper">
-                        <div class="app-card static-card">
-                            <div class="app-header" style="margin-bottom: 0; flex-wrap: wrap;">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/PROTA.png" alt="Prota Trial">
-                                </div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="font-size: 16px;">สมัครขอทดลองใช้งาน ProtaStructure (Official Account Register)</h4>
-                                    <p>หน้าลงทะเบียนสร้างบัญชีผู้ใช้บนระบบของ Prota Software เพื่อขอรับสิทธิ์ทดลองใช้งาน</p>
-                                </div>
-                                <a href="https://account.protasoftware.com/register" target="_blank" class="btn-pill">หน้าลงทะเบียน</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://account.protasoftware.com/register')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-blue" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">DOC</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">คู่มือวิธีการขอทดลองใช้งาน ProtaStructure Trial (ภาษาไทย)</h4>
-                                    <p>บทความแนะนำขั้นตอนการลงทะเบียนขอรับสิทธิ์ทดลองใช้ทีละขั้นตอนบน AppliCAD Zendesk</p>
-                                </div>
-                                <a href="https://applicadgroup.zendesk.com/hc/th/articles/15431915588249-Trial-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%8A-ProtaStructure" target="_blank" class="btn-pill">ดูขั้นตอน</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://applicadgroup.zendesk.com/hc/th/articles/15431915588249-Trial-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%8A-ProtaStructure')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- =========================================
-                     4. DOCUMENTATION
-                     ========================================= -->
-                <section id="tab-docs" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">เอกสารคู่มือและสื่อการขาย (Documentation)</h2>
-                        <input type="text" class="quick-filter" id="filterDocs" placeholder="ค้นหาคู่มือ, Activate, Brochure..." onkeyup="filterCards('tab-docs', 'filterDocs')">
-                    </div>
-
-                    <div class="list-wrapper">
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-blue" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">INS</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">ขั้นตอนการติดตั้งโปรแกรม ProtaStructure (How to Install)</h4>
-                                    <p>คู่มือการติดตั้งโปรแกรมและส่วนประกอบพื้นฐานบนระบบปฏิบัติการ Windows (Zendesk)</p>
-                                </div>
-                                <a href="https://applicadgroup.zendesk.com/hc/th/articles/15437048835225-Install-How-to-Install-ProtaStructure" target="_blank" class="btn-pill">เปิดคู่มือ</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://applicadgroup.zendesk.com/hc/th/articles/15437048835225-Install-How-to-Install-ProtaStructure')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-green" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">KEY</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">วิธีการ Activate License และการตั้งค่า Run as Administrator</h4>
-                                    <p>ขั้นตอนการเปิดใช้งาน Serial Number และการตั้งค่าสิทธิ์ผู้ดูแลระบบให้โปรแกรมทำงานสมบูรณ์</p>
-                                </div>
-                                <a href="https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License" target="_blank" class="btn-pill">วิธี Activate</a>
-                                <a href="https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator" target="_blank" class="btn-pill">Run as Admin</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">คู่มือการใช้งาน Hands-on Prota &amp; เอกสารประกอบการเรียนรู้</h4>
-                                    <p>คู่มือฝึกปฏิบัติ Hands-on (Google Drive) และเอกสารประกอบการเรียนรู้บน Synology (sHL4VhENH)</p>
-                                </div>
-                                <a href="https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view" target="_blank" class="btn-pill">Hands-on PDF</a>
-                                <a href="https://app-service.synology.me:8080/sharing/sHL4VhENH" target="_blank" class="btn-pill">เอกสารเรียนรู้</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-orange" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">BRO</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">Prota Brochure 2025 &amp; เอกสารนำเสนอ ProtaStructure 2025</h4>
-                                    <p>โบรชัวร์แนะนำโปรแกรม (tIHYYXce7) และสไลด์นำเสนอขายปี 2025 (VflQrV8iQ)</p>
-                                </div>
-                                <a href="https://app-service.synology.me:8080/sharing/tIHYYXce7" target="_blank" class="btn-pill">Brochure 2025</a>
-                                <a href="https://app-service.synology.me:8080/sharing/VflQrV8iQ" target="_blank" class="btn-pill">Presentation</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/tIHYYXce7')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">CMP</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">ตารางเปรียบเทียบฟีเจอร์ Prota Compare Table &amp; What's New</h4>
-                                    <p>ตารางเปรียบเทียบขีดความสามารถแต่ละเวอร์ชันและฟีเจอร์ใหม่บนเว็บไซต์ทางการ</p>
-                                </div>
-                                <a href="https://protasoftware.com/products/product-comparison-table/" target="_blank" class="btn-pill">Compare Table</a>
-                                <a href="https://cdn.protasoftware.com/documents/protastructure-2024-version-comparison.pdf" target="_blank" class="btn-pill">PDF เปรียบเทียบ</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://protasoftware.com/products/product-comparison-table/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-purple" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">SPEC</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">สเปคคอมพิวเตอร์ที่แนะนำ (System Requirements) &amp; Outline Training</h4>
-                                    <p>ความต้องการระบบฮาร์ดแวร์สำหรับ ProtaStructure Suite และโครงสร้างหลักสูตรอบรม (Zoho)</p>
-                                </div>
-                                <a href="https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models" target="_blank" class="btn-pill">System Req</a>
-                                <a href="https://workdrive.zoho.com/folder/u03w6dc7593b3e00b49ee8fbc57c8f6dff4bc" target="_blank" class="btn-pill">Outline Training</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://workdrive.zoho.com/folder/u03w6dc7593b3e00b49ee8fbc57c8f6dff4bc')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">VDO</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">วิดีโอสอนใช้งาน Prota Live for Real &amp; Prota Tutorials (YouTube)</h4>
-                                    <p>เพลย์ลิสต์วิดีโอสาธิตการใช้งานจริงและบทเรียนออนไลน์สำหรับวิศวกรโครงสร้าง</p>
-                                </div>
-                                <a href="https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1" target="_blank" class="btn-pill">Prota Live</a>
-                                <a href="https://www.youtube.com/playlist?list=PLK6L9NVEbzK-EBRMfYeRW0sSzE8YQp4AX" target="_blank" class="btn-pill">Tutorials</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-purple" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">SEM</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">เอกสารงานสัมมนา ProtaStructure Seminar 2025 &amp; เอกสารเสริมบน Synology</h4>
-                                    <p>เอกสารประกอบงานสัมมนาปี 2025 (LBC7suIut) และไฟล์เอกสารเพิ่มเติมบน Synology (Yc7HhVpVl / pj5C74cef)</p>
-                                </div>
-                                <a href="https://app-service.synology.me:8080/sharing/LBC7suIut" target="_blank" class="btn-pill">Seminar 2025</a>
-                                <a href="https://app-service.synology.me:8080/sharing/Yc7HhVpVl" target="_blank" class="btn-pill">เอกสารคู่มือ 1</a>
-                                <a href="https://app-service.synology.me:8080/sharing/pj5C74cef" target="_blank" class="btn-pill">เอกสารคู่มือ 2</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://app-service.synology.me:8080/sharing/LBC7suIut')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card static-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
-                                <div class="app-icon icon-green" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">NEW</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 2px;">ProtaStructure 2025 Compare, What's New &amp; Projects Gallery</h4>
-                                    <p>เอกสารเปรียบเทียบเวอร์ชัน 2025, สรุปฟีเจอร์ใหม่ และคลังผลงานโครงการอ้างอิงทั่วโลก</p>
-                                </div>
-                                <a href="https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true" target="_blank" class="btn-pill">2025 Compare</a>
-                                <a href="https://cdn.protasoftware.com/documents/protastructure-suite-2024-whats-new.pdf" target="_blank" class="btn-pill">What's New PDF</a>
-                                <a href="https://protasoftware.com/community/projects-gallery/" target="_blank" class="btn-pill">Projects Gallery</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://protasoftware.com/community/projects-gallery/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- =========================================
-                     5. FAQ
-                     ========================================= -->
-                <section id="tab-faq" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">คำถามที่พบบ่อย (FAQ)</h2>
-                        <input type="text" class="quick-filter" id="filterFaq" placeholder="ค้นหาคำถามหรือคำตอบ..." onkeyup="filterCards('tab-faq', 'filterFaq')">
-                    </div>
-                    
-                    <div class="faq-list">
-                        <details>
-                            <summary>ซื้อ ProtaStructure 1 สิทธิ์ ได้โปรแกรมอะไรบ้าง?</summary>
-                            <p>ชุดซอฟต์แวร์มาในรูปแบบ <strong>Standalone Suite</strong> ซึ่งประกอบด้วย 3 โปรแกรมหลักครบชุด ได้แก่ <strong>1. ProtaStructure</strong> (วิเคราะห์และออกแบบโครงสร้าง 3 มิติ), <strong>2. ProtaDetails</strong> (เขียนแบบขยายคอนกรีตเสริมเหล็กและถอดปริมาณอัตโนมัติ) และ <strong>3. ProtaSteel</strong> (ออกแบบและสร้างแบบรอยต่อโครงสร้างเหล็ก)</p>
-                        </details>
-                        <details>
-                            <summary>License ของ ProtaStructure สามารถย้ายเครื่องคอมพิวเตอร์ได้หรือไม่?</summary>
-                            <p><strong>สามารถย้ายเครื่องใช้งานได้</strong> โดยใช้รูปแบบ Serial Number ที่ผูกกับอีเมลตอนสั่งซื้อ ทำงานในลักษณะ <strong>เปิดก่อน ใช้ก่อน</strong> (เมื่อปิดการใช้งานบนเครื่องแรกแล้ว สามารถเปิดใช้งานบนเครื่องที่สองได้)</p>
-                        </details>
-                        <details>
-                            <summary>ทำไมต้องตั้งค่าให้ ProtaStructure รันแบบ Run as Administrator?</summary>
-                            <p>เพื่อให้โปรแกรมมีสิทธิ์อ่าน-เขียนไฟล์ฐานข้อมูลโครงการและการตรวจสอบสิทธิ์ License บน Windows ได้โดยไม่ติดข้อจำกัดสิทธิ์ผู้ใช้ ดูขั้นตอนการตั้งค่าได้ที่ <a href="https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator" target="_blank" style="color:var(--accent-color);">คู่มือการตั้งค่า Run as Administrator</a></p>
-                        </details>
-                        <details>
-                            <summary>สามารถดูบทความแก้ไขปัญหาและ FAQ ทั้งหมดของ ProtaStructure ได้ที่ไหน?</summary>
-                            <p>สามารถเปิดดูฐานข้อมูลคำถามที่พบบ่อยภาษาไทยทั้งหมดได้ที่ศูนย์ช่วยเหลือ <a href="https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ" target="_blank" style="color:var(--accent-color);">AppliCAD Zendesk - ProtaStructure FAQ</a></p>
-                        </details>
-                    </div>
-                </section>
-
-            </main>
-        </div>
-    </div>
-
-    <div id="copyToast" class="toast">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        คัดลอกข้อมูลสำเร็จ!
-    </div>
-
-    <footer>
-        Copyright &copy; 2026 CI3D Support. All rights reserved.
-    </footer>
+    <div id="productAppRoot"></div>
 
     <script src="../navbar.js?v=20261207_v5"></script>
+    <script>renderNavbar('../');</script>
     <script>
-        renderNavbar('../');
-    </script>
-
-    <script>
-        const menuLinks = document.querySelectorAll('.sidebar-menu a');
-        const sections = document.querySelectorAll('.content-section');
-        menuLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                menuLinks.forEach(item => item.classList.remove('active'));
-                sections.forEach(sec => sec.classList.remove('active-section'));
-                this.classList.add('active');
-                const targetId = this.getAttribute('href').substring(1);
-                const targetEl = document.getElementById(targetId);
-                if (targetEl) targetEl.classList.add('active-section');
-            });
-        });
-
-        function copyToClipboard(event, textToCopy) {
-            event.preventDefault(); 
-            event.stopPropagation(); 
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                const toast = document.getElementById('copyToast');
-                toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 2500); 
-            });
+window.PRODUCT_CONFIG = {
+    "id": "prota",
+    "brandName": "ProtaStructure",
+    "logoSrc": "../images/Product logo/PROTA.png",
+    "logoAlt": "ProtaStructure",
+    "officialUrl": "https://protasoftware.com/products/protastructure/",
+    "support": {
+        "phoneTh": "090-198-6308",
+        "phoneEn": "+66 90 198 6308",
+        "email": "support.ci3d@applicadthai.com"
+    },
+    "summaryBanner": {
+        "subtitle": "ProtaStructure 2026 : All-in-One Structural BIM Suite",
+        "tiers": [
+            {
+                "name": "Standard",
+                "tag": "Small RC Buildings",
+                "pts": [
+                    "Up to 6 Storeys / 50 Cols",
+                    "3D FE Analysis & RC Design",
+                    "ProtaDetails & Auto BOQ",
+                    "BIM Sync (IFC4 / Revit)"
+                ],
+                "hl": false
+            },
+            {
+                "name": "Professional",
+                "tag": "High-Rise & Seismic",
+                "pts": [
+                    "Unlimited Storeys & Members",
+                    "Pushover, P-Delta & Nonlinear",
+                    "ProtaDetails & RC Drawings",
+                    "BIM Sync (Revit / Tekla)"
+                ],
+                "hl": false
+            },
+            {
+                "name": "Enterprise",
+                "tag": "Recommended Full Suite",
+                "pts": [
+                    "Unlimited RC & Steel Projects",
+                    "Includes ProtaSteel Connections",
+                    "Automated Shop Drawings & BOQ",
+                    "Direct Link to IDEA StatiCa"
+                ],
+                "hl": true
+            }
+        ]
+    },
+    "presetLinks": {
+        "overview": [
+            "sales_0",
+            "sales_0_2",
+            "trial_0"
+        ],
+        "demo": [
+            "sales_0",
+            "sales_4",
+            "trial_0"
+        ],
+        "install": [
+            "install_0_0",
+            "docs_0",
+            "docs_1",
+            "docs_1_2"
+        ],
+        "compare": [
+            "sales_2",
+            "sales_3",
+            "sales_0"
+        ]
+    },
+    "th": {
+        "docTitle": "ProtaStructure | CI-3D TOOLS",
+        "versionPill": "ProtaStructure 2026",
+        "heroDesc": "ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์ ออกแบบ คสล. และเหล็ก พร้อมแบบขยายและถอดปริมาณ BOQ อัตโนมัติ",
+        "details": {
+            "summaryItems": [
+                {
+                    "label": "ผู้พัฒนา",
+                    "value": "Prota Software (ประเทศตุรกี)"
+                },
+                {
+                    "label": "เวอร์ชันล่าสุด",
+                    "value": "ProtaStructure 2026 (v9.0)"
+                },
+                {
+                    "label": "มาตรฐานและไฟล์หลัก",
+                    "value": "ACI / Eurocode / มยผ., IFC4, Revit, Tekla"
+                },
+                {
+                    "label": "รูปแบบสิทธิ์",
+                    "value": "Standalone / Network (Standard, Pro, Enterprise)"
+                }
+            ],
+            "summaryCopyText": "สรุปข้อมูล ProtaStructure 2026 ค่ะ\n• ผู้พัฒนา : Prota Software (ประเทศตุรกี)\n• ชุดโปรแกรมหลัก : ProtaStructure + ProtaDetails + ProtaSteel + ProtaBIM\n• จุดเด่น : ขึ้นโมเดล 3D วิเคราะห์แรงลมและแผ่นดินไหว ออกแบบ คสล. และโครงสร้างเหล็ก พร้อมสร้างแบบขยายและถอดปริมาณ BOQ อัตโนมัติ\n• รุ่นที่ให้บริการ : Standard (อาคารไม่เกิน 6 ชั้น) / Professional (ไม่จำกัดชั้น + วิเคราะห์ขั้นสูง) / Enterprise (ครบชุดรวม ProtaSteel)\n• การเชื่อมต่อ BIM : รองรับ IFC4, Autodesk Revit, Archicad, Tekla และ IDEA StatiCa ค่ะ\n• ข้อมูลทางการ : https://protasoftware.com/products/protastructure/",
+            "compareTitle": "ตารางเปรียบเทียบรุ่น ProtaStructure 2026",
+            "compareFeatureCol": "ความสามารถหลัก",
+            "compareCols": [
+                {
+                    "label": "Standard",
+                    "tag": "อาคาร คสล. ทั่วไป",
+                    "featured": false
+                },
+                {
+                    "label": "Professional",
+                    "tag": "อาคารสูง / แผ่นดินไหว",
+                    "featured": false
+                },
+                {
+                    "label": "Enterprise",
+                    "tag": "แนะนำ",
+                    "featured": true
+                }
+            ],
+            "compareRows": [
+                {
+                    "feature": "จำนวนชั้นสูงสุด (Max Stories)",
+                    "values": [
+                        "สูงสุด 6 ชั้น",
+                        "ไม่จำกัด",
+                        "ไม่จำกัด"
+                    ]
+                },
+                {
+                    "feature": "จำนวนเสา/ผนังต่อชั้น (Columns & Walls)",
+                    "values": [
+                        "สูงสุด 50 ต้น/ชั้น",
+                        "ไม่จำกัด",
+                        "ไม่จำกัด"
+                    ]
+                },
+                {
+                    "feature": "วิเคราะห์โครงสร้าง 3D FE และออกแบบ คสล. / เหล็ก",
+                    "values": [
+                        true,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "วิเคราะห์แผ่นดินไหวขั้นสูง (Pushover / Nonlinear / P-Delta)",
+                    "values": [
+                        false,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "ProtaDetails (เขียนแบบขยาย คสล. และถอดปริมาณ BOQ)",
+                    "values": [
+                        true,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "ProtaSteel (ออกแบบจุดต่อเหล็ก & Steel Shop Drawing)",
+                    "values": [
+                        false,
+                        false,
+                        true
+                    ]
+                },
+                {
+                    "feature": "ProtaBIM (เชื่อม Revit / Tekla / IFC4 / IDEA StatiCa)",
+                    "values": [
+                        true,
+                        true,
+                        true
+                    ]
+                }
+            ],
+            "compareCopyText": "สรุปความแตกต่างของ ProtaStructure 2026 ทั้ง 3 รุ่นค่ะ\n• Standard : เหมาะกับอาคาร คสล. ขนาดเล็กถึงกลาง (สูงสุด 6 ชั้น / 50 เสาและผนังต่อชั้น) รวม ProtaDetails และ ProtaBIM\n• Professional : ไม่จำกัดจำนวนชั้นและชิ้นส่วน รองรับวิเคราะห์ขั้นสูง เช่น Pushover, Time History, Nonlinear และ P-Delta เหมาะกับอาคารสูงและโครงการขนาดใหญ่\n• Enterprise (แนะนำ) : ครบทุกความสามารถของรุ่น Professional พร้อม ProtaSteel สำหรับออกแบบจุดต่อโครงสร้างเหล็กและสร้าง Steel Shop Drawing อัตโนมัติค่ะ\n• ตรวจสอบตารางฉบับทางการ : https://protasoftware.com/products/product-comparison-table/",
+            "compareRefLabel": "อ้างอิงจาก Prota Software",
+            "compareRefLinkText": "ดูแผนทางการ",
+            "compareRefUrl": "https://protasoftware.com/products/product-comparison-table/"
+        },
+        "glass": {
+            "storyLabel": "แนวทางเล่าเรื่องและปิดการขายหน้างาน",
+            "salesStoryHtml": "จุดขายหลักของ <strong>ProtaStructure 2026</strong> คือรวม <strong>วิเคราะห์ ออกแบบ เขียนแบบขยาย และ BOQ</strong> ในระบบเดียว ลดงานเขียนแบบซ้ำซ้อนได้หลายเท่า โดยเฉพาะรุ่น <strong>Enterprise</strong> ที่ครบทั้ง <strong>ProtaDetails</strong> และ <strong>ProtaSteel</strong> ใน License เดียวค่ะ",
+            "pillars": [
+                {
+                    "title": "ลดเวลาทำแบบขยายและ BOQ ทันที",
+                    "desc": "ProtaDetails สร้างแบบขยายเสา คาน พื้น ฐานราก และ Rebar BOQ เป็นไฟล์ DWG อัตโนมัติตรงตามรายการคำนวณ"
+                },
+                {
+                    "title": "จบงานคอนกรีตและเหล็กใน Suite เดียว",
+                    "desc": "รุ่น Enterprise รวม ProtaSteel ออกแบบจุดต่อเหล็กและ Shop Drawing พร้อมส่งต่อ IDEA StatiCa ได้ทันที"
+                },
+                {
+                    "title": "เชื่อมทีมสถาปัตย์ด้วย BIM สองทาง",
+                    "desc": "รับส่งโมเดลกับ Archicad, Revit และ Tekla ผ่าน ProtaBIM และ IFC4 เพื่อตรวจ Clash ได้สะดวก"
+                }
+            ],
+            "salesCopyText": "แนะนำ ProtaStructure 2026 ซอฟต์แวร์ Structural BIM ครบวงจรสำหรับวิศวกรโครงสร้างค่ะ\n• จบครบในชุดเดียว : วิเคราะห์แรงลมและแผ่นดินไหว 3 มิติ ออกแบบ คสล. และเหล็ก พร้อมสร้างแบบขยายและถอดปริมาณ BOQ อัตโนมัติ\n• ลดเวลาเขียนแบบ : ProtaDetails ออกแบบขยายเสา คาน พื้น ฐานราก เป็นไฟล์ DWG ตรงตามรายการคำนวณ\n• งานเหล็กครบจบ : รุ่น Enterprise มาพร้อม ProtaSteel ออกแบบจุดต่อเหล็กและสร้าง Shop Drawing พร้อมเชื่อม IDEA StatiCa ได้\n• เชื่อม BIM สะดวก : รับส่งโมเดลกับ Archicad, Revit และ Tekla ผ่าน ProtaBIM และ IFC4 ค่ะ\nหากสนใจทดลองใช้หรือนัด Demo กับทีมวิศวกร สามารถแจ้งวันเวลาที่สะดวกได้เลยนะคะ"
+        },
+        "email": {
+            "subjects": {
+                "overview": "แจ้งข้อมูลเพิ่มเติมโปรแกรม ProtaStructure 2026 พร้อมจุดเด่นและเอกสารแนบ : AppliCAD",
+                "demo": "ยืนยันนัดหมายเข้าพบเพื่อ Demo การใช้งาน ProtaStructure 2026 : บมจ. แอพพลิแคด",
+                "install": "ส่งลิงก์ดาวน์โหลดโปรแกรม ProtaStructure 2026 และคู่มือการติดตั้ง : CI-3D Support",
+                "compare": "สรุปตารางเปรียบเทียบรุ่น ProtaStructure 2026 (Standard / Pro / Enterprise) : บมจ. แอพพลิแคด"
+            },
+            "overviewHeadline": "ProtaStructure 2026 : ซอฟต์แวร์ Structural BIM ครบวงจรสำหรับวิศวกรโครงสร้าง",
+            "overviewIntro": "ProtaStructure ช่วยยกระดับงานวิศวกรรมโครงสร้างตั้งแต่วิเคราะห์และออกแบบ 3 มิติ ไปจนถึงสร้างแบบขยายโครงสร้างและถอดปริมาณวัสดุอัตโนมัติในแพลตฟอร์มเดียวค่ะ",
+            "overviewHighlights": [
+                {
+                    "title": "วิเคราะห์และออกแบบ 3 มิติ ครบมาตรฐานสากล",
+                    "desc": "รองรับอาคาร คสล. อาคารสูง และโครงสร้างเหล็ก พร้อมมาตรฐาน ACI, Eurocode, BS และเกณฑ์แผ่นดินไหว มยผ."
+                },
+                {
+                    "title": "สร้างแบบขยายและรายการเหล็กเสริมอัตโนมัติ (ProtaDetails)",
+                    "desc": "เปลี่ยนผลการออกแบบเป็นแบบขยาย DWG และตารางถอดปริมาณเหล็กเสริมได้ทันที ลดงานแก้ไขซ้ำซ้อน"
+                },
+                {
+                    "title": "ออกแบบจุดต่อเหล็กและเชื่อมโยง BIM (ProtaSteel & ProtaBIM)",
+                    "desc": "ออกแบบจุดต่อเหล็กพร้อม Shop Drawing และเชื่อมโมเดลสองทางกับ Archicad, Revit, Tekla และ IDEA StatiCa"
+                }
+            ],
+            "overviewCards": [
+                {
+                    "title": "ProtaStructure",
+                    "desc": "ขึ้นโมเดล วิเคราะห์ 3D FE และออกแบบโครงสร้าง คสล. และเหล็ก"
+                },
+                {
+                    "title": "ProtaDetails",
+                    "desc": "สร้างแบบขยาย คสล. รายการคำนวณ และถอดปริมาณ BOQ อัตโนมัติ"
+                },
+                {
+                    "title": "ProtaSteel & BIM",
+                    "desc": "ออกแบบจุดต่อเหล็ก Shop Drawing และรับส่งโมเดล IFC4 / Revit"
+                }
+            ],
+            "overviewFeaturesTitle": "ความสามารถเด่นที่รวมอยู่ในชุด ProtaStructure 2026 :",
+            "overviewFeatures": [
+                "วิเคราะห์โครงสร้าง 3D Finite Element แรงลม แรงแผ่นดินไหว Pushover และ P-Delta",
+                "ออกแบบเสา คาน พื้น ฐานราก กำแพงรับแรงเฉือน และโครงสร้างเหล็กตามมาตรฐานสากล",
+                "สร้างแบบขยายโครงสร้าง คสล. และรายการปริมาณเหล็ก (Rebar BOQ) ออกเป็นไฟล์ DWG อัตโนมัติ",
+                "ออกแบบจุดต่อเหล็กและสร้าง Steel Shop Drawing ด้วย ProtaSteel (ในรุ่น Enterprise)",
+                "เชื่อมต่อโมเดล BIM สองทางกับ Archicad, Revit, Tekla Structures และ IDEA StatiCa"
+            ],
+            "demoSummary": "ในการ Demo ทีมวิศวกรโครงสร้างจาก AppliCAD จะสาธิตเวิร์กโฟลว์ตั้งแต่การขึ้นโมเดล 3 มิติ การวิเคราะห์และออกแบบ การสร้างแบบขยายอัตโนมัติ ไปจนถึงการส่งต่อไฟล์ BIM ให้ตรงกับลักษณะโครงการของบริษัทค่ะ",
+            "installSteps": [
+                {
+                    "title": "ตรวจสอบสเปคเครื่อง",
+                    "desc": "ใช้ระบบปฏิบัติการ Windows 10/11 (64-bit) และเตรียมสิทธิ์ผู้ดูแลระบบ (Administrator)"
+                },
+                {
+                    "title": "ดาวน์โหลดตัวติดตั้ง",
+                    "desc": "ดาวน์โหลดไฟล์ ProtaStructure Suite เวอร์ชันที่ใช้งานจากลิงก์ด้านล่าง"
+                },
+                {
+                    "title": "ติดตั้งและตั้งค่า Run as Administrator",
+                    "desc": "ติดตั้งตามคู่มือและตั้งค่าไอคอนโปรแกรมให้รันแบบ Run as Administrator ทุกครั้ง"
+                },
+                {
+                    "title": "Activate License",
+                    "desc": "เปิดโปรแกรมและลงชื่อเข้าใช้ด้วยบัญชีอีเมลหรือ Serial Number ที่ได้รับจากทีมงานค่ะ"
+                }
+            ],
+            "compareIntro": "ขอส่งตารางเปรียบเทียบความสามารถของ ProtaStructure 2026 ทั้ง 3 รุ่น (Standard, Professional และ Enterprise) เพื่อประกอบการเลือกรุ่นที่เหมาะกับประเภทโครงการค่ะ"
+        },
+        "install": {
+            "heading": "ดาวน์โหลด",
+            "filterPlaceholder": "ค้นหาไฟล์...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "core",
+                                    "color": "blue",
+                                    "tabLabel": "โปรแกรมหลัก",
+                                    "title": "ตัวติดตั้ง ProtaStructure Suite",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "ProtaStructure 2026 / 2025 Suite",
+                                                            "desc": "Build 8.0.295 รวม Structure, Details และ Steel",
+                                                            "btnLabel": "Windows",
+                                                            "btnPrimary": true,
+                                                            "url": "https://app-service.synology.me:8080/sharing/FEfgzgq4M"
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "ProtaStructure 2024 (V7.0)",
+                                                            "desc": "ตัวติดตั้งเวอร์ชัน 2024 สำหรับไฟล์โครงการเดิม",
+                                                            "btnLabel": "ดาวน์โหลด",
+                                                            "url": "https://app-service.synology.me:8080/sharing/Kq0W2rTLF"
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "Prota Software Official Downloads",
+                                                            "desc": "หน้าดาวน์โหลดอัปเดตและแพตช์ทางการจากผู้พัฒนา",
+                                                            "btnLabel": "เปิดเว็บทางการ",
+                                                            "url": "https://protasoftware.com/downloads/"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "viewer",
+                                    "color": "green",
+                                    "tabLabel": "Steel Viewer",
+                                    "title": "Prota Steel Viewer",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "Prota Steel Viewer",
+                                                            "desc": "โปรแกรมเปิดตรวจดูโมเดลโครงสร้างเหล็ก 3D ฟรี",
+                                                            "btnLabel": "v2021",
+                                                            "url": "https://app-service.synology.me:8080/sharing/zAU0XoacS",
+                                                            "btnLabel2": "v2024",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/sXlgpDiTT",
+                                                            "btn2Primary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "plugin",
+                                    "color": "purple",
+                                    "tabLabel": "Revit Plugin",
+                                    "title": "ปลั๊กอินเชื่อมต่อ ProtaBIM for Revit",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Add-On.png",
+                                                            "title": "ProtaBIM for Revit",
+                                                            "desc": "ปลั๊กอินรับ-ส่งโมเดลโครงสร้างร่วมกับ Autodesk Revit",
+                                                            "btnLabel": "Revit 2023",
+                                                            "url": "https://app-service.synology.me:8080/sharing/eC5bTULdL",
+                                                            "btnLabel2": "Revit 2024",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/hPuTA733h",
+                                                            "btn2Primary": true
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "trial": {
+            "heading": "ทดลองใช้งานฟรี (Free Trial)",
+            "filterPlaceholder": "ค้นหา...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "register",
+                                    "color": "blue",
+                                    "tabLabel": "ลงทะเบียน",
+                                    "title": "ลงทะเบียนขอทดลองใช้งาน ProtaStructure",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "สมัครทดลองใช้ ProtaStructure",
+                                                            "desc": "สร้างบัญชี Official Account เพื่อรับสิทธิ์ Trial",
+                                                            "url": "https://account.protasoftware.com/register",
+                                                            "btnLabel": "ลงทะเบียน",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "guide",
+                                    "color": "green",
+                                    "tabLabel": "คู่มือขอ Trial",
+                                    "title": "เอกสารขั้นตอนขอทดลองใช้งาน",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "วิธีการขอทดลองใช้งาน ProtaStructure Trial",
+                                                            "desc": "ขั้นตอนสมัครและเปิดใช้งาน Trial ฉบับภาษาไทย",
+                                                            "url": "https://applicadgroup.zendesk.com/hc/th/articles/15431915588249-Trial-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%8A-ProtaStructure",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "docs": {
+            "heading": "คู่มือและวิธีการติดตั้ง",
+            "filterPlaceholder": "ค้นหาคู่มือ...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "setup",
+                                    "color": "blue",
+                                    "tabLabel": "ติดตั้ง & License",
+                                    "title": "ขั้นตอนติดตั้งและ Activate License",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "ขั้นตอนการติดตั้ง ProtaStructure",
+                                                            "desc": "คู่มือติดตั้งโปรแกรมทีละขั้นตอนฉบับภาษาไทย",
+                                                            "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437048835225-Install-How-to-Install-ProtaStructure",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                },
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Activate License & Run as Administrator",
+                                                            "desc": "วิธีเปิดสิทธิ์ Serial Number และตั้งค่าสิทธิ์ Admin",
+                                                            "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License",
+                                                            "btnLabel": "Activate",
+                                                            "url2": "https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator",
+                                                            "btnLabel2": "Run as Admin"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "System Requirements & Prota FAQ (Zendesk)",
+                                                            "desc": "สเปคคอมพิวเตอร์ที่แนะนำและศูนย์คำถามที่พบบ่อย",
+                                                            "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models",
+                                                            "btnLabel": "สเปคเครื่อง",
+                                                            "url2": "https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ",
+                                                            "btnLabel2": "FAQ Zendesk"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "learn",
+                                    "color": "green",
+                                    "tabLabel": "คู่มือเรียนรู้",
+                                    "title": "คู่มือฝึกปฏิบัติและเอกสารประกอบการเรียน",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "เอกสารประกอบการเรียนรู้ & Hands-on Prota",
+                                                            "desc": "เอกสารเรียนภาษาไทยและคู่มือฝึกปฏิบัติจริง",
+                                                            "url": "https://app-service.synology.me:8080/sharing/sHL4VhENH",
+                                                            "btnLabel": "เอกสารเรียน",
+                                                            "url2": "https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view",
+                                                            "btnLabel2": "Hands-on"
+                                                },
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "คู่มือ ProtaStructure + ProtaDetail TH",
+                                                            "desc": "คู่มือออกแบบโครงสร้างและเขียนแบบรายละเอียด คสล.",
+                                                            "url": "https://app-service.synology.me:8080/sharing/uD0JdJcOf",
+                                                            "btnLabel": "ดาวน์โหลด"
+                                                },
+                                                {
+                                                            "logoType": "word",
+                                                            "title": "Outline Training หลักสูตรอบรม Prota",
+                                                            "desc": "โครงสร้างหลักสูตรอบรมสำหรับลูกค้าและทีมวิศวกร",
+                                                            "url": "https://workdrive.zoho.com/folder/u03w6dc7593b3e00b49ee8fbc57c8f6dff4bc",
+                                                            "btnLabel": "เปิดโฟลเดอร์"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "video",
+                                    "color": "purple",
+                                    "tabLabel": "วิดีโอสอน",
+                                    "title": "เพลย์ลิสต์วิดีโอ ProtaStructure",
+                                    "items": [
+                                                {
+                                                            "logoType": "video",
+                                                            "title": "Prota Live for Real & Prota Tutorials",
+                                                            "desc": "วิดีโอสาธิตการออกแบบจริงและสอนใช้งานทีละขั้นตอน",
+                                                            "url": "https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1&si=gMDaYZumW7AuIc-q",
+                                                            "btnLabel": "Live for Real",
+                                                            "url2": "https://www.youtube.com/playlist?list=PLK6L9NVEbzK-EBRMfYeRW0sSzE8YQp4AX",
+                                                            "btnLabel2": "Tutorials"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "sales": {
+            "heading": "เอกสารฝ่ายขาย",
+            "filterPlaceholder": "ค้นหาเอกสาร...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "pitch",
+                                    "color": "blue",
+                                    "tabLabel": "สไลด์ & โบรชัวร์",
+                                    "title": "สไลด์นำเสนอและโบรชัวร์ ProtaStructure",
+                                    "items": [
+                                                {
+                                                            "logoType": "ppt",
+                                                            "title": "เอกสารนำเสนอ ProtaStructure & Seminar 2025",
+                                                            "desc": "ชุดสไลด์นำเสนอลูกค้าและเอกสารงานสัมมนา",
+                                                            "url": "https://app-service.synology.me:8080/sharing/VflQrV8iQ",
+                                                            "btnLabel": "สไลด์นำเสนอ",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/LBC7suIut",
+                                                            "btnLabel2": "Seminar 2025"
+                                                },
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "PROTA Brochure 2025",
+                                                            "desc": "โบรชัวร์แนะนำโซลูชันโครงสร้างครบชุด",
+                                                            "url": "https://app-service.synology.me:8080/sharing/tIHYYXce7",
+                                                            "btnLabel": "Brochure 1",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl",
+                                                            "btnLabel2": "Brochure 2"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "compare",
+                                    "color": "green",
+                                    "tabLabel": "ตารางเปรียบเทียบ",
+                                    "title": "ตารางเปรียบเทียบรุ่นและฟีเจอร์ใหม่",
+                                    "items": [
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "PROTA Compare Table (เว็บทางการ & ไฟล์ตาราง)",
+                                                            "desc": "เทียบความสามารถ Standard / Professional / Enterprise",
+                                                            "url": "https://protasoftware.com/products/product-comparison-table/",
+                                                            "btnLabel": "เว็บทางการ",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/pj5C74cef",
+                                                            "btnLabel2": "ไฟล์ตาราง"
+                                                },
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "เอกสารเปรียบเทียบ 2025 & 2024 What's New",
+                                                            "desc": "ไฟล์ PDF เทียบเวอร์ชันและสรุปฟีเจอร์ใหม่",
+                                                            "url": "https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true",
+                                                            "btnLabel": "Compare 2025",
+                                                            "url2": "https://cdn.protasoftware.com/documents/protastructure-suite-2024-whats-new.pdf",
+                                                            "btnLabel2": "What's New"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "gallery",
+                                    "color": "purple",
+                                    "tabLabel": "ผลงานอ้างอิง",
+                                    "title": "โครงการอ้างอิงและหน้าผลิตภัณฑ์",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "ProtaStructure Projects Gallery",
+                                                            "desc": "คลังผลงานอาคารและโครงสร้างอ้างอิงทั่วโลก",
+                                                            "url": "https://protasoftware.com/community/projects-gallery/",
+                                                            "btnLabel": "ดูคลังผลงาน",
+                                                            "url2": "https://protasoftware.com/products/protastructure/",
+                                                            "btnLabel2": "เว็บทางการ"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "faq": {
+            "heading": "คำถามที่พบบ่อย",
+            "filterPlaceholder": "ค้นหาคำถามหรือคำตอบ...",
+            "items": [
+                {
+                    "q": "ซื้อ ProtaStructure 1 สิทธิ์ ได้โปรแกรมอะไรบ้าง?",
+                    "a": "ชุดซอฟต์แวร์มาในรูปแบบ Suite ประกอบด้วย 1. ProtaStructure (วิเคราะห์และออกแบบโครงสร้าง 3 มิติ) 2. ProtaDetails (เขียนแบบขยาย คสล. และถอดปริมาณ BOQ อัตโนมัติ) 3. ProtaBIM (เชื่อมโยงไฟล์ BIM) และในรุ่น Enterprise จะรวม ProtaSteel สำหรับออกแบบจุดต่อโครงสร้างเหล็กและสร้าง Shop Drawing ครบชุดค่ะ"
+                },
+                {
+                    "q": "รุ่น Standard, Professional และ Enterprise ต่างกันอย่างไร?",
+                    "a": "รุ่น Standard รองรับอาคาร คสล. สูงสุด 6 ชั้น (50 เสาและผนังต่อชั้น) รุ่น Professional ไม่จำกัดจำนวนชั้นและเพิ่มการวิเคราะห์ขั้นสูง เช่น Pushover, Time History, Nonlinear และ P-Delta ส่วนรุ่น Enterprise ได้ครบทุกฟีเจอร์ของรุ่น Professional พร้อม ProtaSteel สำหรับงานจุดต่อโครงสร้างเหล็กค่ะ"
+                },
+                {
+                    "q": "License ของ ProtaStructure สามารถย้ายเครื่องคอมพิวเตอร์ได้หรือไม่?",
+                    "a": "สามารถย้ายเครื่องใช้งานได้ค่ะ โดยใช้ระบบ Serial Number ที่ผูกกับบัญชีอีเมลในลักษณะเปิดก่อนใช้ก่อน เมื่อปิดโปรแกรมบนเครื่องแรกแล้วสามารถเปิดใช้งานต่อบนอีกเครื่องหนึ่งได้ทันทีค่ะ"
+                },
+                {
+                    "q": "ทำไมต้องตั้งค่าให้ ProtaStructure รันแบบ Run as Administrator?",
+                    "a": "เพื่อให้โปรแกรมมีสิทธิ์อ่านและเขียนฐานข้อมูลโครงการรวมถึงตรวจสอบสิทธิ์ License บนระบบ Windows ได้อย่างสมบูรณ์โดยไม่ติดข้อจำกัดสิทธิ์ผู้ใช้ สามารถดูขั้นตอนการตั้งค่าได้ในแท็บคู่มือและวิธีการติดตั้งค่ะ"
+                },
+                {
+                    "q": "ProtaStructure เชื่อมต่อกับซอฟต์แวร์ BIM หรือออกแบบจุดต่อใดได้บ้าง?",
+                    "a": "รองรับการแลกเปลี่ยนโมเดล BIM แบบสองทางกับ Autodesk Revit, Archicad และ Tekla Structures ผ่าน ProtaBIM และไฟล์ IFC4 รวมถึงส่งต่อจุดต่อโครงสร้างเหล็กไปยัง IDEA StatiCa ได้โดยตรงค่ะ"
+                },
+                {
+                    "q": "ProtaStructure 2026 ต่างจาก ETABS หรือ SAP2000 อย่างไร?",
+                    "a": "ETABS เด่นด้านการวิเคราะห์แรงขั้นสูงแต่ต้องนำผลมาทำแบบขยายและถอดปริมาณแยกภายนอก ส่วน ProtaStructure เป็นระบบ Structural BIM ครบวงจรที่รวมวิเคราะห์ 3D FE, ออกแบบ, สร้างแบบขยาย DWG อัตโนมัติ (ProtaDetails) และทำตาราง Rebar BOQ จบในชุดเดียวค่ะ"
+                },
+                {
+                    "q": "ProtaStructure รองรับการออกแบบตามมาตรฐานแผ่นดินไหวไทย (มยผ.) และ ACI / Eurocode หรือไม่?",
+                    "a": "รองรับมาตรฐานสากลครบทั้ง ACI 318, Eurocode 2/3/8, BS และมีเครื่องมือตั้งค่าสเปกตรัมแรงแผ่นดินไหว (Response Spectrum) รวมถึงมาตรฐาน DPT (มยผ.) และระบบ Seismic Isolation (Friction Pendulum / Lead Rubber Bearing) ในเวอร์ชัน 2026 ค่ะ"
+                },
+                {
+                    "q": "รองรับการออกแบบพื้นไร้คาน (Flat Slab), ฐานรากแผ่ (Mat Foundation) และบันได คสล. ไหม?",
+                    "a": "รองรับครบถ้วนค่ะ ทั้งการวิเคราะห์พื้นไร้คาน ตรวจแรงเฉือนทะลุ (Punching Shear), คำนวณการแอ่นตัวระยะยาว (Creep & Shrinkage), ฐานรากแผ่/เสาเข็ม รวมถึงโมดูลใหม่ Interactive RC Stair และเครื่องมือตัดรูปตัดอาคาร (Building Section) ในเวอร์ชัน 2026 ค่ะ"
+                },
+                {
+                    "q": "ใช้งาน ProtaStructure แบบออฟไลน์ที่ไซต์งานหรือขณะไม่มีอินเทอร์เน็ตได้หรือไม่?",
+                    "a": "ได้ค่ะ ระบบ Cloud License ยุคใหม่ผ่าน Prota User Portal รองรับการ Check-out สิทธิ์ลงเครื่องโน้ตบุ๊กเพื่อใช้งานแบบออฟไลน์ชั่วคราว และสลับเครื่องใช้งานระหว่างออฟฟิศกับที่บ้านได้สะดวกค่ะ"
+                },
+                {
+                    "q": "ProtaSteel กับ IDEA StatiCa ทำงานเสริมกันอย่างไร?",
+                    "a": "ProtaSteel (รวมในรุ่น Enterprise) ใช้สร้างโมเดลเหล็ก ออกแบบจุดต่อมาตรฐาน และออก Steel Shop Drawing / NC Files ส่วนจุดต่อเหล็กที่รูปทรงซับซ้อนหรือต้องตรวจวิเคราะห์เฉพาะทางแบบ CBFEM สามารถส่งโมเดลและแรงเข้า IDEA StatiCa Checkbot ได้โดยตรงค่ะ"
+                }
+            ]
         }
-
-        function filterCards(sectionId, inputId) {
-            const filter = document.getElementById(inputId).value.toLowerCase();
-            const section = document.getElementById(sectionId);
-            
-            const cards = section.querySelectorAll('.app-card');
-            cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                card.style.display = text.indexOf(filter) > -1 ? "flex" : "none";
-            });
-
-            const faqs = section.querySelectorAll('details');
-            faqs.forEach(faq => {
-                const text = faq.innerText.toLowerCase();
-                faq.style.display = text.indexOf(filter) > -1 ? "block" : "none";
-            });
+    },
+    "en": {
+        "docTitle": "ProtaStructure | CI-3D TOOLS",
+        "versionPill": "ProtaStructure 2026",
+        "heroDesc": "All-in-one structural BIM platform for 3D modeling, finite element analysis, RC and steel design, automated detailing, and quantity takeoff.",
+        "details": {
+            "summaryItems": [
+                {
+                    "label": "Developer",
+                    "value": "Prota Software (Turkey)"
+                },
+                {
+                    "label": "Latest Version",
+                    "value": "ProtaStructure 2026 (v9.0)"
+                },
+                {
+                    "label": "Codes & BIM Formats",
+                    "value": "ACI / Eurocode / BS, IFC4, Revit, Tekla"
+                },
+                {
+                    "label": "Licensing",
+                    "value": "Standalone / Network (Standard, Pro, Enterprise)"
+                }
+            ],
+            "summaryCopyText": "ProtaStructure 2026 Quick Summary\n• Developer : Prota Software (Turkey)\n• Suite Modules : ProtaStructure + ProtaDetails + ProtaSteel + ProtaBIM\n• Highlights : 3D FE seismic/wind analysis, RC & steel design, automated rebar drawings & BOQ\n• Editions : Standard (up to 6 storeys) / Professional (unlimited + advanced seismic) / Enterprise (includes ProtaSteel)\n• Official Page : https://protasoftware.com/products/protastructure/",
+            "compareTitle": "ProtaStructure 2026 Edition Comparison",
+            "compareFeatureCol": "Capability",
+            "compareCols": [
+                {
+                    "label": "Standard",
+                    "tag": "Small RC Projects",
+                    "featured": false
+                },
+                {
+                    "label": "Professional",
+                    "tag": "High-Rise & Seismic",
+                    "featured": false
+                },
+                {
+                    "label": "Enterprise",
+                    "tag": "Recommended",
+                    "featured": true
+                }
+            ],
+            "compareRows": [
+                {
+                    "feature": "Maximum Storeys",
+                    "values": [
+                        "Up to 6 Storeys",
+                        "Unlimited",
+                        "Unlimited"
+                    ]
+                },
+                {
+                    "feature": "Max Columns & Walls per Storey",
+                    "values": [
+                        "Up to 50",
+                        "Unlimited",
+                        "Unlimited"
+                    ]
+                },
+                {
+                    "feature": "3D FE Analysis & RC/Steel Design",
+                    "values": [
+                        true,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Advanced Seismic (Pushover / Nonlinear / P-Delta)",
+                    "values": [
+                        false,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "ProtaDetails (RC Detailing & Auto BOQ)",
+                    "values": [
+                        true,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "ProtaSteel (Steel Connections & Shop Drawings)",
+                    "values": [
+                        false,
+                        false,
+                        true
+                    ]
+                },
+                {
+                    "feature": "ProtaBIM (Revit / Tekla / IFC4 / IDEA StatiCa)",
+                    "values": [
+                        true,
+                        true,
+                        true
+                    ]
+                }
+            ],
+            "compareCopyText": "ProtaStructure 2026 Edition Comparison\n• Standard : Ideal for small RC buildings (up to 6 storeys, 50 columns/walls per storey), includes ProtaDetails & ProtaBIM.\n• Professional : Unlimited storeys and members with Pushover, Time History, Nonlinear, and P-Delta seismic analysis.\n• Enterprise (Recommended) : Complete Professional features plus ProtaSteel for steel connection design and shop drawings.\n• Official Table : https://protasoftware.com/products/product-comparison-table/",
+            "compareRefLabel": "Source : Prota Software Official",
+            "compareRefLinkText": "Official Table",
+            "compareRefUrl": "https://protasoftware.com/products/product-comparison-table/"
+        },
+        "glass": {
+            "storyLabel": "Real-World Sales Narrative",
+            "salesStoryHtml": "Structural engineers choose <strong>ProtaStructure 2026</strong> because it unites <strong>3D analysis, design, automated detailing, and BOQ</strong> inside a single suite. Teams eliminate tedious manual CAD drafting while the <strong>Enterprise</strong> tier delivers both <strong>ProtaDetails</strong> for RC and <strong>ProtaSteel</strong> for steel connections.",
+            "pillars": [
+                {
+                    "title": "Automated RC Detailing & Rebar BOQ",
+                    "desc": "ProtaDetails turns approved calculations directly into DWG beam, column, slab, and foundation drawings with accurate rebar schedules."
+                },
+                {
+                    "title": "Complete Concrete & Steel Workflow",
+                    "desc": "Handle low-rise to high-rise RC buildings alongside steel connection design and shop drawings in ProtaSteel, plus direct export to IDEA StatiCa."
+                },
+                {
+                    "title": "Two-Way BIM Interoperability",
+                    "desc": "Exchange structural models smoothly with Archicad, Revit, and Tekla Structures via ProtaBIM and open IFC4."
+                }
+            ],
+            "salesCopyText": "ProtaStructure 2026 : Complete Structural BIM Suite\n• All-in-one workflow : 3D seismic/wind analysis, RC & steel design, automated DWG detailing, and BOQ.\n• ProtaDetails : Generates ready-to-edit RC drawings synchronized with calculation results.\n• ProtaSteel (Enterprise) : Automates steel connection design and shop drawings with IDEA StatiCa link.\n• Open BIM : Smooth collaboration with Archicad, Revit, and Tekla via ProtaBIM and IFC4."
+        },
+        "email": {
+            "subjects": {
+                "overview": "ProtaStructure 2026 : Structural BIM Overview & Features | AppliCAD",
+                "demo": "Demo Confirmation : ProtaStructure 2026 | AppliCAD Public Company Limited",
+                "install": "ProtaStructure 2026 Download Links & Setup Guide : CI-3D Support",
+                "compare": "ProtaStructure 2026 Edition Comparison (Standard / Pro / Enterprise) : AppliCAD"
+            },
+            "overviewHeadline": "ProtaStructure 2026 : All-in-One Structural BIM Platform",
+            "overviewIntro": "ProtaStructure streamlines structural engineering from 3D finite element analysis and code design to automated construction drawings and BOQ.",
+            "overviewHighlights": [
+                {
+                    "title": "3D Analysis & Multi-Code Design",
+                    "desc": "Covers RC, high-rise, and steel structures with ACI, Eurocode, BS, and advanced seismic analysis."
+                },
+                {
+                    "title": "Automated Drawings & BOQ (ProtaDetails)",
+                    "desc": "Produces accurate DWG structural details and rebar quantity schedules straight from the design model."
+                },
+                {
+                    "title": "Steel Connections & BIM Links (ProtaSteel & ProtaBIM)",
+                    "desc": "Designs steel connections with shop drawings and synchronizes with Archicad, Revit, Tekla, and IDEA StatiCa."
+                }
+            ],
+            "overviewCards": [
+                {
+                    "title": "ProtaStructure",
+                    "desc": "3D FE modeling, wind/seismic analysis, and RC/steel design"
+                },
+                {
+                    "title": "ProtaDetails",
+                    "desc": "Automated RC detail drawings and rebar BOQ takeoff"
+                },
+                {
+                    "title": "ProtaSteel & BIM",
+                    "desc": "Steel connections, shop drawings, and IFC4 / Revit sync"
+                }
+            ],
+            "overviewFeaturesTitle": "Key Capabilities in ProtaStructure 2026 :",
+            "overviewFeatures": [
+                "3D finite element analysis with wind, seismic, pushover, and P-Delta checks",
+                "Complete design of columns, beams, slabs, shear walls, foundations, and steel frames",
+                "Automated RC detail drawings (DWG) and rebar BOQ via ProtaDetails",
+                "Steel connection design and shop drawings via ProtaSteel (Enterprise)",
+                "Bi-directional BIM exchange with Archicad, Revit, Tekla, and IDEA StatiCa"
+            ],
+            "demoSummary": "During our live demo, AppliCAD structural engineers will walk through 3D modeling, analysis, automated detailing, and BIM coordination tailored to your projects.",
+            "installSteps": [
+                {
+                    "title": "Verify System Requirements",
+                    "desc": "Ensure Windows 10/11 (64-bit) with local Administrator privileges."
+                },
+                {
+                    "title": "Download Suite Installer",
+                    "desc": "Download the matching ProtaStructure Suite build from the links below."
+                },
+                {
+                    "title": "Install & Enable Run as Administrator",
+                    "desc": "Complete setup and configure the shortcut to run as Administrator."
+                },
+                {
+                    "title": "Activate License",
+                    "desc": "Launch the software and sign in with your registered email or Serial Number."
+                }
+            ],
+            "compareIntro": "Below is the side-by-side comparison of ProtaStructure 2026 Standard, Professional, and Enterprise editions to help choose the right fit."
+        },
+        "install": {
+            "heading": "Downloads",
+            "filterPlaceholder": "Search files...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "core",
+                                    "color": "blue",
+                                    "tabLabel": "Installers",
+                                    "title": "ProtaStructure Suite Installers",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "ProtaStructure 2026 / 2025 Suite",
+                                                            "desc": "Build 8.0.295 including Structure, Details & Steel",
+                                                            "btnLabel": "Windows",
+                                                            "btnPrimary": true,
+                                                            "url": "https://app-service.synology.me:8080/sharing/FEfgzgq4M"
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "ProtaStructure 2024 (V7.0)",
+                                                            "desc": "Legacy 2024 installer for existing project files",
+                                                            "btnLabel": "Download",
+                                                            "url": "https://app-service.synology.me:8080/sharing/Kq0W2rTLF"
+                                                },
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "Prota Software Official Downloads",
+                                                            "desc": "Official releases and service pack portal",
+                                                            "btnLabel": "Open Site",
+                                                            "url": "https://protasoftware.com/downloads/"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "viewer",
+                                    "color": "green",
+                                    "tabLabel": "Steel Viewer",
+                                    "title": "Prota Steel Viewer",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "Prota Steel Viewer",
+                                                            "desc": "Free 3D structural steel model viewer",
+                                                            "btnLabel": "v2021",
+                                                            "url": "https://app-service.synology.me:8080/sharing/zAU0XoacS",
+                                                            "btnLabel2": "v2024",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/sXlgpDiTT",
+                                                            "btn2Primary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "plugin",
+                                    "color": "purple",
+                                    "tabLabel": "Revit Plugin",
+                                    "title": "ProtaBIM for Revit Plugins",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Add-On.png",
+                                                            "title": "ProtaBIM for Revit",
+                                                            "desc": "Bi-directional structural BIM link with Autodesk Revit",
+                                                            "btnLabel": "Revit 2023",
+                                                            "url": "https://app-service.synology.me:8080/sharing/eC5bTULdL",
+                                                            "btnLabel2": "Revit 2024",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/hPuTA733h",
+                                                            "btn2Primary": true
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "trial": {
+            "heading": "Free Trial",
+            "filterPlaceholder": "Search...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "register",
+                                    "color": "blue",
+                                    "tabLabel": "Registration",
+                                    "title": "Register ProtaStructure Trial",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/PROTA.png",
+                                                            "title": "Register ProtaStructure Trial",
+                                                            "desc": "Create an official Prota account to request trial",
+                                                            "url": "https://account.protasoftware.com/register",
+                                                            "btnLabel": "Register",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "guide",
+                                    "color": "green",
+                                    "tabLabel": "Trial Guide",
+                                    "title": "Trial Request Instructions",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "How to Request ProtaStructure Trial",
+                                                            "desc": "Step-by-step Thai guide for trial registration",
+                                                            "url": "https://applicadgroup.zendesk.com/hc/th/articles/15431915588249-Trial-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%8A-ProtaStructure",
+                                                            "btnLabel": "Open Guide"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "docs": {
+            "heading": "Manuals & Setup",
+            "filterPlaceholder": "Search manuals...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "setup",
+                                    "color": "blue",
+                                    "tabLabel": "Install & License",
+                                    "title": "Installation & Activation",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "ProtaStructure Installation Guide",
+                                                            "desc": "Step-by-step desktop setup instructions",
+                                                            "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437048835225-Install-How-to-Install-ProtaStructure",
+                                                            "btnLabel": "Open Guide"
+                                                },
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Activate License & Run as Administrator",
+                                                            "desc": "Serial activation and Windows Admin configuration",
+                                                            "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License",
+                                                            "btnLabel": "Activate",
+                                                            "url2": "https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator",
+                                                            "btnLabel2": "Run as Admin"
+                                                },
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "System Requirements & Prota FAQ",
+                                                            "desc": "Hardware specifications and Zendesk FAQ center",
+                                                            "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models",
+                                                            "btnLabel": "System Specs",
+                                                            "url2": "https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ",
+                                                            "btnLabel2": "FAQ Zendesk"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "learn",
+                                    "color": "green",
+                                    "tabLabel": "Learning Guides",
+                                    "title": "Hands-on Manuals & Training",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Learning Materials & Hands-on Guide",
+                                                            "desc": "Self-paced practice guides and reference docs",
+                                                            "url": "https://app-service.synology.me:8080/sharing/sHL4VhENH",
+                                                            "btnLabel": "Materials",
+                                                            "url2": "https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view",
+                                                            "btnLabel2": "Hands-on"
+                                                },
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "ProtaStructure + ProtaDetail Manual (TH)",
+                                                            "desc": "Structural analysis and RC detailing manual",
+                                                            "url": "https://app-service.synology.me:8080/sharing/uD0JdJcOf",
+                                                            "btnLabel": "Download"
+                                                },
+                                                {
+                                                            "logoType": "word",
+                                                            "title": "ProtaStructure Training Outline",
+                                                            "desc": "Official course syllabus for client proposals",
+                                                            "url": "https://workdrive.zoho.com/folder/u03w6dc7593b3e00b49ee8fbc57c8f6dff4bc",
+                                                            "btnLabel": "Open Folder"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "video",
+                                    "color": "purple",
+                                    "tabLabel": "Videos",
+                                    "title": "Official Video Playlists",
+                                    "items": [
+                                                {
+                                                            "logoType": "video",
+                                                            "title": "Prota Live for Real & Tutorials",
+                                                            "desc": "Real project walkthroughs and step-by-step videos",
+                                                            "url": "https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1&si=gMDaYZumW7AuIc-q",
+                                                            "btnLabel": "Live for Real",
+                                                            "url2": "https://www.youtube.com/playlist?list=PLK6L9NVEbzK-EBRMfYeRW0sSzE8YQp4AX",
+                                                            "btnLabel2": "Tutorials"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "sales": {
+            "heading": "Sales Materials",
+            "filterPlaceholder": "Search documents...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "pitch",
+                                    "color": "blue",
+                                    "tabLabel": "Decks & Brochures",
+                                    "title": "Presentations & Brochures",
+                                    "items": [
+                                                {
+                                                            "logoType": "ppt",
+                                                            "title": "ProtaStructure Presentation & Seminar 2025",
+                                                            "desc": "Sales pitch deck and seminar presentation files",
+                                                            "url": "https://app-service.synology.me:8080/sharing/VflQrV8iQ",
+                                                            "btnLabel": "Deck",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/LBC7suIut",
+                                                            "btnLabel2": "Seminar 2025"
+                                                },
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "PROTA Brochure 2025",
+                                                            "desc": "Product overview brochures for clients",
+                                                            "url": "https://app-service.synology.me:8080/sharing/tIHYYXce7",
+                                                            "btnLabel": "Brochure 1",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl",
+                                                            "btnLabel2": "Brochure 2"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "compare",
+                                    "color": "green",
+                                    "tabLabel": "Comparisons",
+                                    "title": "Edition Comparisons & What's New",
+                                    "items": [
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "PROTA Compare Table (Web & File)",
+                                                            "desc": "Compare Standard, Professional & Enterprise",
+                                                            "url": "https://protasoftware.com/products/product-comparison-table/",
+                                                            "btnLabel": "Official Table",
+                                                            "url2": "https://app-service.synology.me:8080/sharing/pj5C74cef",
+                                                            "btnLabel2": "Compare File"
+                                                },
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "2025 Comparison & What's New PDF",
+                                                            "desc": "Version comparison and feature highlights",
+                                                            "url": "https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true",
+                                                            "btnLabel": "Compare 2025",
+                                                            "url2": "https://cdn.protasoftware.com/documents/protastructure-suite-2024-whats-new.pdf",
+                                                            "btnLabel2": "What's New"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "gallery",
+                                    "color": "purple",
+                                    "tabLabel": "Projects",
+                                    "title": "Reference Projects & Product Site",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "ProtaStructure Projects Gallery",
+                                                            "desc": "Global structural engineering showcase",
+                                                            "url": "https://protasoftware.com/community/projects-gallery/",
+                                                            "btnLabel": "Gallery",
+                                                            "url2": "https://protasoftware.com/products/protastructure/",
+                                                            "btnLabel2": "Official Site"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "faq": {
+            "heading": "Frequently Asked Questions",
+            "filterPlaceholder": "Search questions or answers...",
+            "items": [
+                {
+                    "q": "What modules are included in a ProtaStructure license?",
+                    "a": "The suite includes ProtaStructure (3D analysis & design), ProtaDetails (RC detailing & BOQ), and ProtaBIM (BIM exchange). The Enterprise edition additionally includes ProtaSteel for steel connection design and shop drawings."
+                },
+                {
+                    "q": "How do Standard, Professional, and Enterprise differ?",
+                    "a": "Standard supports up to 6 storeys and 50 columns/walls per storey. Professional removes project size limits and unlocks advanced seismic analysis (Pushover, Nonlinear, P-Delta). Enterprise adds ProtaSteel for full steel connection detailing."
+                },
+                {
+                    "q": "Can a ProtaStructure license be transferred between PCs?",
+                    "a": "Yes. Account-linked licenses work on a floating basis: close the session on the first workstation and sign in on another workstation whenever needed."
+                },
+                {
+                    "q": "Why should ProtaStructure be configured to Run as Administrator?",
+                    "a": "Running with Administrator privileges ensures uninterrupted access to project databases and Windows license validation. See the Setup Guide in the Manuals tab for details."
+                },
+                {
+                    "q": "Which BIM and connection tools integrate with ProtaStructure?",
+                    "a": "ProtaBIM supports bi-directional exchange with Autodesk Revit, Archicad, and Tekla Structures via IFC4 and native links, plus direct export of steel joints to IDEA StatiCa."
+                },
+                {
+                    "q": "How does ProtaStructure 2026 compare to ETABS or SAP2000?",
+                    "a": "ETABS focuses heavily on core analysis and typically requires separate drafting and spreadsheet workflows. ProtaStructure is an integrated BIM-to-Design-to-Detailing suite combining 3D FE analysis, member design, automated DWG rebar drawings (ProtaDetails), and BOQ in one environment."
+                },
+                {
+                    "q": "Does ProtaStructure support ACI, Eurocode, and Thai seismic (DPT) requirements?",
+                    "a": "Yes. It supports ACI 318, Eurocode 2/3/8, BS, customizable seismic response spectra including DPT provisions, plus expanded Friction Pendulum and Lead Rubber Bearing seismic isolator libraries in v2026."
+                },
+                {
+                    "q": "Does it handle Flat Slabs, Mat Foundations, and RC Stairs?",
+                    "a": "Yes. It covers flat slab punching shear, long-term creep and shrinkage deflections, mat and pile foundations, foundation pedestals, plus the new Interactive RC Stair and Building Section tools in v2026."
+                },
+                {
+                    "q": "Can engineers use ProtaStructure offline at a jobsite or while traveling?",
+                    "a": "Yes. The modern cloud licensing system via Prota User Portal allows checking seats out for temporary offline laptop use and switching cleanly between office and home PCs."
+                },
+                {
+                    "q": "How do ProtaSteel and IDEA StatiCa complement each other?",
+                    "a": "ProtaSteel (included in Enterprise) automates standard steel connections, 3D detailing, and fabrication shop drawings, while highly irregular joints can be exported with internal forces directly into IDEA StatiCa Checkbot for CBFEM verification."
+                }
+            ]
         }
+    }
+};
     </script>
-    <script src="../cms-data.js"></script>
+    <script src="../cms-overrides.js?v=20261208"></script>
+    <script src="product-shell.js?v=20261208_v3"></script>
+    <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

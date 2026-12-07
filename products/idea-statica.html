@@ -3,526 +3,871 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IDEA STATICA | CI-3D TOOLS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <title>IDEA StatiCa | CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261207_v5">
-
-    <style>
-        /* =========================================
-           MAIN LAYOUT
-           ========================================= */
-        .page-container { 
-            max-width: 1200px; 
-            margin: 30px auto 50px auto; 
-            padding: 0 40px; 
-            flex: 1; 
-            width: 100%;
-        }
-        
-        .header-section { margin-bottom: 40px; }
-        
-        .back-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: var(--accent-color); text-decoration: none;
-            font-weight: 500; font-size: 14px; transition: transform 0.2s;
-            margin-bottom: 16px;
-        }
-        .back-btn:hover { transform: translateX(-4px); }
-
-        .page-title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
-        .page-title-logo { width: 48px; height: 48px; border-radius: 12px; background: #ffffff; padding: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); object-fit: contain; border: 1px solid var(--border-color); }
-        .page-title { font-size: 32px; font-weight: 700; color: var(--text-main); margin: 0; }
-        .page-desc { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
-
-        .layout-grid { display: flex; gap: 40px; align-items: flex-start; }
-
-        /* =========================================
-           SIDEBAR
-           ========================================= */
-        .sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 100px; }
-        .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-        .sidebar-menu a {
-            display: block; padding: 10px 16px; color: var(--text-muted);
-            text-decoration: none; border-radius: 8px; font-size: 14px;
-            font-weight: 500; transition: all 0.2s ease;
-            border-left: 3px solid transparent;
-        }
-        .sidebar-menu a:hover { color: var(--accent-color); background-color: var(--dropdown-hover); }
-        .sidebar-menu a.active {
-            color: var(--accent-color); background-color: var(--dropdown-hover);
-            border-left: 4px solid var(--accent-color); font-weight: 600;
-        }
-
-        /* =========================================
-           CONTENT & FILTER
-           ========================================= */
-        .content-area { flex-grow: 1; min-width: 0; }
-        .content-section { display: none; }
-        .content-section.active-section { display: block; animation: slideFadeUp 0.3s ease forwards; }
-        @keyframes slideFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .section-header-flex { 
-            display: flex; justify-content: space-between; align-items: center; 
-            margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
-        }
-        
-        .section-title { 
-            font-size: 18px; font-weight: 600; color: var(--text-main); 
-            display: flex; align-items: center; gap: 8px; margin: 0; 
-        }
-        .section-title::before { content: ''; display: block; width: 4px; height: 18px; background: var(--accent-color); border-radius: 4px; }
-
-        .quick-filter {
-            background: var(--search-bg); border: 1px solid var(--border-color);
-            padding: 6px 12px; border-radius: 6px; font-size: 13px;
-            color: var(--text-main); outline: none; width: 220px; transition: 0.2s;
-        }
-        .quick-filter:focus { border-color: var(--accent-color); }
-
-        /* =========================================
-           CARDS STYLES
-           ========================================= */
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        
-        .list-wrapper { 
-            display: flex; flex-direction: column; gap: 20px; max-width: 760px; 
-        }
-
-        .app-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 20px; cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-            transition: all 0.2s ease; position: relative;
-            display: flex; flex-direction: column; text-decoration: none; color: inherit;
-        }
-        .app-card:hover { transform: translateY(-4px); box-shadow: var(--hover-shadow); border-color: var(--accent-color); }
-        .app-card.pending-card { cursor: default; border-style: dashed; opacity: 0.92; }
-        .app-card.pending-card:hover { transform: none; border-color: #f59e0b; }
-
-        .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-        .app-icon {
-            width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 600; font-size: 14px; flex-shrink: 0;
-        }
-        
-        .icon-blue { background: var(--accent-color); }
-        .icon-dark { background: var(--text-muted); }
-        .icon-green { background: #10b981; }
-        .icon-orange { background: #f59e0b; }
-        .icon-red { background: #ef4444; }
-
-        .app-info h3 { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
-        .app-info h4 { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
-        .app-info p { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0; }
-
-        .app-footer {
-            display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: auto; gap: 8px;
-        }
-        .app-footer-text { font-size: 12px; color: var(--text-muted); font-weight: 400; }
-        
-        .pending-badge {
-            display: inline-flex; align-items: center; gap: 4px;
-            background: rgba(245, 158, 11, 0.12); color: #d97706;
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            padding: 4px 10px; border-radius: 50px; font-size: 12px; font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .overview-box {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 24px; margin-bottom: 24px; max-width: 760px;
-        }
-        .overview-box h3 { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 10px; }
-        .overview-box p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; }
-        .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .feature-tag {
-            background: var(--search-bg); border: 1px solid var(--border-color);
-            color: var(--text-main); padding: 4px 12px; border-radius: 50px;
-            font-size: 12px; font-weight: 500;
-        }
-
-        .btn-pill {
-            background-color: transparent; border: 1.5px solid var(--accent-color);
-            color: var(--accent-color); padding: 6px 18px; border-radius: 50px;
-            font-size: 13px; font-weight: 600; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px;
-            transition: all 0.2s ease; text-decoration: none; white-space: nowrap;
-        }
-        .btn-pill:hover { background-color: var(--accent-color); color: white; transform: scale(1.02); }
-
-        .copy-btn {
-            background: var(--search-bg); border: 1px solid transparent;
-            color: var(--text-muted); padding: 4px 10px; border-radius: 6px;
-            font-size: 12px; font-family: 'Prompt', sans-serif; cursor: pointer;
-            display: flex; align-items: center; gap: 4px; transition: all 0.2s ease; white-space: nowrap;
-        }
-        .copy-btn svg { width: 14px; height: 14px; }
-        .copy-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
-
-        /* =========================================
-           TOAST NOTIFICATION 
-           ========================================= */
-        .toast {
-            position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%);
-            background-color: #10b981; color: white; padding: 10px 24px; border-radius: 50px;
-            font-size: 14px; font-weight: 500; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-            display: flex; align-items: center; gap: 8px; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 9999; pointer-events: none;
-        }
-        .toast.show { bottom: 40px; opacity: 1; }
-
-        /* =========================================
-           FAQ STYLES
-           ========================================= */
-        .faq-list, #dynamic-faqs { max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
-        .faq-list { margin-bottom: 16px; }
-        details { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 20px; transition: all 0.2s ease; }
-        details:hover { border-color: var(--accent-color); }
-        summary { font-size: 14px; font-weight: 500; color: var(--text-main); cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '+'; color: var(--text-muted); font-size: 18px; transition: 0.2s; }
-        details[open] summary::after { transform: rotate(45deg); color: var(--accent-color); }
-        details p { font-size: 13px; color: var(--text-muted); margin-top: 12px; line-height: 1.6; border-top: 1px solid var(--border-color); padding-top: 12px; }
-
-        @media (max-width: 992px) {
-            .layout-grid { flex-direction: column; gap: 20px; }
-            .sidebar { width: 100%; position: relative; top: 0; }
-            .sidebar-menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-            .sidebar-menu a { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
-            .sidebar-menu a.active { border-left: none; border-bottom: 2px solid var(--accent-color); }
-            .list-wrapper, .overview-box, .faq-list, #dynamic-faqs { max-width: 100%; }
-        }
-    </style>
+    <link rel="stylesheet" href="product-shell.css?v=20261208_v3">
 </head>
-
-<body>
+<body data-custom-page="true">
     <div id="navbar-placeholder"></div>
-    
-    <div class="page-container">
-        <div class="header-section">
-            <a href="../index.html" class="back-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                กลับหน้าหลัก
-            </a>
-            <div class="page-title-row">
-                <img src="../images/Product logo/IDEA STATICA.jpg" alt="IDEA STATICA" class="page-title-logo">
-                <h1 class="page-title">IDEA STATICA</h1>
-            </div>
-            <p class="page-desc">ซอฟต์แวร์วิเคราะห์และออกแบบจุดต่อโครงสร้างเหล็กและชิ้นส่วนคอนกรีตด้วยเทคโนโลยี CBFEM</p>
-        </div>
-
-        <div class="layout-grid">
-            <aside class="sidebar">
-                <ul class="sidebar-menu">
-                    <li><a href="#tab-overview" class="active">ภาพรวม (Overview)</a></li>
-                    <li><a href="#tab-install">ดาวน์โหลด (Install)</a></li>
-                    <li><a href="#tab-trial">ทดลองใช้ (Trial)</a></li>
-                    <li><a href="#tab-docs">คู่มือ (Document)</a></li>
-                    <li><a href="#tab-faq">คำถามที่พบบ่อย (FAQ)</a></li>
-                </ul>
-            </aside>
-
-            <main class="content-area">
-                
-                <section id="tab-overview" class="content-section active-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">รายละเอียดโปรแกรมเบื้องต้น (Overview)</h2>
-                    </div>
-                    <div class="overview-box">
-                        <h3>IDEA StatiCa (เวอร์ชัน 25.x) — ผู้พัฒนา: IDEA StatiCa</h3>
-                        <p>IDEA StatiCa คือ โปรแกรมวิเคราะห์และออกแบบจุดต่อโครงสร้างเหล็ก (Steel Connection) และโครงสร้างคอนกรีต (Concrete Detail &amp; Member) ที่ซับซ้อนระดับโลก ขับเคลื่อนด้วยวิธี CBFEM (Component-Based Finite Element Method) ช่วยให้วิศวกรโครงสร้างตรวจสอบหน่วยแรง การโก่งเดาะ และความแข็งแกร่งของจุดต่อได้อย่างปลอดภัย แม่นยำ และเชื่อมต่อกับซอฟต์แวร์ BIM/FEA ชั้นนำได้โดยตรง</p>
-                        <div class="feature-tags">
-                            <span class="feature-tag">Steel Connection Design</span>
-                            <span class="feature-tag">Concrete Detail &amp; Member Check</span>
-                            <span class="feature-tag">CBFEM Method</span>
-                            <span class="feature-tag">BIM Links (Tekla / Revit / SAP2000 / ETABS / STAAD.Pro)</span>
-                        </div>
-                        <div class="app-footer" style="margin-top: 18px;">
-                            <span class="app-footer-text">ข้อมูลสรุปสำหรับฝ่ายขายและซัพพอร์ต (อ้างอิงฐานข้อมูล CI-3D &amp; IDEA StatiCa)</span>
-                            <button class="copy-btn" onclick="copyToClipboard(event, 'ชื่อ: IDEA StatiCa (v25.x)\nจุดเด่น: Steel Connection Design, Concrete Check, CBFEM Method\nรายละเอียด: โปรแกรมวิเคราะห์และออกแบบจุดต่อโครงสร้างเหล็กและโครงสร้างคอนกรีตที่ซับซ้อนระดับโลก ช่วยให้วิศวกรออกแบบได้อย่างปลอดภัยและแม่นยำ')">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                คัดลอกข้อมูลซอฟต์แวร์
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="card-grid">
-                        <a href="https://www.ideastatica.com/" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/IDEA STATICA.jpg" alt="IDEA StatiCa">
-                                </div>
-                                <div class="app-info">
-                                    <h3>เว็บไซต์ทางการ IDEA StatiCa</h3>
-                                    <p>ข้อมูลผลิตภัณฑ์ ฟีเจอร์ใหม่ และการอัปเดตเวอร์ชัน 25.x</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">ideastatica.com</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.ideastatica.com/')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <div class="app-card pending-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-orange">SITE</div>
-                                <div class="app-info">
-                                    <h3>หน้า IDEA StatiCa บน Google Sites</h3>
-                                    <p>การ์ดบนหน้า Ci-3D HOME ปัจจุบันยังตั้งลิงก์เป็น # (ยังไม่มีหน้าย่อย)</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="pending-badge">รอเพิ่มลิงก์</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://sites.google.com/view/poducts-aec3d-tools/ci-3d-home')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    คัดลอกหน้าหลัก Site
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-install" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">ดาวน์โหลดและติดตั้ง</h2>
-                        <input type="text" class="quick-filter" id="filterInstall" placeholder="ค้นหา เช่น v25, BIM Link..." onkeyup="filterCards('tab-install', 'filterInstall')">
-                    </div>
-                    <div class="card-grid">
-                        <a href="https://www.ideastatica.com/th/product-downloads" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/IDEA STATICA.jpg" alt="IDEA StatiCa">
-                                </div>
-                                <div class="app-info">
-                                    <h3>เวอร์ชันล่าสุด (IDEA StatiCa 25.x)</h3>
-                                    <p>ดาวน์โหลดตัวติดตั้ง IDEA StatiCa Setup จากหน้าเว็บไซต์ทางการ</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Windows 10/11 (64-bit)</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.ideastatica.com/th/product-downloads')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <a href="https://www.ideastatica.com/bim-links/supported-integrations" target="_blank" class="app-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-blue">BIM</div>
-                                <div class="app-info">
-                                    <h3>BIM Links &amp; Integrations</h3>
-                                    <p>ตารางความเข้ากันได้และการเชื่อมต่อกับ Tekla, Revit, SAP2000, ETABS, STAAD.Pro</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="app-footer-text">Checkbot / Plugins</span>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.ideastatica.com/bim-links/supported-integrations')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </a>
-
-                        <div class="app-card pending-card">
-                            <div class="app-header">
-                                <div class="app-icon icon-orange">DRV</div>
-                                <div class="app-info">
-                                    <h3>ไฟล์ติดตั้งสำรอง (Google Sites / Drive ภายใน)</h3>
-                                    <p>ลิงก์ดาวน์โหลดไฟล์ติดตั้งบน Google Sites ของทีม CI-3D</p>
-                                </div>
-                            </div>
-                            <div class="app-footer">
-                                <span class="pending-badge">รอเพิ่มลิงก์</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-trial" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">สิทธิ์ทดลองใช้ (Trial)</h2>
-                    </div>
-                    <div class="list-wrapper">
-                        <div class="app-card" style="cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0;">
-                                <div class="app-icon">
-                                    <img src="../images/Product logo/IDEA STATICA.jpg" alt="IDEA StatiCa">
-                                </div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="font-size: 16px;">ทดลองใช้งาน IDEA StatiCa ฟรี 14 วัน</h4>
-                                    <p>ลงทะเบียนขอรับสิทธิ์ทดลองใช้ครบทุกฟังก์ชัน (Steel &amp; Concrete) ผ่านหน้าเว็บทางการ</p>
-                                </div>
-                                <a href="https://www.ideastatica.com/th/free-trial" target="_blank" class="btn-pill">หน้าลงทะเบียน</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.ideastatica.com/th/free-trial')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card pending-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-orange" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">เอกสารขั้นตอนการขอและเปิดใช้งาน Trial (ภาษาไทย)</h4>
-                                    <p>ยังไม่มีลิงก์เอกสาร PDF บน Google Sites ของโปรเจกต์</p>
-                                </div>
-                                <span class="pending-badge">รอเพิ่มลิงก์</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-docs" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">เอกสารคู่มือ (Document)</h2>
-                        <input type="text" class="quick-filter" id="filterDocs" placeholder="ค้นหาคู่มือ..." onkeyup="filterCards('tab-docs', 'filterDocs')">
-                    </div>
-                    <div class="list-wrapper">
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-blue" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">DOC</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">คู่มือการติดตั้งและการจัดการสิทธิ์ใช้งาน (Downloads &amp; Licensing Guide)</h4>
-                                    <p>ศูนย์ช่วยเหลือทางการของ IDEA StatiCa (รวมสเปกคอมพิวเตอร์และวิธี Activate)</p>
-                                </div>
-                                <a href="https://www.ideastatica.com/support-center/downloads-licensing" target="_blank" class="btn-pill">เปิดดูคู่มือ</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.ideastatica.com/support-center/downloads-licensing')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card" style="padding: 16px 20px; cursor: default;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-green" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">KB</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">IDEA StatiCa Support Center &amp; Campus (ฐานความรู้และคอร์สเรียน)</h4>
-                                    <p>รวมบทความทฤษฎี CBFEM มาตรฐาน AISC / Eurocode และตัวอย่างการออกแบบจุดต่อ</p>
-                                </div>
-                                <a href="https://www.ideastatica.com/th/support-center" target="_blank" class="btn-pill">เปิดศูนย์ข้อมูล</a>
-                                <button class="copy-btn" onclick="copyToClipboard(event, 'https://www.ideastatica.com/th/support-center')">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    Copy Link
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="app-card pending-card" style="padding: 16px 20px;">
-                            <div class="app-header" style="margin-bottom: 0; align-items: center;">
-                                <div class="app-icon icon-red" style="width: 36px; height: 36px; font-size: 12px; border-radius: 8px;">PDF</div>
-                                <div class="app-info" style="flex-grow: 1;">
-                                    <h4 style="margin-bottom: 0;">โบรชัวร์และคู่มือการติดตั้ง IDEA StatiCa ภาษาไทย (สำหรับฝ่ายขาย)</h4>
-                                    <p>ยังไม่มีไฟล์แนบบน Google Sites ของโปรเจกต์</p>
-                                </div>
-                                <span class="pending-badge">รอเพิ่มลิงก์</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="tab-faq" class="content-section">
-                    <div class="section-header-flex">
-                        <h2 class="section-title">คำถามที่พบบ่อย (FAQ)</h2>
-                        <input type="text" class="quick-filter" id="filterFaq" placeholder="ค้นหาคำถามหรือคำตอบ..." onkeyup="filterCards('tab-faq', 'filterFaq')">
-                    </div>
-                    <div class="faq-list">
-                        <details>
-                            <summary>IDEA StatiCa ต้องใช้สเปกคอมพิวเตอร์และระบบปฏิบัติการอย่างไร?</summary>
-                            <p>รองรับระบบปฏิบัติการ Windows 10 (64-bit เวอร์ชัน 1809 ขึ้นไป) และแนะนำ Windows 11 (64-bit) ซีพียู Intel Core i3 / AMD Ryzen 3 ขึ้นไป (แนะนำ Core i7 / Ryzen 7) หน่วยความจำ RAM ขั้นต่ำ 16 GB (แนะนำ 32 GB) พื้นที่ว่างประมาณ 3 GB และต้องติดตั้ง Microsoft .NET Desktop Runtime 8.0 (ไม่แนะนำให้รันบน Virtual Machine หรือซีพียูสถาปัตยกรรม ARM64)</p>
-                        </details>
-                        <details>
-                            <summary>IDEA StatiCa เชื่อมต่อกับโปรแกรมวิเคราะห์โครงสร้างและ BIM ตัวใดได้บ้าง?</summary>
-                            <p>สามารถส่งโมเดลผ่านระบบ BIM Link (IDEA StatiCa Checkbot) ร่วมกับโปรแกรมชั้นนำ เช่น Tekla Structures, Autodesk Revit, Advance Steel, SAP2000, ETABS, STAAD.Pro และ Autodesk Robot Structural Analysis</p>
-                        </details>
-                        <details>
-                            <summary>สิทธิ์ทดลองใช้ (Free Trial) ของ IDEA StatiCa ใช้งานได้กี่วัน?</summary>
-                            <p>สิทธิ์ทดลองใช้ฟรีมีระยะเวลา 14 วัน โดยผูกกับบัญชีผู้ใช้ (Cloud/Account-based License) หลังลงทะเบียนที่หน้าเว็บทางการจะได้รับอีเมลยืนยันเพื่อล็อกอินเข้าใช้งานผ่านแอปพลิเคชัน IDEA StatiCa</p>
-                        </details>
-                    </div>
-                    <div id="dynamic-faqs"></div>
-                </section>
-
-            </main>
-        </div>
-    </div>
-
-    <div id="copyToast" class="toast">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        คัดลอกลิงก์สำเร็จ!
-    </div>
-
-    <footer>
-        Copyright &copy; 2026 CI3D Support. All rights reserved.
-    </footer>
+    <div id="productAppRoot"></div>
 
     <script src="../navbar.js?v=20261207_v5"></script>
+    <script>renderNavbar('../');</script>
     <script>
-        renderNavbar('../');
-    </script>
-
-    <script>
-        // ระบบสลับแท็บ
-        const menuLinks = document.querySelectorAll('.sidebar-menu a');
-        const sections = document.querySelectorAll('.content-section');
-        menuLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                menuLinks.forEach(item => item.classList.remove('active'));
-                sections.forEach(sec => sec.classList.remove('active-section'));
-                this.classList.add('active');
-                const targetSec = document.getElementById(this.getAttribute('href').substring(1));
-                if (targetSec) targetSec.classList.add('active-section');
-            });
-        });
-
-        // ฟังก์ชัน Copy Link
-        function copyToClipboard(event, textToCopy) {
-            event.preventDefault(); 
-            event.stopPropagation(); 
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                const toast = document.getElementById('copyToast');
-                toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 2500); 
-            });
-        }
-
-        // ฟังก์ชัน Quick Filter (รองรับการ์ดปกติ h3/h4/p และ FAQ)
-        function filterCards(sectionId, inputId) {
-            const filter = document.getElementById(inputId).value.toLowerCase();
-            const section = document.getElementById(sectionId);
-            if (!section) return;
-            
-            const cards = section.querySelectorAll('.app-card');
-            cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                if (text.indexOf(filter) > -1) {
-                    card.style.display = "flex";
-                } else {
-                    card.style.display = "none";
+window.PRODUCT_CONFIG = {
+    "id": "idea-statica",
+    "brandName": "IDEA StatiCa",
+    "logoSrc": "../images/Product logo/IDEA STATICA.jpg",
+    "logoAlt": "IDEA StatiCa",
+    "officialUrl": "https://www.ideastatica.com/",
+    "support": {
+        "phoneTh": "090-198-6308",
+        "phoneEn": "+66 90 198 6308",
+        "email": "support.ci3d@applicadthai.com"
+    },
+    "summaryBanner": {
+        "subtitle": "IDEA StatiCa 26.1 : Steel Connections & Concrete Detail (CBFEM / CSFM)",
+        "tiers": [
+            {
+                "name": "Steel",
+                "tag": "Connections & Stability",
+                "pts": [
+                    "Connection (CBFEM) Any Geometry",
+                    "Member & Stability App (26.1)",
+                    "AISC v16 / Eurocode / AS / CSA",
+                    "BIM Links via Checkbot"
+                ],
+                "hl": false
+            },
+            {
+                "name": "Concrete",
+                "tag": "Detail 2D/3D & Prestress",
+                "pts": [
+                    "Detail 2D & 3D (CSFM Method)",
+                    "3D Anchoring & Rebar BOM / DXF",
+                    "RCS, Beam & Prestressing",
+                    "ACI 318-25 / Eurocode / AASHTO"
+                ],
+                "hl": false
+            },
+            {
+                "name": "Complete",
+                "tag": "Recommended All-in-One",
+                "pts": [
+                    "Full Steel + Concrete Packages",
+                    "Model Coordinator & Checkbot",
+                    "Expert or Enhanced Tier Choice",
+                    "Cloud Floating License"
+                ],
+                "hl": true
+            }
+        ]
+    },
+    "presetLinks": {
+        "overview": [
+            "sales_0",
+            "sales_1",
+            "trial_0"
+        ],
+        "demo": [
+            "sales_0",
+            "sales_2",
+            "trial_0"
+        ],
+        "install": [
+            "install_0_0",
+            "install_0_1",
+            "docs_0"
+        ],
+        "compare": [
+            "sales_0",
+            "sales_1",
+            "sales_1_2"
+        ]
+    },
+    "th": {
+        "docTitle": "IDEA StatiCa | CI-3D TOOLS",
+        "versionPill": "IDEA StatiCa 26.1",
+        "heroDesc": "ซอฟต์แวร์ออกแบบจุดต่อโครงสร้างเหล็ก (CBFEM) และคอนกรีตเสริมเหล็ก 2D/3D (CSFM) เชื่อมต่อ BIM Links กว่า 20 โปรแกรม",
+        "details": {
+            "summaryItems": [
+                {
+                    "label": "ผู้พัฒนา",
+                    "value": "IDEA StatiCa (สาธารณรัฐเช็ก)"
+                },
+                {
+                    "label": "เวอร์ชันล่าสุด",
+                    "value": "IDEA StatiCa 26.1 (อัปเดต 2026)"
+                },
+                {
+                    "label": "มาตรฐานและ BIM Links",
+                    "value": "AISC v16 / ACI 318-25 / Eurocode, Checkbot"
+                },
+                {
+                    "label": "รูปแบบสิทธิ์",
+                    "value": "Cloud Floating (Subscription / Perpetual)"
                 }
-            });
-
-            const faqs = section.querySelectorAll('details');
-            faqs.forEach(faq => {
-                const text = faq.innerText.toLowerCase();
-                if (text.indexOf(filter) > -1) {
-                    faq.style.display = "block";
-                } else {
-                    faq.style.display = "none";
+            ],
+            "summaryCopyText": "สรุปข้อมูล IDEA StatiCa 26.1 ค่ะ\n• ผู้พัฒนา : IDEA StatiCa (สาธารณรัฐเช็ก)\n• เทคโนโลยีหลัก : CBFEM สำหรับจุดต่อโครงสร้างเหล็กทุกรูปทรง และ CSFM สำหรับคอนกรีต 2D/3D และงานยึดสมอ (Anchoring)\n• แพ็กเกจหลัก : IDEA StatiCa Steel / Concrete / Complete (เลือกความสามารถระดับ Expert หรือ Enhanced)\n• จุดเด่นเวอร์ชัน 26.1 : แอป Stability ขั้นสูง, ส่งออก 3D BOM & DXF ใน Detail และ Model Coordinator\n• เชื่อมต่อ BIM/FEM : รับแรงและโมเดลผ่าน Checkbot จาก Tekla, Revit, ETABS, SAP2000, STAAD.Pro, Robot และ ProtaStructure ค่ะ\n• เว็บไซต์ทางการ : https://www.ideastatica.com/",
+            "compareTitle": "ตารางเปรียบเทียบแพ็กเกจ IDEA StatiCa 26.1",
+            "compareFeatureCol": "ความสามารถหลัก",
+            "compareCols": [
+                {
+                    "label": "Steel",
+                    "tag": "งานโครงสร้างเหล็ก",
+                    "featured": false
+                },
+                {
+                    "label": "Concrete",
+                    "tag": "งานคอนกรีต 2D/3D",
+                    "featured": false
+                },
+                {
+                    "label": "Complete",
+                    "tag": "แนะนำ",
+                    "featured": true
                 }
-            });
+            ],
+            "compareRows": [
+                {
+                    "feature": "Connection (ออกแบบจุดต่อเหล็ก CBFEM ทุกรูปทรง)",
+                    "values": [
+                        true,
+                        false,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Member & Stability App (วิเคราะห์เสถียรภาพโครงเหล็ก)",
+                    "values": [
+                        true,
+                        false,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Concrete Detail 2D/3D (CSFM, Anchoring & BOM/DXF)",
+                    "values": [
+                        false,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "RCS & Beam (หน้าตัด คสล. และคานอัดแรง Prestressing)",
+                    "values": [
+                        false,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Checkbot & Model Coordinator (เชื่อม BIM/FEM 20+ โปรแกรม)",
+                    "values": [
+                        true,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "มาตรฐานออกแบบที่รองรับ",
+                    "values": [
+                        "AISC v16 / Eurocode",
+                        "ACI 318-25 / Eurocode",
+                        "ครบทุกมาตรฐาน"
+                    ]
+                },
+                {
+                    "feature": "ระดับแผนย่อย & สิทธิ์ใช้งาน",
+                    "values": [
+                        "Expert / Enhanced",
+                        "Expert / Enhanced",
+                        "Cloud Floating ครบชุด"
+                    ]
+                }
+            ],
+            "compareCopyText": "สรุปความแตกต่างของแพ็กเกจ IDEA StatiCa 26.1 ค่ะ\n• IDEA StatiCa Steel : สำหรับงานจุดต่อโครงสร้างเหล็กทุกรูปทรง (Connection CBFEM), Base Plate และ Member/Stability\n• IDEA StatiCa Concrete : สำหรับงานคอนกรีต 2D/3D บริเวณจุดต่อเนื่อง (Detail CSFM), ยึดสมอ 3 มิติ พร้อมส่งออก BOM/DXF, RCS และ Beam อัดแรง\n• IDEA StatiCa Complete (แนะนำ) : รวมทั้ง Steel และ Concrete ครบในชุดเดียว เหมาะกับบริษัทที่ปรึกษาและผู้รับเหมาที่ทำทั้งโครงสร้างเหล็กและคอนกรีตค่ะ\n• หมายเหตุ : ทุกแพ็กเกจสามารถเลือกระดับ Expert หรือ Enhanced และแชร์ใช้งานผ่าน Cloud Floating License ค่ะ\n• ดูข้อมูลแพ็กเกจทางการ : https://www.ideastatica.com/th/pricing",
+            "compareRefLabel": "อ้างอิงจาก IDEA StatiCa",
+            "compareRefLinkText": "ดูแผนทางการ",
+            "compareRefUrl": "https://www.ideastatica.com/th/pricing"
+        },
+        "glass": {
+            "storyLabel": "แนวทางเล่าเรื่องและปิดการขายหน้างาน",
+            "salesStoryHtml": "จุดขายของ <strong>IDEA StatiCa 26.1</strong> คือตรวจจุดต่อเหล็กซับซ้อนและคอนกรีต <strong>D-Regions / Anchoring</strong> ที่โปรแกรม FEA ทั่วไปทำไม่จบ ด้วยวิธี <strong>CBFEM & CSFM</strong> พร้อมดึงแรงจาก <strong>ETABS, Tekla, Revit, Prota</strong> ผ่าน Checkbot ลดเวลาคำนวณจากเป็นวันเหลือไม่กี่นาทีค่ะ",
+            "pillars": [
+                {
+                    "title": "ตรวจจุดต่อเหล็กซับซ้อนได้ทุกรูปทรงในไม่กี่นาที",
+                    "desc": "รองรับค้ำยัน แผ่นปะ รอยเชื่อม และ Base Plate พร้อมรายการคำนวณมาตรฐาน AISC v16 และ Eurocode"
+                },
+                {
+                    "title": "เชื่อมโปรแกรมวิเคราะห์และ BIM ที่ใช้อยู่แล้ว",
+                    "desc": "Checkbot ดึงโมเดลและแรงจาก Tekla, Revit, ETABS, SAP2000, STAAD.Pro และ ProtaStructure ได้ตรง"
+                },
+                {
+                    "title": "คอนกรีต Detail 3D & ยึดสมอพร้อมส่งออก BOM",
+                    "desc": "เวอร์ชัน 26.1 วิเคราะห์ฐานราก หัวเสา และ Anchor Bolts 3 มิติ พร้อมสร้าง BOM และไฟล์ DXF ทันที"
+                }
+            ],
+            "salesCopyText": "แนะนำ IDEA StatiCa 26.1 ซอฟต์แวร์ออกแบบและตรวจสอบจุดต่อโครงสร้างเหล็ก (CBFEM) และคอนกรีต 2D/3D (CSFM) ค่ะ\n• จบงานจุดต่อซับซ้อน : ตรวจจุดต่อเหล็กทุกรูปทรง รอยเชื่อม สลักเกลียว Base Plate และ Stability ได้รวดเร็วแม่นยำ\n• งานคอนกรีต 3D ครบ : ตรวจสอบบริเวณ D-Region, หัวเสา, คานเจาะช่อง และงานยึดสมอ Anchor พร้อมส่งออก BOM & DXF\n• เชื่อม BIM/FEM ทันที : ดึงแรงจาก ETABS, SAP2000, STAAD.Pro, Tekla, Revit และ ProtaStructure ผ่าน Checkbot\n• ทดลองใช้ฟรี 14 วัน : สมัครทดลองใช้ครบทั้ง Steel และ Concrete ได้ที่ https://www.ideastatica.com/th/free-trial ค่ะ"
+        },
+        "email": {
+            "subjects": {
+                "overview": "แจ้งข้อมูลเพิ่มเติมโปรแกรม IDEA StatiCa 26.1 (Steel & Concrete) : AppliCAD",
+                "demo": "ยืนยันนัดหมายเข้าพบเพื่อ Demo การใช้งาน IDEA StatiCa 26.1 : บมจ. แอพพลิแคด",
+                "install": "ส่งลิงก์ดาวน์โหลดโปรแกรม IDEA StatiCa 26.1 และคู่มือการติดตั้ง : CI-3D Support",
+                "compare": "สรุปตารางเปรียบเทียบแพ็กเกจ IDEA StatiCa 26.1 (Steel / Concrete / Complete) : บมจ. แอพพลิแคด"
+            },
+            "overviewHeadline": "IDEA StatiCa 26.1 : มาตรฐานใหม่ของการออกแบบจุดต่อเหล็กและคอนกรีต",
+            "overviewIntro": "IDEA StatiCa ช่วยให้วิศวกรโครงสร้างตรวจสอบจุดต่อโครงสร้างเหล็กทุกรูปทรงและบริเวณคอนกรีตซับซ้อนได้อย่างรวดเร็ว แม่นยำ และออกรายงานคำนวณตามมาตรฐานสากลค่ะ",
+            "overviewHighlights": [
+                {
+                    "title": "IDEA StatiCa Steel (CBFEM & Stability App)",
+                    "desc": "ออกแบบและตรวจสอบจุดต่อเหล็ก รอยเชื่อม สลักเกลียว Base Plate และเสถียรภาพชิ้นส่วนตามมาตรฐาน AISC v16 และ Eurocode"
+                },
+                {
+                    "title": "IDEA StatiCa Concrete (Detail 2D/3D CSFM)",
+                    "desc": "วิเคราะห์คอนกรีตเสริมเหล็ก 2D/3D งานยึดสมอ Anchor Bolts คานเจาะช่อง และชิ้นส่วนอัดแรง พร้อมส่งออก BOM และ DXF"
+                },
+                {
+                    "title": "BIM Links ผ่าน Checkbot เชื่อมซอฟต์แวร์หลักกว่า 20 รายการ",
+                    "desc": "รับส่งโมเดลและแรงกระทำโดยตรงจาก Tekla Structures, Revit, ETABS, SAP2000, STAAD.Pro, Robot และ ProtaStructure"
+                }
+            ],
+            "overviewCards": [
+                {
+                    "title": "Steel (CBFEM)",
+                    "desc": "ตรวจสอบจุดต่อเหล็กทุกรูปทรง Base Plate และเสถียรภาพ"
+                },
+                {
+                    "title": "Concrete (CSFM)",
+                    "desc": "วิเคราะห์ Detail 2D/3D งานยึดสมอ คานอัดแรง และส่งออก BOM"
+                },
+                {
+                    "title": "BIM Checkbot",
+                    "desc": "ดึงแรงและรูปทรงจาก Tekla, Revit, ETABS, SAP2000 อัตโนมัติ"
+                }
+            ],
+            "overviewFeaturesTitle": "ความสามารถเด่นใน IDEA StatiCa 26.1 :",
+            "overviewFeatures": [
+                "ออกแบบจุดต่อเหล็กทุกรูปทรง (Steel Connection CBFEM) พร้อม Buckling & Stiffness Check",
+                "แอป Stability ขั้นสูง และ Model Coordinator สำหรับจัดระเบียบจุดต่อทั้งโครงการ",
+                "วิเคราะห์คอนกรีต Detail 2D/3D, 3D Anchoring, Rebar BOM และส่งออกไฟล์ DXF",
+                "รองรับมาตรฐาน AISC v16, ACI 318-25, Eurocode, AS, CSA และ AASHTO",
+                "ระบบ Cloud Floating License ใช้งานสะดวกและรองรับทดลองใช้ฟรี 14 วัน"
+            ],
+            "demoSummary": "ในการ Demo ทีมวิศวกรจาก AppliCAD จะสาธิตการส่งแรงจากโปรแกรมวิเคราะห์โครงสร้างหรือโมเดล BIM ผ่าน Checkbot เข้าสู่ IDEA StatiCa เพื่อตรวจสอบจุดต่อเหล็กและคอนกรีตพร้อมสร้างรายการคำนวณจริงค่ะ",
+            "installSteps": [
+                {
+                    "title": "เตรียมระบบปฏิบัติการ",
+                    "desc": "ใช้ Windows 10/11 (64-bit) RAM แนะนำ 16-32 GB และติดตั้ง Microsoft .NET Desktop Runtime 8.0"
+                },
+                {
+                    "title": "ดาวน์โหลดตัวติดตั้งเวอร์ชันล่าสุด",
+                    "desc": "ดาวน์โหลด IDEA StatiCa 26.1 Setup จากหน้าเว็บไซต์ทางการด้านล่าง"
+                },
+                {
+                    "title": "ติดตั้ง BIM Links (Checkbot)",
+                    "desc": "เปิดแท็บ BIM ใน IDEA StatiCa เพื่อกด Activate ปลั๊กอินสำหรับ Revit, Tekla, ETABS หรือ SAP2000"
+                },
+                {
+                    "title": "ลงชื่อเข้าใช้งาน",
+                    "desc": "เข้าสู่ระบบด้วยอีเมลบัญชี IDEA StatiCa (Cloud License) เพื่อเริ่มใช้งานได้ทันทีค่ะ"
+                }
+            ],
+            "compareIntro": "ขอส่งตารางสรุปเปรียบเทียบแพ็กเกจ IDEA StatiCa 26.1 (Steel, Concrete และ Complete) เพื่อช่วยเลือกชุดที่เหมาะกับลักษณะงานโครงสร้างของทีมค่ะ"
+        },
+        "install": {
+            "heading": "ดาวน์โหลด",
+            "filterPlaceholder": "ค้นหาไฟล์...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "core",
+                                    "color": "blue",
+                                    "tabLabel": "โปรแกรมหลัก",
+                                    "title": "ตัวติดตั้ง IDEA StatiCa 26.1",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/IDEA STATICA.jpg",
+                                                            "title": "IDEA StatiCa 26.1",
+                                                            "desc": "ตัวติดตั้งล่าสุดครบชุด Steel, Concrete และ Checkbot (Windows)",
+                                                            "btnLabel": "Windows",
+                                                            "btnPrimary": true,
+                                                            "url": "https://www.ideastatica.com/th/product-downloads"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "bim",
+                                    "color": "purple",
+                                    "tabLabel": "BIM Links",
+                                    "title": "ปลั๊กอินเชื่อมต่อ BIM & FEA (Checkbot)",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Add-On.png",
+                                                            "title": "BIM Links & Checkbot Integrations",
+                                                            "desc": "เชื่อมต่อ ETABS, SAP2000, Tekla, Revit, ProtaStructure กว่า 20 โปรแกรม",
+                                                            "btnLabel": "ดูรายการเชื่อมต่อ",
+                                                            "url": "https://www.ideastatica.com/bim-links/supported-integrations"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "trial": {
+            "heading": "ทดลองใช้งานฟรี 14 วัน",
+            "filterPlaceholder": "ค้นหา...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "register",
+                                    "color": "blue",
+                                    "tabLabel": "ลงทะเบียน",
+                                    "title": "ลงทะเบียนทดลองใช้ IDEA StatiCa",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/IDEA STATICA.jpg",
+                                                            "title": "ทดลองใช้ IDEA StatiCa ฟรี 14 วัน",
+                                                            "desc": "ทดสอบครบทั้ง Steel (CBFEM) และ Concrete (CSFM)",
+                                                            "url": "https://www.ideastatica.com/th/free-trial",
+                                                            "btnLabel": "ลงทะเบียน",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "docs": {
+            "heading": "คู่มือและวิธีการติดตั้ง",
+            "filterPlaceholder": "ค้นหาคู่มือ...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "setup",
+                                    "color": "blue",
+                                    "tabLabel": "ติดตั้ง & License",
+                                    "title": "การติดตั้ง สเปคเครื่อง และ Cloud License",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "คู่มือติดตั้ง สเปคเครื่อง และ License",
+                                                            "desc": "ขั้นตอนติดตั้ง .NET 8 และจัดการ Cloud Floating License",
+                                                            "url": "https://www.ideastatica.com/support-center/downloads-licensing",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "learn",
+                                    "color": "green",
+                                    "tabLabel": "ศูนย์ความรู้",
+                                    "title": "Support Center & Campus",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "IDEA StatiCa Support Center",
+                                                            "desc": "บทความทฤษฎี CBFEM, ตัวอย่างงาน และวิธีแก้ปัญหา",
+                                                            "url": "https://www.ideastatica.com/th/support-center",
+                                                            "btnLabel": "เปิดศูนย์ความรู้"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "sales": {
+            "heading": "เอกสารฝ่ายขาย",
+            "filterPlaceholder": "ค้นหาเอกสาร...",
+            "allTabLabel": "ทั้งหมด",
+            "unitLabel": "รายการ",
+            "groups": [
+                        {
+                                    "id": "plans",
+                                    "color": "blue",
+                                    "tabLabel": "แพ็กเกจ & ราคา",
+                                    "title": "ข้อมูลแพ็กเกจ Steel / Concrete / Complete",
+                                    "items": [
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "แพ็กเกจและราคาทางการ (Pricing & Editions)",
+                                                            "desc": "เทียบ Expert / Enhanced สำหรับ Steel, Concrete และ Complete",
+                                                            "url": "https://www.ideastatica.com/th/pricing",
+                                                            "btnLabel": "ดูแผนราคา",
+                                                            "btnPrimary": true,
+                                                            "url2": "https://www.ideastatica.com/",
+                                                            "btnLabel2": "เว็บทางการ"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "solutions",
+                                    "color": "green",
+                                    "tabLabel": "โซลูชัน & BIM",
+                                    "title": "รายละเอียดโซลูชันและการเชื่อมต่อ",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "โซลูชัน IDEA StatiCa Steel & Concrete",
+                                                            "desc": "รายละเอียดจุดต่อเหล็กและโครงสร้างคอนกรีต 3D",
+                                                            "url": "https://www.ideastatica.com/th/steel",
+                                                            "btnLabel": "Steel",
+                                                            "url2": "https://www.ideastatica.com/th/concrete",
+                                                            "btnLabel2": "Concrete"
+                                                },
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "ตารางรองรับการเชื่อมต่อ BIM & FEM",
+                                                            "desc": "รายชื่อโปรแกรมที่เชื่อมต่อ Checkbot ได้โดยตรง",
+                                                            "url": "https://www.ideastatica.com/bim-links/supported-integrations",
+                                                            "btnLabel": "ดูตารางรองรับ"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "faq": {
+            "heading": "คำถามที่พบบ่อย",
+            "filterPlaceholder": "ค้นหาคำถามหรือคำตอบ...",
+            "items": [
+                {
+                    "q": "IDEA StatiCa ต้องใช้สเปกคอมพิวเตอร์และระบบปฏิบัติการอย่างไร?",
+                    "a": "รองรับ Windows 10 (64-bit เวอร์ชัน 1809 ขึ้นไป) และแนะนำ Windows 11 (64-bit), ซีพียู Intel Core i3 / AMD Ryzen 3 ขึ้นไป (แนะนำ Core i7 / Ryzen 7), RAM ขั้นต่ำ 16 GB (แนะนำ 32 GB), พื้นที่ว่างประมาณ 3 GB และต้องติดตั้ง Microsoft .NET Desktop Runtime 8.0 (ไม่แนะนำให้รันบน Virtual Machine หรือซีพียู ARM64) ค่ะ"
+                },
+                {
+                    "q": "IDEA StatiCa เชื่อมต่อกับโปรแกรมวิเคราะห์โครงสร้างและ BIM ตัวใดได้บ้าง?",
+                    "a": "สามารถส่งโมเดลและแรงผ่าน IDEA StatiCa Checkbot ร่วมกับโปรแกรมชั้นนำกว่า 20 รายการ เช่น Tekla Structures, Autodesk Revit, Advance Steel, SAP2000, ETABS, STAAD.Pro, Autodesk Robot Structural Analysis และ ProtaStructure ค่ะ"
+                },
+                {
+                    "q": "สิทธิ์ทดลองใช้ (Free Trial) ของ IDEA StatiCa ใช้งานได้กี่วัน?",
+                    "a": "สิทธิ์ทดลองใช้ฟรีมีระยะเวลา 14 วัน โดยผูกกับบัญชีผู้ใช้แบบ Cloud License หลังลงทะเบียนบนหน้าเว็บทางการจะได้รับอีเมลยืนยันเพื่อล็อกอินเข้าใช้งานได้ทั้งส่วน Steel และ Concrete ค่ะ"
+                },
+                {
+                    "q": "แพ็กเกจ Steel, Concrete และ Complete ต่างกันอย่างไร และควรเลือกระดับ Expert หรือ Enhanced?",
+                    "a": "Steel เน้นจุดต่อและโครงสร้างเหล็ก (Connection, Member, Stability), Concrete เน้นคอนกรีต Detail 2D/3D, Anchoring, RCS และ Beam ส่วน Complete รวมทั้งสองชุดไว้ด้วยกัน โดยแต่ละแพ็กเกจเลือกระดับ Expert สำหรับงานทั่วไป หรือ Enhanced สำหรับงานที่มีความซับซ้อนสูงและโครงการขนาดใหญ่ค่ะ"
+                },
+                {
+                    "q": "วิธี CBFEM ใน IDEA StatiCa เชื่อถือได้แค่ไหน และผ่านการตรวจจากวิศวกรผู้ตรวจสอบ (Peer Review) ไหม?",
+                    "a": "CBFEM (Component-Based Finite Element Method) ผสานความแม่นยำของ Finite Element เข้ากับสูตรตรวจสอบมาตรฐาน AISC / Eurocode ผ่านการทดสอบและรับรองร่วมกับมหาวิทยาลัยชั้นนำทั่วโลก พร้อมสร้างรายการคำนวณ PDF ที่มีกราฟความเค้น แรงยึดน็อต รอยเชื่อม และสูตรอ้างอิงส่งตรวจได้อย่างโปร่งใสค่ะ"
+                },
+                {
+                    "q": "แอป Stability ใหม่ใน IDEA StatiCa 26.1 ช่วยงานวิศวกรโครงสร้างอย่างไร?",
+                    "a": "Stability App ช่วยวิเคราะห์การโก่งเดาะ (Buckling) และเสถียรภาพของชิ้นส่วนหรือโครงย่อยที่ซับซ้อน เช่น ชิ้นส่วนที่มีรูเปิด แผ่นดาม (Stiffeners) หรือ Haunch โดยคำนึงถึงความแข็งเกร็งจริงของจุดต่อ (Real Connection Stiffness) ซึ่งแม่นยำกว่าการสมมติค่า K-Factor แบบเดิมค่ะ"
+                },
+                {
+                    "q": "IDEA StatiCa Checkbot ฟรีหรือไม่ และจำเป็นต้องมี License หลักกี่ตัว?",
+                    "a": "ตัวจัดการโมเดล Checkbot Free เปิดให้ดาวน์โหลดและจัดระเบียบจุดต่อจาก Tekla / Revit / ETABS / ProtaStructure ได้ฟรีค่ะ แต่การรันวิเคราะห์ CBFEM, ตรวจสอบมาตรฐาน และออกรายการคำนวณต้องใช้สิทธิ์ Cloud License ที่ใช้งานอยู่ (Seat) ขององค์กรค่ะ"
+                },
+                {
+                    "q": "ลูกค้าที่ถือ USB Dongle หรือ License รุ่นเก่าก่อนเวอร์ชัน 21.1 ต้องอัปเกรดเป็น Cloud License หรือไม่?",
+                    "a": "ใช่ค่ะ ทาง IDEA StatiCa ยุติการต่ออายุและซัพพอร์ตระบบคีย์รุ่นเก่า (Pre-v21.1 / Dongle) ตั้งแต่วันที่ 31 ธันวาคม 2025 เป็นต้นมา โดยปัจจุบันเปลี่ยนเป็นระบบ Cloud Floating License ที่ล็อกอินด้วยอีเมลและแชร์สิทธิ์ร่วมกันทั้งทีมได้สะดวกกว่าเดิมค่ะ"
+                },
+                {
+                    "q": "IDEA StatiCa ใช้งานบนเครื่อง Mac (Apple Silicon) หรือรันผ่าน Parallels ได้ไหม?",
+                    "a": "IDEA StatiCa พัฒนาสำหรับระบบปฏิบัติการ Windows 64-bit (x64) โดยเฉพาะ ไม่แนะนำให้รันบนซีพียู ARM64 หรือ Virtual Machine เพื่อป้องกันปัญหาด้านกราฟิกและการคำนวณ Solver แนะนำใช้เครื่อง Windows PC 64-bit RAM 16-32 GB ค่ะ"
+                },
+                {
+                    "q": "งานคอนกรีต Detail 3D ในเวอร์ชัน 26.1 ทำอะไรได้บ้าง และส่งออกไฟล์แบบได้ไหม?",
+                    "a": "Detail 3D (วิธี CSFM) ช่วยวิเคราะห์ชิ้นส่วนคอนกรีต 3 มิติที่ซับซ้อน เช่น ฐานราก หัวเสา ผนังรับแรงเฉือน และงานยึดสมอ Anchor Bolts ครบทั้งความแข็งแรง รอยร้าว และการยึดเกาะเหล็กเสริม พร้อมส่งออกตารางปริมาณเหล็ก (Rebar BOM) และไฟล์ DXF ไปทำแบบต่อได้ทันทีค่ะ"
+                }
+            ]
         }
+    },
+    "en": {
+        "docTitle": "IDEA StatiCa | CI-3D TOOLS",
+        "versionPill": "IDEA StatiCa 26.1",
+        "heroDesc": "Structural engineering software for steel connections (CBFEM), concrete discontinuities and 3D anchoring (CSFM), integrated with 20+ BIM and FEA tools.",
+        "details": {
+            "summaryItems": [
+                {
+                    "label": "Developer",
+                    "value": "IDEA StatiCa (Czech Republic)"
+                },
+                {
+                    "label": "Latest Version",
+                    "value": "IDEA StatiCa 26.1 (2026)"
+                },
+                {
+                    "label": "Codes & BIM Links",
+                    "value": "AISC v16 / ACI 318-25 / Eurocode, Checkbot"
+                },
+                {
+                    "label": "Licensing",
+                    "value": "Cloud Floating (Subscription / Perpetual)"
+                }
+            ],
+            "summaryCopyText": "IDEA StatiCa 26.1 Quick Summary\n• Developer : IDEA StatiCa (Czech Republic)\n• Core Tech : CBFEM for any steel connection & CSFM for 2D/3D concrete details and anchoring\n• Packages : Steel / Concrete / Complete (Expert or Enhanced tier)\n• 26.1 Highlights : Advanced Stability App, Detail 3D BOM & DXF Export, Model Coordinator\n• BIM Links : Tekla, Revit, ETABS, SAP2000, STAAD.Pro, Robot, ProtaStructure via Checkbot\n• Official Site : https://www.ideastatica.com/",
+            "compareTitle": "IDEA StatiCa 26.1 Package Comparison",
+            "compareFeatureCol": "Capability",
+            "compareCols": [
+                {
+                    "label": "Steel",
+                    "tag": "Steel Connections",
+                    "featured": false
+                },
+                {
+                    "label": "Concrete",
+                    "tag": "Concrete 2D/3D",
+                    "featured": false
+                },
+                {
+                    "label": "Complete",
+                    "tag": "Recommended",
+                    "featured": true
+                }
+            ],
+            "compareRows": [
+                {
+                    "feature": "Connection (CBFEM Any Steel Joint)",
+                    "values": [
+                        true,
+                        false,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Member & Stability App (Steel Buckling)",
+                    "values": [
+                        true,
+                        false,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Concrete Detail 2D/3D (CSFM, Anchoring & BOM)",
+                    "values": [
+                        false,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "RCS & Beam (RC Sections & Prestressing)",
+                    "values": [
+                        false,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Checkbot & Model Coordinator (20+ BIM/FEA)",
+                    "values": [
+                        true,
+                        true,
+                        true
+                    ]
+                },
+                {
+                    "feature": "Primary Design Codes",
+                    "values": [
+                        "AISC v16 / Eurocode",
+                        "ACI 318-25 / Eurocode",
+                        "Full Code Coverage"
+                    ]
+                },
+                {
+                    "feature": "Tiers & Cloud Floating License",
+                    "values": [
+                        "Expert / Enhanced",
+                        "Expert / Enhanced",
+                        "Full Cloud Suite"
+                    ]
+                }
+            ],
+            "compareCopyText": "IDEA StatiCa 26.1 Package Comparison\n• Steel : Steel Connection (CBFEM), base plates, Member, and Stability App.\n• Concrete : Detail 2D/3D (CSFM), 3D anchoring with BOM/DXF export, RCS, and Beam prestressing.\n• Complete (Recommended) : Combines full Steel and Concrete capabilities in one package.\n• Official Pricing : https://www.ideastatica.com/th/pricing",
+            "compareRefLabel": "Source : IDEA StatiCa Official",
+            "compareRefLinkText": "Official Plans",
+            "compareRefUrl": "https://www.ideastatica.com/th/pricing"
+        },
+        "glass": {
+            "storyLabel": "Real-World Sales Narrative",
+            "salesStoryHtml": "<strong>IDEA StatiCa 26.1</strong> solves complex steel joints and concrete discontinuity regions that general building FEA software leaves unchecked. Powered by <strong>CBFEM</strong> and <strong>CSFM</strong>, engineers import geometry and load combinations straight from <strong>ETABS, SAP2000, Tekla, Revit, and ProtaStructure</strong> via <strong>Checkbot</strong> and produce code-checked reports in minutes.",
+            "pillars": [
+                {
+                    "title": "Code-Check Any Steel Joint Geometry in Minutes",
+                    "desc": "Verify complex braces, gussets, welds, bolts, and base plates to AISC v16, Eurocode, and international codes without manual spreadsheet approximations."
+                },
+                {
+                    "title": "Seamless Checkbot BIM & FEA Integration",
+                    "desc": "Import loads and geometry directly from Tekla, Revit, Advance Steel, ETABS, SAP2000, STAAD.Pro, Robot, and ProtaStructure with zero manual re-entry."
+                },
+                {
+                    "title": "3D Concrete Detail, Anchoring & BOM Export",
+                    "desc": "Analyze 3D concrete blocks, footings, walls, and anchor bolts in Detail 3D and export rebar BOM and DXF drawings directly."
+                }
+            ],
+            "salesCopyText": "IDEA StatiCa 26.1 : Steel Connection & Concrete Detail Engineering\n• Steel (CBFEM) : Design and check any steel joint geometry, welds, bolts, base plates, and stability.\n• Concrete (CSFM) : 2D/3D discontinuity analysis, 3D anchoring, rebar BOM, and DXF export.\n• BIM Checkbot : Direct links with Tekla, Revit, ETABS, SAP2000, STAAD.Pro, Robot, and ProtaStructure.\n• 14-Day Free Trial : https://www.ideastatica.com/th/free-trial"
+        },
+        "email": {
+            "subjects": {
+                "overview": "IDEA StatiCa 26.1 : Steel Connections & Concrete Detail Overview | AppliCAD",
+                "demo": "Demo Confirmation : IDEA StatiCa 26.1 | AppliCAD Public Company Limited",
+                "install": "IDEA StatiCa 26.1 Download Links & Setup Guide : CI-3D Support",
+                "compare": "IDEA StatiCa 26.1 Package Comparison (Steel / Concrete / Complete) : AppliCAD"
+            },
+            "overviewHeadline": "IDEA StatiCa 26.1 : Steel Connections & Concrete Detail Software",
+            "overviewIntro": "IDEA StatiCa empowers structural engineers to design and verify steel connections of any topology and complex concrete regions accurately in minutes.",
+            "overviewHighlights": [
+                {
+                    "title": "IDEA StatiCa Steel (CBFEM & Stability)",
+                    "desc": "Check welds, bolts, base plates, stiffness, and member stability to AISC v16 and Eurocode."
+                },
+                {
+                    "title": "IDEA StatiCa Concrete (Detail 2D/3D CSFM)",
+                    "desc": "Design D-regions, 3D anchoring, prestressed beams, and export rebar BOM and DXF drawings."
+                },
+                {
+                    "title": "BIM Links via Checkbot (20+ Tools)",
+                    "desc": "Synchronize models and internal forces with Tekla, Revit, ETABS, SAP2000, STAAD.Pro, and ProtaStructure."
+                }
+            ],
+            "overviewCards": [
+                {
+                    "title": "Steel (CBFEM)",
+                    "desc": "Any steel connection geometry, base plates, and stability"
+                },
+                {
+                    "title": "Concrete (CSFM)",
+                    "desc": "2D/3D details, 3D anchoring, prestressing, and BOM/DXF"
+                },
+                {
+                    "title": "BIM Checkbot",
+                    "desc": "Automated model & force import from 20+ BIM/FEA apps"
+                }
+            ],
+            "overviewFeaturesTitle": "Key Highlights in IDEA StatiCa 26.1 :",
+            "overviewFeatures": [
+                "Steel Connection (CBFEM) analysis with buckling and rotational stiffness checks",
+                "Advanced Stability App and Model Coordinator for multi-joint projects",
+                "Concrete Detail 2D/3D, 3D anchoring, rebar BOM, and DXF export",
+                "Supports AISC v16, ACI 318-25, Eurocode, AS, CSA, and AASHTO",
+                "Cloud floating license with a 14-day full-featured free trial"
+            ],
+            "demoSummary": "During the live demo, AppliCAD engineers will demonstrate importing forces from your existing FEA/BIM software via Checkbot into IDEA StatiCa and generating code-compliant calculation reports.",
+            "installSteps": [
+                {
+                    "title": "Check Workstation Specs",
+                    "desc": "Windows 10/11 (64-bit), 16-32 GB RAM recommended, and Microsoft .NET Desktop Runtime 8.0."
+                },
+                {
+                    "title": "Download Latest Setup",
+                    "desc": "Download IDEA StatiCa 26.1 from the official downloads page below."
+                },
+                {
+                    "title": "Activate BIM Links",
+                    "desc": "Open the BIM tab inside IDEA StatiCa to enable plugins for Revit, Tekla, ETABS, or SAP2000."
+                },
+                {
+                    "title": "Sign In to Cloud License",
+                    "desc": "Sign in with your IDEA StatiCa account email to begin using the software."
+                }
+            ],
+            "compareIntro": "Here is a comparison of IDEA StatiCa 26.1 Steel, Concrete, and Complete packages to help choose the right plan for your engineering team."
+        },
+        "install": {
+            "heading": "Downloads",
+            "filterPlaceholder": "Search files...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "core",
+                                    "color": "blue",
+                                    "tabLabel": "Installer",
+                                    "title": "IDEA StatiCa 26.1 Installer",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/IDEA STATICA.jpg",
+                                                            "title": "IDEA StatiCa 26.1",
+                                                            "desc": "Latest full suite for Steel, Concrete & Checkbot (Windows)",
+                                                            "btnLabel": "Windows",
+                                                            "btnPrimary": true,
+                                                            "url": "https://www.ideastatica.com/th/product-downloads"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "bim",
+                                    "color": "purple",
+                                    "tabLabel": "BIM Links",
+                                    "title": "BIM & FEA Checkbot Integrations",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Add-On.png",
+                                                            "title": "BIM Links & Checkbot Integrations",
+                                                            "desc": "Direct links for ETABS, SAP2000, Tekla, Revit & 20+ tools",
+                                                            "btnLabel": "View Integrations",
+                                                            "url": "https://www.ideastatica.com/bim-links/supported-integrations"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "trial": {
+            "heading": "14-Day Free Trial",
+            "filterPlaceholder": "Search...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "register",
+                                    "color": "blue",
+                                    "tabLabel": "Registration",
+                                    "title": "IDEA StatiCa Free Trial",
+                                    "items": [
+                                                {
+                                                            "img": "../images/Product logo/IDEA STATICA.jpg",
+                                                            "title": "14-Day Free Trial (Steel & Concrete)",
+                                                            "desc": "Full evaluation of CBFEM Steel and CSFM Concrete apps",
+                                                            "url": "https://www.ideastatica.com/th/free-trial",
+                                                            "btnLabel": "Register",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "docs": {
+            "heading": "Manuals & Setup",
+            "filterPlaceholder": "Search manuals...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "setup",
+                                    "color": "blue",
+                                    "tabLabel": "Setup & License",
+                                    "title": "Installation, Specs & Licensing",
+                                    "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Downloads, System Specs & Licensing",
+                                                            "desc": ".NET 8 setup and Cloud Floating License guide",
+                                                            "url": "https://www.ideastatica.com/support-center/downloads-licensing",
+                                                            "btnLabel": "Open Guide"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "learn",
+                                    "color": "green",
+                                    "tabLabel": "Support Center",
+                                    "title": "Knowledge Base & Campus",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "IDEA StatiCa Support Center",
+                                                            "desc": "CBFEM theory, tutorials and troubleshooting",
+                                                            "url": "https://www.ideastatica.com/th/support-center",
+                                                            "btnLabel": "Open Center"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "sales": {
+            "heading": "Sales Materials",
+            "filterPlaceholder": "Search documents...",
+            "allTabLabel": "All",
+            "unitLabel": "items",
+            "groups": [
+                        {
+                                    "id": "plans",
+                                    "color": "blue",
+                                    "tabLabel": "Pricing & Plans",
+                                    "title": "Packages & Pricing Reference",
+                                    "items": [
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "Official Pricing & Editions",
+                                                            "desc": "Compare Expert & Enhanced for Steel, Concrete & Complete",
+                                                            "url": "https://www.ideastatica.com/th/pricing",
+                                                            "btnLabel": "Pricing",
+                                                            "btnPrimary": true,
+                                                            "url2": "https://www.ideastatica.com/",
+                                                            "btnLabel2": "Official Site"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "solutions",
+                                    "color": "green",
+                                    "tabLabel": "Solutions & BIM",
+                                    "title": "Solution Overviews",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "IDEA StatiCa Steel & Concrete Solutions",
+                                                            "desc": "Steel connection and 3D concrete detailing capabilities",
+                                                            "url": "https://www.ideastatica.com/th/steel",
+                                                            "btnLabel": "Steel",
+                                                            "url2": "https://www.ideastatica.com/th/concrete",
+                                                            "btnLabel2": "Concrete"
+                                                },
+                                                {
+                                                            "logoType": "excel",
+                                                            "title": "Supported BIM & FEM Matrix",
+                                                            "desc": "Complete list of Checkbot supported integrations",
+                                                            "url": "https://www.ideastatica.com/bim-links/supported-integrations",
+                                                            "btnLabel": "View Matrix"
+                                                }
+                                    ]
+                        }
+            ]
+},
+        "faq": {
+            "heading": "Frequently Asked Questions",
+            "filterPlaceholder": "Search questions or answers...",
+            "items": [
+                {
+                    "q": "What are the system requirements for IDEA StatiCa?",
+                    "a": "Windows 10 (64-bit 1809+) or Windows 11 (64-bit recommended), Intel Core i3 / AMD Ryzen 3 minimum (Core i7 / Ryzen 7 recommended), 16 GB RAM minimum (32 GB recommended), ~3 GB disk space, and Microsoft .NET Desktop Runtime 8.0. Virtual machines and ARM64 CPUs are not recommended."
+                },
+                {
+                    "q": "Which BIM and structural analysis tools work with IDEA StatiCa?",
+                    "a": "IDEA StatiCa Checkbot integrates with 20+ tools including Tekla Structures, Autodesk Revit, Advance Steel, SAP2000, ETABS, STAAD.Pro, Autodesk Robot Structural Analysis, and ProtaStructure."
+                },
+                {
+                    "q": "How long is the IDEA StatiCa free trial?",
+                    "a": "The official free trial lasts 14 days via an account-based Cloud License with full access to Steel and Concrete applications."
+                },
+                {
+                    "q": "What is the difference between Steel, Concrete, and Complete?",
+                    "a": "Steel covers connections, base plates, Member, and Stability. Concrete covers 2D/3D Detail (CSFM), 3D anchoring, RCS, and prestressed beams. Complete combines both packages, and each is available in Expert or Enhanced tiers."
+                },
+                {
+                    "q": "Is the CBFEM method accepted by structural peer reviewers and design codes?",
+                    "a": "Yes. CBFEM combines finite element modeling with official AISC, Eurocode, and international component checks, validated extensively with leading universities and exported as transparent PDF calculation reports."
+                },
+                {
+                    "q": "What does the new Stability App in IDEA StatiCa 26.1 solve?",
+                    "a": "The Stability App evaluates buckling modes and stability-sensitive members with openings, stiffeners, or haunches while accounting for real connection stiffness rather than conservative K-factor assumptions."
+                },
+                {
+                    "q": "Is IDEA StatiCa Checkbot free to use?",
+                    "a": "Checkbot Free lets teams import, organize, and manage models from Revit, Tekla, ETABS, and ProtaStructure at no cost, while executing CBFEM/CSFM code-checks and reports requires an active Cloud License seat."
+                },
+                {
+                    "q": "What happened to legacy USB dongles and pre-v21.1 licenses?",
+                    "a": "IDEA StatiCa retired legacy key-based systems prior to v21.1 as of December 31, 2025. Modern releases use account-driven Cloud Floating seats shared dynamically across your engineering team."
+                },
+                {
+                    "q": "Can IDEA StatiCa run on Apple Silicon Macs or Virtual Machines?",
+                    "a": "IDEA StatiCa is built for native Windows 64-bit (x64) workstations. ARM64 chips and virtual machines are not recommended for solver and graphics stability."
+                },
+                {
+                    "q": "What can Concrete Detail 3D in v26.1 analyze and export?",
+                    "a": "Detail 3D (CSFM) checks complex 3D concrete footings, column heads, walls, and 3D anchor bolts for strength, cracks, and anchorage, and directly exports rebar BOM schedules and DXF drawings."
+                }
+            ]
+        }
+    }
+};
     </script>
-
-    
-    <script src="../cms-data.js"></script>
+    <script src="../cms-overrides.js?v=20261208"></script>
+    <script src="product-shell.js?v=20261208_v3"></script>
+    <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>
