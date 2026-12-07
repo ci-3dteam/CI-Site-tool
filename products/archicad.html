@@ -907,16 +907,24 @@
         }
 
         @media (max-width: 780px) {
-            .lg-backdrop { align-items: flex-start; padding: 14px 10px 24px; }
+            .lg-backdrop { align-items: center; padding: 12px 10px; }
             .lg-aura { inset: 0; }
-            .lg-popup { padding: 16px 14px 18px; border-radius: 20px; }
-            .lg-pop-top { gap: 8px; margin-bottom: 14px; }
+            .lg-popup { padding: 14px 13px; border-radius: 20px; }
+            .lg-pop-top { gap: 8px; margin-bottom: 10px; }
             .lg-seg { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
             .lg-seg-btn { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
-            .lg-single-pane { padding: 15px 16px; border-radius: 15px; height: 390px; }
-            .lg-story-text { font-size: 13.5px; line-height: 1.7; }
+            .lg-single-pane { padding: 14px 14px; border-radius: 15px; margin-bottom: 12px; height: 436px; }
+            .lg-pane-label { font-size: 12px; margin-bottom: 7px; }
+            .lg-story-text { font-size: 13px; line-height: 1.58; }
+            .lg-pillars { margin-top: 10px; padding-top: 10px; gap: 6px; }
+            details.lg-pillar-row { padding: 7px 12px; }
+            details.lg-pillar-row summary { font-size: 12.5px; }
+            details.lg-pillar-row p { font-size: 12px; margin-top: 6px; padding-top: 6px; line-height: 1.48; }
+            .lg-script-pre { font-size: 13px; line-height: 1.62; }
+            .lg-pop-foot { padding-top: 10px; gap: 8px; }
+            .lg-foot-hint { display: none; }
             .lg-foot-actions { width: 100%; }
-            .lg-pill-dark { flex: 1; justify-content: center; font-size: 12.5px; padding: 8px 12px; }
+            .lg-pill-dark { flex: 1; justify-content: center; font-size: 12.5px; padding: 9px 12px; }
         }
 
         /* =========================================
@@ -5684,7 +5692,7 @@
                     <p class="lg-story-text">${det.salesStoryHtml}</p>
                     <div class="lg-pillars">
                         ${(gl.pillars || []).map(p => `
-                            <details class="lg-pillar-row">
+                            <details class="lg-pillar-row" name="lg-pillar-acc">
                                 <summary>${escapeHtml(p.title)}</summary>
                                 <p>${escapeHtml(p.desc)}</p>
                             </details>
