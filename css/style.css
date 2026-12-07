@@ -29,7 +29,7 @@
     --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Sarabun', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; }
 
 body { 
     background-color: var(--primary-bg); 
@@ -309,7 +309,7 @@ footer { text-align: center; padding: 24px; font-size: 13px; font-weight: 300; c
     background: transparent;
     color: var(--text-main);
     font-size: 12px;
-    font-family: 'Sarabun', sans-serif;
+    font-family: 'Prompt', sans-serif;
     outline: none;
 }
 

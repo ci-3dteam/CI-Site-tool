@@ -247,7 +247,7 @@ function renderNavbar(basePath) {
 
         .brand.brand-c1 .c1-main {
             position: relative;
-            font-family: 'Space Grotesk', 'Sarabun', sans-serif;
+            font-family: 'Space Grotesk', 'Prompt', sans-serif;
             font-weight: 700;
             font-size: 19px;
             letter-spacing: -0.04em;
@@ -412,24 +412,60 @@ function renderNavbar(basePath) {
             flex-shrink: 0;
         }
 
-        .search-kbd {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 9.5px;
-            font-weight: 500;
-            color: #64748b;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 5px;
-            padding: 1px 5px;
+        .top-nav .lang-toggle-btn {
+            height: 34px;
+            padding: 0 9px;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.92);
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            line-height: 1;
             white-space: nowrap;
             flex-shrink: 0;
-            pointer-events: none;
+            box-sizing: border-box;
+            transition: all 0.18s ease;
         }
 
-        [data-theme="dark"] .search-kbd {
-            background: #1e293b;
-            border-color: #475569;
-            color: #94a3b8;
+        .top-nav .lang-toggle-btn .lang-globe-icon {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .top-nav .lang-toggle-btn .lang-toggle-code {
+            display: inline-block;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .top-nav .lang-toggle-btn:hover,
+        .top-nav .lang-toggle-btn:focus-visible {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.06);
+            outline: none;
+        }
+
+        [data-theme="dark"] .top-nav .lang-toggle-btn {
+            background: rgba(15, 23, 42, 0.92);
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+
+        [data-theme="dark"] .top-nav .lang-toggle-btn:hover,
+        [data-theme="dark"] .top-nav .lang-toggle-btn:focus-visible {
+            border-color: #60a5fa;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.14);
         }
 
         .top-nav .profile-dropdown .icon-btn,
@@ -766,7 +802,7 @@ function renderNavbar(basePath) {
             border: none;
             background: transparent;
             color: var(--text-main);
-            font-family: 'Sarabun', sans-serif;
+            font-family: 'Prompt', sans-serif;
             font-size: 13.5px;
             font-weight: 600;
             text-align: left;
@@ -945,7 +981,7 @@ function renderNavbar(basePath) {
             border: 1px solid var(--border-color);
             background: var(--search-bg);
             color: var(--text-main);
-            font-family: 'Sarabun', sans-serif;
+            font-family: 'Prompt', sans-serif;
             font-size: 14px;
             outline: none;
             box-sizing: border-box;
@@ -1012,7 +1048,7 @@ function renderNavbar(basePath) {
             height: 38px;
             padding: 0 16px;
             border-radius: 9px;
-            font-family: 'Sarabun', sans-serif;
+            font-family: 'Prompt', sans-serif;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
@@ -1090,7 +1126,6 @@ function renderNavbar(basePath) {
         @media (max-width: 1120px) {
             .nav-brand-sep { margin: 0 12px; }
             .top-nav .nav-links li > a.dropbtn { padding: 6px 9px !important; font-size: 12px !important; }
-            .search-kbd { display: none; }
             .top-nav .search-container { width: 145px !important; }
         }
 
@@ -1107,21 +1142,35 @@ function renderNavbar(basePath) {
         /* Mobile Breakpoint (<= 640px) */
         @media (max-width: 640px) {
             #navbar-placeholder { padding: 6px 8px; }
-            .top-nav { height: 50px !important; border-radius: 11px; padding: 0 12px !important; gap: 8px; }
-            .brand.brand-c1 { gap: 7px; }
-            .brand.brand-c1 .c1-main { font-size: 16.5px; padding-left: 8px; }
+            .top-nav { height: 50px !important; border-radius: 11px; padding: 0 10px !important; gap: 6px; }
+            .brand.brand-c1 { gap: 6px; }
+            .brand.brand-c1 .c1-main { font-size: 16px; padding-left: 8px; }
             .brand.brand-c1 .c1-origin { width: 6px; height: 6px; }
             .brand.brand-c1 .c1-rule { height: 14px; }
-            .brand.brand-c1 .c1-sub { font-size: 9.5px; letter-spacing: 0.18em; }
+            .brand.brand-c1 .c1-sub { font-size: 9.5px; letter-spacing: 0.16em; }
             .top-nav .search-container { display: none !important; }
-            .top-nav .right-actions { gap: 7px !important; }
-            .top-nav .theme-toggle-wrapper { gap: 5px; }
-            .top-nav .theme-toggle-wrapper svg { width: 14px; height: 14px; }
-            .top-nav .theme-switch { width: 38px; height: 21px; }
-            .top-nav .slider:before { height: 15px; width: 15px; }
-            .top-nav input:checked + .slider:before { transform: translateX(17px); }
+            .top-nav .right-actions { gap: 5px !important; }
+            .top-nav .theme-toggle-wrapper { gap: 4px; }
+            .top-nav .theme-toggle-wrapper svg { width: 13px; height: 13px; }
+            .top-nav .theme-switch { width: 34px; height: 20px; }
+            .top-nav .slider:before { height: 14px; width: 14px; }
+            .top-nav input:checked + .slider:before { transform: translateX(14px); }
+            .top-nav .lang-toggle-btn {
+                height: 32px !important;
+                padding: 0 7px;
+                border-radius: 8px;
+                gap: 3.5px;
+                font-size: 10.5px;
+            }
+            .top-nav .lang-toggle-btn .lang-globe-icon {
+                width: 13px;
+                height: 13px;
+            }
+            .top-nav .lang-toggle-btn .lang-toggle-code {
+                min-width: 16px;
+            }
             .top-nav .profile-dropdown .icon-btn,
-            .mobile-menu-btn { width: 32px; height: 32px; border-radius: 8px; }
+            .mobile-menu-btn { width: 32px !important; height: 32px !important; border-radius: 8px; }
             .top-nav .profile-dropdown:hover .profile-menu {
                 visibility: hidden !important;
                 opacity: 0 !important;
@@ -1132,6 +1181,15 @@ function renderNavbar(basePath) {
                 opacity: 1 !important;
                 transform: translateY(0) !important;
             }
+        }
+
+        @media (max-width: 360px) {
+            .top-nav { padding: 0 8px !important; gap: 4px; }
+            .brand.brand-c1 { gap: 5px; }
+            .brand.brand-c1 .c1-main { font-size: 14.5px; padding-left: 7px; }
+            .brand.brand-c1 .c1-sub { font-size: 8.5px; letter-spacing: 0.12em; }
+            .top-nav .right-actions { gap: 4px !important; }
+            .top-nav .lang-toggle-btn { padding: 0 6px; font-size: 10px; }
         }
     </style>
 
@@ -1152,7 +1210,6 @@ function renderNavbar(basePath) {
             <div class="search-container">
                 <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" /></svg>
                 <input type="text" id="searchInput" class="search-input" placeholder="ค้นหา..." onkeyup="if(typeof searchProducts === 'function') searchProducts()">
-                <span class="search-kbd" aria-hidden="true">Ctrl K</span>
             </div>
 
             <div class="theme-toggle-wrapper">
@@ -1164,6 +1221,15 @@ function renderNavbar(basePath) {
                 <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
             </div>
 
+            <button type="button" class="lang-toggle-btn" id="navLangToggleBtn" data-lang="th" title="ภาษาปัจจุบัน: ไทย (คลิกเพื่อสลับเป็น EN)" aria-label="สลับภาษา ไทย/อังกฤษ">
+                <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span class="lang-toggle-code" id="navLangCode">TH</span>
+            </button>
+
             <div class="dropdown profile-dropdown" id="profileDropdown">
                 <button type="button" class="icon-btn" id="profileMenuBtn" title="สลับโหมดผู้ใช้งาน / ผู้ดูแลระบบ" aria-label="สลับโหมดผู้ใช้งาน / ผู้ดูแลระบบ" aria-expanded="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1171,7 +1237,7 @@ function renderNavbar(basePath) {
                     </svg>
                 </button>
                 <div class="dropdown-content profile-menu" id="profileMenu">
-                    <div class="dropdown-header">เข้าสู่ระบบ</div>
+                    <div class="dropdown-header" id="profileMenuHeader">เข้าสู่ระบบ</div>
                     <a href="${basePath}index.html" class="profile-menu-item ${!isAdmin ? 'active-mode' : ''}">
                         <span class="profile-item-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -1445,4 +1511,88 @@ function renderNavbar(basePath) {
             localStorage.setItem('theme', 'light');
         }
     });
+
+    // Compact Language Toggle System (TH <-> EN)
+    const langToggleBtn = document.getElementById('navLangToggleBtn');
+    const langCodeEl = document.getElementById('navLangCode');
+
+    function normalizeNavLang(val) {
+        return String(val || '').toLowerCase() === 'en' ? 'en' : 'th';
+    }
+
+    function readInitialNavLang() {
+        try {
+            return normalizeNavLang(
+                localStorage.getItem('ci3d_lang') ||
+                localStorage.getItem('ci3d_archicad_lang') ||
+                'th'
+            );
+        } catch (err) {
+            return 'th';
+        }
+    }
+
+    let currentNavLang = readInitialNavLang();
+
+    function applyNavbarLangUI(lang) {
+        const normalized = normalizeNavLang(lang);
+        currentNavLang = normalized;
+        if (langCodeEl) {
+            langCodeEl.textContent = normalized.toUpperCase();
+        }
+        if (langToggleBtn) {
+            langToggleBtn.setAttribute('data-lang', normalized);
+            langToggleBtn.setAttribute(
+                'title',
+                normalized === 'th'
+                    ? 'ภาษาปัจจุบัน: ไทย (คลิกเพื่อสลับเป็น EN)'
+                    : 'Current language: English (Click to switch to TH)'
+            );
+            langToggleBtn.setAttribute(
+                'aria-label',
+                normalized === 'th' ? 'Switch language to English' : 'เปลี่ยนภาษาเป็นภาษาไทย'
+            );
+        }
+        const navSearchInput = document.getElementById('searchInput');
+        if (navSearchInput) {
+            navSearchInput.placeholder = normalized === 'en' ? 'Search...' : 'ค้นหา...';
+        }
+        const profileHeader = document.getElementById('profileMenuHeader');
+        if (profileHeader) {
+            profileHeader.textContent = normalized === 'en' ? 'Sign In' : 'เข้าสู่ระบบ';
+        }
+    }
+
+    window.syncNavbarLanguage = function(lang) {
+        applyNavbarLangUI(lang);
+    };
+
+    applyNavbarLangUI(currentNavLang);
+
+    if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const next = currentNavLang === 'th' ? 'en' : 'th';
+            try {
+                localStorage.setItem('ci3d_lang', next);
+                localStorage.setItem('ci3d_archicad_lang', next);
+            } catch (err) {}
+            applyNavbarLangUI(next);
+            if (typeof window.setLanguage === 'function') {
+                try {
+                    window.setLanguage(next);
+                } catch (err) {}
+            }
+            window.dispatchEvent(new CustomEvent('ci3d:langchange', { detail: { lang: next } }));
+        });
+    }
+
+    if (!window.__ci3dLangChangeListenerBound) {
+        window.__ci3dLangChangeListenerBound = true;
+        window.addEventListener('ci3d:langchange', (e) => {
+            if (e && e.detail && e.detail.lang && typeof window.syncNavbarLanguage === 'function') {
+                window.syncNavbarLanguage(e.detail.lang);
+            }
+        });
+    }
 }
