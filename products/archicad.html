@@ -235,24 +235,22 @@
         }
 
         /* =========================================
-           MINIMAL QUICK SHORTCUT BAR (TOP OF DETAILS)
+           DETAILS HEADER BAR (MERGED QUICK ACTION)
            ========================================= */
-        .minimal-shortcuts {
+        .details-top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border-color);
+            flex-wrap: nowrap;
+            margin-bottom: 14px;
         }
 
-        .shortcut-links {
+        .details-quick-actions {
             display: flex;
             align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .shortcut-chip {
@@ -264,11 +262,12 @@
             font-size: 12.5px;
             font-weight: 500;
             color: var(--text-muted);
-            background: transparent;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             text-decoration: none;
             cursor: pointer;
             font-family: 'Prompt', sans-serif;
+            white-space: nowrap;
             transition: all 0.18s ease;
         }
 
@@ -276,6 +275,7 @@
             width: 13.5px;
             height: 13.5px;
             opacity: 0.78;
+            flex-shrink: 0;
         }
 
         .shortcut-chip:hover {
@@ -289,7 +289,7 @@
             border-color: transparent;
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
             font-weight: 600;
-            padding: 6px 15px;
+            padding: 6px 14px;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
         }
 
@@ -302,6 +302,10 @@
             transform: translateY(-1px);
             box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
             color: #ffffff;
+        }
+
+        .mail-label-short {
+            display: none;
         }
 
         /* =========================================
@@ -2086,6 +2090,27 @@
         }
 
         @media (max-width: 640px) {
+            .details-top-bar {
+                margin-bottom: 12px;
+                gap: 8px;
+            }
+            .details-top-bar .section-title {
+                font-size: 16.5px;
+                gap: 8px;
+            }
+            .shortcut-chip.compare-jump-chip {
+                display: none;
+            }
+            .shortcut-chip.mail-chip {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            .mail-label-full {
+                display: none;
+            }
+            .mail-label-short {
+                display: inline;
+            }
             .product-hero-card {
                 flex-direction: column;
                 align-items: stretch;
@@ -2453,9 +2478,9 @@
                     navFaq: 'คำถามที่พบบ่อย'
                 },
                 shortcuts: {
-                    summary: 'ข้อมูลสำคัญ',
                     compare: 'ตารางเปรียบเทียบ',
-                    email: 'ส่งอีเมลลูกค้า'
+                    email: 'ส่งอีเมลลูกค้า',
+                    emailShort: 'ส่งอีเมล'
                 },
                 details: {
                     heading: 'รายละเอียดซอฟต์แวร์',
@@ -2886,9 +2911,9 @@
                     navFaq: 'FAQ'
                 },
                 shortcuts: {
-                    summary: 'Key Info',
                     compare: 'Plan Table',
-                    email: 'Send Email'
+                    email: 'Send Email',
+                    emailShort: 'Email'
                 },
                 details: {
                     heading: 'Software Details',
@@ -3374,29 +3399,23 @@
                 if (d.nav[key]) el.textContent = d.nav[key];
             });
 
-            // 1. Details Tab: Key Info displayed directly + sleek Sales Techniques Glass Pop-up Button inside it
+            // 1. Details Tab: Single-row merged header + Key Info directly visible
             const det = d.details;
             const sc = d.shortcuts;
             document.getElementById('tab-details').innerHTML = `
-                <nav class="minimal-shortcuts" aria-label="Quick Shortcuts">
-                    <div class="shortcut-links">
-                        <a href="#card-summary" class="shortcut-chip" onclick="event.preventDefault(); jumpToSection('card-summary')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
-                            <span>${escapeHtml(sc.summary)}</span>
-                        </a>
-                        <a href="#card-compare" class="shortcut-chip" onclick="event.preventDefault(); jumpToSection('card-compare')">
+                <div class="details-top-bar">
+                    <h2 class="section-title">${escapeHtml(det.heading)}</h2>
+                    <div class="details-quick-actions">
+                        <a href="#card-compare" class="shortcut-chip compare-jump-chip" onclick="event.preventDefault(); jumpToSection('card-compare')">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                             <span>${escapeHtml(sc.compare)}</span>
                         </a>
+                        <button type="button" class="shortcut-chip mail-chip" id="openEmailShortcutBtn" onclick="openEmailModal()">
+                            ${MAIL_ICON}
+                            <span class="mail-label-full">${escapeHtml(sc.email)}</span>
+                            <span class="mail-label-short">${escapeHtml(sc.emailShort)}</span>
+                        </button>
                     </div>
-                    <button type="button" class="shortcut-chip mail-chip" id="openEmailShortcutBtn" onclick="openEmailModal()">
-                        ${MAIL_ICON}
-                        <span>${escapeHtml(sc.email)}</span>
-                    </button>
-                </nav>
-
-                <div class="section-header-flex">
-                    <h2 class="section-title">${escapeHtml(det.heading)}</h2>
                 </div>
 
                 <!-- Direct Key Information Card + Embedded Sales Techniques Glass Trigger -->
