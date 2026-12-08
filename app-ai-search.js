@@ -8,7 +8,8 @@
 (function () {
     'use strict';
 
-    const APPAI_PORTAL_URL = 'https://ai.applicad.app/';
+    const DEFAULT_APPAI_URL = 'https://ai.applicad.app/';
+    const LIVE_KNOWLEDGE_API = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json';
     const API_CFG_KEY = 'ci3d_app_ai_config_v1';
     const ADMIN_OV_KEY = 'ci3d_admin_overrides_v3';
 
@@ -358,9 +359,18 @@
     function getApiConfig() {
         try {
             const raw = localStorage.getItem(API_CFG_KEY);
-            if (raw) return JSON.parse(raw);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                return Object.assign({ provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: window.CI3D_BUDDY_CONNECT_URL || DEFAULT_APPAI_URL }, parsed);
+            }
         } catch (e) {}
-        return { provider: 'none', endpoint: '', apiKey: '', model: '' };
+        return { provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: window.CI3D_BUDDY_CONNECT_URL || DEFAULT_APPAI_URL };
+    }
+
+    function getBuddyConnectUrl() {
+        const cfg = getApiConfig();
+        const u = (cfg.buddyUrl || '').trim();
+        return /^https?:\/\//i.test(u) ? u : DEFAULT_APPAI_URL;
     }
 
     function saveApiConfig(cfg) {
@@ -634,9 +644,25 @@
             const payload = topRefs
                 ? `${q}\n\nข้อมูลอ้างอิงจาก CI-3D Tools:\n${topRefs}`
                 : q;
-            window.appAiCopy(null, payload, 'คัดลอกคำถามแล้ว วางถามต่อใน APP.AI ได้เลยค่ะ');
+            window.appAiCopy(null, payload, 'คัดลอกคำถามแล้ว วางถามต่อใน Buddy Connect ได้เลยค่ะ');
         }
-        window.open(APPAI_PORTAL_URL, '_blank', 'noopener');
+        window.open(getBuddyConnectUrl(), '_blank', 'noopener');
+    };
+
+    window.testKnowledgeApi = async function () {
+        const st = document.getElementById('aiApiStatusMsg');
+        if (st) st.textContent = 'กำลังตรวจสอบ...';
+        try {
+            const r = await fetch(LIVE_KNOWLEDGE_API + '?t=' + Date.now(), { cache: 'no-store' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const j = await r.json();
+            const pCnt = (j.products || []).length;
+            const lCnt = (j.totals && j.totals.linksAndResources) || 0;
+            const fCnt = (j.totals && j.totals.faqs) || 0;
+            if (st) st.innerHTML = `<span style="color:#059669;font-weight:600;">✓ ออนไลน์ปกติ (200 OK) · ${pCnt} สินค้า · ${lCnt} ลิงก์ · ${fCnt} FAQ</span>`;
+        } catch (e) {
+            if (st) st.innerHTML = `<span style="color:#dc2626;font-weight:600;">✗ เชื่อมต่อไม่ได้ (${esc(e.message)})</span>`;
+        }
     };
 
     window.openAppAiSettings = function () {
@@ -646,16 +672,32 @@
             modal.id = 'appAiSettingsModal';
             modal.className = 'ai-modal-backdrop';
             modal.innerHTML = `
-                <div class="ai-modal-card" role="dialog" aria-modal="true" aria-label="ตั้งค่าเชื่อมต่อ APP.AI API">
+                <div class="ai-modal-card" role="dialog" aria-modal="true" aria-label="ตั้งค่าเชื่อมต่อ APP.AI / Buddy Connect">
                     <div class="ai-modal-head">
-                        <h3>ตั้งค่าเชื่อมต่อ APP.AI / AI API</h3>
+                        <h3>ตั้งค่าเชื่อมต่อ APP.AI &amp; Buddy Connect</h3>
                         <button type="button" class="ai-top-icon-btn" onclick="window.closeAppAiSettings()">&times;</button>
                     </div>
-                    <p class="ai-modal-desc">ระบบค้นหา <strong>APP.AI Smart Search</strong> ใช้งานได้ทันทีโดยไม่ต้องใส่ Key ค่ะ หากต้องการให้ AI สรุปคำตอบแบบสนทนาเพิ่มเติม สามารถเชื่อมต่อ API Key ที่เก็บเฉพาะในเบราว์เซอร์เครื่องนี้ได้</p>
+                    <p class="ai-modal-desc">ผูกปุ่ม <strong>APP.AI ↗</strong> บนหน้าแรกเข้ากับห้องแชต <strong>Buddy Connect (CI-3D Software Tools)</strong> ของคุณโดยตรง พร้อมคัดลอก URL API ให้ Buddy Connect อ่านข้อมูลจากเว็บนี้แบบเรียลไทม์ค่ะ</p>
+
                     <div class="ai-field">
-                        <label>โหมดการเชื่อมต่อ</label>
+                        <label>ลิงก์ห้องแชต Buddy Connect ของฉัน (URL ปุ่ม APP.AI ↗)</label>
+                        <input type="url" id="aiCfgBuddyUrl" placeholder="https://ai.applicad.app/... (วางลิงก์ห้องแชต CI-3D Software Tools)">
+                    </div>
+
+                    <div class="ai-field" style="background:var(--search-bg);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
+                        <label style="margin-bottom:6px;">Knowledge API Endpoint (สำหรับใส่ใน Buddy Connect)</label>
+                        <div style="display:flex;gap:6px;align-items:center;">
+                            <input type="text" readonly value="${LIVE_KNOWLEDGE_API}" style="font-size:11.5px;background:var(--card-bg);padding:6px 9px;">
+                            <button type="button" class="ai-act-copy" onclick="window.appAiCopy(event, '${LIVE_KNOWLEDGE_API}', 'คัดลอก URL API แล้ว')">คัดลอก</button>
+                            <button type="button" class="ai-act-copy" onclick="window.testKnowledgeApi()">ทดสอบ</button>
+                        </div>
+                        <div id="aiApiStatusMsg" style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">กด "ทดสอบ" เพื่อเช็กสถานะ 200 OK ของ API ออนไลน์</div>
+                    </div>
+
+                    <div class="ai-field">
+                        <label>โหมดสรุปคำตอบอัตโนมัติบนหน้าแรก</label>
                         <select id="aiCfgProvider" onchange="window.toggleAiCfgFields()">
-                            <option value="none">APP.AI Smart Search (ในเครื่อง — ไม่ต้องใช้ Key)</option>
+                            <option value="none">APP.AI Smart Search (ค้นลึก 354 รายการ — ไม่ต้องใช้ Key)</option>
                             <option value="openai">APP.AI / OpenAI-Compatible API</option>
                             <option value="gemini">Google Gemini API</option>
                         </select>
@@ -673,7 +715,7 @@
                         <input type="text" id="aiCfgModel" placeholder="gemini-2.5-flash หรือ gpt-4o-mini">
                     </div>
                     <div class="ai-modal-foot">
-                        <a href="${APPAI_PORTAL_URL}" target="_blank" rel="noopener" class="ai-act-link">เปิดหน้า APP.AI ↗</a>
+                        <button type="button" class="ai-act-link" style="cursor:pointer;" onclick="window.openAppAiPortal(false)">เปิด Buddy Connect ↗</button>
                         <div style="display:flex;gap:8px;">
                             <button type="button" class="ai-act-copy" onclick="window.closeAppAiSettings()">ยกเลิก</button>
                             <button type="button" class="ai-act-link primary" style="cursor:pointer;" onclick="window.saveAppAiSettings()">บันทึกการตั้งค่า</button>
@@ -688,6 +730,7 @@
         }
 
         const cfg = getApiConfig();
+        document.getElementById('aiCfgBuddyUrl').value = cfg.buddyUrl || DEFAULT_APPAI_URL;
         document.getElementById('aiCfgProvider').value = cfg.provider || 'none';
         document.getElementById('aiCfgEndpoint').value = cfg.endpoint || '';
         document.getElementById('aiCfgKey').value = cfg.apiKey || '';
@@ -712,13 +755,14 @@
     };
 
     window.saveAppAiSettings = function () {
+        const buddyUrl = (document.getElementById('aiCfgBuddyUrl').value || '').trim() || DEFAULT_APPAI_URL;
         const provider = document.getElementById('aiCfgProvider').value;
         const endpoint = document.getElementById('aiCfgEndpoint').value.trim();
         const apiKey = document.getElementById('aiCfgKey').value.trim();
         const model = document.getElementById('aiCfgModel').value.trim();
-        saveApiConfig({ provider, endpoint, apiKey, model });
+        saveApiConfig({ buddyUrl, provider, endpoint, apiKey, model });
         window.closeAppAiSettings();
-        showToast(provider === 'none' ? 'เปลี่ยนเป็นโหมด APP.AI Smart Search แล้ว' : 'บันทึกการตั้งค่า AI API แล้วค่ะ');
+        showToast('บันทึกการตั้งค่า APP.AI / Buddy Connect แล้วค่ะ');
         if (lastQuery) {
             renderPanel(lastQuery, lastResults, true);
         }

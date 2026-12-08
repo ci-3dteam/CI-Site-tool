@@ -1030,7 +1030,8 @@
                 <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาหรือถามด้วย APP.AI (เช่น โหลด Archicad, โบรชัวร์ Prota, คู่มือ GstarCAD)...">
                 <button type="button" id="clearAiBtn" class="ai-clear-btn" title="ล้างการค้นหา">&times;</button>
                 <button type="button" id="askAppAiBtn" class="ai-ask-btn" title="ค้นหาและสรุปข้อมูลด้วย APP.AI">ถาม APP.AI</button>
-                <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิดแพลตฟอร์ม AppliCAD APP.AI">APP.AI ↗</button>
+                <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิด Buddy Connect / APP.AI">APP.AI ↗</button>
+                <button type="button" id="cfgAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiSettings()" title="ตั้งค่าลิงก์ Buddy Connect &amp; API" style="padding:6px 8px;" aria-label="ตั้งค่า APP.AI">⚙</button>
             </div>
         </div>
     </header>
@@ -1052,7 +1053,7 @@
     <script src="cms-data.js?v=20261206_v2"></script>
     <script src="cms-catalog.js?v=20261208_v4"></script>
     <script src="cms-overrides.js?v=20261208"></script>
-    <script src="app-ai-search.js?v=20261208_v1"></script>
+    <script src="app-ai-search.js?v=20261208_v2"></script>
     <script>
         // Render Navbar with relative path
         renderNavbar('./');
