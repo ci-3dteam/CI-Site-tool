@@ -614,9 +614,15 @@
             ? `${item.title}\n${item.btnLabel2} : ${item.url2}\n${btn1Label} : ${item.url}`
             : item.url;
         const hasDrawer = Array.isArray(item.subItems) && item.subItems.length > 0;
-        const drawerToggleHtml = hasDrawer
-            ? `<button type="button" class="dl-drawer-toggle" onclick="toggleInstallDrawer(this)" aria-expanded="false"><span>${escapeHtml(item.drawerLabel || (item.subItems.length + (currentLang === 'en' ? ' versions' : ' เวอร์ชัน')))}</span>${CHEVRON_DOWN_ICON}</button>`
-            : '';
+        const actionsHtml = hasDrawer ? '' : `
+                <div class="row-actions">
+                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
+                    ${btn2Html}
+                    <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">
+                        ${COPY_ICON}
+                        <span>${escapeHtml(copyLabel)}</span>
+                    </button>
+                </div>`;
 
         const rowHtml = `
             <div class="row-card">
@@ -627,15 +633,7 @@
                         <p>${escapeHtml(item.desc)}</p>
                     </div>
                 </div>
-                <div class="row-actions">
-                    ${drawerToggleHtml}
-                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
-                    ${btn2Html}
-                    <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">
-                        ${COPY_ICON}
-                        <span>${escapeHtml(copyLabel)}</span>
-                    </button>
-                </div>
+                ${actionsHtml}
             </div>
         `;
 
@@ -655,7 +653,7 @@
             : '';
 
         return `
-            <div class="dl-card-wrap" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
+            <div class="dl-card-wrap open" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
                 ${rowHtml}
                 <div class="dl-drawer">
                     <div class="dl-ver-grid">
@@ -766,12 +764,7 @@
                 if (!filter) {
                     wrap.style.display = 'block';
                     subEls.forEach(se => { se.style.display = 'flex'; });
-                    if (hasDrawer && fromSubTabClick) {
-                        const autoOpen = (activeCat !== 'all');
-                        wrap.classList.toggle('open', autoOpen);
-                        const tog = wrap.querySelector('.dl-drawer-toggle');
-                        if (tog) tog.setAttribute('aria-expanded', autoOpen ? 'true' : 'false');
-                    }
+                    if (hasDrawer) wrap.classList.add('open');
                     visibleCount++;
                 } else {
                     const mainMatch = mainText.indexOf(filter) > -1;

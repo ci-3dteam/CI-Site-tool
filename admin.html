@@ -1461,24 +1461,25 @@
                 : (sel.options[sel.selectedIndex]?.text || '');
             document.getElementById('previewGroupBadge').textContent = gLabel;
 
-            const subBtn = state.subVerDrafts.length > 0
-                ? `<span class="pill-btn-preview" style="background:var(--accent-soft);border-color:transparent;">${state.subVerDrafts.length} เวอร์ชัน ▾</span>`
-                : '';
+            const hasSubs = state.subVerDrafts.length > 0;
+            const actionsHtml = hasSubs
+                ? ''
+                : `
+                <div class="user-row-actions">
+                    <span class="pill-btn-preview ${btn1Pri ? 'primary' : ''}">${esc(btn1)}</span>
+                    ${url2 ? `<span class="pill-btn-preview ${btn2Pri ? 'primary' : ''}">${esc(btn2)}</span>` : ''}
+                    <span class="copy-pill-preview">คัดลอกลิงก์</span>
+                </div>`;
 
             document.getElementById('liveCardPreview').innerHTML = `
                 <div class="user-row-left">
                     ${renderItemLogoHtml(fakeItem)}
                     <div class="user-row-info">
                         <h4>${esc(title)}</h4>
-                        <p>${esc(desc)}</p>
+                        <p>${esc(desc)}${hasSubs ? ` • แสดงรายการย่อยด้านล่าง ${state.subVerDrafts.length} รายการ (ไม่มีปุ่มซ้ำด้านบน)` : ''}</p>
                     </div>
                 </div>
-                <div class="user-row-actions">
-                    ${subBtn}
-                    <span class="pill-btn-preview ${btn1Pri ? 'primary' : ''}">${esc(btn1)}</span>
-                    ${url2 ? `<span class="pill-btn-preview ${btn2Pri ? 'primary' : ''}">${esc(btn2)}</span>` : ''}
-                    <span class="copy-pill-preview">คัดลอกลิงก์</span>
-                </div>
+                ${actionsHtml}
             `;
         }
 
@@ -1534,9 +1535,14 @@
 
         function saveItem() {
             const title = document.getElementById('fTitle').value.trim();
-            const url1 = document.getElementById('fUrl1').value.trim();
+            const cleanSubs = state.subVerDrafts.filter(s => s.title.trim() && s.url.trim()).map(s => ({
+                title: s.title.trim(),
+                sub: (s.sub || '').trim(),
+                url: s.url.trim()
+            }));
+            const url1 = document.getElementById('fUrl1').value.trim() || (cleanSubs.length > 0 ? cleanSubs[0].url : '');
             if (!title || !url1) {
-                showToast('กรุณากรอกชื่อรายการและลิงก์หลักค่ะ', 'error');
+                showToast('กรุณากรอกชื่อรายการและลิงก์หลัก (หรือรายการเวอร์ชันย่อย) ค่ะ', 'error');
                 return;
             }
 
@@ -1578,14 +1584,8 @@
             if (mode === 'img') newItem.img = val;
             else newItem.logoType = val;
 
-            const cleanSubs = state.subVerDrafts.filter(s => s.title.trim() && s.url.trim()).map(s => ({
-                title: s.title.trim(),
-                sub: (s.sub || '').trim(),
-                url: s.url.trim()
-            }));
             if (cleanSubs.length > 0) {
                 newItem.id = 'card_' + Date.now();
-                newItem.drawerLabel = `${cleanSubs.length} ${state.lang === 'en' ? 'versions' : 'เวอร์ชัน'}`;
                 newItem.subItems = cleanSubs;
             }
 
@@ -1702,8 +1702,8 @@
                                         </div>
                                     </div>
                                     <div class="admin-row-actions">
-                                        <a href="${esc(item.url)}" target="_blank" class="btn btn-outline btn-xs">${esc(item.btnLabel || 'เปิดลิงก์')}</a>
-                                        ${item.url2 ? `<a href="${esc(item.url2)}" target="_blank" class="btn btn-outline btn-xs">${esc(item.btnLabel2)}</a>` : ''}
+                                        ${!(item.subItems && item.subItems.length) ? `<a href="${esc(item.url)}" target="_blank" class="btn btn-outline btn-xs">${esc(item.btnLabel || 'เปิดลิงก์')}</a>` : ''}
+                                        ${!(item.subItems && item.subItems.length) && item.url2 ? `<a href="${esc(item.url2)}" target="_blank" class="btn btn-outline btn-xs">${esc(item.btnLabel2)}</a>` : ''}
                                         <button type="button" class="btn btn-outline btn-xs" onclick="moveItem(${gi},${ii},-1)" title="ขึ้น">↑</button>
                                         <button type="button" class="btn btn-outline btn-xs" onclick="moveItem(${gi},${ii},1)" title="ลง">↓</button>
                                         <button type="button" class="btn btn-outline btn-xs" onclick="editItem(${gi},${ii})">แก้ไข</button>

@@ -1,0 +1,18 @@
+# CI-3D TOOLS (AppliCAD Public Company Limited)
+> ศูนย์รวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง BIM/CAD สำหรับทีมขายและ Technical Support ครบ 10 Product
+
+## Machine-Readable Knowledge Endpoints
+- [Full Structured JSON API](https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json): Complete catalog of all 10 products, download links, sub-versions, trials, manuals, sales brochures, comparison summaries, and 100 FAQs.
+- [Full Markdown Knowledge Base](https://ci-3dteam.github.io/CI-Site-tool/api/ci3d-knowledge-base.md): RAG-ready document of all 10 products for AI assistants (Buddy Connect / APP.AI).
+
+## Product Pages
+- [Archicad (เวอร์ชันล่าสุด 30)](https://ci-3dteam.github.io/CI-Site-tool/products/archicad.html): ซอฟต์แวร์ BIM ออกแบบอาคาร 3D พร้อมข้อมูลขายและคู่มือ
+- [GstarCAD (GstarCAD 2027)](https://ci-3dteam.github.io/CI-Site-tool/products/gstarcad.html): ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP.AI+
+- [Bluebeam Revu (Revu 21)](https://ci-3dteam.github.io/CI-Site-tool/products/bluebeam.html): ซอฟต์แวร์ PDF สำหรับงานก่อสร้าง ตรวจแบบ Markup เทียบแบบ Overlay ถอดปริมาณ Takeoff และประสานงานผ่าน Bluebeam Studio
+- [Solibri (Solibri 26.9)](https://ci-3dteam.github.io/CI-Site-tool/products/solibri.html): ซอฟต์แวร์ตรวจสอบคุณภาพโมเดล BIM (Rule-based Checking, Clash Detection และ ITO) มาตรฐาน OpenBIM พร้อมระบบอัตโนมัติ Superrun
+- [ProtaStructure (ProtaStructure 2026)](https://ci-3dteam.github.io/CI-Site-tool/products/prota.html): ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์ ออกแบบ คสล. และเหล็ก พร้อมแบบขยายและถอดปริมาณ BOQ อัตโนมัติ
+- [IDEA StatiCa (IDEA StatiCa 26.1)](https://ci-3dteam.github.io/CI-Site-tool/products/idea-statica.html): ซอฟต์แวร์ออกแบบจุดต่อโครงสร้างเหล็ก (CBFEM) และคอนกรีตเสริมเหล็ก 2D/3D (CSFM) เชื่อมต่อ BIM Links กว่า 20 โปรแกรม
+- [Primavera P6 (Primavera P6 R25.12)](https://ci-3dteam.github.io/CI-Site-tool/products/primavera-p6.html): ซอฟต์แวร์วางแผนและควบคุมตารางเวลาโครงการระดับองค์กร (PPM, EPPM, P6 Cloud & OPC) มาตรฐานสากลสำหรับงานก่อสร้างและ EPC
+- [RENDER Suite (2026 Suite)](https://ci-3dteam.github.io/CI-Site-tool/products/render.html): ชุดซอฟต์แวร์เรนเดอร์ Real-time, ภาพนิ่ง, แอนิเมชัน และ VR ครบทุกเวิร์กโฟลว์ ทั้ง Twinmotion, D5 Render, Lumion และ Chaos
+- [Foxit Tools (v2026 / v14)](https://ci-3dteam.github.io/CI-Site-tool/products/foxit-tools.html): โปรแกรมจัดการ แก้ไข แปลงไฟล์ OCR และลงนามเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร มีทั้งแบบซื้อขาดและเช่าใช้รายปี
+- [Site Around (Cloud SaaS)](https://ci-3dteam.github.io/CI-Site-tool/products/site-around.html): แพลตฟอร์มบริหารและควบคุมงานก่อสร้างบนคลาวด์ครบวงจร ครอบคลุม CM, FM, ระบบตรวจรับงาน และ Construction IoT

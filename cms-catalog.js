@@ -272,28 +272,34 @@ window.CI3D_LIVE_CATALOG = {
                   "subResourcesTitle": "คู่มือติดตั้งและเอกสารเปรียบเทียบ Eptar",
                   "subResources": [
                     {
-                      "title": "คู่มือติดตั้ง & Registration 7.0 / 6.0",
-                      "sub": "วิธีติดตั้งและลงทะเบียนใช้งาน",
-                      "btnLabel": "v6.0",
-                      "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view",
-                      "btnLabel2": "v7.0",
-                      "url2": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ",
-                      "btn2Primary": true
+                      "title": "คู่มือติดตั้ง Eptar 7.0",
+                      "sub": "วิธีติดตั้งและลงทะเบียนรุ่น 7.0",
+                      "btnLabel": "เปิดคู่มือ",
+                      "url": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ"
                     },
                     {
-                      "title": "คู่มือติดตั้ง & Registration 3.5",
+                      "title": "คู่มือติดตั้ง Eptar 6.0",
+                      "sub": "วิธีติดตั้งและลงทะเบียนรุ่น 6.0",
+                      "btnLabel": "เปิดคู่มือ",
+                      "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view"
+                    },
+                    {
+                      "title": "คู่มือติดตั้ง Eptar 3.5",
                       "sub": "คู่มือรุ่นเดิม",
                       "btnLabel": "เปิดคู่มือ",
                       "url": "https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view"
                     },
                     {
-                      "title": "Features Compare 6.0 / 5.0",
-                      "sub": "เอกสารเปรียบเทียบฟีเจอร์",
-                      "btnLabel": "v5.0",
-                      "url": "https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view",
-                      "btnLabel2": "v6.0",
-                      "url2": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing",
-                      "btn2Primary": true
+                      "title": "Features Compare 6.0",
+                      "sub": "เอกสารเปรียบเทียบฟีเจอร์รุ่น 6.0",
+                      "btnLabel": "เปิด PDF",
+                      "url": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing"
+                    },
+                    {
+                      "title": "Features Compare 5.0",
+                      "sub": "เอกสารเปรียบเทียบฟีเจอร์รุ่น 5.0",
+                      "btnLabel": "เปิด PDF",
+                      "url": "https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view"
                     },
                     {
                       "title": "รายละเอียด Eptar 4.0",
@@ -464,20 +470,24 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "pdf",
-                  "title": "คู่มือติดตั้ง Eptar Reinforcement 7.0 / 6.0",
-                  "desc": "วิธีติดตั้งและลงทะเบียน (Registration)",
-                  "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view",
-                  "btnLabel": "v6.0",
-                  "url2": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ",
-                  "btnLabel2": "v7.0",
-                  "btn2Primary": true
+                  "title": "คู่มือติดตั้ง Eptar 7.0",
+                  "desc": "วิธีติดตั้งและลงทะเบียนรุ่น 7.0",
+                  "url": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ",
+                  "btnLabel": "เปิดคู่มือ"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "คู่มือติดตั้ง Eptar Reinforcement 3.5",
+                  "title": "คู่มือติดตั้ง Eptar 6.0",
+                  "desc": "วิธีติดตั้งและลงทะเบียนรุ่น 6.0",
+                  "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view",
+                  "btnLabel": "เปิดคู่มือ"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "คู่มือติดตั้ง Eptar 3.5",
                   "desc": "วิธีติดตั้งและลงทะเบียนสำหรับรุ่นเดิม",
                   "url": "https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view",
-                  "btnLabel": "ดาวน์โหลด"
+                  "btnLabel": "เปิดคู่มือ"
                 },
                 {
                   "logoType": "video",
@@ -518,12 +528,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "excel",
-                  "title": "เอกสารเทียบรุ่นและ Subscription",
-                  "desc": "ตารางเทียบสิทธิ์การใช้งานก่อนเสนอราคา",
+                  "title": "เอกสารเทียบสิทธิ์ Archicad",
+                  "desc": "ตารางเปรียบเทียบสิทธิ์การใช้งานแต่ละรุ่น",
                   "url": "https://app-service.synology.me:8080/sharing/wyHeH9PHg",
-                  "btnLabel": "เทียบสิทธิ์",
-                  "url2": "https://app-service.synology.me:8080/sharing/3gjdkaW6A",
-                  "btnLabel2": "Subscription"
+                  "btnLabel": "เปิดเอกสาร"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "เอกสารแผน Subscription",
+                  "desc": "รายละเอียดแพ็กเกจ Subscription ก่อนเสนอราคา",
+                  "url": "https://app-service.synology.me:8080/sharing/3gjdkaW6A",
+                  "btnLabel": "เปิดเอกสาร"
                 }
               ]
             },
@@ -564,17 +579,21 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Eptar Main Features Compare",
-                  "desc": "ตารางเปรียบเทียบฟีเจอร์ Eptar Reinforcement (v5.0 / v6.0)",
+                  "title": "Eptar Features Compare 6.0",
+                  "desc": "ตารางเปรียบเทียบฟีเจอร์ Eptar รุ่น 6.0",
+                  "url": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing",
+                  "btnLabel": "เปิด PDF"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Eptar Features Compare 5.0",
+                  "desc": "ตารางเปรียบเทียบฟีเจอร์ Eptar รุ่น 5.0",
                   "url": "https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view",
-                  "btnLabel": "v5.0",
-                  "url2": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing",
-                  "btnLabel2": "v6.0",
-                  "btn2Primary": true
+                  "btnLabel": "เปิด PDF"
                 },
                 {
                   "logoType": "word",
-                  "title": "ข้อมูลรายละเอียด Eptar Reinforcement 4.0",
+                  "title": "รายละเอียด Eptar 4.0",
                   "desc": "เอกสารสรุปความสามารถและรายละเอียดผลิตภัณฑ์",
                   "url": "https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view",
                   "btnLabel": "เปิดเอกสาร"
@@ -889,28 +908,34 @@ window.CI3D_LIVE_CATALOG = {
                   "subResourcesTitle": "Eptar Setup Manuals & Feature Comparisons",
                   "subResources": [
                     {
-                      "title": "Install & Registration 7.0 / 6.0",
-                      "sub": "Setup & activation guides",
-                      "btnLabel": "v6.0",
-                      "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view",
-                      "btnLabel2": "v7.0",
-                      "url2": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ",
-                      "btn2Primary": true
+                      "title": "Eptar 7.0 Install Manual",
+                      "sub": "Setup & registration (v7.0)",
+                      "btnLabel": "Open Manual",
+                      "url": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ"
                     },
                     {
-                      "title": "Install & Registration 3.5",
+                      "title": "Eptar 6.0 Install Manual",
+                      "sub": "Setup & registration (v6.0)",
+                      "btnLabel": "Open Manual",
+                      "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view"
+                    },
+                    {
+                      "title": "Eptar 3.5 Install Manual",
                       "sub": "Legacy setup guide",
                       "btnLabel": "Open Manual",
                       "url": "https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view"
                     },
                     {
-                      "title": "Features Compare 6.0 / 5.0",
-                      "sub": "Feature comparison sheets",
-                      "btnLabel": "v5.0",
-                      "url": "https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view",
-                      "btnLabel2": "v6.0",
-                      "url2": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing",
-                      "btn2Primary": true
+                      "title": "Features Compare 6.0",
+                      "sub": "Feature comparison (v6.0)",
+                      "btnLabel": "Open PDF",
+                      "url": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing"
+                    },
+                    {
+                      "title": "Features Compare 5.0",
+                      "sub": "Feature comparison (v5.0)",
+                      "btnLabel": "Open PDF",
+                      "url": "https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view"
                     },
                     {
                       "title": "Eptar 4.0 Overview",
@@ -1081,20 +1106,24 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Eptar Reinforcement 7.0 / 6.0 Manual",
-                  "desc": "Installation and registration steps",
-                  "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view",
-                  "btnLabel": "v6.0",
-                  "url2": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ",
-                  "btnLabel2": "v7.0",
-                  "btn2Primary": true
+                  "title": "Eptar 7.0 Install Manual",
+                  "desc": "Installation and registration steps (v7.0)",
+                  "url": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ",
+                  "btnLabel": "Open Manual"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Eptar Reinforcement 3.5 Manual",
+                  "title": "Eptar 6.0 Install Manual",
+                  "desc": "Installation and registration steps (v6.0)",
+                  "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view",
+                  "btnLabel": "Open Manual"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Eptar 3.5 Install Manual",
                   "desc": "Legacy setup and registration guide",
                   "url": "https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view",
-                  "btnLabel": "Download"
+                  "btnLabel": "Open Manual"
                 },
                 {
                   "logoType": "video",
@@ -1135,12 +1164,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "excel",
-                  "title": "Editions & Subscription Reference",
-                  "desc": "Licensing breakdown sheets for quotations",
+                  "title": "Archicad Editions Reference",
+                  "desc": "License comparison sheet across tiers",
                   "url": "https://app-service.synology.me:8080/sharing/wyHeH9PHg",
-                  "btnLabel": "Editions",
-                  "url2": "https://app-service.synology.me:8080/sharing/3gjdkaW6A",
-                  "btnLabel2": "Subscription"
+                  "btnLabel": "Open Doc"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Archicad Subscription Guide",
+                  "desc": "Subscription plan details for quotations",
+                  "url": "https://app-service.synology.me:8080/sharing/3gjdkaW6A",
+                  "btnLabel": "Open Doc"
                 }
               ]
             },
@@ -1181,17 +1215,21 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Eptar Main Features Compare",
-                  "desc": "Feature comparison sheets (v5.0 / v6.0)",
+                  "title": "Eptar Features Compare 6.0",
+                  "desc": "Feature comparison sheet (v6.0)",
+                  "url": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing",
+                  "btnLabel": "Open PDF"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Eptar Features Compare 5.0",
+                  "desc": "Feature comparison sheet (v5.0)",
                   "url": "https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view",
-                  "btnLabel": "v5.0",
-                  "url2": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing",
-                  "btnLabel2": "v6.0",
-                  "btn2Primary": true
+                  "btnLabel": "Open PDF"
                 },
                 {
                   "logoType": "word",
-                  "title": "Eptar Reinforcement 4.0 Overview",
+                  "title": "Eptar 4.0 Overview",
                   "desc": "Product specification and feature details",
                   "url": "https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view",
                   "btnLabel": "Open Doc"
@@ -1419,23 +1457,33 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/GSTARCAD.png",
-                  "title": "GstarADC 2027",
-                  "desc": "ชุด CAD + BIM LT สำหรับงานก่อสร้าง",
-                  "btnLabel": "Standard",
-                  "url": "https://load.applicadglobal.com/sharing/46IiQaEST",
-                  "btnLabel2": "Professional",
-                  "url2": "https://load.applicadglobal.com/sharing/zA1EnFEBm",
-                  "btn2Primary": true
+                  "title": "GstarADC 2027 Professional",
+                  "desc": "ชุด CAD Pro + BIM LT สำหรับงานก่อสร้าง",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://load.applicadglobal.com/sharing/zA1EnFEBm"
                 },
                 {
                   "img": "../images/Product logo/GSTARCAD.png",
-                  "title": "GstarBIM 2027",
-                  "desc": "ซอฟต์แวร์ BIM 3D พร้อม D5 Render Plugin",
-                  "btnLabel": "GstarBIM LT",
-                  "url": "https://app-service.synology.me:8080/sharing/y0X3Q8a1b",
-                  "btnLabel2": "GstarBIM PRO",
-                  "url2": "https://app-service.synology.me:8080/sharing/TZRFbZAQm",
-                  "btn2Primary": true
+                  "title": "GstarADC 2027 Standard",
+                  "desc": "ชุด CAD Standard + BIM LT สำหรับงาน 2D",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://load.applicadglobal.com/sharing/46IiQaEST"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarBIM 2027 PRO",
+                  "desc": "ซอฟต์แวร์ BIM 3D รุ่นเต็มพร้อม D5 Plugin",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/TZRFbZAQm"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarBIM 2027 LT",
+                  "desc": "ซอฟต์แวร์ BIM รุ่นเริ่มต้นใช้งานคู่ GstarCAD",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/y0X3Q8a1b"
                 },
                 {
                   "img": "../images/Product logo/GSTARCAD.png",
@@ -1558,12 +1606,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "ศูนย์ดาวน์โหลดทางการ Gstarsoft",
-                  "desc": "ดาวน์โหลดตัวติดตั้งทางการและติดต่อบริการลูกค้า",
-                  "url": "https://www.gstarcad.net/download/",
-                  "btnLabel": "Gstarsoft",
-                  "url2": "https://cs.applicadthai.com/",
-                  "btnLabel2": "AppliCAD CS"
+                  "title": "ดาวน์โหลด Gstarsoft Official",
+                  "desc": "หน้าดาวน์โหลดตัวทดลองใช้ทางการจากผู้พัฒนา",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://www.gstarcad.net/download/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "ดาวน์โหลดผ่าน AppliCAD CS",
+                  "desc": "ศูนย์บริการดาวน์โหลดและแจ้งซัพพอร์ตไทย",
+                  "btnLabel": "เปิดพอร์ทัล",
+                  "url": "https://cs.applicadthai.com/"
                 }
               ]
             },
@@ -1598,26 +1651,35 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "คู่มือติดตั้ง Activate & Return GstarCAD 2027",
-                  "desc": "ขั้นตอนติดตั้งและคืนสิทธิ์ก่อนย้ายเครื่อง",
-                  "url": "https://drive.google.com/file/d/1L3ktRbqjUKWOKp0g2MnKiU7eYhMELOy8/view?usp=sharing",
-                  "btnLabel": "คู่มือ 2027",
-                  "btnPrimary": true,
-                  "url2": "https://app-service.synology.me:8080/sharing/5KB48CmEg",
-                  "btnLabel2": "Activate/Return"
+                  "title": "คู่มือติดตั้ง GstarCAD 2027",
+                  "desc": "ขั้นตอนติดตั้งโปรแกรม GstarCAD 2027",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/1L3ktRbqjUKWOKp0g2MnKiU7eYhMELOy8/view?usp=sharing"
+                },
+                {
+                  "logoType": "key",
+                  "title": "คู่มือ Activate & Return",
+                  "desc": "วิธีเปิดใช้งานและคืนสิทธิ์ License",
+                  "btnLabel": "เปิดคู่มือ",
+                  "url": "https://app-service.synology.me:8080/sharing/5KB48CmEg"
+                },
+                {
+                  "logoType": "key",
+                  "title": "ติดตั้ง Network License (GNLM)",
+                  "desc": "ขั้นตอนติดตั้ง GNLM V26 บนเซิร์ฟเวอร์",
+                  "btnLabel": "เปิดคู่มือ",
+                  "url": "https://app-service.synology.me:8080/sharing/2TPvridb6"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "คู่มือ Network License (GNLM V26)",
-                  "desc": "ตั้งค่าเซิร์ฟเวอร์และยืมสิทธิ์ Network License",
-                  "url": "https://app-service.synology.me:8080/sharing/2TPvridb6",
-                  "btnLabel": "ติดตั้ง GNLM",
-                  "url2": "https://app-service.synology.me:8080/sharing/tUAtJZ6RC",
-                  "btnLabel2": "คู่มือใช้งาน"
+                  "title": "คู่มือใช้งาน Network License",
+                  "desc": "การจัดการและดึงสิทธิ์บนเครื่องลูกข่าย",
+                  "btnLabel": "เปิดคู่มือ",
+                  "url": "https://app-service.synology.me:8080/sharing/tUAtJZ6RC"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "สเปคคอมพิวเตอร์ที่แนะนำ (System Requirements)",
+                  "title": "สเปคเครื่องที่แนะนำ",
                   "desc": "สเปคเครื่องเบื้องต้นสำหรับ GstarCAD 2027",
                   "url": "https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing",
                   "btnLabel": "เปิด PDF"
@@ -1632,21 +1694,31 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "User Guide 2026 & Hands-on 2D",
-                  "desc": "คู่มือภาษาไทยและแบบฝึกหัดเขียนแบบ 2D",
-                  "url": "https://app-service.synology.me:8080/sharing/Xx0rIK1kD",
-                  "btnLabel": "User Guide",
-                  "url2": "https://app-service.synology.me:8080/sharing/qyuUR98IJ",
-                  "btnLabel2": "Hands-on 2D"
+                  "title": "GstarCAD 2026 User Guide",
+                  "desc": "คู่มือการใช้งานคำสั่งพื้นฐานถึงขั้นสูง",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/Xx0rIK1kD"
+                },
+                {
+                  "logoType": "word",
+                  "title": "Hands-on GstarCAD 2D",
+                  "desc": "แบบฝึกหัดเขียนแบบ 2D ปฏิบัติจริง",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/qyuUR98IJ"
+                },
+                {
+                  "logoType": "word",
+                  "title": "Hands-on GstarCAD 3D",
+                  "desc": "แบบฝึกหัดขึ้นรูปโมเดล 3D ปฏิบัติจริง",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/7GmCgkfeS"
                 },
                 {
                   "logoType": "video",
-                  "title": "Hands-on 3D & คอร์ส E-Learning",
-                  "desc": "แบบฝึกหัด 3D และคอร์สเรียนออนไลน์ AppliCAD",
-                  "url": "https://app-service.synology.me:8080/sharing/7GmCgkfeS",
-                  "btnLabel": "Hands-on 3D",
-                  "url2": "https://www.applicadthai.com/online-training/e-learning/?course=GstarCAD-/-CADprofi-CAD-Mastery&ref=Applicad",
-                  "btnLabel2": "E-Learning"
+                  "title": "คอร์ส E-Learning GstarCAD",
+                  "desc": "บทเรียนออนไลน์ GstarCAD & CADprofi",
+                  "btnLabel": "เปิดคอร์ส",
+                  "url": "https://www.applicadthai.com/online-training/e-learning/?course=GstarCAD-/-CADprofi-CAD-Mastery&ref=Applicad"
                 }
               ]
             },
@@ -1658,16 +1730,21 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "คู่มือติดตั้งและใช้งาน CADprofi",
-                  "desc": "เอกสาร Installation Guide และ User Guide",
-                  "url": "https://drive.google.com/file/d/14JV4Zk-hQyZK0YsLp7MtgQDL7VZUgHdp/view?usp=drive_link",
-                  "btnLabel": "Install Guide",
-                  "url2": "https://drive.google.com/file/d/1Qc_1UnpsSlKA6O9R14rmxbiJDAy521lm/view?usp=drive_link",
-                  "btnLabel2": "User Guide"
+                  "title": "คู่มือติดตั้ง CADprofi",
+                  "desc": "ขั้นตอนติดตั้งปลั๊กอิน CADprofi",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/14JV4Zk-hQyZK0YsLp7MtgQDL7VZUgHdp/view?usp=drive_link"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "คู่มือติดตั้งปลั๊กอิน APP.AI+ GstarCAD",
+                  "title": "คู่มือใช้งาน CADprofi",
+                  "desc": "คู่มือใช้งานคำสั่งงานระบบและสถาปัตย์",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/1Qc_1UnpsSlKA6O9R14rmxbiJDAy521lm/view?usp=drive_link"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "คู่มือติดตั้ง APP.AI+",
                   "desc": "ขั้นตอนติดตั้งและเริ่มใช้งาน AI ช่วยออกแบบ",
                   "url": "https://drive.google.com/file/d/1ggvaHISAuSmbBNUoioPky1EidIpEEXYL/view?usp=sharing",
                   "btnLabel": "เปิด PDF"
@@ -1690,34 +1767,49 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "ppt",
-                  "title": "Presentation GstarCAD 2027 (CON / MFG)",
-                  "desc": "สไลด์นำเสนอลูกค้ากลุ่มก่อสร้างและกลุ่มโรงงาน",
-                  "url": "https://drive.google.com/file/d/1ouzMUcxB0mp3TUZ0WywRHNzb3Pcic5Jz/view?usp=sharing",
-                  "btnLabel": "กลุ่ม CON",
-                  "url2": "https://drive.google.com/file/d/1tNTFJ8__QcSc3Qr5XJ-XkozVvFj8FK-c/view?usp=sharing",
-                  "btnLabel2": "กลุ่ม MFG"
+                  "title": "Presentation GstarCAD (CON)",
+                  "desc": "สไลด์นำเสนอสำหรับกลุ่มก่อสร้างและสถาปัตย์",
+                  "btnLabel": "เปิดสไลด์",
+                  "url": "https://drive.google.com/file/d/1ouzMUcxB0mp3TUZ0WywRHNzb3Pcic5Jz/view?usp=sharing"
+                },
+                {
+                  "logoType": "ppt",
+                  "title": "Presentation GstarCAD (MFG)",
+                  "desc": "สไลด์นำเสนอสำหรับกลุ่มโรงงานและเครื่องกล",
+                  "btnLabel": "เปิดสไลด์",
+                  "url": "https://drive.google.com/file/d/1tNTFJ8__QcSc3Qr5XJ-XkozVvFj8FK-c/view?usp=sharing"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Brochure & What's New GstarCAD 2027",
-                  "desc": "โบรชัวร์และสรุปฟีเจอร์ใหม่เวอร์ชัน 2027",
-                  "url": "https://drive.google.com/file/d/1rIPTEMctqwY_frDmvshWz9fC0J4_pSZj/view?usp=sharing",
-                  "btnLabel": "Brochure",
-                  "url2": "https://drive.google.com/file/d/1S8v5ginqZOUmAA-n1CY7o85hOSS7FhZl/view?usp=sharing",
-                  "btnLabel2": "What's New"
+                  "title": "Brochure GstarCAD 2027",
+                  "desc": "โบรชัวร์แนะนำผลิตภัณฑ์ GstarCAD 2027",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/1rIPTEMctqwY_frDmvshWz9fC0J4_pSZj/view?usp=sharing"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Brochure CADprofi & APP.AI+ GstarCAD",
-                  "desc": "เอกสารการขาย CADprofi และปลั๊กอิน APP.AI+",
-                  "url": "https://drive.google.com/file/d/18C8Z4nxoAFJEF4ekJcbrJ-gbPl2EMPpr/view?usp=drive_link",
-                  "btnLabel": "CADprofi",
-                  "url2": "https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing",
-                  "btnLabel2": "APP.AI+"
+                  "title": "What's New GstarCAD 2027",
+                  "desc": "สรุปฟีเจอร์ใหม่ในเวอร์ชัน 2027",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/1S8v5ginqZOUmAA-n1CY7o85hOSS7FhZl/view?usp=sharing"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Brochure CADprofi",
+                  "desc": "โบรชัวร์ปลั๊กอินงานระบบ CADprofi",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/18C8Z4nxoAFJEF4ekJcbrJ-gbPl2EMPpr/view?usp=drive_link"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Brochure APP.AI+",
+                  "desc": "โบรชัวร์ปลั๊กอินผู้ช่วย AI สำหรับ GstarCAD",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing"
                 },
                 {
                   "logoType": "word",
-                  "title": "5 คำถามลดข้อโต้แย้ง APP.AI+ GstarCAD",
+                  "title": "5 คำถามลดข้อโต้แย้ง APP.AI+",
                   "desc": "สคริปต์ตอบคำถามลูกค้าสำหรับทีมขาย",
                   "url": "https://drive.google.com/file/d/15Na24UxzeCIKQ8yzY4JGpT1sJ4NjoJg9/view?usp=sharing",
                   "btnLabel": "เปิดเอกสาร"
@@ -1732,21 +1824,31 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "ตารางเปรียบเทียบ GstarCAD 2027 (STD / PRO / Premium)",
-                  "desc": "เทียบฟีเจอร์แต่ละรุ่นและเทียบกับ AutoCAD 2027",
-                  "url": "https://drive.google.com/file/d/1tCHOC4G_WOQd2FpgDgKA-Ye72rR_gaaQ/view?usp=drive_link",
-                  "btnLabel": "STD/PRO/Prem",
-                  "url2": "https://drive.google.com/file/d/1VEoTheLyfWUfK90ezNGeDTUPPN9V4b3A/view?usp=sharing",
-                  "btnLabel2": "vs AutoCAD"
+                  "title": "ตารางเทียบรุ่น GstarCAD 2027",
+                  "desc": "เทียบความสามารถ Standard / Pro / Premium",
+                  "btnLabel": "เปิดตาราง",
+                  "url": "https://drive.google.com/file/d/1tCHOC4G_WOQd2FpgDgKA-Ye72rR_gaaQ/view?usp=drive_link"
                 },
                 {
                   "logoType": "excel",
-                  "title": "ตารางเปรียบเทียบเวอร์ชัน (2026 vs 2027 & 2015–2027)",
-                  "desc": "สรุปความแตกต่างเพื่อนำเสนอการอัปเกรดลูกค้าเดิม",
-                  "url": "https://drive.google.com/file/d/1LUYzAtjxMAsjDe-7v1ddouheZKU-4BGu/view?usp=sharing",
-                  "btnLabel": "2026 vs 2027",
-                  "url2": "https://drive.google.com/file/d/1lbv86aTVH3XHm88G_jzcKx_xEufrxrl0/view?usp=sharing",
-                  "btnLabel2": "2015–2027"
+                  "title": "เทียบ GstarCAD vs AutoCAD",
+                  "desc": "ตารางเปรียบเทียบคำสั่งและความคุ้มค่า",
+                  "btnLabel": "เปิดตาราง",
+                  "url": "https://drive.google.com/file/d/1VEoTheLyfWUfK90ezNGeDTUPPN9V4b3A/view?usp=sharing"
+                },
+                {
+                  "logoType": "excel",
+                  "title": "เทียบ GstarCAD 2026 vs 2027",
+                  "desc": "สรุปความต่างระหว่างรุ่น 2026 และ 2027",
+                  "btnLabel": "เปิดตาราง",
+                  "url": "https://drive.google.com/file/d/1LUYzAtjxMAsjDe-7v1ddouheZKU-4BGu/view?usp=sharing"
+                },
+                {
+                  "logoType": "excel",
+                  "title": "เทียบ GstarCAD 2015–2027",
+                  "desc": "ตารางความเปลี่ยนแปลงย้อนหลังทุกเวอร์ชัน",
+                  "btnLabel": "เปิดตาราง",
+                  "url": "https://drive.google.com/file/d/1lbv86aTVH3XHm88G_jzcKx_xEufrxrl0/view?usp=sharing"
                 },
                 {
                   "logoType": "web",
@@ -1969,23 +2071,33 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/GSTARCAD.png",
-                  "title": "GstarADC 2027",
-                  "desc": "AEC CAD + BIM LT suite for construction workflows",
-                  "btnLabel": "Standard",
-                  "url": "https://load.applicadglobal.com/sharing/46IiQaEST",
-                  "btnLabel2": "Professional",
-                  "url2": "https://load.applicadglobal.com/sharing/zA1EnFEBm",
-                  "btn2Primary": true
+                  "title": "GstarADC 2027 Professional",
+                  "desc": "CAD Pro + BIM LT bundle for construction",
+                  "btnLabel": "Download",
+                  "btnPrimary": true,
+                  "url": "https://load.applicadglobal.com/sharing/zA1EnFEBm"
                 },
                 {
                   "img": "../images/Product logo/GSTARCAD.png",
-                  "title": "GstarBIM 2027",
-                  "desc": "3D BIM software with D5 Render Plugin support",
-                  "btnLabel": "GstarBIM LT",
-                  "url": "https://app-service.synology.me:8080/sharing/y0X3Q8a1b",
-                  "btnLabel2": "GstarBIM PRO",
-                  "url2": "https://app-service.synology.me:8080/sharing/TZRFbZAQm",
-                  "btn2Primary": true
+                  "title": "GstarADC 2027 Standard",
+                  "desc": "CAD Standard + BIM LT bundle for 2D drafting",
+                  "btnLabel": "Download",
+                  "url": "https://load.applicadglobal.com/sharing/46IiQaEST"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarBIM 2027 PRO",
+                  "desc": "Full 3D BIM platform with D5 Render plugin",
+                  "btnLabel": "Download",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/TZRFbZAQm"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarBIM 2027 LT",
+                  "desc": "Entry BIM edition paired with GstarCAD",
+                  "btnLabel": "Download",
+                  "url": "https://app-service.synology.me:8080/sharing/y0X3Q8a1b"
                 },
                 {
                   "img": "../images/Product logo/GSTARCAD.png",
@@ -2108,12 +2220,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "Official Gstarsoft Download & Support",
-                  "desc": "Official portal and AppliCAD customer service",
-                  "url": "https://www.gstarcad.net/download/",
-                  "btnLabel": "Gstarsoft",
-                  "url2": "https://cs.applicadthai.com/",
-                  "btnLabel2": "AppliCAD CS"
+                  "title": "Gstarsoft Official Downloads",
+                  "desc": "Official trial downloads from Gstarsoft",
+                  "btnLabel": "Open Site",
+                  "url": "https://www.gstarcad.net/download/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "AppliCAD Customer Support",
+                  "desc": "Local download & technical support portal",
+                  "btnLabel": "Open Portal",
+                  "url": "https://cs.applicadthai.com/"
                 }
               ]
             },
@@ -2148,22 +2265,31 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Install, Activate & Return Guide (2027)",
-                  "desc": "Setup and license transfer instructions",
-                  "url": "https://drive.google.com/file/d/1L3ktRbqjUKWOKp0g2MnKiU7eYhMELOy8/view?usp=sharing",
-                  "btnLabel": "2027 Guide",
-                  "btnPrimary": true,
-                  "url2": "https://app-service.synology.me:8080/sharing/5KB48CmEg",
-                  "btnLabel2": "Activate/Return"
+                  "title": "GstarCAD 2027 Install Guide",
+                  "desc": "Step-by-step installation guide",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/1L3ktRbqjUKWOKp0g2MnKiU7eYhMELOy8/view?usp=sharing"
+                },
+                {
+                  "logoType": "key",
+                  "title": "Activate & Return License Guide",
+                  "desc": "License activation and return walkthrough",
+                  "btnLabel": "Open Guide",
+                  "url": "https://app-service.synology.me:8080/sharing/5KB48CmEg"
+                },
+                {
+                  "logoType": "key",
+                  "title": "GNLM V26 Server Setup",
+                  "desc": "Installing Network License Manager",
+                  "btnLabel": "Open Guide",
+                  "url": "https://app-service.synology.me:8080/sharing/2TPvridb6"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Network License Guide (GNLM V26)",
-                  "desc": "Network license server setup and borrowing guide",
-                  "url": "https://app-service.synology.me:8080/sharing/2TPvridb6",
-                  "btnLabel": "GNLM Setup",
-                  "url2": "https://app-service.synology.me:8080/sharing/tUAtJZ6RC",
-                  "btnLabel2": "User Guide"
+                  "title": "Network License User Guide",
+                  "desc": "Managing and borrowing floating seats",
+                  "btnLabel": "Open Guide",
+                  "url": "https://app-service.synology.me:8080/sharing/tUAtJZ6RC"
                 },
                 {
                   "logoType": "pdf",
@@ -2182,21 +2308,31 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "User Guide 2026 & Hands-on 2D",
-                  "desc": "Thai user manual and 2D practice exercises",
-                  "url": "https://app-service.synology.me:8080/sharing/Xx0rIK1kD",
-                  "btnLabel": "User Guide",
-                  "url2": "https://app-service.synology.me:8080/sharing/qyuUR98IJ",
-                  "btnLabel2": "Hands-on 2D"
+                  "title": "GstarCAD 2026 User Guide",
+                  "desc": "Complete command and workflow manual",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/Xx0rIK1kD"
+                },
+                {
+                  "logoType": "word",
+                  "title": "GstarCAD 2D Hands-on Guide",
+                  "desc": "Practical 2D drafting exercises",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/qyuUR98IJ"
+                },
+                {
+                  "logoType": "word",
+                  "title": "GstarCAD 3D Hands-on Guide",
+                  "desc": "Practical 3D solid modeling exercises",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/7GmCgkfeS"
                 },
                 {
                   "logoType": "video",
-                  "title": "Hands-on 3D & Online E-Learning",
-                  "desc": "3D exercises and AppliCAD online training",
-                  "url": "https://app-service.synology.me:8080/sharing/7GmCgkfeS",
-                  "btnLabel": "Hands-on 3D",
-                  "url2": "https://www.applicadthai.com/online-training/e-learning/?course=GstarCAD-/-CADprofi-CAD-Mastery&ref=Applicad",
-                  "btnLabel2": "E-Learning"
+                  "title": "GstarCAD E-Learning Course",
+                  "desc": "Online GstarCAD & CADprofi mastery course",
+                  "btnLabel": "Open Course",
+                  "url": "https://www.applicadthai.com/online-training/e-learning/?course=GstarCAD-/-CADprofi-CAD-Mastery&ref=Applicad"
                 }
               ]
             },
@@ -2208,12 +2344,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "CADprofi Install & User Guides",
-                  "desc": "Setup and user documentation for CADprofi",
-                  "url": "https://drive.google.com/file/d/14JV4Zk-hQyZK0YsLp7MtgQDL7VZUgHdp/view?usp=drive_link",
-                  "btnLabel": "Install Guide",
-                  "url2": "https://drive.google.com/file/d/1Qc_1UnpsSlKA6O9R14rmxbiJDAy521lm/view?usp=drive_link",
-                  "btnLabel2": "User Guide"
+                  "title": "CADprofi Install Guide",
+                  "desc": "Plugin installation walkthrough",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/14JV4Zk-hQyZK0YsLp7MtgQDL7VZUgHdp/view?usp=drive_link"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "CADprofi User Guide",
+                  "desc": "MEP & architectural module reference",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/1Qc_1UnpsSlKA6O9R14rmxbiJDAy521lm/view?usp=drive_link"
                 },
                 {
                   "logoType": "pdf",
@@ -2240,30 +2381,45 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "ppt",
-                  "title": "Presentation GstarCAD 2027 (CON / MFG)",
-                  "desc": "Sales decks for construction and manufacturing",
-                  "url": "https://drive.google.com/file/d/1ouzMUcxB0mp3TUZ0WywRHNzb3Pcic5Jz/view?usp=sharing",
-                  "btnLabel": "CON Deck",
-                  "url2": "https://drive.google.com/file/d/1tNTFJ8__QcSc3Qr5XJ-XkozVvFj8FK-c/view?usp=sharing",
-                  "btnLabel2": "MFG Deck"
+                  "title": "GstarCAD 2027 Deck (CON)",
+                  "desc": "Sales deck for AEC & construction",
+                  "btnLabel": "Open Deck",
+                  "url": "https://drive.google.com/file/d/1ouzMUcxB0mp3TUZ0WywRHNzb3Pcic5Jz/view?usp=sharing"
+                },
+                {
+                  "logoType": "ppt",
+                  "title": "GstarCAD 2027 Deck (MFG)",
+                  "desc": "Sales deck for manufacturing & mechanical",
+                  "btnLabel": "Open Deck",
+                  "url": "https://drive.google.com/file/d/1tNTFJ8__QcSc3Qr5XJ-XkozVvFj8FK-c/view?usp=sharing"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Brochure & What's New GstarCAD 2027",
-                  "desc": "Product brochure and 2027 highlights",
-                  "url": "https://drive.google.com/file/d/1rIPTEMctqwY_frDmvshWz9fC0J4_pSZj/view?usp=sharing",
-                  "btnLabel": "Brochure",
-                  "url2": "https://drive.google.com/file/d/1S8v5ginqZOUmAA-n1CY7o85hOSS7FhZl/view?usp=sharing",
-                  "btnLabel2": "What's New"
+                  "title": "GstarCAD 2027 Brochure",
+                  "desc": "Official product brochure",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/1rIPTEMctqwY_frDmvshWz9fC0J4_pSZj/view?usp=sharing"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "CADprofi & APP.AI+ Brochures",
-                  "desc": "Add-on product brochures for proposals",
-                  "url": "https://drive.google.com/file/d/18C8Z4nxoAFJEF4ekJcbrJ-gbPl2EMPpr/view?usp=drive_link",
-                  "btnLabel": "CADprofi",
-                  "url2": "https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing",
-                  "btnLabel2": "APP.AI+"
+                  "title": "GstarCAD 2027 What's New",
+                  "desc": "Summary of new features in 2027",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/1S8v5ginqZOUmAA-n1CY7o85hOSS7FhZl/view?usp=sharing"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "CADprofi Brochure",
+                  "desc": "CADprofi MEP & architecture brochure",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/18C8Z4nxoAFJEF4ekJcbrJ-gbPl2EMPpr/view?usp=drive_link"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "APP.AI+ Brochure",
+                  "desc": "APP.AI+ productivity plugin brochure",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing"
                 },
                 {
                   "logoType": "word",
@@ -2282,21 +2438,31 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "GstarCAD 2027 Comparison (STD / PRO / Premium)",
-                  "desc": "Edition breakdown and vs AutoCAD 2027 matrix",
-                  "url": "https://drive.google.com/file/d/1tCHOC4G_WOQd2FpgDgKA-Ye72rR_gaaQ/view?usp=drive_link",
-                  "btnLabel": "STD/PRO/Prem",
-                  "url2": "https://drive.google.com/file/d/1VEoTheLyfWUfK90ezNGeDTUPPN9V4b3A/view?usp=sharing",
-                  "btnLabel2": "vs AutoCAD"
+                  "title": "GstarCAD 2027 Editions Table",
+                  "desc": "Standard / Pro / Premium comparison",
+                  "btnLabel": "Open Sheet",
+                  "url": "https://drive.google.com/file/d/1tCHOC4G_WOQd2FpgDgKA-Ye72rR_gaaQ/view?usp=drive_link"
                 },
                 {
                   "logoType": "excel",
-                  "title": "Version History Matrix (2026 vs 2027 & 2015–2027)",
-                  "desc": "Upgrade comparison tables for existing users",
-                  "url": "https://drive.google.com/file/d/1LUYzAtjxMAsjDe-7v1ddouheZKU-4BGu/view?usp=sharing",
-                  "btnLabel": "2026 vs 2027",
-                  "url2": "https://drive.google.com/file/d/1lbv86aTVH3XHm88G_jzcKx_xEufrxrl0/view?usp=sharing",
-                  "btnLabel2": "2015–2027"
+                  "title": "GstarCAD vs AutoCAD",
+                  "desc": "Feature and licensing comparison",
+                  "btnLabel": "Open Sheet",
+                  "url": "https://drive.google.com/file/d/1VEoTheLyfWUfK90ezNGeDTUPPN9V4b3A/view?usp=sharing"
+                },
+                {
+                  "logoType": "excel",
+                  "title": "GstarCAD 2026 vs 2027",
+                  "desc": "Upgrade comparison from 2026 to 2027",
+                  "btnLabel": "Open Sheet",
+                  "url": "https://drive.google.com/file/d/1LUYzAtjxMAsjDe-7v1ddouheZKU-4BGu/view?usp=sharing"
+                },
+                {
+                  "logoType": "excel",
+                  "title": "GstarCAD 2015–2027 Matrix",
+                  "desc": "Full historical version comparison",
+                  "btnLabel": "Open Sheet",
+                  "url": "https://drive.google.com/file/d/1lbv86aTVH3XHm88G_jzcKx_xEufrxrl0/view?usp=sharing"
                 },
                 {
                   "logoType": "web",
@@ -2484,7 +2650,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "ตารางเปรียบเทียบแผน Bluebeam Revu 21",
+                  "title": "ตารางเทียบรุ่น Bluebeam 21",
                   "desc": "เทียบฟีเจอร์ Basics / Core / Complete",
                   "url": "https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view",
                   "btnLabel": "เปิดเอกสาร",
@@ -2507,7 +2673,7 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "ข้อมูล Bluebeam Revu 21 (8Baht Portal)",
+                  "title": "ข้อมูล Bluebeam (8Baht)",
                   "desc": "สรุปข้อมูลและการดูแลสิทธิ์สำหรับลูกค้าไทย",
                   "url": "https://8bahtapp.github.io/th/other/#bluebeam",
                   "btnLabel": "เปิดหน้าข้อมูล"
@@ -2834,7 +3000,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/SOLIBRI.jpg",
-                  "title": "สำรวจแผนการใช้งาน Solibri (Official)",
+                  "title": "แผนการใช้งาน Solibri",
                   "desc": "ดูรายละเอียดแผน Starter, Essential, Advanced และ Premium",
                   "url": "https://www.solibri.com/our-offerings",
                   "btnLabel": "ดูแผนใช้งาน",
@@ -2865,7 +3031,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Solibri Help Center & System Requirements",
+                  "title": "Solibri Help Center & สเปค",
                   "desc": "คู่มือติดตั้ง สเปคเครื่อง และวิธีตั้งค่า Ruleset",
                   "url": "https://help.solibri.com/hc/en-us",
                   "btnLabel": "เปิดศูนย์ช่วยเหลือ"
@@ -2879,13 +3045,18 @@ window.CI3D_LIVE_CATALOG = {
               "title": "วิดีโอสอนและชุมชนผู้ใช้งาน",
               "items": [
                 {
+                  "logoType": "web",
+                  "title": "Solibri Society",
+                  "desc": "ชุมชนผู้ใช้งานและแลกเปลี่ยน Ruleset",
+                  "btnLabel": "เปิดเว็บ",
+                  "url": "https://society.solibri.com/"
+                },
+                {
                   "logoType": "video",
-                  "title": "Solibri Society & YouTube Tutorials",
-                  "desc": "แลกเปลี่ยน Ruleset และวิดีโอสอนตรวจแบบ BIM",
-                  "url": "https://society.solibri.com/",
-                  "btnLabel": "Society",
-                  "url2": "https://www.youtube.com/user/SolibriInc",
-                  "btnLabel2": "YouTube"
+                  "title": "Solibri YouTube Tutorials",
+                  "desc": "วิดีโอสอนตรวจโมเดล BIM และสร้างกฎตรวจ",
+                  "btnLabel": "เปิด YouTube",
+                  "url": "https://www.youtube.com/user/SolibriInc"
                 }
               ]
             }
@@ -2905,7 +3076,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "หน้าเปรียบเทียบแผน Solibri 2026 ทางการ",
+                  "title": "ตารางเทียบรุ่น Solibri 2026",
                   "desc": "เทียบฟีเจอร์ Starter / Essential / Advanced / Premium",
                   "url": "https://www.solibri.com/our-offerings",
                   "btnLabel": "เปิดเว็บทางการ",
@@ -2913,7 +3084,7 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "word",
-                  "title": "การเปลี่ยนผ่านจากรุ่นเดิม (Office / Site / Anywhere)",
+                  "title": "เทียบแผนใหม่กับรุ่นเดิม",
                   "desc": "แนวทางเทียบแผนใหม่สำหรับลูกค้า Solibri เดิม",
                   "url": "https://www.solibri.com/products/legacy-products",
                   "btnLabel": "อ่านรายละเอียด"
@@ -3079,7 +3250,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Solibri Help Center & System Requirements",
+                  "title": "Solibri Help Center & สเปค",
                   "desc": "Setup docs, hardware specs and ruleset guides",
                   "url": "https://help.solibri.com/hc/en-us",
                   "btnLabel": "Open Help"
@@ -3093,13 +3264,18 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Tutorials & User Community",
               "items": [
                 {
+                  "logoType": "web",
+                  "title": "Solibri Society",
+                  "desc": "User community and Ruleset forum",
+                  "btnLabel": "Open Site",
+                  "url": "https://society.solibri.com/"
+                },
+                {
                   "logoType": "video",
-                  "title": "Solibri Society & YouTube Tutorials",
-                  "desc": "Ruleset discussions and official video tutorials",
-                  "url": "https://society.solibri.com/",
-                  "btnLabel": "Society",
-                  "url2": "https://www.youtube.com/user/SolibriInc",
-                  "btnLabel2": "YouTube"
+                  "title": "Solibri YouTube Tutorials",
+                  "desc": "Official BIM checking video tutorials",
+                  "btnLabel": "Watch",
+                  "url": "https://www.youtube.com/user/SolibriInc"
                 }
               ]
             }
@@ -3127,7 +3303,7 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "word",
-                  "title": "Legacy Products Transition (Office / Site)",
+                  "title": "Legacy Plan Transition",
                   "desc": "Mapping guide from legacy editions to 2026 plans",
                   "url": "https://www.solibri.com/products/legacy-products",
                   "btnLabel": "View Details"
@@ -3218,7 +3394,15 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/PROTA.png",
-                  "title": "ProtaStructure 2026 / 2025 Suite",
+                  "title": "ProtaStructure 2026 (Official)",
+                  "desc": "หน้าดาวน์โหลดตัวติดตั้งและอัปเดตล่าสุดจากผู้พัฒนา",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://protasoftware.com/downloads/",
+                  "btnPrimary": true
+                },
+                {
+                  "img": "../images/Product logo/PROTA.png",
+                  "title": "ProtaStructure 2025 Suite",
                   "desc": "Build 8.0.295 รวม Structure, Details และ Steel",
                   "btnLabel": "Windows",
                   "btnPrimary": true,
@@ -3230,13 +3414,6 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "ตัวติดตั้งเวอร์ชัน 2024 สำหรับไฟล์โครงการเดิม",
                   "btnLabel": "ดาวน์โหลด",
                   "url": "https://app-service.synology.me:8080/sharing/Kq0W2rTLF"
-                },
-                {
-                  "img": "../images/Product logo/PROTA.png",
-                  "title": "Prota Software Official Downloads",
-                  "desc": "หน้าดาวน์โหลดอัปเดตและแพตช์ทางการจากผู้พัฒนา",
-                  "btnLabel": "เปิดเว็บทางการ",
-                  "url": "https://protasoftware.com/downloads/"
                 }
               ]
             },
@@ -3248,13 +3425,18 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/PROTA.png",
-                  "title": "Prota Steel Viewer",
-                  "desc": "โปรแกรมเปิดตรวจดูโมเดลโครงสร้างเหล็ก 3D ฟรี",
-                  "btnLabel": "v2021",
-                  "url": "https://app-service.synology.me:8080/sharing/zAU0XoacS",
-                  "btnLabel2": "v2024",
-                  "url2": "https://app-service.synology.me:8080/sharing/sXlgpDiTT",
-                  "btn2Primary": true
+                  "title": "Prota Steel Viewer 2024",
+                  "desc": "โปรแกรมเปิดตรวจดูโมเดลเหล็ก 3D ฟรี (รุ่น 2024)",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/sXlgpDiTT"
+                },
+                {
+                  "img": "../images/Product logo/PROTA.png",
+                  "title": "Prota Steel Viewer 2021",
+                  "desc": "โปรแกรมเปิดดูโมเดลเหล็ก 3D สำหรับไฟล์รุ่นเดิม",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/zAU0XoacS"
                 }
               ]
             },
@@ -3266,13 +3448,18 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Add-On.png",
-                  "title": "ProtaBIM for Revit",
-                  "desc": "ปลั๊กอินรับ-ส่งโมเดลโครงสร้างร่วมกับ Autodesk Revit",
-                  "btnLabel": "Revit 2023",
-                  "url": "https://app-service.synology.me:8080/sharing/eC5bTULdL",
-                  "btnLabel2": "Revit 2024",
-                  "url2": "https://app-service.synology.me:8080/sharing/hPuTA733h",
-                  "btn2Primary": true
+                  "title": "ProtaBIM for Revit 2024",
+                  "desc": "ปลั๊กอินเชื่อมต่อโมเดลร่วมกับ Revit 2024",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/hPuTA733h"
+                },
+                {
+                  "img": "../images/Add-On.png",
+                  "title": "ProtaBIM for Revit 2023",
+                  "desc": "ปลั๊กอินเชื่อมต่อโมเดลร่วมกับ Revit 2023",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/eC5bTULdL"
                 }
               ]
             }
@@ -3308,7 +3495,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "วิธีการขอทดลองใช้งาน ProtaStructure Trial",
+                  "title": "คู่มือขอทดลองใช้ ProtaStructure",
                   "desc": "ขั้นตอนสมัครและเปิดใช้งาน Trial ฉบับภาษาไทย",
                   "url": "https://applicadgroup.zendesk.com/hc/th/articles/15431915588249-Trial-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%8A-ProtaStructure",
                   "btnLabel": "เปิดคู่มือ"
@@ -3337,22 +3524,32 @@ window.CI3D_LIVE_CATALOG = {
                   "btnLabel": "เปิดคู่มือ"
                 },
                 {
+                  "logoType": "key",
+                  "title": "วิธี Activate License Prota",
+                  "desc": "ขั้นตอนลงทะเบียนเปิดใช้งานสิทธิ์ ProtaStructure",
+                  "btnLabel": "เปิดคู่มือ",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License"
+                },
+                {
                   "logoType": "pdf",
-                  "title": "Activate License & Run as Administrator",
-                  "desc": "วิธีเปิดสิทธิ์ Serial Number และตั้งค่าสิทธิ์ Admin",
-                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License",
-                  "btnLabel": "Activate",
-                  "url2": "https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator",
-                  "btnLabel2": "Run as Admin"
+                  "title": "ตั้งค่า Run as Administrator",
+                  "desc": "วิธีตั้งค่าสิทธิ์ผู้ดูแลระบบก่อนใช้งาน",
+                  "btnLabel": "เปิดคู่มือ",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator"
                 },
                 {
                   "logoType": "web",
-                  "title": "System Requirements & Prota FAQ (Zendesk)",
-                  "desc": "สเปคคอมพิวเตอร์ที่แนะนำและศูนย์คำถามที่พบบ่อย",
-                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models",
-                  "btnLabel": "สเปคเครื่อง",
-                  "url2": "https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ",
-                  "btnLabel2": "FAQ Zendesk"
+                  "title": "สเปคเครื่อง ProtaStructure",
+                  "desc": "สเปคคอมพิวเตอร์ที่แนะนำสำหรับโมเดลขนาดใหญ่",
+                  "btnLabel": "ดูสเปคเครื่อง",
+                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Prota FAQ (Zendesk)",
+                  "desc": "ศูนย์รวมวิธีแก้ปัญหาที่พบบ่อยภาษาไทย",
+                  "btnLabel": "เปิดศูนย์ช่วยเหลือ",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ"
                 }
               ]
             },
@@ -3363,24 +3560,29 @@ window.CI3D_LIVE_CATALOG = {
               "title": "คู่มือฝึกปฏิบัติและเอกสารประกอบการเรียน",
               "items": [
                 {
-                  "logoType": "pdf",
-                  "title": "เอกสารประกอบการเรียนรู้ & Hands-on Prota",
-                  "desc": "เอกสารเรียนภาษาไทยและคู่มือฝึกปฏิบัติจริง",
-                  "url": "https://app-service.synology.me:8080/sharing/sHL4VhENH",
-                  "btnLabel": "เอกสารเรียน",
-                  "url2": "https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view",
-                  "btnLabel2": "Hands-on"
+                  "logoType": "folder",
+                  "title": "เอกสารเรียนรู้ ProtaStructure",
+                  "desc": "รวมไฟล์เอกสารและโมเดลตัวอย่างประกอบการเรียน",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/sHL4VhENH"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "คู่มือ ProtaStructure + ProtaDetail TH",
+                  "title": "คู่มือ Hands-on Prota",
+                  "desc": "แบบฝึกหัดปฏิบัติจริงสำหรับการวิเคราะห์ออกแบบ",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "คู่มือ ProtaStructure (TH)",
                   "desc": "คู่มือออกแบบโครงสร้างและเขียนแบบรายละเอียด คสล.",
                   "url": "https://app-service.synology.me:8080/sharing/uD0JdJcOf",
                   "btnLabel": "ดาวน์โหลด"
                 },
                 {
                   "logoType": "word",
-                  "title": "Outline Training หลักสูตรอบรม Prota",
+                  "title": "หลักสูตรอบรม ProtaStructure",
                   "desc": "โครงสร้างหลักสูตรอบรมสำหรับลูกค้าและทีมวิศวกร",
                   "url": "https://workdrive.zoho.com/folder/u03w6dc7593b3e00b49ee8fbc57c8f6dff4bc",
                   "btnLabel": "เปิดโฟลเดอร์"
@@ -3395,12 +3597,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "video",
-                  "title": "Prota Live for Real & Prota Tutorials",
-                  "desc": "วิดีโอสาธิตการออกแบบจริงและสอนใช้งานทีละขั้นตอน",
-                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1&si=gMDaYZumW7AuIc-q",
-                  "btnLabel": "Live for Real",
-                  "url2": "https://www.youtube.com/playlist?list=PLK6L9NVEbzK-EBRMfYeRW0sSzE8YQp4AX",
-                  "btnLabel2": "Tutorials"
+                  "title": "Prota Live for Real",
+                  "desc": "เพลย์ลิสต์ YouTube เวิร์กชอปการใช้งานจริง",
+                  "btnLabel": "เปิด YouTube",
+                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1&si=gMDaYZumW7AuIc-q"
+                },
+                {
+                  "logoType": "video",
+                  "title": "Prota Tutorials (YouTube)",
+                  "desc": "เพลย์ลิสต์สอนวิเคราะห์และออกแบบโครงสร้าง",
+                  "btnLabel": "เปิด YouTube",
+                  "url": "https://www.youtube.com/playlist?list=PLK6L9NVEbzK-EBRMfYeRW0sSzE8YQp4AX"
                 }
               ]
             }
@@ -3420,21 +3627,31 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "ppt",
-                  "title": "เอกสารนำเสนอ ProtaStructure & Seminar 2025",
-                  "desc": "ชุดสไลด์นำเสนอลูกค้าและเอกสารงานสัมมนา",
-                  "url": "https://app-service.synology.me:8080/sharing/VflQrV8iQ",
-                  "btnLabel": "สไลด์นำเสนอ",
-                  "url2": "https://app-service.synology.me:8080/sharing/LBC7suIut",
-                  "btnLabel2": "Seminar 2025"
+                  "title": "สไลด์นำเสนอ ProtaStructure",
+                  "desc": "ชุดสไลด์นำเสนอลูกค้าและจุดเด่นผลิตภัณฑ์",
+                  "btnLabel": "เปิดสไลด์",
+                  "url": "https://app-service.synology.me:8080/sharing/VflQrV8iQ"
+                },
+                {
+                  "logoType": "ppt",
+                  "title": "เอกสาร Seminar 2025",
+                  "desc": "สไลด์และเอกสารประกอบงานสัมมนาปี 2025",
+                  "btnLabel": "เปิดเอกสาร",
+                  "url": "https://app-service.synology.me:8080/sharing/LBC7suIut"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "PROTA Brochure 2025",
-                  "desc": "โบรชัวร์แนะนำโซลูชันโครงสร้างครบชุด",
-                  "url": "https://app-service.synology.me:8080/sharing/tIHYYXce7",
-                  "btnLabel": "Brochure 1",
-                  "url2": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl",
-                  "btnLabel2": "Brochure 2"
+                  "title": "PROTA Brochure 2025 (ชุดที่ 1)",
+                  "desc": "โบรชัวร์แนะนำโซลูชันโครงสร้างชุดหลัก",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/tIHYYXce7"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "PROTA Brochure 2025 (ชุดที่ 2)",
+                  "desc": "โบรชัวร์รายละเอียดผลิตภัณฑ์เพิ่มเติม",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl"
                 }
               ]
             },
@@ -3445,22 +3662,32 @@ window.CI3D_LIVE_CATALOG = {
               "title": "ตารางเปรียบเทียบรุ่นและฟีเจอร์ใหม่",
               "items": [
                 {
+                  "logoType": "web",
+                  "title": "PROTA Compare Table",
+                  "desc": "ตารางเปรียบเทียบรุ่นบนเว็บไซต์ทางการ",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://protasoftware.com/products/product-comparison-table/"
+                },
+                {
                   "logoType": "excel",
-                  "title": "PROTA Compare Table (เว็บทางการ & ไฟล์ตาราง)",
-                  "desc": "เทียบความสามารถ Standard / Professional / Enterprise",
-                  "url": "https://protasoftware.com/products/product-comparison-table/",
-                  "btnLabel": "เว็บทางการ",
-                  "url2": "https://app-service.synology.me:8080/sharing/pj5C74cef",
-                  "btnLabel2": "ไฟล์ตาราง"
+                  "title": "PROTA Compare Table (PDF)",
+                  "desc": "ไฟล์ตารางเปรียบเทียบ Standard / Pro / Enterprise",
+                  "btnLabel": "เปิดตาราง",
+                  "url": "https://app-service.synology.me:8080/sharing/pj5C74cef"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "เอกสารเปรียบเทียบ 2025 & 2024 What's New",
-                  "desc": "ไฟล์ PDF เทียบเวอร์ชันและสรุปฟีเจอร์ใหม่",
-                  "url": "https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true",
-                  "btnLabel": "Compare 2025",
-                  "url2": "https://cdn.protasoftware.com/documents/protastructure-suite-2024-whats-new.pdf",
-                  "btnLabel2": "What's New"
+                  "title": "Prota Compare 2025 (PDF)",
+                  "desc": "เอกสารเปรียบเทียบฟีเจอร์เวอร์ชัน 2025",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Prota 2024 What's New",
+                  "desc": "สรุปฟีเจอร์ใหม่ใน ProtaStructure 2024",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://cdn.protasoftware.com/documents/protastructure-suite-2024-whats-new.pdf"
                 }
               ]
             },
@@ -3472,12 +3699,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "web",
-                  "title": "ProtaStructure Projects Gallery",
+                  "title": "Prota Projects Gallery",
                   "desc": "คลังผลงานอาคารและโครงสร้างอ้างอิงทั่วโลก",
-                  "url": "https://protasoftware.com/community/projects-gallery/",
                   "btnLabel": "ดูคลังผลงาน",
-                  "url2": "https://protasoftware.com/products/protastructure/",
-                  "btnLabel2": "เว็บทางการ"
+                  "url": "https://protasoftware.com/community/projects-gallery/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "หน้าผลิตภัณฑ์ ProtaStructure",
+                  "desc": "ข้อมูลความสามารถหลักบนเว็บทางการ",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://protasoftware.com/products/protastructure/"
                 }
               ]
             }
@@ -3541,7 +3773,15 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/PROTA.png",
-                  "title": "ProtaStructure 2026 / 2025 Suite",
+                  "title": "ProtaStructure 2026 (Official)",
+                  "desc": "Latest 2026 installers & patches from Prota Software",
+                  "btnLabel": "Open Site",
+                  "url": "https://protasoftware.com/downloads/",
+                  "btnPrimary": true
+                },
+                {
+                  "img": "../images/Product logo/PROTA.png",
+                  "title": "ProtaStructure 2025 Suite",
                   "desc": "Build 8.0.295 including Structure, Details & Steel",
                   "btnLabel": "Windows",
                   "btnPrimary": true,
@@ -3553,13 +3793,6 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Legacy 2024 installer for existing project files",
                   "btnLabel": "Download",
                   "url": "https://app-service.synology.me:8080/sharing/Kq0W2rTLF"
-                },
-                {
-                  "img": "../images/Product logo/PROTA.png",
-                  "title": "Prota Software Official Downloads",
-                  "desc": "Official releases and service pack portal",
-                  "btnLabel": "Open Site",
-                  "url": "https://protasoftware.com/downloads/"
                 }
               ]
             },
@@ -3571,13 +3804,18 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/PROTA.png",
-                  "title": "Prota Steel Viewer",
-                  "desc": "Free 3D structural steel model viewer",
-                  "btnLabel": "v2021",
-                  "url": "https://app-service.synology.me:8080/sharing/zAU0XoacS",
-                  "btnLabel2": "v2024",
-                  "url2": "https://app-service.synology.me:8080/sharing/sXlgpDiTT",
-                  "btn2Primary": true
+                  "title": "Prota Steel Viewer 2024",
+                  "desc": "Free 3D steel model viewer (v2024)",
+                  "btnLabel": "Download",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/sXlgpDiTT"
+                },
+                {
+                  "img": "../images/Product logo/PROTA.png",
+                  "title": "Prota Steel Viewer 2021",
+                  "desc": "Free 3D steel viewer for legacy files",
+                  "btnLabel": "Download",
+                  "url": "https://app-service.synology.me:8080/sharing/zAU0XoacS"
                 }
               ]
             },
@@ -3589,13 +3827,18 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Add-On.png",
-                  "title": "ProtaBIM for Revit",
-                  "desc": "Bi-directional structural BIM link with Autodesk Revit",
-                  "btnLabel": "Revit 2023",
-                  "url": "https://app-service.synology.me:8080/sharing/eC5bTULdL",
-                  "btnLabel2": "Revit 2024",
-                  "url2": "https://app-service.synology.me:8080/sharing/hPuTA733h",
-                  "btn2Primary": true
+                  "title": "ProtaBIM for Revit 2024",
+                  "desc": "BIM integration plugin for Revit 2024",
+                  "btnLabel": "Download",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/hPuTA733h"
+                },
+                {
+                  "img": "../images/Add-On.png",
+                  "title": "ProtaBIM for Revit 2023",
+                  "desc": "BIM integration plugin for Revit 2023",
+                  "btnLabel": "Download",
+                  "url": "https://app-service.synology.me:8080/sharing/eC5bTULdL"
                 }
               ]
             }
@@ -3631,7 +3874,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "How to Request ProtaStructure Trial",
+                  "title": "ProtaStructure Trial Guide",
                   "desc": "Step-by-step Thai guide for trial registration",
                   "url": "https://applicadgroup.zendesk.com/hc/th/articles/15431915588249-Trial-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%8A-ProtaStructure",
                   "btnLabel": "Open Guide"
@@ -3660,22 +3903,32 @@ window.CI3D_LIVE_CATALOG = {
                   "btnLabel": "Open Guide"
                 },
                 {
+                  "logoType": "key",
+                  "title": "Activate Prota License",
+                  "desc": "Step-by-step license activation guide",
+                  "btnLabel": "Open Guide",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License"
+                },
+                {
                   "logoType": "pdf",
-                  "title": "Activate License & Run as Administrator",
-                  "desc": "Serial activation and Windows Admin configuration",
-                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License",
-                  "btnLabel": "Activate",
-                  "url2": "https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator",
-                  "btnLabel2": "Run as Admin"
+                  "title": "Run as Administrator Setup",
+                  "desc": "Configure admin privileges for ProtaStructure",
+                  "btnLabel": "Open Guide",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator"
                 },
                 {
                   "logoType": "web",
-                  "title": "System Requirements & Prota FAQ",
-                  "desc": "Hardware specifications and Zendesk FAQ center",
-                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models",
-                  "btnLabel": "System Specs",
-                  "url2": "https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ",
-                  "btnLabel2": "FAQ Zendesk"
+                  "title": "Prota System Requirements",
+                  "desc": "Recommended workstation specs for large models",
+                  "btnLabel": "View Specs",
+                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Prota FAQ (Zendesk)",
+                  "desc": "Knowledge base and troubleshooting articles",
+                  "btnLabel": "Open FAQ",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ"
                 }
               ]
             },
@@ -3686,17 +3939,22 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Hands-on Manuals & Training",
               "items": [
                 {
-                  "logoType": "pdf",
-                  "title": "Learning Materials & Hands-on Guide",
-                  "desc": "Self-paced practice guides and reference docs",
-                  "url": "https://app-service.synology.me:8080/sharing/sHL4VhENH",
-                  "btnLabel": "Materials",
-                  "url2": "https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view",
-                  "btnLabel2": "Hands-on"
+                  "logoType": "folder",
+                  "title": "Prota Learning Materials",
+                  "desc": "Training files and sample structural models",
+                  "btnLabel": "Download",
+                  "url": "https://app-service.synology.me:8080/sharing/sHL4VhENH"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "ProtaStructure + ProtaDetail Manual (TH)",
+                  "title": "Prota Hands-on Guide",
+                  "desc": "Step-by-step practice workshop manual",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "ProtaStructure Manual (TH)",
                   "desc": "Structural analysis and RC detailing manual",
                   "url": "https://app-service.synology.me:8080/sharing/uD0JdJcOf",
                   "btnLabel": "Download"
@@ -3718,12 +3976,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "video",
-                  "title": "Prota Live for Real & Tutorials",
-                  "desc": "Real project walkthroughs and step-by-step videos",
-                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1&si=gMDaYZumW7AuIc-q",
-                  "btnLabel": "Live for Real",
-                  "url2": "https://www.youtube.com/playlist?list=PLK6L9NVEbzK-EBRMfYeRW0sSzE8YQp4AX",
-                  "btnLabel2": "Tutorials"
+                  "title": "Prota Live for Real",
+                  "desc": "YouTube real-world workshop playlist",
+                  "btnLabel": "Watch",
+                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1&si=gMDaYZumW7AuIc-q"
+                },
+                {
+                  "logoType": "video",
+                  "title": "Prota Tutorials (YouTube)",
+                  "desc": "Official structural workflow tutorials",
+                  "btnLabel": "Watch",
+                  "url": "https://www.youtube.com/playlist?list=PLK6L9NVEbzK-EBRMfYeRW0sSzE8YQp4AX"
                 }
               ]
             }
@@ -3743,21 +4006,31 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "ppt",
-                  "title": "ProtaStructure Presentation & Seminar 2025",
-                  "desc": "Sales pitch deck and seminar presentation files",
-                  "url": "https://app-service.synology.me:8080/sharing/VflQrV8iQ",
-                  "btnLabel": "Deck",
-                  "url2": "https://app-service.synology.me:8080/sharing/LBC7suIut",
-                  "btnLabel2": "Seminar 2025"
+                  "title": "ProtaStructure Presentation",
+                  "desc": "Client pitch deck and solution overview",
+                  "btnLabel": "Open Deck",
+                  "url": "https://app-service.synology.me:8080/sharing/VflQrV8iQ"
+                },
+                {
+                  "logoType": "ppt",
+                  "title": "Prota Seminar 2025 Pack",
+                  "desc": "2025 seminar presentation and handouts",
+                  "btnLabel": "Open Pack",
+                  "url": "https://app-service.synology.me:8080/sharing/LBC7suIut"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "PROTA Brochure 2025",
-                  "desc": "Product overview brochures for clients",
-                  "url": "https://app-service.synology.me:8080/sharing/tIHYYXce7",
-                  "btnLabel": "Brochure 1",
-                  "url2": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl",
-                  "btnLabel2": "Brochure 2"
+                  "title": "PROTA Brochure 2025 (Set 1)",
+                  "desc": "Primary structural suite brochure",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/tIHYYXce7"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "PROTA Brochure 2025 (Set 2)",
+                  "desc": "Extended product overview brochure",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl"
                 }
               ]
             },
@@ -3768,22 +4041,32 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Edition Comparisons & What's New",
               "items": [
                 {
+                  "logoType": "web",
+                  "title": "PROTA Compare Table",
+                  "desc": "Official online edition comparison table",
+                  "btnLabel": "Open Site",
+                  "url": "https://protasoftware.com/products/product-comparison-table/"
+                },
+                {
                   "logoType": "excel",
-                  "title": "PROTA Compare Table (Web & File)",
-                  "desc": "Compare Standard, Professional & Enterprise",
-                  "url": "https://protasoftware.com/products/product-comparison-table/",
-                  "btnLabel": "Official Table",
-                  "url2": "https://app-service.synology.me:8080/sharing/pj5C74cef",
-                  "btnLabel2": "Compare File"
+                  "title": "PROTA Compare Table (File)",
+                  "desc": "Downloadable Standard / Pro / Enterprise sheet",
+                  "btnLabel": "Open Sheet",
+                  "url": "https://app-service.synology.me:8080/sharing/pj5C74cef"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "2025 Comparison & What's New PDF",
-                  "desc": "Version comparison and feature highlights",
-                  "url": "https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true",
-                  "btnLabel": "Compare 2025",
-                  "url2": "https://cdn.protasoftware.com/documents/protastructure-suite-2024-whats-new.pdf",
-                  "btnLabel2": "What's New"
+                  "title": "Prota 2025 Compare (PDF)",
+                  "desc": "2025 edition comparison document",
+                  "btnLabel": "Open PDF",
+                  "url": "https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Prota 2024 What's New",
+                  "desc": "2024 release highlights PDF",
+                  "btnLabel": "Open PDF",
+                  "url": "https://cdn.protasoftware.com/documents/protastructure-suite-2024-whats-new.pdf"
                 }
               ]
             },
@@ -3795,12 +4078,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "web",
-                  "title": "ProtaStructure Projects Gallery",
-                  "desc": "Global structural engineering showcase",
-                  "url": "https://protasoftware.com/community/projects-gallery/",
-                  "btnLabel": "Gallery",
-                  "url2": "https://protasoftware.com/products/protastructure/",
-                  "btnLabel2": "Official Site"
+                  "title": "Prota Projects Gallery",
+                  "desc": "Global structural reference projects",
+                  "btnLabel": "Open Gallery",
+                  "url": "https://protasoftware.com/community/projects-gallery/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "ProtaStructure Product Page",
+                  "desc": "Official product specifications and overview",
+                  "btnLabel": "Open Site",
+                  "url": "https://protasoftware.com/products/protastructure/"
                 }
               ]
             }
@@ -3936,7 +4224,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "คู่มือติดตั้ง สเปคเครื่อง และ License",
+                  "title": "คู่มือติดตั้งและ License",
                   "desc": "ขั้นตอนติดตั้ง .NET 8 และจัดการ Cloud Floating License",
                   "url": "https://www.ideastatica.com/support-center/downloads-licensing",
                   "btnLabel": "เปิดคู่มือ"
@@ -3974,13 +4262,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "แพ็กเกจและราคาทางการ (Pricing & Editions)",
-                  "desc": "เทียบ Expert / Enhanced สำหรับ Steel, Concrete และ Complete",
-                  "url": "https://www.ideastatica.com/th/pricing",
+                  "title": "แพ็กเกจและราคา IDEA StatiCa",
+                  "desc": "ตารางเทียบแพ็กเกจ Steel / Concrete / Complete",
                   "btnLabel": "ดูแผนราคา",
-                  "btnPrimary": true,
-                  "url2": "https://www.ideastatica.com/",
-                  "btnLabel2": "เว็บทางการ"
+                  "url": "https://www.ideastatica.com/th/pricing"
+                },
+                {
+                  "logoType": "web",
+                  "title": "เว็บทางการ IDEA StatiCa",
+                  "desc": "ข้อมูลผลิตภัณฑ์และข่าวสารจากผู้พัฒนา",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://www.ideastatica.com/"
                 }
               ]
             },
@@ -3992,12 +4284,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "web",
-                  "title": "โซลูชัน IDEA StatiCa Steel & Concrete",
-                  "desc": "รายละเอียดจุดต่อเหล็กและโครงสร้างคอนกรีต 3D",
-                  "url": "https://www.ideastatica.com/th/steel",
-                  "btnLabel": "Steel",
-                  "url2": "https://www.ideastatica.com/th/concrete",
-                  "btnLabel2": "Concrete"
+                  "title": "IDEA StatiCa Steel",
+                  "desc": "โซลูชันวิเคราะห์และออกแบบจุดต่อเหล็ก (CBFEM)",
+                  "btnLabel": "ดูโซลูชัน",
+                  "url": "https://www.ideastatica.com/th/steel"
+                },
+                {
+                  "logoType": "web",
+                  "title": "IDEA StatiCa Concrete",
+                  "desc": "โซลูชันออกแบบโครงสร้าง คสล. และ Anchor (CSFM)",
+                  "btnLabel": "ดูโซลูชัน",
+                  "url": "https://www.ideastatica.com/th/concrete"
                 },
                 {
                   "logoType": "excel",
@@ -4169,13 +4466,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "Official Pricing & Editions",
-                  "desc": "Compare Expert & Enhanced for Steel, Concrete & Complete",
-                  "url": "https://www.ideastatica.com/th/pricing",
-                  "btnLabel": "Pricing",
-                  "btnPrimary": true,
-                  "url2": "https://www.ideastatica.com/",
-                  "btnLabel2": "Official Site"
+                  "title": "IDEA StatiCa Pricing",
+                  "desc": "Official Steel / Concrete / Complete plans",
+                  "btnLabel": "View Pricing",
+                  "url": "https://www.ideastatica.com/th/pricing"
+                },
+                {
+                  "logoType": "web",
+                  "title": "IDEA StatiCa Official Site",
+                  "desc": "Official product catalog and updates",
+                  "btnLabel": "Open Site",
+                  "url": "https://www.ideastatica.com/"
                 }
               ]
             },
@@ -4187,12 +4488,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "web",
-                  "title": "IDEA StatiCa Steel & Concrete Solutions",
-                  "desc": "Steel connection and 3D concrete detailing capabilities",
-                  "url": "https://www.ideastatica.com/th/steel",
-                  "btnLabel": "Steel",
-                  "url2": "https://www.ideastatica.com/th/concrete",
-                  "btnLabel2": "Concrete"
+                  "title": "IDEA StatiCa Steel",
+                  "desc": "CBFEM steel connection & member design",
+                  "btnLabel": "View Steel",
+                  "url": "https://www.ideastatica.com/th/steel"
+                },
+                {
+                  "logoType": "web",
+                  "title": "IDEA StatiCa Concrete",
+                  "desc": "CSFM concrete detail & anchoring design",
+                  "btnLabel": "View Concrete",
+                  "url": "https://www.ideastatica.com/th/concrete"
                 },
                 {
                   "logoType": "excel",
@@ -4272,7 +4578,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "word",
-                  "title": "แบบฟอร์ม Request Install Primavera P6",
+                  "title": "ฟอร์ม Request Install P6",
                   "desc": "เอกสารให้ลูกค้าลงนามรับทราบก่อนดำเนินการติดตั้งโปรแกรม",
                   "btnLabel": "ดาวน์โหลดฟอร์ม",
                   "btnPrimary": true,
@@ -4280,7 +4586,7 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "img": "../images/Product logo/PRIMAVARA P6.png",
-                  "title": "ขอรับไฟล์ติดตั้งผ่านทีม Support CI-3D",
+                  "title": "ขอไฟล์ติดตั้งผ่าน Support CI-3D",
                   "desc": "ส่งเอกสาร Request ที่ลงนามแล้วเพื่อรับลิงก์ตัวติดตั้ง",
                   "btnLabel": "อีเมลทีม Support",
                   "url": "mailto:support.ci3d@applicadthai.com?subject=Request%20Install%20Primavera%20P6"
@@ -4295,7 +4601,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "web",
-                  "title": "Oracle Software Delivery Cloud (eDelivery)",
+                  "title": "Oracle eDelivery Portal",
                   "desc": "ดาวน์โหลด P6 Professional R25.12 ผ่านบัญชี Oracle",
                   "btnLabel": "เปิด eDelivery",
                   "url": "https://edelivery.oracle.com/"
@@ -4318,7 +4624,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/PRIMAVARA P6.png",
-                  "title": "Oracle Software Delivery Cloud (Evaluation)",
+                  "title": "Oracle eDelivery (Evaluation)",
                   "desc": "ดาวน์โหลดชุดทดสอบตามเงื่อนไข Oracle Account",
                   "url": "https://edelivery.oracle.com/",
                   "btnLabel": "เปิด eDelivery",
@@ -4326,12 +4632,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "ข้อมูลทางการ Oracle P6 & ติดต่อนัด Demo",
-                  "desc": "ดูข้อมูลโซลูชันหรือติดต่อทีม CI-3D เพื่อนัดสาธิต",
-                  "url": "https://www.oracle.com/construction-engineering/primavera-p6/",
-                  "btnLabel": "เว็บ Oracle",
-                  "url2": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6",
-                  "btnLabel2": "ติดต่อ CI-3D"
+                  "title": "ข้อมูล Oracle Primavera P6",
+                  "desc": "ภาพรวมและรายละเอียดซอฟต์แวร์บนเว็บ Oracle",
+                  "btnLabel": "เปิดเว็บ Oracle",
+                  "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
+                },
+                {
+                  "logoType": "word",
+                  "title": "ติดต่อนัด Demo กับ CI-3D",
+                  "desc": "ส่งอีเมลนัดหมายทีมวิศวกรสาธิตการใช้งาน",
+                  "btnLabel": "ติดต่อทีมงาน",
+                  "url": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6"
                 }
               ]
             }
@@ -4358,7 +4669,7 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "Oracle Help Center : P6 Professional Docs",
+                  "title": "คู่มือ Oracle P6 Professional",
                   "desc": "คู่มือการใช้งานและติดตั้งจาก Oracle อย่างเป็นทางการ",
                   "url": "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-professional/",
                   "btnLabel": "เปิดคู่มือ"
@@ -4373,19 +4684,24 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "word",
-                  "title": "Outline Training หลักสูตรอบรม Primavera P6",
+                  "title": "หลักสูตรอบรม Primavera P6",
                   "desc": "โครงสร้างหัวข้ออบรมสำหรับแนบใบเสนอราคา",
                   "url": "https://app-service.synology.me:8080/sharing/85a1PNERl",
                   "btnLabel": "ดาวน์โหลด"
                 },
                 {
                   "logoType": "video",
-                  "title": "Primavera P6 Tutorial & เอกสารเรียน 2024",
-                  "desc": "เพลย์ลิสต์ YouTube สอนวางแผนโครงการตั้งแต่เริ่มต้น",
-                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo",
-                  "btnLabel": "Playlist สอน",
-                  "url2": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7",
-                  "btnLabel2": "วิดีโอ 2024"
+                  "title": "Primavera P6 Video Playlist",
+                  "desc": "เพลย์ลิสต์วิดีโอสอนวางแผนงานโครงการ",
+                  "btnLabel": "เปิด YouTube",
+                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo"
+                },
+                {
+                  "logoType": "video",
+                  "title": "วิดีโอสอน Primavera P6 (2024)",
+                  "desc": "วิดีโอแนะนำการใช้งานและเวิร์กโฟลว์ปี 2024",
+                  "btnLabel": "เปิดวิดีโอ",
+                  "url": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7"
                 }
               ]
             }
@@ -4405,13 +4721,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Primavera P6 Brochure (ชุดที่ 1 และ 2)",
-                  "desc": "เอกสารสรุปจุดเด่นและการบริหารโครงการก่อสร้าง",
-                  "url": "https://app-service.synology.me:8080/sharing/91QUMriQO",
-                  "btnLabel": "Brochure 1",
-                  "btnPrimary": true,
-                  "url2": "https://app-service.synology.me:8080/sharing/UgksUuPt9",
-                  "btnLabel2": "Brochure 2"
+                  "title": "Primavera P6 Brochure 1",
+                  "desc": "โบรชัวร์แนะนำโซลูชัน Primavera P6 ชุดที่ 1",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/91QUMriQO"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Primavera P6 Brochure 2",
+                  "desc": "โบรชัวร์รายละเอียดเพิ่มเติมชุดที่ 2",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
                 }
               ]
             },
@@ -4423,12 +4743,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "web",
-                  "title": "Oracle Primavera P6 & Primavera Cloud (OPC)",
-                  "desc": "หน้าข้อมูลทางการสำหรับเทียบโซลูชัน Desktop / Cloud",
-                  "url": "https://www.oracle.com/construction-engineering/primavera-p6/",
-                  "btnLabel": "Primavera P6",
-                  "url2": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/",
-                  "btnLabel2": "Primavera Cloud"
+                  "title": "Oracle Primavera P6",
+                  "desc": "หน้าผลิตภัณฑ์ P6 Professional / EPPM ทางการ",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Oracle Primavera Cloud (OPC)",
+                  "desc": "โซลูชันบริหารโครงการบนคลาวด์เต็มรูปแบบ",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/"
                 }
               ]
             }
@@ -4492,7 +4817,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "word",
-                  "title": "Request Install Primavera P6 Form",
+                  "title": "Request Install P6 Form",
                   "desc": "Required client acknowledgement form prior to installation",
                   "btnLabel": "Download Form",
                   "btnPrimary": true,
@@ -4515,7 +4840,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "web",
-                  "title": "Oracle Software Delivery Cloud (eDelivery)",
+                  "title": "Oracle eDelivery Portal",
                   "desc": "Download P6 Professional R25.12 via Oracle account",
                   "btnLabel": "Open eDelivery",
                   "url": "https://edelivery.oracle.com/"
@@ -4546,12 +4871,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "Official Oracle P6 & Book Demo",
-                  "desc": "Product details or schedule a live demo with CI-3D",
-                  "url": "https://www.oracle.com/construction-engineering/primavera-p6/",
-                  "btnLabel": "Oracle Site",
-                  "url2": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6",
-                  "btnLabel2": "Contact CI-3D"
+                  "title": "Oracle Primavera P6 Info",
+                  "desc": "Official product overview on Oracle.com",
+                  "btnLabel": "Open Oracle",
+                  "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
+                },
+                {
+                  "logoType": "word",
+                  "title": "Book Demo with CI-3D",
+                  "desc": "Email our engineering team for a live demo",
+                  "btnLabel": "Contact CI-3D",
+                  "url": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6"
                 }
               ]
             }
@@ -4600,12 +4930,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "video",
-                  "title": "Primavera P6 Tutorials & 2024 Video",
-                  "desc": "YouTube training playlist for project scheduling",
-                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo",
-                  "btnLabel": "Playlist",
-                  "url2": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7",
-                  "btnLabel2": "2024 Video"
+                  "title": "Primavera P6 Video Playlist",
+                  "desc": "Project scheduling YouTube playlist",
+                  "btnLabel": "Watch Playlist",
+                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo"
+                },
+                {
+                  "logoType": "video",
+                  "title": "Primavera P6 Tutorial (2024)",
+                  "desc": "2024 workflow overview video",
+                  "btnLabel": "Watch Video",
+                  "url": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7"
                 }
               ]
             }
@@ -4625,13 +4960,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Primavera P6 Brochures (Set 1 & 2)",
-                  "desc": "Project management overview brochures",
-                  "url": "https://app-service.synology.me:8080/sharing/91QUMriQO",
-                  "btnLabel": "Brochure 1",
-                  "btnPrimary": true,
-                  "url2": "https://app-service.synology.me:8080/sharing/UgksUuPt9",
-                  "btnLabel2": "Brochure 2"
+                  "title": "Primavera P6 Brochure 1",
+                  "desc": "Primavera P6 overview brochure (Set 1)",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/91QUMriQO"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Primavera P6 Brochure 2",
+                  "desc": "Extended Primavera P6 brochure (Set 2)",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
                 }
               ]
             },
@@ -4643,12 +4982,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "web",
-                  "title": "Oracle Primavera P6 & Primavera Cloud",
-                  "desc": "Official pages for desktop and cloud editions",
-                  "url": "https://www.oracle.com/construction-engineering/primavera-p6/",
-                  "btnLabel": "Primavera P6",
-                  "url2": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/",
-                  "btnLabel2": "Primavera Cloud"
+                  "title": "Oracle Primavera P6",
+                  "desc": "Official P6 Professional & EPPM page",
+                  "btnLabel": "Open Site",
+                  "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Oracle Primavera Cloud (OPC)",
+                  "desc": "Cloud-native project management suite",
+                  "btnLabel": "Open Site",
+                  "url": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/"
                 }
               ]
             }
@@ -4720,14 +5064,19 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Twinmotion & ปลั๊กอิน Datasmith",
               "items": [
                 {
-                  "img": "../images/Logo BIM/EP2/Twinmotion.jpg",
-                  "title": "Twinmotion (EpicInstaller 15.17.1)",
-                  "desc": "ตัวติดตั้ง Epic Games Launcher สำหรับดาวน์โหลด Twinmotion",
-                  "btnLabel": "ลิงก์สำรอง",
-                  "url": "https://app-service.synology.me:8080/sharing/rc0S7gq6d",
-                  "btnLabel2": "ดาวน์โหลด",
-                  "url2": "https://app-service.synology.me:8080/sharing/uBhx08A1D",
-                  "btn2Primary": true
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Twinmotion (EpicInstaller)",
+                  "desc": "ตัวติดตั้ง EpicInstaller 15.17.1 (ลิงก์หลัก)",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/uBhx08A1D"
+                },
+                {
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Twinmotion (ลิงก์สำรอง)",
+                  "desc": "ตัวติดตั้ง EpicInstaller 15.17.1 (Synology สำรอง)",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/rc0S7gq6d"
                 },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
@@ -4774,12 +5123,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "img": "../images/Product logo/RENDER.jpg",
-                  "title": "Chaos V-Ray 7 & Corona 12",
-                  "desc": "เรนเดอร์คุณภาพระดับภาพถ่ายสำหรับงานอินทีเรียและสถาปัตยกรรม",
-                  "btnLabel": "V-Ray 7",
-                  "url": "https://www.chaos.com/vray",
-                  "btnLabel2": "Corona 12",
-                  "url2": "https://www.chaos.com/corona"
+                  "title": "Chaos V-Ray 7",
+                  "desc": "เรนเดอร์ระดับภาพถ่ายสำหรับ SketchUp / 3ds Max / Revit",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://www.chaos.com/vray"
+                },
+                {
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Chaos Corona 12",
+                  "desc": "เรนเดอร์สถาปัตยกรรมแสงธรรมชาติใช้งานง่าย",
+                  "btnLabel": "เปิดเว็บทางการ",
+                  "url": "https://www.chaos.com/corona"
                 }
               ]
             }
@@ -4820,13 +5174,18 @@ window.CI3D_LIVE_CATALOG = {
                   "btnLabel": "ลงทะเบียน"
                 },
                 {
-                  "img": "../images/Logo BIM/EP2/Enscape.jpg",
-                  "title": "Chaos Enscape (14 วัน) & V-Ray (30 วัน)",
-                  "desc": "ขอรับสิทธิ์ทดลองใช้งานผ่านบัญชี Chaos",
-                  "url": "https://www.chaos.com/enscape",
-                  "btnLabel": "Enscape",
-                  "url2": "https://www.chaos.com/vray",
-                  "btnLabel2": "V-Ray"
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Chaos Enscape Trial (14 วัน)",
+                  "desc": "ทดลองใช้ Real-time Render ปลั๊กอินใน CAD/BIM",
+                  "btnLabel": "ขอทดลองใช้",
+                  "url": "https://www.chaos.com/enscape"
+                },
+                {
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Chaos V-Ray Trial (30 วัน)",
+                  "desc": "ทดลองใช้เรนเดอร์ระดับภาพถ่าย V-Ray 7 ฟรี",
+                  "btnLabel": "ขอทดลองใช้",
+                  "url": "https://www.chaos.com/vray"
                 }
               ]
             }
@@ -4846,7 +5205,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "ขั้นตอนการติดตั้งโปรแกรม Twinmotion",
+                  "title": "คู่มือติดตั้ง Twinmotion",
                   "desc": "คู่มือติดตั้ง Epic Games Launcher และเปิดใช้งาน",
                   "url": "https://app-service.synology.me:8080/sharing/h44VSUeuk",
                   "btnLabel": "ดาวน์โหลด"
@@ -4868,7 +5227,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "video",
-                  "title": "Twinmotion Official Video Playlists",
+                  "title": "Twinmotion Video Playlists",
                   "desc": "รวมวิดีโอสอนจัดแสง วัสดุ และงานแอนิเมชัน",
                   "url": "https://www.youtube.com/@Twinmotion/playlists",
                   "btnLabel": "เปิด YouTube"
@@ -4899,12 +5258,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Twinmotion Brochure",
-                  "desc": "โบรชัวร์แนะนำผลิตภัณฑ์ (Zoho & Synology)",
-                  "url": "https://workdrive.zoho.com/folder/cwc2r10556950ec734560a8be63caa0819e0f",
-                  "btnLabel": "Zoho Folder",
-                  "url2": "https://app-service.synology.me:8080/sharing/UgksUuPt9",
-                  "btnLabel2": "PDF ไฟล์"
+                  "title": "Twinmotion Brochure (PDF)",
+                  "desc": "ไฟล์โบรชัวร์แนะนำผลิตภัณฑ์ Twinmotion",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
+                },
+                {
+                  "logoType": "folder",
+                  "title": "คลังเอกสาร Twinmotion (Zoho)",
+                  "desc": "โฟลเดอร์รวมโบรชัวร์และเอกสารขายบน Zoho",
+                  "btnLabel": "เปิดโฟลเดอร์",
+                  "url": "https://workdrive.zoho.com/folder/cwc2r10556950ec734560a8be63caa0819e0f"
                 }
               ]
             },
@@ -4916,14 +5280,14 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "word",
-                  "title": "Outline Training หลักสูตรอบรม Twinmotion",
+                  "title": "หลักสูตรอบรม Twinmotion",
                   "desc": "หัวข้อการฝึกอบรมสำหรับแนบใบเสนอราคา",
                   "url": "https://workdrive.zoho.com/folder/u03w69420511549f440aeafdce7fa534bbd86",
                   "btnLabel": "เปิดโฟลเดอร์"
                 },
                 {
                   "logoType": "web",
-                  "title": "เงื่อนไขสิทธิ์การใช้งาน Twinmotion ทางการ",
+                  "title": "เงื่อนไขสิทธิ์ Twinmotion",
                   "desc": "ตรวจสอบเงื่อนไขสิทธิ์ Free vs Commercial Seat",
                   "url": "https://www.twinmotion.com/license",
                   "btnLabel": "เปิดเว็บทางการ"
@@ -4989,14 +5353,19 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Twinmotion & Datasmith Plugins",
               "items": [
                 {
-                  "img": "../images/Logo BIM/EP2/Twinmotion.jpg",
-                  "title": "Twinmotion (EpicInstaller 15.17.1)",
-                  "desc": "Epic Games Launcher installer for Twinmotion",
-                  "btnLabel": "Mirror",
-                  "url": "https://app-service.synology.me:8080/sharing/rc0S7gq6d",
-                  "btnLabel2": "Download",
-                  "url2": "https://app-service.synology.me:8080/sharing/uBhx08A1D",
-                  "btn2Primary": true
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Twinmotion (EpicInstaller)",
+                  "desc": "EpicInstaller 15.17.1 primary download",
+                  "btnLabel": "Download",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/uBhx08A1D"
+                },
+                {
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Twinmotion (Mirror Link)",
+                  "desc": "EpicInstaller 15.17.1 backup mirror",
+                  "btnLabel": "Download",
+                  "url": "https://app-service.synology.me:8080/sharing/rc0S7gq6d"
                 },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
@@ -5043,12 +5412,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "img": "../images/Product logo/RENDER.jpg",
-                  "title": "Chaos V-Ray 7 & Corona 12",
-                  "desc": "Photorealistic architectural rendering engines",
-                  "btnLabel": "V-Ray 7",
-                  "url": "https://www.chaos.com/vray",
-                  "btnLabel2": "Corona 12",
-                  "url2": "https://www.chaos.com/corona"
+                  "title": "Chaos V-Ray 7",
+                  "desc": "Photorealistic renderer for SketchUp, 3ds Max & Revit",
+                  "btnLabel": "Open Site",
+                  "url": "https://www.chaos.com/vray"
+                },
+                {
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Chaos Corona 12",
+                  "desc": "High-realism architectural renderer",
+                  "btnLabel": "Open Site",
+                  "url": "https://www.chaos.com/corona"
                 }
               ]
             }
@@ -5089,13 +5463,18 @@ window.CI3D_LIVE_CATALOG = {
                   "btnLabel": "Register"
                 },
                 {
-                  "img": "../images/Logo BIM/EP2/Enscape.jpg",
-                  "title": "Chaos Enscape (14d) & V-Ray (30d)",
-                  "desc": "Request official trials via Chaos account",
-                  "url": "https://www.chaos.com/enscape",
-                  "btnLabel": "Enscape",
-                  "url2": "https://www.chaos.com/vray",
-                  "btnLabel2": "V-Ray"
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Chaos Enscape Trial (14 Days)",
+                  "desc": "Free real-time CAD/BIM rendering trial",
+                  "btnLabel": "Start Trial",
+                  "url": "https://www.chaos.com/enscape"
+                },
+                {
+                  "img": "../images/Product logo/RENDER.jpg",
+                  "title": "Chaos V-Ray Trial (30 Days)",
+                  "desc": "Free 30-day V-Ray 7 photorealistic trial",
+                  "btnLabel": "Start Trial",
+                  "url": "https://www.chaos.com/vray"
                 }
               ]
             }
@@ -5168,12 +5547,17 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Twinmotion Brochure",
-                  "desc": "Product brochure (Zoho Folder & PDF)",
-                  "url": "https://workdrive.zoho.com/folder/cwc2r10556950ec734560a8be63caa0819e0f",
-                  "btnLabel": "Zoho Folder",
-                  "url2": "https://app-service.synology.me:8080/sharing/UgksUuPt9",
-                  "btnLabel2": "PDF File"
+                  "title": "Twinmotion Brochure (PDF)",
+                  "desc": "Product brochure PDF file",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
+                },
+                {
+                  "logoType": "folder",
+                  "title": "Twinmotion Sales Folder (Zoho)",
+                  "desc": "Brochures and sales assets on Zoho",
+                  "btnLabel": "Open Folder",
+                  "url": "https://workdrive.zoho.com/folder/cwc2r10556950ec734560a8be63caa0819e0f"
                 }
               ]
             },
@@ -5269,22 +5653,32 @@ window.CI3D_LIVE_CATALOG = {
                 {
                   "img": "../images/Product logo/Foxit Tools.png",
                   "title": "Foxit Subscription (v2026)",
-                  "desc": "PDF Editor / Editor+ พร้อม AI Assistant & eSign",
-                  "btnLabel": "คู่มือ 8Baht",
-                  "url": "https://8bahtapp.github.io/docs/foxit/subscription/",
-                  "btnLabel2": "ดาวน์โหลด",
-                  "url2": "https://www.foxit.com/downloads/",
-                  "btn2Primary": true
+                  "desc": "ตัวติดตั้ง PDF Editor & PDF Editor+ รายปี",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://www.foxit.com/downloads/"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "คู่มือโหลด Subscription (8Baht)",
+                  "desc": "วิธีดาวน์โหลดและล็อกอินใช้งานแบบ Subscription",
+                  "btnLabel": "เปิดคู่มือ",
+                  "url": "https://8bahtapp.github.io/docs/foxit/subscription/"
                 },
                 {
                   "img": "../images/Product logo/Foxit Tools.png",
-                  "title": "Foxit Perpetual (ซื้อขาด v14)",
-                  "desc": "ตัวติดตั้งรุ่นซื้อขาด 64-bit สำหรับองค์กร",
-                  "btnLabel": "8Baht Help",
-                  "url": "https://8baht.com/help",
-                  "btnLabel2": "ดาวน์โหลด v14",
-                  "url2": "https://8bahtapp.github.io/docs/foxit/perpetual/",
-                  "btn2Primary": true
+                  "title": "Foxit Perpetual (v14)",
+                  "desc": "ตัวติดตั้งรุ่นซื้อขาดสำหรับ Windows / macOS",
+                  "btnLabel": "ดาวน์โหลด v14",
+                  "btnPrimary": true,
+                  "url": "https://8bahtapp.github.io/docs/foxit/perpetual/"
+                },
+                {
+                  "logoType": "key",
+                  "title": "แจ้งช่วยเคลียร์สิทธิ์ (8Baht)",
+                  "desc": "ศูนย์ช่วยเหลือตรวจสอบคีย์และย้ายเครื่อง",
+                  "btnLabel": "เปิดศูนย์ช่วย",
+                  "url": "https://8baht.com/help"
                 }
               ]
             },
@@ -5296,7 +5690,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/Foxit Tools.png",
-                  "title": "Foxit 13 & V11–V12 (Perpetual เดิม)",
+                  "title": "Foxit 13 / V11–V12 (รุ่นเดิม)",
                   "desc": "รวมตัวติดตั้งสำหรับลูกค้าที่ถือ License รุ่นเก่า",
                   "btnLabel": "ดาวน์โหลดรุ่นเดิม",
                   "url": "https://8bahtapp.github.io/docs/foxit/older/"
@@ -5319,7 +5713,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/Foxit Tools.png",
-                  "title": "Foxit Subscription (PDF Editor+) ฟรี 14 วัน",
+                  "title": "Foxit PDF Editor+ ฟรี 14 วัน",
                   "desc": "ทดลองใช้ครบทั้ง Desktop, Web, Mobile และ AI",
                   "url": "https://www.foxit.com/downloads/",
                   "btnLabel": "ดาวน์โหลด",
@@ -5350,14 +5744,14 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "วิธี Deactivate สิทธิ์ Foxit Perpetual ก่อนย้ายเครื่อง",
+                  "title": "วิธี Deactivate สิทธิ์ Foxit",
                   "desc": "ขั้นตอนถอนสิทธิ์จากเครื่องเก่าเพื่อย้ายไปเครื่องใหม่",
                   "url": "https://8bahtapp.github.io/docs/foxit/manage/#decivate",
                   "btnLabel": "เปิดคู่มือ"
                 },
                 {
                   "logoType": "web",
-                  "title": "ศูนย์บริการช่วยเหลือและแจ้งเคลียร์สิทธิ์ (8Baht Help)",
+                  "title": "ศูนย์แจ้งเคลียร์สิทธิ์ (8Baht)",
                   "desc": "ติดต่อทีมงานเมื่อเครื่องเสียหรือย้ายสิทธิ์ไม่ได้",
                   "url": "https://8baht.com/help",
                   "btnLabel": "เปิดศูนย์ช่วยเหลือ"
@@ -5395,17 +5789,21 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "ตารางเปรียบเทียบ Subscription vs Perpetual",
-                  "desc": "เปรียบเทียบฟีเจอร์และความคุ้มค่าก่อนเสนอราคา",
-                  "url": "https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view",
-                  "btnLabel": "ชุดที่ 1",
-                  "btnPrimary": true,
-                  "url2": "https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing",
-                  "btnLabel2": "ชุดที่ 2"
+                  "title": "เทียบ Sub vs Perpetual (ชุด 1)",
+                  "desc": "ตารางเปรียบเทียบสิทธิ์และฟีเจอร์ชุดที่ 1",
+                  "btnLabel": "เปิดตาราง",
+                  "url": "https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view"
+                },
+                {
+                  "logoType": "excel",
+                  "title": "เทียบ Sub vs Perpetual (ชุด 2)",
+                  "desc": "ตารางเปรียบเทียบสิทธิ์และฟีเจอร์ชุดที่ 2",
+                  "btnLabel": "เปิดตาราง",
+                  "url": "https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing"
                 },
                 {
                   "logoType": "web",
-                  "title": "ตารางเปรียบเทียบผลิตภัณฑ์ Foxit ทางการ",
+                  "title": "ตารางเทียบรุ่น Foxit (Official)",
                   "desc": "All-Products Feature Comparison Datasheet ล่าสุด",
                   "url": "https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/",
                   "btnLabel": "เปิดเว็บทางการ"
@@ -5420,16 +5818,21 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Foxit PDF Editor Data Sheets & Solution",
-                  "desc": "เอกสารสรุปจุดเด่นสำหรับส่งลูกค้าองค์กร",
-                  "url": "https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing",
-                  "btnLabel": "Data Sheet",
-                  "url2": "https://drive.google.com/file/d/1p81JFl7r4tsPdoatf_dPsu1dP6u_MRE1/view?usp=sharing",
-                  "btnLabel2": "Solution"
+                  "title": "Foxit PDF Editor Data Sheet",
+                  "desc": "เอกสารสรุปสเปคและความสามารถ PDF Editor",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Foxit Solution Overview",
+                  "desc": "เอกสารภาพรวมโซลูชันองค์กร Foxit PDF",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/1p81JFl7r4tsPdoatf_dPsu1dP6u_MRE1/view?usp=sharing"
                 },
                 {
                   "logoType": "web",
-                  "title": "ศูนย์ข้อมูล Foxit Tools (8Baht Portal)",
+                  "title": "ข้อมูล Foxit Tools (8Baht)",
                   "desc": "หน้าสรุปรวมข้อมูลผลิตภัณฑ์และบริการหลังการขาย",
                   "url": "https://8bahtapp.github.io/th/foxit/",
                   "btnLabel": "เปิดหน้าข้อมูล"
@@ -5497,22 +5900,32 @@ window.CI3D_LIVE_CATALOG = {
                 {
                   "img": "../images/Product logo/Foxit Tools.png",
                   "title": "Foxit Subscription (v2026)",
-                  "desc": "PDF Editor / Editor+ with AI Assistant & eSign",
-                  "btnLabel": "8Baht Guide",
-                  "url": "https://8bahtapp.github.io/docs/foxit/subscription/",
-                  "btnLabel2": "Download",
-                  "url2": "https://www.foxit.com/downloads/",
-                  "btn2Primary": true
+                  "desc": "Latest PDF Editor & PDF Editor+ installer",
+                  "btnLabel": "Download",
+                  "btnPrimary": true,
+                  "url": "https://www.foxit.com/downloads/"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Subscription Guide (8Baht)",
+                  "desc": "Download & sign-in walkthrough",
+                  "btnLabel": "Open Guide",
+                  "url": "https://8bahtapp.github.io/docs/foxit/subscription/"
                 },
                 {
                   "img": "../images/Product logo/Foxit Tools.png",
                   "title": "Foxit Perpetual (v14)",
-                  "desc": "One-time purchase 64-bit enterprise installer",
-                  "btnLabel": "8Baht Help",
-                  "url": "https://8baht.com/help",
-                  "btnLabel2": "Download v14",
-                  "url2": "https://8bahtapp.github.io/docs/foxit/perpetual/",
-                  "btn2Primary": true
+                  "desc": "Perpetual desktop installer (Win / macOS)",
+                  "btnLabel": "Download v14",
+                  "btnPrimary": true,
+                  "url": "https://8bahtapp.github.io/docs/foxit/perpetual/"
+                },
+                {
+                  "logoType": "key",
+                  "title": "License Support (8Baht Help)",
+                  "desc": "Key reset and machine transfer support",
+                  "btnLabel": "Open Help",
+                  "url": "https://8baht.com/help"
                 }
               ]
             },
@@ -5547,7 +5960,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/Foxit Tools.png",
-                  "title": "Foxit Subscription (PDF Editor+) 14-Day Trial",
+                  "title": "Foxit PDF Editor+ 14-Day Trial",
                   "desc": "Desktop, Web, Mobile & AI Assistant included",
                   "url": "https://www.foxit.com/downloads/",
                   "btnLabel": "Download",
@@ -5623,13 +6036,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "Subscription vs Perpetual Comparison",
-                  "desc": "Plan comparison matrices for quotations",
-                  "url": "https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view",
-                  "btnLabel": "Sheet 1",
-                  "btnPrimary": true,
-                  "url2": "https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing",
-                  "btnLabel2": "Sheet 2"
+                  "title": "Sub vs Perpetual (Sheet 1)",
+                  "desc": "Licensing & feature comparison (Set 1)",
+                  "btnLabel": "Open Sheet",
+                  "url": "https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view"
+                },
+                {
+                  "logoType": "excel",
+                  "title": "Sub vs Perpetual (Sheet 2)",
+                  "desc": "Licensing & feature comparison (Set 2)",
+                  "btnLabel": "Open Sheet",
+                  "url": "https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing"
                 },
                 {
                   "logoType": "web",
@@ -5648,12 +6065,17 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Foxit PDF Editor Data Sheets & Solution",
-                  "desc": "Enterprise overview brochures",
-                  "url": "https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing",
-                  "btnLabel": "Data Sheet",
-                  "url2": "https://drive.google.com/file/d/1p81JFl7r4tsPdoatf_dPsu1dP6u_MRE1/view?usp=sharing",
-                  "btnLabel2": "Solution"
+                  "title": "Foxit PDF Editor Data Sheet",
+                  "desc": "Technical datasheet and capabilities",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Foxit Solution Overview",
+                  "desc": "Enterprise PDF solution overview",
+                  "btnLabel": "Open PDF",
+                  "url": "https://drive.google.com/file/d/1p81JFl7r4tsPdoatf_dPsu1dP6u_MRE1/view?usp=sharing"
                 },
                 {
                   "logoType": "web",
@@ -5749,19 +6171,24 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/SITE AROUND.jpg",
-                  "title": "Sitearound CM (Construction Management)",
+                  "title": "Sitearound CM",
                   "desc": "บริหารเอกสารแบบแปลน RFI, Defect, Inspection หน้าไซต์",
                   "btnLabel": "ดูข้อมูล CM",
                   "url": "https://www.sitearound.com/sitearound-cm-3/"
                 },
                 {
                   "img": "../images/Product logo/SITE AROUND.jpg",
-                  "title": "Sitearound FM (Facility Management)",
-                  "desc": "บริหารงานบำรุงรักษาอาคารและทรัพย์สินหลังส่งมอบ",
-                  "btnLabel": "ภาพรวม FM",
-                  "url": "https://www.sitearound.com/sitearound-fm2/",
-                  "btnLabel2": "FM Portal",
-                  "url2": "https://www.sitearoundfm.com/"
+                  "title": "Sitearound FM",
+                  "desc": "ข้อมูลระบบบริหารอาคารและงานซ่อมบำรุง",
+                  "btnLabel": "ดูข้อมูล FM",
+                  "url": "https://www.sitearound.com/sitearound-fm2/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Sitearound FM Portal",
+                  "desc": "หน้าเข้าสู่ระบบจัดการอาคารออนไลน์",
+                  "btnLabel": "เปิด FM Portal",
+                  "url": "https://www.sitearoundfm.com/"
                 },
                 {
                   "logoType": "web",
@@ -5857,7 +6284,7 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "excel",
-                  "title": "หน้าเปรียบเทียบแพ็กเกจและราคาทางการ",
+                  "title": "แพ็กเกจและราคา Sitearound",
                   "desc": "เทียบแพ็กเกจ Free / Standard / Premium",
                   "url": "https://www.sitearound.com/pricing/",
                   "btnLabel": "ดูแผนราคา",
@@ -5948,19 +6375,24 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "img": "../images/Product logo/SITE AROUND.jpg",
-                  "title": "Sitearound CM (Construction Management)",
+                  "title": "Sitearound CM",
                   "desc": "Drawings, RFIs, Defects & Field Inspections",
                   "btnLabel": "Explore CM",
                   "url": "https://www.sitearound.com/sitearound-cm-3/"
                 },
                 {
                   "img": "../images/Product logo/SITE AROUND.jpg",
-                  "title": "Sitearound FM (Facility Management)",
-                  "desc": "Post-handover maintenance and asset operations",
-                  "btnLabel": "Overview",
-                  "url": "https://www.sitearound.com/sitearound-fm2/",
-                  "btnLabel2": "FM Portal",
-                  "url2": "https://www.sitearoundfm.com/"
+                  "title": "Sitearound FM",
+                  "desc": "Facility & maintenance management overview",
+                  "btnLabel": "FM Overview",
+                  "url": "https://www.sitearound.com/sitearound-fm2/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Sitearound FM Portal",
+                  "desc": "Web portal for facility operations",
+                  "btnLabel": "Open Portal",
+                  "url": "https://www.sitearoundfm.com/"
                 },
                 {
                   "logoType": "web",

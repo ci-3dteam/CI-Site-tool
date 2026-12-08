@@ -532,8 +532,7 @@
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .dl-card-wrap:hover,
-        .dl-card-wrap.open {
+        .dl-card-wrap:hover {
             border-color: var(--accent-color);
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         }
@@ -598,7 +597,8 @@
             padding: 13px 16px 15px;
         }
 
-        .dl-card-wrap.open .dl-drawer {
+        .dl-card-wrap.open .dl-drawer,
+        .dl-card-wrap[data-has-drawer="1"] .dl-drawer {
             display: block;
         }
 
@@ -3469,12 +3469,17 @@
                                 },
                                 {
                                     logoType: 'excel',
-                                    title: 'เอกสารเทียบรุ่นและ Subscription',
-                                    desc: 'ตารางเทียบสิทธิ์การใช้งานก่อนเสนอราคา',
+                                    title: 'เอกสารเทียบสิทธิ์ Archicad',
+                                    desc: 'ตารางเปรียบเทียบสิทธิ์การใช้งานแต่ละรุ่น',
                                     url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
-                                    btnLabel: 'เทียบสิทธิ์',
-                                    url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
-                                    btnLabel2: 'Subscription'
+                                    btnLabel: 'เปิดเอกสาร'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'เอกสารแผน Subscription',
+                                    desc: 'รายละเอียดแพ็กเกจ Subscription ก่อนเสนอราคา',
+                                    url: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
+                                    btnLabel: 'เปิดเอกสาร'
                                 }
                             ]
                         },
@@ -3515,17 +3520,21 @@
                             items: [
                                 {
                                     logoType: 'pdf',
-                                    title: 'Eptar Main Features Compare',
-                                    desc: 'ตารางเปรียบเทียบฟีเจอร์ Eptar Reinforcement (v5.0 / v6.0)',
+                                    title: 'Eptar Features Compare 6.0',
+                                    desc: 'ตารางเปรียบเทียบฟีเจอร์ Eptar รุ่น 6.0',
+                                    url: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing',
+                                    btnLabel: 'เปิด PDF'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Eptar Features Compare 5.0',
+                                    desc: 'ตารางเปรียบเทียบฟีเจอร์ Eptar รุ่น 5.0',
                                     url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view',
-                                    btnLabel: 'v5.0',
-                                    url2: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing',
-                                    btnLabel2: 'v6.0',
-                                    btn2Primary: true
+                                    btnLabel: 'เปิด PDF'
                                 },
                                 {
                                     logoType: 'word',
-                                    title: 'ข้อมูลรายละเอียด Eptar Reinforcement 4.0',
+                                    title: 'รายละเอียด Eptar 4.0',
                                     desc: 'เอกสารสรุปความสามารถและรายละเอียดผลิตภัณฑ์',
                                     url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view',
                                     btnLabel: 'เปิดเอกสาร'
@@ -3673,9 +3682,11 @@
                                     ],
                                     subResourcesTitle: 'คู่มือติดตั้งและเอกสารเปรียบเทียบ Eptar',
                                     subResources: [
-                                        { title: 'คู่มือติดตั้ง & Registration 7.0 / 6.0', sub: 'วิธีติดตั้งและลงทะเบียนใช้งาน', btnLabel: 'v6.0', url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view', btnLabel2: 'v7.0', url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ', btn2Primary: true },
-                                        { title: 'คู่มือติดตั้ง & Registration 3.5', sub: 'คู่มือรุ่นเดิม', btnLabel: 'เปิดคู่มือ', url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view' },
-                                        { title: 'Features Compare 6.0 / 5.0', sub: 'เอกสารเปรียบเทียบฟีเจอร์', btnLabel: 'v5.0', url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view', btnLabel2: 'v6.0', url2: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing', btn2Primary: true },
+                                        { title: 'คู่มือติดตั้ง Eptar 7.0', sub: 'วิธีติดตั้งและลงทะเบียนรุ่น 7.0', btnLabel: 'เปิดคู่มือ', url: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ' },
+                                        { title: 'คู่มือติดตั้ง Eptar 6.0', sub: 'วิธีติดตั้งและลงทะเบียนรุ่น 6.0', btnLabel: 'เปิดคู่มือ', url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view' },
+                                        { title: 'คู่มือติดตั้ง Eptar 3.5', sub: 'คู่มือรุ่นเดิม', btnLabel: 'เปิดคู่มือ', url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view' },
+                                        { title: 'Features Compare 6.0', sub: 'เอกสารเปรียบเทียบฟีเจอร์รุ่น 6.0', btnLabel: 'เปิด PDF', url: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing' },
+                                        { title: 'Features Compare 5.0', sub: 'เอกสารเปรียบเทียบฟีเจอร์รุ่น 5.0', btnLabel: 'เปิด PDF', url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view' },
                                         { title: 'รายละเอียด Eptar 4.0', sub: 'เอกสารข้อมูลผลิตภัณฑ์', btnLabel: 'เปิดเอกสาร', url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view' }
                                     ]
                                 },
@@ -3840,20 +3851,24 @@
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'คู่มือติดตั้ง Eptar Reinforcement 7.0 / 6.0',
-                                    desc: 'วิธีติดตั้งและลงทะเบียน (Registration)',
-                                    url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view',
-                                    btnLabel: 'v6.0',
-                                    url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
-                                    btnLabel2: 'v7.0',
-                                    btn2Primary: true
+                                    title: 'คู่มือติดตั้ง Eptar 7.0',
+                                    desc: 'วิธีติดตั้งและลงทะเบียนรุ่น 7.0',
+                                    url: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
+                                    btnLabel: 'เปิดคู่มือ'
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'คู่มือติดตั้ง Eptar Reinforcement 3.5',
+                                    title: 'คู่มือติดตั้ง Eptar 6.0',
+                                    desc: 'วิธีติดตั้งและลงทะเบียนรุ่น 6.0',
+                                    url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view',
+                                    btnLabel: 'เปิดคู่มือ'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'คู่มือติดตั้ง Eptar 3.5',
                                     desc: 'วิธีติดตั้งและลงทะเบียนสำหรับรุ่นเดิม',
                                     url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view',
-                                    btnLabel: 'ดาวน์โหลด'
+                                    btnLabel: 'เปิดคู่มือ'
                                 },
                                 {
                                     logoType: 'video',
@@ -4094,12 +4109,17 @@
                                 },
                                 {
                                     logoType: 'excel',
-                                    title: 'Editions & Subscription Reference',
-                                    desc: 'Licensing breakdown sheets for quotations',
+                                    title: 'Archicad Editions Reference',
+                                    desc: 'License comparison sheet across tiers',
                                     url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
-                                    btnLabel: 'Editions',
-                                    url2: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
-                                    btnLabel2: 'Subscription'
+                                    btnLabel: 'Open Doc'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Archicad Subscription Guide',
+                                    desc: 'Subscription plan details for quotations',
+                                    url: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
+                                    btnLabel: 'Open Doc'
                                 }
                             ]
                         },
@@ -4140,17 +4160,21 @@
                             items: [
                                 {
                                     logoType: 'pdf',
-                                    title: 'Eptar Main Features Compare',
-                                    desc: 'Feature comparison sheets (v5.0 / v6.0)',
+                                    title: 'Eptar Features Compare 6.0',
+                                    desc: 'Feature comparison sheet (v6.0)',
+                                    url: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing',
+                                    btnLabel: 'Open PDF'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Eptar Features Compare 5.0',
+                                    desc: 'Feature comparison sheet (v5.0)',
                                     url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view',
-                                    btnLabel: 'v5.0',
-                                    url2: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing',
-                                    btnLabel2: 'v6.0',
-                                    btn2Primary: true
+                                    btnLabel: 'Open PDF'
                                 },
                                 {
                                     logoType: 'word',
-                                    title: 'Eptar Reinforcement 4.0 Overview',
+                                    title: 'Eptar 4.0 Overview',
                                     desc: 'Product specification and feature details',
                                     url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view',
                                     btnLabel: 'Open Doc'
@@ -4298,9 +4322,11 @@
                                     ],
                                     subResourcesTitle: 'Eptar Setup Manuals & Feature Comparisons',
                                     subResources: [
-                                        { title: 'Install & Registration 7.0 / 6.0', sub: 'Setup & activation guides', btnLabel: 'v6.0', url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view', btnLabel2: 'v7.0', url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ', btn2Primary: true },
-                                        { title: 'Install & Registration 3.5', sub: 'Legacy setup guide', btnLabel: 'Open Manual', url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view' },
-                                        { title: 'Features Compare 6.0 / 5.0', sub: 'Feature comparison sheets', btnLabel: 'v5.0', url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view', btnLabel2: 'v6.0', url2: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing', btn2Primary: true },
+                                        { title: 'Eptar 7.0 Install Manual', sub: 'Setup & registration (v7.0)', btnLabel: 'Open Manual', url: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ' },
+                                        { title: 'Eptar 6.0 Install Manual', sub: 'Setup & registration (v6.0)', btnLabel: 'Open Manual', url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view' },
+                                        { title: 'Eptar 3.5 Install Manual', sub: 'Legacy setup guide', btnLabel: 'Open Manual', url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view' },
+                                        { title: 'Features Compare 6.0', sub: 'Feature comparison (v6.0)', btnLabel: 'Open PDF', url: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing' },
+                                        { title: 'Features Compare 5.0', sub: 'Feature comparison (v5.0)', btnLabel: 'Open PDF', url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view' },
                                         { title: 'Eptar 4.0 Overview', sub: 'Product details document', btnLabel: 'Open Doc', url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view' }
                                     ]
                                 },
@@ -4465,20 +4491,24 @@
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'Eptar Reinforcement 7.0 / 6.0 Manual',
-                                    desc: 'Installation and registration steps',
-                                    url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view',
-                                    btnLabel: 'v6.0',
-                                    url2: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
-                                    btnLabel2: 'v7.0',
-                                    btn2Primary: true
+                                    title: 'Eptar 7.0 Install Manual',
+                                    desc: 'Installation and registration steps (v7.0)',
+                                    url: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ',
+                                    btnLabel: 'Open Manual'
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'Eptar Reinforcement 3.5 Manual',
+                                    title: 'Eptar 6.0 Install Manual',
+                                    desc: 'Installation and registration steps (v6.0)',
+                                    url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view',
+                                    btnLabel: 'Open Manual'
+                                },
+                                {
+                                    logoType: 'pdf',
+                                    title: 'Eptar 3.5 Install Manual',
                                     desc: 'Legacy setup and registration guide',
                                     url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view',
-                                    btnLabel: 'Download'
+                                    btnLabel: 'Open Manual'
                                 },
                                 {
                                     logoType: 'video',
@@ -4604,9 +4634,15 @@
                 ? `${item.title}\n${item.btnLabel2} : ${item.url2}\n${btn1Label} : ${item.url}`
                 : item.url;
             const hasDrawer = Array.isArray(item.subItems) && item.subItems.length > 0;
-            const drawerToggleHtml = hasDrawer
-                ? `<button type="button" class="dl-drawer-toggle" onclick="toggleInstallDrawer(this)" aria-expanded="false"><span>${escapeHtml(item.drawerLabel || (item.subItems.length + ' versions'))}</span>${CHEVRON_DOWN_ICON}</button>`
-                : '';
+            const actionsHtml = hasDrawer ? '' : `
+                    <div class="row-actions">
+                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
+                        ${btn2Html}
+                        <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">
+                            ${COPY_ICON}
+                            <span>${escapeHtml(copyLabel)}</span>
+                        </button>
+                    </div>`;
 
             const rowHtml = `
                 <div class="row-card">
@@ -4617,15 +4653,7 @@
                             <p>${escapeHtml(item.desc)}</p>
                         </div>
                     </div>
-                    <div class="row-actions">
-                        ${drawerToggleHtml}
-                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
-                        ${btn2Html}
-                        <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">
-                            ${COPY_ICON}
-                            <span>${escapeHtml(copyLabel)}</span>
-                        </button>
-                    </div>
+                    ${actionsHtml}
                 </div>
             `;
 
@@ -4645,7 +4673,7 @@
                 : '';
 
             return `
-                <div class="dl-card-wrap" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
+                <div class="dl-card-wrap open" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
                     ${rowHtml}
                     <div class="dl-drawer">
                         <div class="dl-ver-grid">
@@ -4982,12 +5010,7 @@
                     if (!filter) {
                         wrap.style.display = 'block';
                         subEls.forEach(se => { se.style.display = 'flex'; });
-                        if (hasDrawer && fromSubTabClick) {
-                            const autoOpen = (activeCat !== 'all');
-                            wrap.classList.toggle('open', autoOpen);
-                            const tog = wrap.querySelector('.dl-drawer-toggle');
-                            if (tog) tog.setAttribute('aria-expanded', autoOpen ? 'true' : 'false');
-                        }
+                        if (hasDrawer) wrap.classList.add('open');
                         visibleCount++;
                     } else {
                         const mainMatch = mainText.indexOf(filter) > -1;

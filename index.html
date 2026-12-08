@@ -59,9 +59,9 @@
             font-weight: 300;
         }
 
-        /* --- MINIMALIST AI SEARCH BAR (SLEEK & RESPONSIVE) --- */
+        /* --- MINIMALIST APP.AI SEARCH BAR (SLEEK & RESPONSIVE) --- */
         .ai-search-box-wrapper {
-            max-width: 520px;
+            max-width: 650px;
             width: 100%;
             margin: 16px auto 0;
             position: relative;
@@ -72,25 +72,26 @@
         .ai-search-bar {
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 8px;
-            padding: 6px 14px;
-            backdrop-filter: blur(8px);
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 5px 6px 5px 14px;
+            backdrop-filter: blur(10px);
             transition: all 0.2s ease;
             width: 100%;
             box-sizing: border-box;
         }
 
         .ai-search-bar:focus-within {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(56, 189, 248, 0.6);
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+            background: rgba(255, 255, 255, 0.13);
+            border-color: rgba(56, 189, 248, 0.7);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
         }
 
         .ai-search-icon {
-            color: #94a3b8;
-            margin-right: 10px;
+            color: #38bdf8;
+            margin-right: 4px;
             flex-shrink: 0;
             display: flex;
             align-items: center;
@@ -104,7 +105,7 @@
             font-family: 'Prompt', sans-serif;
             font-size: 13.5px;
             color: #ffffff;
-            padding: 3px 0;
+            padding: 5px 0;
             width: 100%;
             min-width: 0;
             text-overflow: ellipsis;
@@ -131,6 +132,552 @@
 
         .ai-clear-btn:hover {
             color: #ffffff;
+        }
+
+        .ai-ask-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: filter 0.16s ease, transform 0.16s ease;
+        }
+
+        .ai-ask-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .ai-portal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.16s ease;
+        }
+
+        .ai-portal-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        /* --- APP.AI SMART ANSWER & RESULTS PANEL --- */
+        .app-ai-panel {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 18px 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+        }
+
+        .ai-panel-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .ai-panel-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ai-spark-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ai-panel-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .ai-mode-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent-color);
+        }
+
+        .ai-panel-top-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ai-top-btn {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--accent-color);
+            border: 1px solid rgba(37, 99, 235, 0.24);
+            border-radius: 8px;
+            padding: 5px 11px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.16s ease;
+        }
+
+        .ai-top-btn:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .ai-top-icon-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 17px;
+            line-height: 1;
+            transition: all 0.16s ease;
+        }
+
+        .ai-top-icon-btn:hover {
+            color: var(--text-main);
+            border-color: var(--accent-color);
+        }
+
+        .ai-summary-box {
+            background: var(--search-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .ai-faq-highlight {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .ai-live-badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+            margin-bottom: 5px;
+        }
+
+        .ai-api-warn {
+            margin-top: 6px;
+            font-size: 11.5px;
+            color: #d97706;
+        }
+
+        .ai-thinking {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .ai-dot-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            animation: aiPulse 1s infinite ease-in-out;
+        }
+
+        @keyframes aiPulse {
+            0%, 100% { opacity: 0.3; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .ai-filter-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .ai-filter-chip {
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+        }
+
+        .ai-filter-chip.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .ai-chip-cnt {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: var(--search-bg);
+            color: var(--text-muted);
+        }
+
+        .ai-filter-chip.active .ai-chip-cnt {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        .ai-res-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .ai-res-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+            transition: border-color 0.16s ease;
+        }
+
+        .ai-res-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .ai-res-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .ai-res-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+        }
+
+        .ai-res-logo img,
+        .ai-res-logo svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .ai-res-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .ai-res-badges {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-bottom: 3px;
+        }
+
+        .ai-prod-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--search-bg);
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        .ai-cat-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        .ai-res-meta h4 {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.35;
+            word-break: break-word;
+        }
+
+        .ai-res-meta p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 2px 0 0;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .ai-faq-ans {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .ai-res-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .ai-act-link {
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1.2px solid var(--accent-color);
+            color: var(--accent-color);
+            background: transparent;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .ai-act-link:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .ai-act-link.primary {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .ai-act-link.primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .ai-act-copy {
+            font-family: 'Prompt', sans-serif;
+            font-size: 11.5px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .ai-act-copy:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .ai-more-wrap {
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .ai-more-btn {
+            font-family: 'Prompt', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.24);
+            padding: 6px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .ai-more-btn:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .ai-toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 9px 18px;
+            border-radius: 999px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 9999;
+            transition: all 0.2s ease;
+        }
+
+        .ai-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* --- APP.AI SETTINGS MODAL --- */
+        .ai-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 9990;
+        }
+
+        .ai-modal-backdrop.open {
+            display: flex;
+        }
+
+        .ai-modal-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+        }
+
+        .ai-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .ai-modal-head h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .ai-modal-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0 0 14px;
+        }
+
+        .ai-field {
+            margin-bottom: 12px;
+        }
+
+        .ai-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .ai-field select,
+        .ai-field input {
+            width: 100%;
+            padding: 8px 11px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .ai-field select:focus,
+        .ai-field input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .ai-modal-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
         }
 
         /* --- MAIN CONTENT & CONTAINER --- */
@@ -352,7 +899,8 @@
                 margin: 12px auto 0;
             }
             .ai-search-bar {
-                padding: 5px 12px;
+                padding: 4px 5px 4px 10px;
+                gap: 4px;
             }
             .ai-search-icon svg {
                 width: 15px;
@@ -360,7 +908,21 @@
             }
             .ai-search-input {
                 font-size: 12px;
-                padding: 2px 0;
+                padding: 3px 0;
+            }
+            .ai-ask-btn {
+                padding: 6px 9px;
+                font-size: 11.5px;
+            }
+            .ai-portal-btn {
+                display: none;
+            }
+            .app-ai-panel {
+                padding: 13px 12px 14px;
+                margin-bottom: 16px;
+            }
+            .ai-res-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
             .main-content {
                 padding: 14px 0 24px;
@@ -457,17 +1019,18 @@
         <h1>TOOL PRODUCTS</h1>
         <p>แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อการขาย</p>
         
-        <!-- MINIMALIST AI SEARCH BAR (CLEAN SINGLE INPUT - NO CLUTTERED PILLS BELOW) -->
+        <!-- APP.AI SMART SEARCH BAR -->
         <div class="ai-search-box-wrapper">
             <div class="ai-search-bar">
-                <span class="ai-search-icon">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <span class="ai-search-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
                     </svg>
                 </span>
-                <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาด้วย AI (เช่น ออกแบบ BIM, วิเคราะห์โครงสร้าง, ตรวจแบบ, คุมงาน, เรนเดอร์)...">
+                <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาหรือถามด้วย APP.AI (เช่น โหลด Archicad, โบรชัวร์ Prota, คู่มือ GstarCAD)...">
                 <button type="button" id="clearAiBtn" class="ai-clear-btn" title="ล้างการค้นหา">&times;</button>
+                <button type="button" id="askAppAiBtn" class="ai-ask-btn" title="ค้นหาและสรุปข้อมูลด้วย APP.AI">ถาม APP.AI</button>
+                <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิดแพลตฟอร์ม AppliCAD APP.AI">APP.AI ↗</button>
             </div>
         </div>
     </header>
@@ -475,6 +1038,7 @@
     <!-- MAIN PRODUCT GRID -->
     <main class="main-content">
         <div class="container">
+            <section id="appAiPanel" class="app-ai-panel" aria-live="polite"></section>
             <div class="grid" id="productGrid"></div>
         </div>
     </main>
@@ -486,6 +1050,9 @@
 
     <script src="navbar.js?v=20261207_v5"></script>
     <script src="cms-data.js?v=20261206_v2"></script>
+    <script src="cms-catalog.js?v=20261208_v4"></script>
+    <script src="cms-overrides.js?v=20261208"></script>
+    <script src="app-ai-search.js?v=20261208_v1"></script>
     <script>
         // Render Navbar with relative path
         renderNavbar('./');
@@ -663,63 +1230,84 @@
             });
         }
 
-        // AI SEARCH ENGINE
+        // APP.AI SEARCH ENGINE HOOK
         function setupAiSearch() {
             const aiInput = document.getElementById('aiSearchInput');
             const clearBtn = document.getElementById('clearAiBtn');
+            const askBtn = document.getElementById('askAppAiBtn');
 
             if (aiInput) {
                 aiInput.addEventListener('input', function () {
-                    const q = this.value.trim().toLowerCase();
+                    const q = this.value.trim();
                     if (clearBtn) clearBtn.style.display = q ? 'flex' : 'none';
-                    executeAiSearch(q);
+                    executeAiSearch(q, false);
                 });
+
+                aiInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const q = this.value.trim();
+                        if (q) executeAiSearch(q, true);
+                    }
+                });
+
+                if (askBtn) {
+                    askBtn.addEventListener('click', function () {
+                        const q = aiInput.value.trim();
+                        if (!q) {
+                            aiInput.focus();
+                            return;
+                        }
+                        executeAiSearch(q, true);
+                    });
+                }
 
                 if (clearBtn) {
                     clearBtn.addEventListener('click', function () {
                         aiInput.value = '';
                         this.style.display = 'none';
-                        executeAiSearch('');
+                        executeAiSearch('', false);
                         aiInput.focus();
                     });
                 }
             }
         }
 
-        function executeAiSearch(query) {
-            if (!query) {
+        function executeAiSearch(query, triggerLiveApi) {
+            const rawQ = String(query || '').trim();
+            if (!rawQ) {
+                if (typeof window.runAppAiSearch === 'function') window.runAppAiSearch('', false);
                 renderProducts(productDB);
                 return;
             }
 
-            const q = query.toLowerCase().trim();
+            let aiMatches = [];
+            if (typeof window.runAppAiSearch === 'function') {
+                aiMatches = window.runAppAiSearch(rawQ, Boolean(triggerLiveApi)) || [];
+            }
+
+            const q = rawQ.toLowerCase();
+            const aiSlugSet = new Set(aiMatches.map(m => m.entry.slug));
 
             const matched = productDB.filter(product => {
                 const slug = (product.slug || (product.id ? product.id.replace('home_', '') : '')).toLowerCase();
+                if (aiSlugSet.has(slug)) return true;
                 const title = (product.title || '').toLowerCase();
                 const desc = (product.desc || '').toLowerCase();
                 const aiTags = AI_KNOWLEDGE[slug] || [];
                 const fullSearchText = `${title} ${desc} ${slug} ${aiTags.join(' ')}`.toLowerCase();
 
-                // 1. Direct substring match
                 if (fullSearchText.includes(q)) return true;
-
-                // 2. Space separated terms
                 const terms = q.split(/\s+/).filter(Boolean);
                 if (terms.length > 1 && terms.some(t => fullSearchText.includes(t))) return true;
-
-                // 3. Thai token substring matching against aiTags
                 for (const tag of aiTags) {
                     const t = tag.toLowerCase();
-                    if (q.includes(t) || t.includes(q)) {
-                        return true;
-                    }
+                    if (q.includes(t) || t.includes(q)) return true;
                 }
-
                 return false;
             });
 
-            renderProducts(matched);
+            renderProducts(matched.length ? matched : productDB);
         }
 
         // Bridge function for navbar search input
