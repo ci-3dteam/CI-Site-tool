@@ -37,6 +37,7 @@
             text-align: center;
             border-bottom: 1px solid var(--border-color);
             position: relative;
+            z-index: 30;
             flex-shrink: 0;
             width: 100%;
             box-sizing: border-box;
@@ -61,13 +62,212 @@
 
         /* --- MINIMALIST APP.AI SEARCH BAR (SLEEK & RESPONSIVE) --- */
         .ai-search-box-wrapper {
-            max-width: 650px;
+            max-width: 670px;
             width: 100%;
             margin: 16px auto 0;
             position: relative;
-            z-index: 10;
+            z-index: 40;
             box-sizing: border-box;
         }
+
+        /* --- PERSISTENT 4-TOPIC UPDATE NOTIFICATION BELL (BACK OF SEARCH BAR) --- */
+        .upd-bell-wrap {
+            position: relative;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+        }
+        .upd-bell-btn {
+            width: 34px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.18s ease;
+            padding: 0;
+        }
+        .upd-bell-btn:hover,
+        .upd-bell-btn.open {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: rgba(56, 189, 248, 0.7);
+            color: #ffffff;
+        }
+        .upd-bell-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 17px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.55);
+            border: 1.5px solid var(--header-bg);
+        }
+        .upd-popover {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            left: auto;
+            width: 400px;
+            max-width: calc(100vw - 24px);
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.28);
+            text-align: left;
+            z-index: 250;
+            display: none;
+            overflow: hidden;
+        }
+        .upd-popover.open { display: block; animation: updPopIn 0.16s ease; }
+        @keyframes updPopIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .upd-pop-head {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .upd-pop-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .upd-pop-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent-color);
+        }
+        .upd-pop-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        .upd-pop-close:hover { background: var(--bg-color); color: var(--text-main); }
+        .upd-pop-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .upd-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 16px;
+            text-decoration: none;
+            color: inherit;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.15s ease;
+        }
+        .upd-item:last-child { border-bottom: none; }
+        .upd-item:hover { background: rgba(37, 99, 235, 0.05); }
+        [data-theme="dark"] .upd-item:hover { background: rgba(59, 130, 246, 0.12); }
+        .upd-item-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .upd-item-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .upd-item-body { flex: 1; min-width: 0; }
+        .upd-item-top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+            flex-wrap: wrap;
+        }
+        .upd-item-prod { font-size: 12px; font-weight: 600; color: var(--accent-color); }
+        .upd-item-tab {
+            font-size: 10.5px;
+            font-weight: 500;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+        .upd-item-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .upd-item-time { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+        .upd-pop-foot {
+            padding: 9px 16px;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+        /* Subtle persistent update pill on updated Product cards */
+        .card-upd-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.1);
+            color: #2563eb;
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            pointer-events: none;
+        }
+        .card-upd-badge::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #2563eb;
+        }
+        [data-theme="dark"] .card-upd-badge {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+            border-color: rgba(96, 165, 250, 0.34);
+        }
+        [data-theme="dark"] .card-upd-badge::before { background: #60a5fa; }
 
         .ai-search-bar {
             display: flex;
@@ -898,6 +1098,17 @@
             .ai-search-box-wrapper {
                 margin: 12px auto 0;
             }
+            .upd-bell-btn {
+                width: 30px;
+                height: 28px;
+                border-radius: 7px;
+            }
+            .card-upd-badge {
+                top: 7px;
+                right: 7px;
+                font-size: 9px;
+                padding: 1px 6px;
+            }
             .ai-search-bar {
                 padding: 4px 5px 4px 10px;
                 gap: 4px;
@@ -1019,7 +1230,7 @@
         <h1>TOOL PRODUCTS</h1>
         <p>แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อการขาย</p>
         
-        <!-- APP.AI SMART SEARCH BAR -->
+        <!-- APP.AI SMART SEARCH BAR + UPDATE BELL -->
         <div class="ai-search-box-wrapper">
             <div class="ai-search-bar">
                 <span class="ai-search-icon" aria-hidden="true">
@@ -1031,7 +1242,26 @@
                 <button type="button" id="clearAiBtn" class="ai-clear-btn" title="ล้างการค้นหา">&times;</button>
                 <button type="button" id="askAppAiBtn" class="ai-ask-btn" title="ค้นหาและสรุปข้อมูลด้วย APP.AI">ถาม APP.AI</button>
                 <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิด Buddy Connect / APP.AI">APP.AI ↗</button>
-                <button type="button" id="cfgAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiSettings()" title="ตั้งค่าลิงก์ Buddy Connect &amp; API" style="padding:6px 8px;" aria-label="ตั้งค่า APP.AI">⚙</button>
+                <div class="upd-bell-wrap" id="updBellWrap">
+                    <button type="button" id="updBellBtn" class="upd-bell-btn" onclick="toggleUpdatesPopover(event)" aria-label="การแจ้งเตือนอัปเดตสินค้าล่าสุด" aria-expanded="false" title="อัปเดตล่าสุด (4 หัวข้อ)">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="upd-bell-badge" id="updBellBadge">4</span>
+                    </button>
+                    <div class="upd-popover" id="updPopover" role="dialog" aria-label="รายการอัปเดตล่าสุด">
+                        <div class="upd-pop-head">
+                            <span class="upd-pop-title">
+                                <span>อัปเดตล่าสุด</span>
+                                <span class="upd-pop-pill" id="updPopCount">4 หัวข้อ</span>
+                            </span>
+                            <button type="button" class="upd-pop-close" onclick="closeUpdatesPopover()" aria-label="ปิด">&times;</button>
+                        </div>
+                        <div class="upd-pop-list" id="updPopList"></div>
+                        <div class="upd-pop-foot">คงสถานะ 4 รายการล่าสุดไว้เสมอจนกว่าจะมีข้อมูลใหม่มาแทนที่</div>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -1053,7 +1283,7 @@
     <script src="cms-data.js?v=20261206_v2"></script>
     <script src="cms-catalog.js?v=20261208_v4"></script>
     <script src="cms-overrides.js?v=20261208"></script>
-    <script src="app-ai-search.js?v=20261208_v2"></script>
+    <script src="app-ai-search.js?v=20261208_v3"></script>
     <script>
         // Render Navbar with relative path
         renderNavbar('./');
@@ -1176,6 +1406,146 @@
             return id === 'home_admin_other' || slug === 'other' || link.includes('admin.html');
         }
 
+        // ============================================================
+        // PERSISTENT 4-TOPIC PRODUCT UPDATE NOTIFICATIONS
+        // ============================================================
+        const DEFAULT_RECENT_UPDATES = [
+            {
+                slug: 'archicad',
+                productName: 'Archicad',
+                logo: 'images/Product logo/ARCHICAD.png',
+                tab: 'install',
+                tabLabel: 'ดาวน์โหลด',
+                title: 'Archicad 29 Tech Preview & Template งานไทย',
+                updatedAt: 'อัปเดตล่าสุด',
+                link: 'products/archicad.html'
+            },
+            {
+                slug: 'gstarcad',
+                productName: 'GstarCAD',
+                logo: 'images/Product logo/GSTARCAD.png',
+                tab: 'install',
+                tabLabel: 'ดาวน์โหลด',
+                title: 'GstarCAD 2027 & GstarBIM 2027 (Windows / Linux)',
+                updatedAt: 'อัปเดตล่าสุด',
+                link: 'products/gstarcad.html'
+            },
+            {
+                slug: 'prota',
+                productName: 'ProtaStructure',
+                logo: 'images/Product logo/PROTA.png',
+                tab: 'install',
+                tabLabel: 'ดาวน์โหลด',
+                title: 'ProtaStructure 2026 Suite & เอกสารเปรียบเทียบรุ่น',
+                updatedAt: 'อัปเดตล่าสุด',
+                link: 'products/prota.html'
+            },
+            {
+                slug: 'render',
+                productName: 'RENDER Suite',
+                logo: 'images/Product logo/RENDER.jpg',
+                tab: 'sales',
+                tabLabel: 'เอกสารฝ่ายขาย',
+                title: 'Twinmotion 2026 · D5 Render 3.0 · Lumion 2026 Pro',
+                updatedAt: 'อัปเดตล่าสุด',
+                link: 'products/render.html'
+            }
+        ];
+
+        function escUpd(s) {
+            return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function getRecentUpdates() {
+            let fromOv = null;
+            try {
+                const raw = localStorage.getItem('ci3d_admin_overrides_v3');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.recentUpdates) && parsed.recentUpdates.length) {
+                        fromOv = parsed.recentUpdates;
+                    }
+                }
+            } catch (e) {}
+            if (!fromOv && window.CI3D_ADMIN_OVERRIDES && Array.isArray(window.CI3D_ADMIN_OVERRIDES.recentUpdates) && window.CI3D_ADMIN_OVERRIDES.recentUpdates.length) {
+                fromOv = window.CI3D_ADMIN_OVERRIDES.recentUpdates;
+            }
+            const merged = [];
+            const seen = new Set();
+            const pushItem = (u) => {
+                if (!u || !u.slug || !u.title) return;
+                const key = `${u.slug}|${u.tab || ''}|${u.title}`;
+                if (seen.has(key) || merged.length >= 4) return;
+                seen.add(key);
+                merged.push(u);
+            };
+            (fromOv || []).forEach(pushItem);
+            DEFAULT_RECENT_UPDATES.forEach(pushItem);
+            return merged.slice(0, 4);
+        }
+
+        function getLatestUpdatedSlugSet() {
+            return new Set(getRecentUpdates().map(u => u.slug));
+        }
+
+        function resolveUpdateLogo(u) {
+            if (u.logo) return u.logo;
+            const found = (productDB || defaultProducts).find(p => p.slug === u.slug);
+            return (found && found.img) || 'images/Product logo/ARCHICAD.png';
+        }
+
+        function renderUpdateNotifications() {
+            const list = getRecentUpdates();
+            const badge = document.getElementById('updBellBadge');
+            const count = document.getElementById('updPopCount');
+            const body = document.getElementById('updPopList');
+            if (badge) badge.textContent = String(list.length);
+            if (count) count.textContent = `${list.length} หัวข้อ`;
+            if (!body) return;
+            body.innerHTML = list.map(u => `
+                <a class="upd-item" href="${escUpd(u.link || ('products/' + u.slug + '.html'))}">
+                    <div class="upd-item-logo"><img src="${escUpd(resolveUpdateLogo(u))}" alt="${escUpd(u.productName)}"></div>
+                    <div class="upd-item-body">
+                        <div class="upd-item-top">
+                            <span class="upd-item-prod">${escUpd(u.productName)}</span>
+                            <span class="upd-item-tab">${escUpd(u.tabLabel || u.tab || 'อัปเดต')}</span>
+                        </div>
+                        <div class="upd-item-title">${escUpd(u.title)}</div>
+                        <div class="upd-item-time">${escUpd(u.updatedAt || 'อัปเดตล่าสุด')}</div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        function toggleUpdatesPopover(e) {
+            if (e) e.stopPropagation();
+            const pop = document.getElementById('updPopover');
+            const btn = document.getElementById('updBellBtn');
+            if (!pop || !btn) return;
+            const willOpen = !pop.classList.contains('open');
+            pop.classList.toggle('open', willOpen);
+            btn.classList.toggle('open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+
+        function closeUpdatesPopover() {
+            const pop = document.getElementById('updPopover');
+            const btn = document.getElementById('updBellBtn');
+            if (pop) pop.classList.remove('open');
+            if (btn) {
+                btn.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        document.addEventListener('click', function (e) {
+            const wrap = document.getElementById('updBellWrap');
+            if (wrap && !wrap.contains(e.target)) closeUpdatesPopover();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeUpdatesPopover();
+        });
+
         window.onload = function () {
             if (window.CI3D_CMS) {
                 productDB = window.CI3D_CMS.getHomeProducts().filter(p => !isAdminProductCard(p));
@@ -1192,6 +1562,7 @@
                 }
                 localStorage.setItem('ci3d_products_v10', JSON.stringify(productDB));
             }
+            renderUpdateNotifications();
             renderProducts();
             setupAiSearch();
         };
@@ -1219,8 +1590,13 @@
                     iconContent = `<img src="${product.img}" alt="${product.title}" loading="lazy">`;
                 }
 
+                const updatedSlugs = getLatestUpdatedSlugSet();
+                const updBadgeHtml = updatedSlugs.has(product.slug)
+                    ? '<span class="card-upd-badge">อัปเดตใหม่</span>'
+                    : '';
                 grid.innerHTML += `
                 <a href="${product.link}" class="card" data-slug="${product.slug || ''}">
+                    ${updBadgeHtml}
                     <div class="icon-wrapper">
                         ${iconContent}
                     </div>

@@ -628,6 +628,470 @@
         }
         .toast.error { background: var(--danger); }
 
+        /* Collapsible Sidebar Products Group */
+        .menu-label-toggle {
+            width: 100%;
+            background: none;
+            border: none;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            padding: 12px 10px 6px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: color 0.15s ease, background 0.15s ease;
+        }
+        .menu-label-toggle:hover { color: var(--text-main); background: var(--bg-subtle); }
+        .menu-label-toggle .chev {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .menu-label-toggle.collapsed .chev { transform: rotate(-90deg); }
+        #sidebarProducts.collapsed { display: none; }
+
+        /* Drag & Drop Reorder Rows */
+        .admin-row[draggable="true"] {
+            cursor: grab;
+            user-select: none;
+            transition: background 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+        }
+        .admin-row[draggable="true"]:active { cursor: grabbing; }
+        .admin-row.dragging {
+            opacity: 0.42;
+            background: var(--accent-soft);
+        }
+        .admin-row.drag-over-top {
+            box-shadow: inset 0 3px 0 0 var(--accent);
+        }
+        .admin-row.drag-over-bottom {
+            box-shadow: inset 0 -3px 0 0 var(--accent);
+        }
+        .drag-grip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            opacity: 0.55;
+            padding: 2px 2px 2px 0;
+            flex-shrink: 0;
+            cursor: grab;
+        }
+        .admin-row:hover .drag-grip { opacity: 1; color: var(--accent); }
+        .btn-edge:disabled { opacity: 0.32; cursor: not-allowed; pointer-events: none; }
+
+        /* Publish & AI Sync — Matched to Product Details ("รายละเอียดซอฟต์แวร์") */
+        .btn-publish {
+            background: var(--accent);
+            color: #ffffff;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 8px 16px;
+            box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.45);
+        }
+        .btn-publish:hover { background: var(--accent-hover); }
+        .btn-publish:disabled { opacity: 0.58; cursor: not-allowed; }
+        .btn-pill-soft {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+        .btn-pill-soft:hover { border-color: var(--border-hover); background: var(--bg-subtle); }
+        .btn-pill-soft:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-pill-accent {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent);
+            background: rgba(37, 99, 235, 0.09);
+            border: 1px solid rgba(37, 99, 235, 0.26);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+        .btn-pill-accent:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+        .btn-pill-accent:disabled { opacity: 0.55; cursor: not-allowed; }
+        .dark .btn-pill-accent { color: #93c5fd; background: rgba(59, 130, 246, 0.16); border-color: rgba(96, 165, 250, 0.34); }
+        .dark .btn-pill-accent:hover { background: #2563eb; color: #ffffff; }
+
+        .pub-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.72);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .pub-dot.pending { background: #fde047; box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35); }
+        .pub-dot.connected { background: #86efac; }
+
+        .pub-shell { max-width: 960px; margin: 0 auto; }
+
+        .pub-hero-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+        .pub-hero-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .pub-hero-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.25;
+        }
+        .pub-hero-sub {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .gh-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .gh-status-pill.connected {
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+        }
+        .dark .gh-status-pill.connected { color: #34d399; }
+        .gh-status-pill.pending {
+            background: rgba(245, 158, 11, 0.14);
+            color: #d97706;
+        }
+        .dark .gh-status-pill.pending { color: #fbbf24; }
+
+        .pub-sec-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .pub-sec-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+        }
+        .pub-sec-title::before {
+            content: '';
+            width: 3.5px;
+            height: 18px;
+            border-radius: 99px;
+            background: var(--accent);
+            display: inline-block;
+        }
+        .pub-sec-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Signature 2x2 Key Info Card (matches product-shell.css) */
+        .pub-key-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+        .pub-key-head {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .pub-key-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+        }
+        .pub-key-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(37, 99, 235, 0.09);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .dark .pub-key-icon { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+        .pub-key-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .pub-key-cell {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-light);
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+        .pub-key-cell:nth-child(2n) { border-right: none; }
+        .pub-key-cell:nth-last-child(-n+2) { border-bottom: none; }
+        .pub-key-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+        .pub-key-value { font-size: 14px; font-weight: 400; color: var(--text-main); line-height: 1.45; }
+        @media (max-width: 680px) {
+            .pub-key-grid { grid-template-columns: 1fr; }
+            .pub-key-cell { border-right: none; border-bottom: 1px solid var(--border-light) !important; }
+            .pub-key-cell:last-child { border-bottom: none !important; }
+        }
+
+        /* Clean Comparison-Style Sync Table Card */
+        .pub-table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+        .pub-table-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .pub-table-head h3 { font-size: 15px; font-weight: 600; color: var(--text-main); margin: 0; }
+        .pub-table-wrap { overflow-x: auto; }
+        .pub-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+        .pub-table th, .pub-table td {
+            padding: 13px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .pub-table th {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+        }
+        .pub-table tbody tr:last-child td { border-bottom: none; }
+        .pub-table td:first-child { font-weight: 500; color: var(--text-main); white-space: nowrap; }
+        .pub-table td.center, .pub-table th.center { text-align: center; }
+        .pub-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .dark .pub-check { color: #34d399; background: rgba(16, 185, 129, 0.2); }
+
+        .pub-table-foot {
+            padding: 11px 20px;
+            border-top: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .pub-foot-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .pub-link-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .pub-link-btn:hover { color: var(--accent); }
+        .pub-link-btn.danger:hover { color: var(--danger); }
+
+        /* Clean Compact Alert / Log Box (hidden until active) */
+        .gh-log-box {
+            margin-bottom: 16px;
+            padding: 13px 16px;
+            border-radius: 13px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            font-size: 13px;
+            line-height: 1.65;
+            display: none;
+        }
+        .gh-log-box.show { display: block; }
+        .gh-log-box.ok { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.07); }
+        .gh-log-box.err { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.07); }
+        .gh-log-line { display: flex; align-items: flex-start; gap: 7px; margin: 2px 0; }
+        .gh-log-box a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+
+        /* Clean GitHub Settings Modal */
+        .gh-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .gh-modal-backdrop.open { display: flex; }
+        .gh-modal-card {
+            width: 100%;
+            max-width: 490px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            box-shadow: 0 24px 56px -16px rgba(15, 23, 42, 0.35);
+        }
+        .gh-modal-head {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .gh-modal-head h3 { font-size: 15.5px; font-weight: 600; margin: 0; color: var(--text-main); }
+        .gh-modal-body { padding: 18px 20px; }
+        .gh-modal-foot {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .gh-repo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 0.7fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        @media (max-width: 560px) { .gh-repo-grid { grid-template-columns: 1fr; } }
+        .gh-token-wrap { position: relative; }
+        .gh-token-wrap input { padding-right: 42px; font-family: monospace; }
+        .gh-token-eye {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            padding: 4px;
+        }
+        .gh-guide {
+            margin-top: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 11px;
+            background: var(--bg-subtle);
+            padding: 10px 13px;
+            font-size: 12.5px;
+        }
+        .gh-guide summary {
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            list-style: none;
+        }
+        .gh-guide summary::-webkit-details-marker { display: none; }
+        .gh-guide ol { margin: 8px 0 2px 18px; color: var(--text-muted); line-height: 1.7; }
+        .gh-guide code {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            color: var(--text-main);
+        }
+        .gh-guide a { color: var(--accent); font-weight: 500; }
+
         @media (max-width: 820px) {
             body { flex-direction: column; height: auto; overflow: auto; }
             .admin-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-light); }
@@ -680,11 +1144,19 @@
             </button>
         </div>
         <div class="sidebar-scroll">
-            <div class="menu-label">จัดการสินค้า (10 Products)</div>
+            <button type="button" class="menu-label-toggle" id="sidebarProductsToggle" onclick="toggleSidebarProducts()" aria-expanded="true">
+                <span>จัดการสินค้า (Products)</span>
+                <i data-lucide="chevron-down" class="chev"></i>
+            </button>
             <ul class="admin-menu" id="sidebarProducts"></ul>
 
             <div class="menu-label">เครื่องมือและระบบ</div>
             <ul class="admin-menu">
+                <li>
+                    <a id="navHomeCards" onclick="switchView('home-cards')">
+                        <span class="menu-left"><i data-lucide="layout-grid"></i><span>การ์ดหน้าแรก (Home)</span></span>
+                    </a>
+                </li>
                 <li>
                     <a id="navLogoStudio" onclick="switchView('logo-studio')">
                         <span class="menu-left"><i data-lucide="sparkles"></i><span>สร้าง Logo กรอบขาว</span></span>
@@ -692,13 +1164,9 @@
                     </a>
                 </li>
                 <li>
-                    <a id="navHomeCards" onclick="switchView('home-cards')">
-                        <span class="menu-left"><i data-lucide="layout-grid"></i><span>การ์ดหน้าแรก (Home)</span></span>
-                    </a>
-                </li>
-                <li>
                     <a id="navBackup" onclick="switchView('backup')">
-                        <span class="menu-left"><i data-lucide="hard-drive-download"></i><span>สำรองข้อมูล &amp; Export</span></span>
+                        <span class="menu-left"><i data-lucide="cloud-upload"></i><span>Publish ออนไลน์ &amp; AI</span></span>
+                        <span class="sidebar-cnt" id="sidebarPublishBadge" style="background:rgba(16,185,129,0.14);color:#059669;">LIVE</span>
                     </a>
                 </li>
                 <li>
@@ -720,11 +1188,12 @@
         <header class="top-header">
             <div class="top-nav-tabs" id="productTopTabs"></div>
             <div class="header-actions">
-                <a id="btnOpenLiveProduct" href="products/archicad.html" target="_blank" class="btn btn-outline btn-sm">
-                    <i data-lucide="external-link"></i><span>ดูหน้าสินค้านี้</span>
-                </a>
-                <button type="button" class="btn btn-primary btn-sm" onclick="switchView('logo-studio')">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchView('logo-studio')">
                     <i data-lucide="sparkles"></i><span>Logo Studio</span>
+                </button>
+                <button type="button" id="btnHeaderPublish" class="btn btn-publish btn-sm" onclick="switchView('backup')" title="Publish ข้อมูลขึ้นเว็บออนไลน์และอัปเดต Buddy Connect AI">
+                    <span class="pub-dot" id="headerPublishDot"></span>
+                    <i data-lucide="cloud-upload"></i><span id="headerPublishText">Publish ขึ้นเว็บ + AI</span>
                 </button>
             </div>
         </header>
@@ -748,9 +1217,6 @@
                             <option value="th">ภาษาไทย (TH)</option>
                             <option value="en">English (EN)</option>
                         </select>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentProduct()">
-                            <i data-lucide="rotate-ccw"></i><span>คืนค่าเริ่มต้นสินค้านี้</span>
-                        </button>
                     </div>
                 </div>
 
@@ -860,7 +1326,10 @@
                 <!-- Items List (Grouped Just Like User Page!) -->
                 <div id="panel-item-list" class="panel-card">
                     <div class="panel-head">
-                        <h2 class="panel-title"><i data-lucide="list"></i> รายการทั้งหมดในแท็บนี้</h2>
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                            <h2 class="panel-title"><i data-lucide="list"></i> รายการทั้งหมดในแท็บนี้</h2>
+                            <span style="font-size:11.5px;color:var(--text-muted);">คลิกซ้ายค้างลากวางเพื่อสลับลำดับ · ปุ่ม ⤒ ⤓ เลื่อนบนสุด/ล่างสุด</span>
+                        </div>
                         <input type="text" id="adminSearchInput" placeholder="ค้นหารายการ..." oninput="renderItemsList()" style="width:220px;">
                     </div>
                     <div id="adminGroupsList"></div>
@@ -908,7 +1377,7 @@
                             <p class="hero-desc">สร้างหรือจัดกรอบโลโก้สินค้าและเอกสาร (PDF / Word / Excel / PowerPoint / อัปโหลดรูปเอง) ให้มีกรอบสีขาวขอบมนเหมือนกันทั้งเว็บ</p>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-outline btn-sm" id="btnBackToItemForm" onclick="switchView('product')" style="display:none;">
+                    <button type="button" class="btn btn-outline btn-sm" id="btnBackToItemForm" onclick="switchView('product', { preserveForm: true })" style="display:none;">
                         <i data-lucide="arrow-left"></i> กลับไปหน้ารายการ
                     </button>
                 </div>
@@ -1011,7 +1480,7 @@
 
                             <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;">
                                 <button type="button" class="btn btn-primary" onclick="applyStudioLogoToItem()">
-                                    <i data-lucide="check-circle-2"></i> ใช้ Logo นี้กับรายการ
+                                    <i data-lucide="check-circle-2"></i> บันทึก &amp; ใช้ Logo นี้กับรายการ
                                 </button>
                                 <button type="button" class="btn btn-outline" onclick="downloadStudioPng()">
                                     <i data-lucide="download"></i> ดาวน์โหลด PNG
@@ -1057,33 +1526,248 @@
                 </div>
             </div>
 
-            <!-- VIEW 4: BACKUP & PERMANENT EXPORT -->
+            <!-- VIEW 4: PUBLISH TO WEB & AI (Matched to Product Details UI) -->
             <div id="view-backup" style="display:none;">
-                <div class="product-hero-bar">
-                    <div class="hero-left">
-                        <div class="icon-frame" style="width:48px;height:48px;">
-                            <svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#4F46E5"/><path d="M20 11v12m0 0l-5-5m5 5l5-5M11 27h18" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                <div class="pub-shell">
+                    <!-- Clean Hero Card -->
+                    <div class="pub-hero-card">
+                        <div class="icon-frame" style="width:52px;height:52px;flex-shrink:0;">
+                            <svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#2563EB"/><path d="M20 26V14m0 0l-5 5m5-5l5 5M11 29h18" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                         </div>
-                        <div>
-                            <div class="hero-title">สำรองข้อมูลและส่งออกไฟล์ถาวร</div>
-                            <p class="hero-desc">ข้อมูลที่แก้ในหน้า Admin จะแสดงผลทันทีบนเครื่องนี้ผ่าน LocalStorage และสามารถส่งออกเป็นไฟล์ <code>cms-overrides.js</code> เพื่อวางทับก่อน Deploy ขึ้นเว็บออนไลน์ให้ทุกคนเห็นเหมือนกัน</p>
+                        <div style="min-width:0;">
+                            <div class="pub-hero-title-row">
+                                <h1 class="pub-hero-title">Publish ออนไลน์ &amp; AI</h1>
+                                <span class="gh-status-pill" id="ghConnPill">ยังไม่เชื่อมต่อ</span>
+                            </div>
+                            <p class="pub-hero-sub">อัปเดตหน้าเว็บ CI-3D TOOLS และฐานข้อมูล Buddy Connect พร้อมกันในคลิกเดียว</p>
                         </div>
                     </div>
-                </div>
-                <div class="panel-card">
-                    <div class="panel-head"><h2 class="panel-title"><i data-lucide="file-code-2"></i> ส่งออก / นำเข้าข้อมูล</h2></div>
-                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                        <button type="button" class="btn btn-primary" onclick="downloadOverridesJs()"><i data-lucide="download"></i> ดาวน์โหลด cms-overrides.js (บันทึกถาวร)</button>
-                        <button type="button" class="btn btn-outline" onclick="exportBackupJson()"><i data-lucide="file-json"></i> สำรองเป็น JSON</button>
-                        <label class="btn btn-outline" style="cursor:pointer;">
-                            <i data-lucide="upload"></i> นำเข้าไฟล์ JSON
-                            <input type="file" accept=".json" style="display:none;" onchange="importBackupJson(event)">
-                        </label>
-                        <button type="button" class="btn btn-danger" onclick="resetAllOverrides()"><i data-lucide="rotate-ccw"></i> รีเซ็ตการแก้ไขทั้งหมด</button>
+
+                    <!-- Section Header (Exact match to "| รายละเอียดซอฟต์แวร์" + Right Pill Buttons) -->
+                    <div class="pub-sec-head">
+                        <h2 class="pub-sec-title">รายละเอียดการเผยแพร่</h2>
+                        <div class="pub-sec-actions">
+                            <button type="button" class="btn-pill-soft" onclick="openAppAiAdminModal()">
+                                <i data-lucide="settings" style="width:14px;height:14px;"></i><span>ตั้งค่า APP.AI</span>
+                            </button>
+                            <button type="button" class="btn-pill-soft" onclick="openGhConfigModal()">
+                                <i data-lucide="git-branch" style="width:14px;height:14px;"></i><span>ตั้งค่า GitHub</span>
+                            </button>
+                            <button type="button" id="btnPublishNow" class="btn btn-publish btn-sm" onclick="handlePublishClick()">
+                                <i data-lucide="cloud-upload" style="width:15px;height:15px;"></i><span>Publish ขึ้นเว็บ + AI</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Progress / Result Alert (Hidden until Publish / Sync / Check API) -->
+                    <div id="ghPublishLog" class="gh-log-box"></div>
+
+                    <!-- Card 1: Signature 2x2 Key Info Card (Exact match to "ข้อมูลสำคัญ") -->
+                    <div class="pub-key-card">
+                        <div class="pub-key-head">
+                            <h3 class="pub-key-title">
+                                <span class="pub-key-icon"><i data-lucide="info" style="width:15px;height:15px;"></i></span>
+                                <span>ข้อมูลสำคัญ</span>
+                            </h3>
+                            <div class="pub-sec-actions">
+                                <button type="button" id="btnSyncFromGh" class="btn-pill-accent" onclick="syncFromGitHub()">
+                                    <i data-lucide="refresh-cw" style="width:13px;height:13px;"></i><span>ดึงข้อมูลล่าสุด</span>
+                                </button>
+                                <button type="button" id="btnCheckLiveApi" class="btn-pill-soft" onclick="checkLiveKnowledgeApi()">
+                                    <i data-lucide="activity" style="width:13px;height:13px;"></i><span>ตรวจสอบ Live API</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pub-key-grid">
+                            <div class="pub-key-cell">
+                                <span class="pub-key-label">คลังข้อมูลออนไลน์</span>
+                                <span class="pub-key-value" id="ghInfoRepo">ci-3dteam / CI-Site-tool (main)</span>
+                            </div>
+                            <div class="pub-key-cell">
+                                <span class="pub-key-label">รายการที่แก้ไขบนเครื่องนี้</span>
+                                <span class="pub-key-value" id="ghInfoEdited">ยังไม่มีการแก้ไขใหม่</span>
+                            </div>
+                            <div class="pub-key-cell">
+                                <span class="pub-key-label">ฐานข้อมูล AI พร้อมส่ง</span>
+                                <span class="pub-key-value" id="ghInfoTotals">10 สินค้า · 254 ลิงก์ · 100 คำถาม FAQ</span>
+                            </div>
+                            <div class="pub-key-cell">
+                                <span class="pub-key-label">Publish ล่าสุด</span>
+                                <span class="pub-key-value" id="ghLastPublishText">ยังไม่เคย Publish จากเครื่องนี้</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Clean Table Card (Exact match to "ตารางเปรียบเทียบรุ่นล่าสุด") -->
+                    <div class="pub-table-card">
+                        <div class="pub-table-head">
+                            <h3>สิ่งที่จะอัปเดตเมื่อกด Publish</h3>
+                        </div>
+                        <div class="pub-table-wrap">
+                            <table class="pub-table">
+                                <thead>
+                                    <tr>
+                                        <th>ระบบปลายทาง</th>
+                                        <th>รายละเอียด</th>
+                                        <th class="center" style="width:96px;">พร้อมส่ง</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>หน้าเว็บ CI-3D TOOLS</td>
+                                        <td>อัปเดตลิงก์ คู่มือ และ FAQ ทุกหน้าสินค้า + ค้นหาหน้าแรก (<code>cms-overrides.js</code>)</td>
+                                        <td class="center"><span class="pub-check">✓</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Buddy Connect AI</td>
+                                        <td>บอท CI-3D Software Tools อ่านข้อมูลใหม่อัตโนมัติภายใน ~1 นาที (<code>api/knowledge.json</code>)</td>
+                                        <td class="center"><span class="pub-check">✓</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pub-table-foot">
+                            <span>สำรองข้อมูลแบบออฟไลน์</span>
+                            <div class="pub-foot-links">
+                                <button type="button" class="pub-link-btn" onclick="downloadOverridesJs()"><i data-lucide="download" style="width:13px;height:13px;"></i> cms-overrides.js</button>
+                                <button type="button" class="pub-link-btn" onclick="downloadKnowledgeJson()"><i data-lucide="database" style="width:13px;height:13px;"></i> knowledge.json</button>
+                                <button type="button" class="pub-link-btn" onclick="exportBackupJson()"><i data-lucide="file-json" style="width:13px;height:13px;"></i> สำรอง JSON</button>
+                                <label class="pub-link-btn" style="cursor:pointer;">
+                                    <i data-lucide="upload" style="width:13px;height:13px;"></i> นำเข้า JSON
+                                    <input type="file" accept=".json" style="display:none;" onchange="importBackupJson(event)">
+                                </label>
+                                <button type="button" class="pub-link-btn danger" onclick="resetAllOverrides()"><i data-lucide="rotate-ccw" style="width:13px;height:13px;"></i> รีเซ็ตทั้งหมด</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </main>
+    </div>
+
+    <!-- GITHUB SETTINGS MODAL -->
+    <div class="gh-modal-backdrop" id="ghConfigModal" onclick="if(event.target===this) closeGhConfigModal()">
+        <div class="gh-modal-card" role="dialog" aria-modal="true" aria-labelledby="ghModalTitle">
+            <div class="gh-modal-head">
+                <h3 id="ghModalTitle">ตั้งค่าการเชื่อมต่อ GitHub</h3>
+                <button type="button" class="icon-btn" onclick="closeGhConfigModal()" aria-label="ปิด">
+                    <i data-lucide="x" style="width:16px;height:16px;"></i>
+                </button>
+            </div>
+            <div class="gh-modal-body">
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label for="ghTokenInput">GitHub Personal Access Token (ใส่ครั้งเดียวต่อเครื่อง)</label>
+                    <div class="gh-token-wrap">
+                        <input type="password" id="ghTokenInput" placeholder="github_pat_... หรือ ghp_..." autocomplete="off">
+                        <button type="button" class="gh-token-eye" onclick="toggleGhTokenVisibility()" aria-label="แสดง/ซ่อน Token">
+                            <i data-lucide="eye" style="width:16px;height:16px;"></i>
+                        </button>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">เก็บเฉพาะในเบราว์เซอร์เครื่องนี้ (LocalStorage) ไม่ถูกอัปโหลดขึ้นเว็บ</div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label for="ghCommitMsg">หมายเหตุการอัปเดต (ไม่บังคับ)</label>
+                    <input type="text" id="ghCommitMsg" placeholder="ปล่อยว่างเพื่อให้ระบบตั้งชื่อให้อัตโนมัติ">
+                </div>
+
+                <details class="gh-guide">
+                    <summary><i data-lucide="help-circle" style="width:14px;height:14px;color:var(--accent);"></i> วิธีสร้าง GitHub Token แบบปลอดภัย (5 ขั้นตอน)</summary>
+                    <ol>
+                        <li>เปิดหน้า <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Token ↗</a></li>
+                        <li>ตั้งชื่อ Token เช่น <code>CI3D-Admin-Publish</code></li>
+                        <li>เลือก <strong>Only select repositories</strong> → <code>ci-3dteam/CI-Site-tool</code></li>
+                        <li>เปิดสิทธิ์ <strong>Contents</strong> เป็น <code>Read and write</code></li>
+                        <li>กด <strong>Generate token</strong> แล้ววางรหัสในช่องด้านบนค่ะ</li>
+                    </ol>
+                </details>
+
+                <details class="gh-guide">
+                    <summary><i data-lucide="git-branch" style="width:14px;height:14px;color:var(--text-muted);"></i> ตั้งค่าคลังข้อมูล (ตั้งค่าไว้แล้ว: ci-3dteam / CI-Site-tool)</summary>
+                    <div class="gh-repo-grid">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="ghOwnerInput">Owner</label>
+                            <input type="text" id="ghOwnerInput" value="ci-3dteam">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="ghRepoInput">Repo</label>
+                            <input type="text" id="ghRepoInput" value="CI-Site-tool">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="ghBranchInput">Branch</label>
+                            <input type="text" id="ghBranchInput" value="main">
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <div class="gh-modal-foot">
+                <button type="button" class="pub-link-btn danger" onclick="clearGitHubToken()">ล้าง Token</button>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-pill-soft" onclick="closeGhConfigModal()">ปิด</button>
+                    <button type="button" id="btnTestGhConn" class="btn btn-publish btn-sm" onclick="saveAndTestGitHubConfig()">บันทึกและทดสอบ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP.AI / BUDDY CONNECT SETTINGS MODAL (MOVED FROM USER HOMEPAGE) -->
+    <div class="gh-modal-backdrop" id="appAiAdminModal" onclick="if(event.target===this) closeAppAiAdminModal()">
+        <div class="gh-modal-card" role="dialog" aria-modal="true" aria-labelledby="appAiModalTitle">
+            <div class="gh-modal-head">
+                <h3 id="appAiModalTitle">ตั้งค่า APP.AI &amp; Buddy Connect</h3>
+                <button type="button" class="icon-btn" onclick="closeAppAiAdminModal()" aria-label="ปิด">
+                    <i data-lucide="x" style="width:16px;height:16px;"></i>
+                </button>
+            </div>
+            <div class="gh-modal-body">
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label for="adminBuddyUrlInput">ลิงก์ห้องแชต Buddy Connect (สำหรับปุ่ม APP.AI ↗ หน้าแรก)</label>
+                    <input type="url" id="adminBuddyUrlInput" placeholder="https://app-ai.applicadthai.com/...">
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">บันทึกแล้วกด Publish เพื่ออัปเดตลิงก์ให้ทีมทุกคนใช้เหมือนกัน</div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label for="adminKnowledgeUrlReadonly">Knowledge API Endpoint (สำหรับใส่ใน Buddy Connect)</label>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="adminKnowledgeUrlReadonly" readonly value="https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json" style="font-size:12px;background:var(--bg-subtle);">
+                        <button type="button" class="btn-pill-soft" onclick="copyAdminKnowledgeApiUrl()">คัดลอก</button>
+                    </div>
+                </div>
+
+                <details class="gh-guide">
+                    <summary><i data-lucide="sparkles" style="width:14px;height:14px;color:var(--accent);"></i> ตั้งค่า Live AI API เพิ่มเติม (ไม่บังคับ · เก็บเฉพาะเครื่องนี้)</summary>
+                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="adminAiProvider">โหมดการทำงาน</label>
+                            <select id="adminAiProvider">
+                                <option value="none">ค้นหาในเว็บ + เปิดห้อง Buddy Connect (แนะนำ)</option>
+                                <option value="openai">OpenAI-Compatible API (APP.AI / Gateway)</option>
+                                <option value="gemini">Google Gemini API</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="adminAiEndpoint">API Endpoint URL</label>
+                            <input type="url" id="adminAiEndpoint" placeholder="https://.../v1/chat/completions">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="adminAiModel">Model</label>
+                            <input type="text" id="adminAiModel" placeholder="เช่น gemini-2.5-flash หรือ gpt-4o-mini">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="adminAiKey">API Key (เก็บเฉพาะ LocalStorage เครื่องนี้ ไม่ถูก Publish)</label>
+                            <input type="password" id="adminAiKey" placeholder="วาง API Key..." autocomplete="off">
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <div class="gh-modal-foot">
+                <button type="button" class="pub-link-btn danger" onclick="resetAppAiAdminSettings()">คืนค่าเริ่มต้น</button>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-pill-soft" onclick="closeAppAiAdminModal()">ปิด</button>
+                    <button type="button" class="btn btn-publish btn-sm" onclick="saveAppAiAdminSettings()">บันทึกการตั้งค่า</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div class="toast-wrap" id="toastWrap"></div>
@@ -1200,6 +1884,7 @@
 
         function persistOverrides() {
             localStorage.setItem(OVERRIDES_KEY, JSON.stringify(state.overrides));
+            if (typeof updatePublishIndicators === 'function') updatePublishIndicators();
         }
 
         function getBaseProduct(slug) {
@@ -1250,6 +1935,55 @@
             return `<div class="icon-frame">${LOGO_SVGS.pdf}</div>`;
         }
 
+        const SIDEBAR_COLLAPSE_KEY = 'ci3d_admin_prods_collapsed';
+
+        function applySidebarCollapse(collapsed) {
+            const btn = document.getElementById('sidebarProductsToggle');
+            const list = document.getElementById('sidebarProducts');
+            if (!btn || !list) return;
+            btn.classList.toggle('collapsed', !!collapsed);
+            btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            list.classList.toggle('collapsed', !!collapsed);
+        }
+
+        function toggleSidebarProducts() {
+            const list = document.getElementById('sidebarProducts');
+            if (!list) return;
+            const next = !list.classList.contains('collapsed');
+            localStorage.setItem(SIDEBAR_COLLAPSE_KEY, next ? '1' : '0');
+            applySidebarCollapse(next);
+        }
+
+        const UPDATE_TAB_LABELS = {
+            install: 'ดาวน์โหลด',
+            trial: 'ทดลองใช้',
+            docs: 'คู่มือและวิธีการติดตั้ง',
+            sales: 'เอกสารฝ่ายขาย',
+            faq: 'คำถามที่พบบ่อย'
+        };
+
+        function recordRecentUpdate(slug, tabKey, itemTitle, actionLabel) {
+            if (!slug || !itemTitle) return;
+            const prod = getBaseProduct(slug);
+            const entry = {
+                id: `${slug}:${tabKey}:${Date.now()}`,
+                slug: slug,
+                productName: (prod && prod.name) || slug,
+                logo: (prod && prod.homeLogo) || '',
+                tab: tabKey,
+                tabLabel: UPDATE_TAB_LABELS[tabKey] || tabKey,
+                title: String(itemTitle).trim(),
+                action: actionLabel || 'อัปเดตใหม่',
+                updatedAt: typeof formatBangkokTimestamp === 'function' ? formatBangkokTimestamp(new Date()) : new Date().toISOString().slice(0, 16),
+                link: (prod && prod.pageUrl) || `products/${slug}.html`
+            };
+            const list = Array.isArray(state.overrides.recentUpdates) ? state.overrides.recentUpdates.slice() : [];
+            const filtered = list.filter(u => !(u && u.slug === entry.slug && u.tab === entry.tab && u.title === entry.title));
+            filtered.unshift(entry);
+            state.overrides.recentUpdates = filtered.slice(0, 4);
+            persistOverrides();
+        }
+
         // Sidebar & Navigation
         function renderSidebar() {
             const prods = window.CI3D_LIVE_CATALOG.products;
@@ -1277,7 +2011,7 @@
             if (state.view === 'backup') document.getElementById('navBackup')?.classList.add('active');
         }
 
-        function switchView(v) {
+        function switchView(v, opts = {}) {
             state.view = v;
             ['view-product', 'view-logo-studio', 'view-home-cards', 'view-backup'].forEach(id => {
                 document.getElementById(id).style.display = (id === 'view-' + v) ? 'block' : 'none';
@@ -1285,9 +2019,10 @@
             document.getElementById('productTopTabs').style.visibility = v === 'product' ? 'visible' : 'hidden';
             document.getElementById('btnBackToItemForm').style.display = (v === 'logo-studio' && state.studioReturnToItem) ? 'inline-flex' : 'none';
             renderSidebar();
-            if (v === 'product') renderProductWorkspace();
+            if (v === 'product' && !opts.preserveForm) renderProductWorkspace();
             if (v === 'logo-studio') initStudioUi();
             if (v === 'home-cards') renderHomeCardsList();
+            if (v === 'backup') renderPublishPanel();
             lucide.createIcons();
         }
 
@@ -1323,7 +2058,6 @@
             document.getElementById('heroProductName').textContent = p.name;
             document.getElementById('heroProductVer').textContent = p.versionPill;
             document.getElementById('heroProductDesc').textContent = p.heroDesc;
-            document.getElementById('btnOpenLiveProduct').href = p.pageUrl;
 
             // Top tabs matching user sidebar
             document.getElementById('productTopTabs').innerHTML = TABS_META.map(t => {
@@ -1426,9 +2160,21 @@
                 </button>
             `).join('');
 
-            if (mode === 'img' && val && val !== p.logo) {
+            const customLogos = loadCustomLogos();
+            let currentInCustom = false;
+            customLogos.forEach((src, idx) => {
+                const isSel = (mode === 'img' && val === src);
+                if (isSel) currentInCustom = true;
                 html += `
-                    <button type="button" class="logo-preset-btn selected" title="โลโก้ที่สร้าง/เลือกเอง">
+                    <button type="button" class="logo-preset-btn ${isSel ? 'selected' : ''}" title="โลโก้ที่สร้างไว้ #${idx + 1} (คลิกเพื่อใช้งาน)" onclick="pickItemLogo('img', loadCustomLogos()[${idx}])">
+                        <img src="${esc(imgForAdmin(src))}" alt="">
+                    </button>
+                `;
+            });
+
+            if (mode === 'img' && val && val !== p.logo && !currentInCustom) {
+                html += `
+                    <button type="button" class="logo-preset-btn selected" title="โลโก้ที่เลือกใช้ปัจจุบัน" onclick="pickItemLogo('img', document.getElementById('fLogoVal').value)">
                         <img src="${esc(imgForAdmin(val))}" alt="">
                     </button>
                 `;
@@ -1600,13 +2346,15 @@
                     groups[gi].items[ii] = newItem;
                 } else {
                     groups[gi].items.splice(ii, 1);
-                    groups[targetGi].items.push(newItem);
+                    groups[targetGi].items.unshift(newItem);
                 }
             } else {
-                groups[targetGi].items.push(newItem);
+                groups[targetGi].items.unshift(newItem);
             }
 
+            const wasEdit = Boolean(state.editLoc);
             writeProductTabGroups(state.slug, state.lang, state.tab, groups);
+            recordRecentUpdate(state.slug, state.tab, title, wasEdit ? 'อัปเดต' : 'เพิ่มใหม่');
             renderSidebar();
             renderProductWorkspace();
             showToast('บันทึกข้อมูลแล้ว (ซิงก์หน้าผู้ใช้ทันที)');
@@ -1657,15 +2405,89 @@
             showToast('ลบรายการแล้ว');
         }
 
-        function moveItem(gi, ii, delta) {
+        let dragItemSrc = null;
+
+        function moveItemToEdge(gi, ii, edge) {
             const p = getLiveProduct(state.slug);
             const groups = deepClone(p[state.lang][state.tab].groups);
-            const arr = groups[gi].items;
-            const ni = ii + delta;
-            if (ni < 0 || ni >= arr.length) return;
-            [arr[ii], arr[ni]] = [arr[ni], arr[ii]];
+            const arr = groups[gi] && groups[gi].items;
+            if (!arr || arr.length <= 1) return;
+            if (edge === 'top' && ii <= 0) return;
+            if (edge === 'bottom' && ii >= arr.length - 1) return;
+            const [moved] = arr.splice(ii, 1);
+            if (edge === 'top') arr.unshift(moved);
+            else arr.push(moved);
             writeProductTabGroups(state.slug, state.lang, state.tab, groups);
             renderItemsList();
+            showToast(edge === 'top' ? 'เลื่อนขึ้นบนสุดแล้วค่ะ' : 'เลื่อนลงล่างสุดแล้วค่ะ');
+        }
+
+        function clearRowDragClasses() {
+            document.querySelectorAll('.admin-row.dragging, .admin-row.drag-over-top, .admin-row.drag-over-bottom')
+                .forEach(el => el.classList.remove('dragging', 'drag-over-top', 'drag-over-bottom'));
+        }
+
+        function onItemDragStart(e, gi, ii) {
+            if (e.target && e.target.closest && e.target.closest('button, a, input, select')) {
+                e.preventDefault();
+                return;
+            }
+            dragItemSrc = { gi, ii };
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', `${gi}:${ii}`); } catch (err) {}
+            const row = e.currentTarget;
+            setTimeout(() => row && row.classList.add('dragging'), 0);
+        }
+
+        function onItemDragOver(e, gi, ii) {
+            if (!dragItemSrc) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const row = e.currentTarget;
+            const rect = row.getBoundingClientRect();
+            const isTop = (e.clientY - rect.top) < (rect.height / 2);
+            row.classList.toggle('drag-over-top', isTop);
+            row.classList.toggle('drag-over-bottom', !isTop);
+        }
+
+        function onItemDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over-top', 'drag-over-bottom');
+        }
+
+        function onItemDrop(e, targetGi, targetIi) {
+            if (!dragItemSrc) return;
+            e.preventDefault();
+            const row = e.currentTarget;
+            const rect = row.getBoundingClientRect();
+            const insertBefore = (e.clientY - rect.top) < (rect.height / 2);
+            const { gi: fromGi, ii: fromIi } = dragItemSrc;
+            dragItemSrc = null;
+            clearRowDragClasses();
+
+            if (fromGi === targetGi && fromIi === targetIi) return;
+
+            const p = getLiveProduct(state.slug);
+            const groups = deepClone(p[state.lang][state.tab].groups);
+            const srcArr = groups[fromGi] && groups[fromGi].items;
+            const dstArr = groups[targetGi] && groups[targetGi].items;
+            if (!srcArr || !dstArr || !srcArr[fromIi]) return;
+
+            const [moved] = srcArr.splice(fromIi, 1);
+            let insertIdx = insertBefore ? targetIi : targetIi + 1;
+            if (fromGi === targetGi && fromIi < insertIdx) {
+                insertIdx -= 1;
+            }
+            insertIdx = Math.max(0, Math.min(dstArr.length, insertIdx));
+            dstArr.splice(insertIdx, 0, moved);
+
+            writeProductTabGroups(state.slug, state.lang, state.tab, groups);
+            renderItemsList();
+            showToast('จัดลำดับรายการแล้วค่ะ');
+        }
+
+        function onItemDragEnd() {
+            dragItemSrc = null;
+            clearRowDragClasses();
         }
 
         function renderItemsList() {
@@ -1677,6 +2499,7 @@
             let html = '';
             groups.forEach((g, gi) => {
                 if (state.activeSubCat !== 'all' && g.id !== state.activeSubCat) return;
+                const totalInGroup = (g.items || []).length;
                 const filtered = g.items.map((item, ii) => ({ item, ii })).filter(({ item }) => {
                     if (!q) return true;
                     return (item.title + ' ' + (item.desc || '') + ' ' + (item.url || '')).toLowerCase().includes(q);
@@ -1693,8 +2516,14 @@
                         </div>
                         <div class="admin-list">
                             ${filtered.map(({ item, ii }) => `
-                                <div class="admin-row">
+                                <div class="admin-row" draggable="true" data-gi="${gi}" data-ii="${ii}"
+                                    ondragstart="onItemDragStart(event,${gi},${ii})"
+                                    ondragover="onItemDragOver(event,${gi},${ii})"
+                                    ondragleave="onItemDragLeave(event)"
+                                    ondrop="onItemDrop(event,${gi},${ii})"
+                                    ondragend="onItemDragEnd()">
                                     <div class="user-row-left">
+                                        <span class="drag-grip" title="คลิกซ้ายค้างลากเพื่อสลับลำดับ"><i data-lucide="grip-vertical" style="width:15px;height:15px;"></i></span>
                                         ${renderItemLogoHtml(item)}
                                         <div class="user-row-info">
                                             <h4>${esc(item.title)} ${item.subItems ? `<span class="g-pill" style="margin-left:6px;">${item.subItems.length} เวอร์ชัน</span>` : ''}</h4>
@@ -1704,8 +2533,8 @@
                                     <div class="admin-row-actions">
                                         ${!(item.subItems && item.subItems.length) ? `<a href="${esc(item.url)}" target="_blank" class="btn btn-outline btn-xs">${esc(item.btnLabel || 'เปิดลิงก์')}</a>` : ''}
                                         ${!(item.subItems && item.subItems.length) && item.url2 ? `<a href="${esc(item.url2)}" target="_blank" class="btn btn-outline btn-xs">${esc(item.btnLabel2)}</a>` : ''}
-                                        <button type="button" class="btn btn-outline btn-xs" onclick="moveItem(${gi},${ii},-1)" title="ขึ้น">↑</button>
-                                        <button type="button" class="btn btn-outline btn-xs" onclick="moveItem(${gi},${ii},1)" title="ลง">↓</button>
+                                        <button type="button" class="btn btn-outline btn-xs btn-edge" onclick="moveItemToEdge(${gi},${ii},'top')" title="เลื่อนขึ้นบนสุด" ${ii === 0 ? 'disabled' : ''}>⤒</button>
+                                        <button type="button" class="btn btn-outline btn-xs btn-edge" onclick="moveItemToEdge(${gi},${ii},'bottom')" title="เลื่อนลงล่างสุด" ${ii === totalInGroup - 1 ? 'disabled' : ''}>⤓</button>
                                         <button type="button" class="btn btn-outline btn-xs" onclick="editItem(${gi},${ii})">แก้ไข</button>
                                         <button type="button" class="btn btn-danger btn-xs" onclick="deleteItem(${gi},${ii})">ลบ</button>
                                     </div>
@@ -1716,6 +2545,7 @@
                 `;
             });
             container.innerHTML = html || '<p style="text-align:center;color:var(--text-muted);padding:24px;">ไม่พบรายการที่ค้นหา</p>';
+            lucide.createIcons();
         }
 
         // FAQ CRUD
@@ -1735,8 +2565,10 @@
             const p = getLiveProduct(state.slug);
             const arr = deepClone(p[state.lang].faq || []);
             if (state.editFaqIdx !== null) arr[state.editFaqIdx] = { q, a };
-            else arr.push({ q, a });
+            else arr.unshift({ q, a });
+            const wasFaqEdit = state.editFaqIdx !== null;
             writeProductFaq(state.slug, state.lang, arr);
+            recordRecentUpdate(state.slug, 'faq', q, wasFaqEdit ? 'อัปเดต' : 'เพิ่มใหม่');
             renderProductWorkspace();
             showToast('บันทึกคำถาม FAQ แล้ว');
         }
@@ -1762,21 +2594,88 @@
             showToast('ลบคำถามแล้ว');
         }
 
+        let dragFaqIdx = null;
+
+        function moveFaqToEdge(idx, edge) {
+            const p = getLiveProduct(state.slug);
+            const arr = deepClone(p[state.lang].faq || []);
+            if (arr.length <= 1) return;
+            if (edge === 'top' && idx <= 0) return;
+            if (edge === 'bottom' && idx >= arr.length - 1) return;
+            const [moved] = arr.splice(idx, 1);
+            if (edge === 'top') arr.unshift(moved);
+            else arr.push(moved);
+            writeProductFaq(state.slug, state.lang, arr);
+            renderFaqList();
+            showToast(edge === 'top' ? 'เลื่อนขึ้นบนสุดแล้วค่ะ' : 'เลื่อนลงล่างสุดแล้วค่ะ');
+        }
+
+        function onFaqDragStart(e, idx) {
+            if (e.target && e.target.closest && e.target.closest('button, a')) { e.preventDefault(); return; }
+            dragFaqIdx = idx;
+            e.dataTransfer.effectAllowed = 'move';
+            const row = e.currentTarget;
+            setTimeout(() => row && row.classList.add('dragging'), 0);
+        }
+
+        function onFaqDragOver(e) {
+            if (dragFaqIdx === null) return;
+            e.preventDefault();
+            const row = e.currentTarget;
+            const rect = row.getBoundingClientRect();
+            const isTop = (e.clientY - rect.top) < (rect.height / 2);
+            row.classList.toggle('drag-over-top', isTop);
+            row.classList.toggle('drag-over-bottom', !isTop);
+        }
+
+        function onFaqDrop(e, targetIdx) {
+            if (dragFaqIdx === null) return;
+            e.preventDefault();
+            const row = e.currentTarget;
+            const rect = row.getBoundingClientRect();
+            const insertBefore = (e.clientY - rect.top) < (rect.height / 2);
+            const fromIdx = dragFaqIdx;
+            dragFaqIdx = null;
+            clearRowDragClasses();
+            if (fromIdx === targetIdx) return;
+
+            const p = getLiveProduct(state.slug);
+            const arr = deepClone(p[state.lang].faq || []);
+            const [moved] = arr.splice(fromIdx, 1);
+            let insertIdx = insertBefore ? targetIdx : targetIdx + 1;
+            if (fromIdx < insertIdx) insertIdx -= 1;
+            arr.splice(Math.max(0, Math.min(arr.length, insertIdx)), 0, moved);
+            writeProductFaq(state.slug, state.lang, arr);
+            renderFaqList();
+            showToast('จัดลำดับคำถาม FAQ แล้วค่ะ');
+        }
+
         function renderFaqList() {
             const p = getLiveProduct(state.slug);
             const arr = p[state.lang].faq || [];
             document.getElementById('adminFaqList').innerHTML = arr.map((f, i) => `
-                <div class="admin-row">
-                    <div class="user-row-info">
-                        <h4>${i + 1}. ${esc(f.q)}</h4>
-                        <p>${esc(f.a)}</p>
+                <div class="admin-row" draggable="true"
+                    ondragstart="onFaqDragStart(event,${i})"
+                    ondragover="onFaqDragOver(event)"
+                    ondragleave="onItemDragLeave(event)"
+                    ondrop="onFaqDrop(event,${i})"
+                    ondragend="dragFaqIdx=null;clearRowDragClasses()">
+                    <div class="user-row-left">
+                        <span class="drag-grip" title="คลิกซ้ายค้างลากเพื่อสลับลำดับ"><i data-lucide="grip-vertical" style="width:15px;height:15px;"></i></span>
+                        <div class="user-row-info">
+                            <h4>${i + 1}. ${esc(f.q)}</h4>
+                            <p>${esc(f.a)}</p>
+                        </div>
                     </div>
                     <div class="admin-row-actions">
+                        <button type="button" class="btn btn-outline btn-xs btn-edge" onclick="moveFaqToEdge(${i},'top')" title="เลื่อนขึ้นบนสุด" ${i === 0 ? 'disabled' : ''}>⤒</button>
+                        <button type="button" class="btn btn-outline btn-xs btn-edge" onclick="moveFaqToEdge(${i},'bottom')" title="เลื่อนลงล่างสุด" ${i === arr.length - 1 ? 'disabled' : ''}>⤓</button>
                         <button type="button" class="btn btn-outline btn-xs" onclick="editFaq(${i})">แก้ไข</button>
                         <button type="button" class="btn btn-danger btn-xs" onclick="deleteFaq(${i})">ลบ</button>
                     </div>
                 </div>
             `).join('');
+            lucide.createIcons();
         }
 
         function resetCurrentProduct() {
@@ -1998,29 +2897,70 @@
             document.getElementById('prev92Light').src = dataUrl;
         }
 
-        function downloadStudioPng() {
-            const canvas = document.getElementById('logoStudioCanvas');
-            const a = document.createElement('a');
-            a.href = canvas.toDataURL('image/png');
-            const tag = (document.getElementById('studioBadgeText').value || 'logo').toLowerCase().replace(/[^a-z0-9]/g, '');
-            a.download = `ci3d-logo-${tag || 'custom'}.png`;
-            a.click();
-            showToast('ดาวน์โหลดไฟล์ PNG โลโก้กรอบขาวแล้ว');
+        const CUSTOM_LOGOS_KEY = 'ci3d_custom_logos_v1';
+
+        function loadCustomLogos() {
+            try {
+                const raw = localStorage.getItem(CUSTOM_LOGOS_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
         }
 
-        function applyStudioLogoToItem() {
-            // Render a lightweight 128x128 PNG data URL so localStorage stays compact & fast
+        function saveCustomLogoToLibrary(dataUrl) {
+            if (!dataUrl) return;
+            const list = loadCustomLogos().filter(x => x !== dataUrl);
+            list.unshift(dataUrl);
+            try {
+                localStorage.setItem(CUSTOM_LOGOS_KEY, JSON.stringify(list.slice(0, 16)));
+            } catch (e) {
+                try {
+                    localStorage.setItem(CUSTOM_LOGOS_KEY, JSON.stringify(list.slice(0, 6)));
+                } catch (e2) {}
+            }
+        }
+
+        function exportStudioCompactDataUrl() {
             const srcCanvas = document.getElementById('logoStudioCanvas');
             const small = document.createElement('canvas');
             small.width = 128;
             small.height = 128;
             small.getContext('2d').drawImage(srcCanvas, 0, 0, 128, 128);
-            const dataUrl = small.toDataURL('image/png');
+            return small.toDataURL('image/png');
+        }
 
+        function downloadStudioPng() {
+            const canvas = document.getElementById('logoStudioCanvas');
+            saveCustomLogoToLibrary(exportStudioCompactDataUrl());
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            const tag = (document.getElementById('studioBadgeText').value || 'logo').toLowerCase().replace(/[^a-z0-9]/g, '');
+            a.download = `ci3d-logo-${tag || 'custom'}.png`;
+            a.click();
+            showToast('ดาวน์โหลดไฟล์ PNG และบันทึก Logo ไว้ในรายการเลือกแล้วค่ะ');
+        }
+
+        function applyStudioLogoToItem() {
+            const dataUrl = exportStudioCompactDataUrl();
+            saveCustomLogoToLibrary(dataUrl);
+
+            const wasEditing = Boolean(state.editLoc);
+            const returnToForm = state.studioReturnToItem || wasEditing || Boolean((document.getElementById('fTitle')?.value || '').trim());
             state.studioReturnToItem = false;
-            switchView('product');
+
+            // Preserve current form values (do NOT reset edited item!)
+            switchView('product', { preserveForm: returnToForm });
+            if (state.tab === 'faq') {
+                state.tab = 'install';
+                renderProductWorkspace();
+            }
             pickItemLogo('img', dataUrl);
-            showToast('นำ Logo กรอบขาวมาใส่ในรายการแล้วค่ะ');
+            document.getElementById('panel-item-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast(wasEditing
+                ? 'นำ Logo ใหม่มาใส่ในรายการที่กำลังแก้ไขแล้ว — กด "บันทึกรายการ" เพื่อยืนยันค่ะ'
+                : 'บันทึกและนำ Logo ใหม่มาใส่ในรายการแล้วค่ะ');
         }
 
         // ============================================================
@@ -2139,8 +3079,653 @@
             state.overrides = { products: {} };
             localStorage.removeItem(OVERRIDES_KEY);
             renderSidebar();
+            applySidebarCollapse(localStorage.getItem(SIDEBAR_COLLAPSE_KEY) === '1');
             renderProductWorkspace();
+            updatePublishIndicators();
+            if (state.view === 'backup') renderPublishPanel();
             showToast('รีเซ็ตกลับเป็นค่าเริ่มต้นแล้ว');
+        }
+
+        // ============================================================
+        // GITHUB ONE-CLICK PUBLISH (cms-overrides.js + api/knowledge.json)
+        // ============================================================
+        const GH_CFG_KEY = 'ci3d_gh_publish_cfg_v1';
+        const LIVE_KNOWLEDGE_API_URL = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json';
+
+        function loadGhCfg() {
+            const def = {
+                owner: 'ci-3dteam',
+                repo: 'CI-Site-tool',
+                branch: 'main',
+                token: '',
+                user: '',
+                lastPublishedAt: '',
+                lastPublishedCommit: '',
+                lastPublishedHash: ''
+            };
+            try {
+                const raw = localStorage.getItem(GH_CFG_KEY);
+                if (raw) return Object.assign(def, JSON.parse(raw));
+            } catch (e) {}
+            return def;
+        }
+
+        function saveGhCfg(cfg) {
+            localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+        }
+
+        function computeOverridesHash() {
+            const str = JSON.stringify(state.overrides || { products: {} });
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h = Math.imul(h ^ str.charCodeAt(i), 16777619) >>> 0;
+            }
+            return h.toString(16).padStart(8, '0');
+        }
+
+        function getEditedSlugs() {
+            const prods = (state.overrides && state.overrides.products) || {};
+            return Object.keys(prods).filter(slug => {
+                const ov = prods[slug];
+                return ov && ((ov.th && Object.keys(ov.th).length) || (ov.en && Object.keys(ov.en).length));
+            });
+        }
+
+        function formatBangkokTimestamp(dateObj) {
+            const d = dateObj || new Date();
+            const utcMs = d.getTime() + (d.getTimezoneOffset() * 60000);
+            const bkk = new Date(utcMs + (7 * 3600000));
+            const pad = n => String(n).padStart(2, '0');
+            return `${bkk.getFullYear()}-${pad(bkk.getMonth() + 1)}-${pad(bkk.getDate())} ${pad(bkk.getHours())}:${pad(bkk.getMinutes())}+07:00`;
+        }
+
+        function flattenGroupsForKnowledge(groups) {
+            const out = [];
+            const pushEntry = (groupName, parentTitle, obj) => {
+                const entry = { group: groupName };
+                if (parentTitle) entry.parent = parentTitle;
+                entry.title = String(obj.title || '').trim();
+                const desc = String(obj.desc || obj.sub || '').trim();
+                const url = String(obj.url || '').trim();
+                const btn = String(obj.btnLabel || obj.btn || '').trim();
+                const url2 = String(obj.url2 || '').trim();
+                const btn2 = String(obj.btnLabel2 || obj.btn2 || '').trim();
+                if (desc) entry.description = desc;
+                if (url) entry.url = url;
+                if (btn) entry.button = btn;
+                if (url2) entry.url2 = url2;
+                if (btn2) entry.button2 = btn2;
+                out.push(entry);
+            };
+            (groups || []).forEach(g => {
+                const groupName = String(g.title || '').trim();
+                (g.items || []).forEach(it => {
+                    const subs = Array.isArray(it.subItems) ? it.subItems : [];
+                    const subRes = Array.isArray(it.subResources) ? it.subResources : [];
+                    if (subs.length > 0 || subRes.length > 0) {
+                        const parentTitle = String(it.title || '').trim();
+                        subs.forEach(sub => pushEntry(groupName, parentTitle, sub));
+                        subRes.forEach(sr => pushEntry(groupName, parentTitle, sr));
+                    } else {
+                        pushEntry(groupName, '', it);
+                    }
+                });
+            });
+            return out;
+        }
+
+        function computeLiveKnowledgeTotals() {
+            const prods = (window.CI3D_LIVE_CATALOG && window.CI3D_LIVE_CATALOG.products) || {};
+            let totalLinks = 0;
+            let totalFaqs = 0;
+            Object.keys(prods).forEach(slug => {
+                const live = getLiveProduct(slug);
+                if (!live || !live.th) return;
+                ['install', 'trial', 'docs', 'sales'].forEach(tk => {
+                    totalLinks += flattenGroupsForKnowledge((live.th[tk] && live.th[tk].groups) || []).length;
+                });
+                totalFaqs += (Array.isArray(live.th.faq) ? live.th.faq : []).filter(f => f && String(f.q || '').trim()).length;
+            });
+            return { totalLinks, totalFaqs };
+        }
+
+        function decodeBase64Utf8(b64) {
+            const clean = String(b64 || '').replace(/\s+/g, '');
+            const bin = atob(clean);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder('utf-8').decode(bytes);
+        }
+
+        async function ghApiRequest(cfg, apiPath, options = {}) {
+            if (!cfg.token) throw new Error('ยังไม่ได้ใส่ GitHub Token ค่ะ');
+            const url = `https://api.github.com${apiPath}`;
+            const headers = Object.assign({
+                'Accept': 'application/vnd.github+json',
+                'Authorization': `Bearer ${cfg.token.trim()}`,
+                'X-GitHub-Api-Version': '2022-11-28'
+            }, options.headers || {});
+            if (options.body && !headers['Content-Type']) {
+                headers['Content-Type'] = 'application/json';
+            }
+            const res = await fetch(url, Object.assign({}, options, { headers }));
+            let data = null;
+            try { data = await res.json(); } catch (e) {}
+            if (!res.ok) {
+                const detail = (data && data.message) ? data.message : `HTTP ${res.status}`;
+                if (res.status === 401) throw new Error(`Token ไม่ถูกต้องหรือหมดอายุ (${detail})`);
+                if (res.status === 403) throw new Error(`Token ไม่มีสิทธิ์เขียนไฟล์ Contents ในคลังนี้ (${detail})`);
+                if (res.status === 404) throw new Error(`ไม่พบคลัง ${cfg.owner}/${cfg.repo} หรือสาขา ${cfg.branch} (${detail})`);
+                throw new Error(`GitHub API Error (${res.status}): ${detail}`);
+            }
+            return data;
+        }
+
+        async function fetchBaseKnowledgeJson(cfg) {
+            // 1) Try same-origin api/knowledge.json first (localhost or GitHub Pages)
+            try {
+                const r = await fetch(`api/knowledge.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (r.ok) {
+                    const j = await r.json();
+                    if (j && Array.isArray(j.products)) return j;
+                }
+            } catch (e) {}
+            // 2) Try GitHub Contents API if token is available
+            if (cfg && cfg.token) {
+                try {
+                    const f = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/api/knowledge.json?ref=${encodeURIComponent(cfg.branch)}`);
+                    if (f && f.content) {
+                        const j = JSON.parse(decodeBase64Utf8(f.content));
+                        if (j && Array.isArray(j.products)) return j;
+                    }
+                } catch (e) {}
+            }
+            // 3) Try public live URL
+            try {
+                const r = await fetch(`${LIVE_KNOWLEDGE_API_URL}?t=${Date.now()}`, { cache: 'no-store' });
+                if (r.ok) {
+                    const j = await r.json();
+                    if (j && Array.isArray(j.products)) return j;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function buildLiveKnowledgePayload(baseKnowledge) {
+            const catalog = (window.CI3D_LIVE_CATALOG && window.CI3D_LIVE_CATALOG.products) || {};
+            const baseMap = {};
+            if (baseKnowledge && Array.isArray(baseKnowledge.products)) {
+                baseKnowledge.products.forEach(p => { if (p && p.slug) baseMap[p.slug] = p; });
+            }
+            const slugs = (baseKnowledge && Array.isArray(baseKnowledge.products) && baseKnowledge.products.length)
+                ? baseKnowledge.products.map(p => p.slug).filter(s => catalog[s])
+                : Object.keys(catalog);
+            Object.keys(catalog).forEach(s => { if (!slugs.includes(s)) slugs.push(s); });
+
+            let totalLinks = 0;
+            let totalFaqs = 0;
+
+            const products = slugs.map(slug => {
+                const live = getLiveProduct(slug);
+                const prev = baseMap[slug] || {};
+                const th = (live && live.th) || {};
+                const resources = {
+                    install: flattenGroupsForKnowledge((th.install && th.install.groups) || []),
+                    trial: flattenGroupsForKnowledge((th.trial && th.trial.groups) || []),
+                    docs: flattenGroupsForKnowledge((th.docs && th.docs.groups) || []),
+                    sales: flattenGroupsForKnowledge((th.sales && th.sales.groups) || [])
+                };
+                const faq = (Array.isArray(th.faq) ? th.faq : [])
+                    .filter(f => f && String(f.q || '').trim())
+                    .map(f => ({
+                        question: String(f.q || '').trim(),
+                        answer: String(f.a || '').trim()
+                    }));
+
+                totalLinks += resources.install.length + resources.trial.length + resources.docs.length + resources.sales.length;
+                totalFaqs += faq.length;
+
+                return {
+                    slug: slug,
+                    name: prev.name || (live && live.name) || slug,
+                    latestVersion: prev.latestVersion || '',
+                    summary: prev.summary || '',
+                    pageUrl: prev.pageUrl || `https://ci-3dteam.github.io/CI-Site-tool/products/${slug}.html`,
+                    support: prev.support || {
+                        team: slug === 'gstarcad' ? 'Support Ci 2D' : 'CI-3D Support',
+                        phone: slug === 'gstarcad' ? '02-744-9669' : '090-198-6308',
+                        email: slug === 'gstarcad' ? 'supportgstarcad@applicadthai.com' : 'support.ci3d@applicadthai.com'
+                    },
+                    keyInfo: Array.isArray(prev.keyInfo) ? prev.keyInfo : [],
+                    editions: Array.isArray(prev.editions) ? prev.editions : [],
+                    editionComparisonSummary: prev.editionComparisonSummary || '',
+                    salesPitch: prev.salesPitch || '',
+                    resources: resources,
+                    faq: faq
+                };
+            });
+
+            return {
+                site: (baseKnowledge && baseKnowledge.site) || 'CI-3D TOOLS',
+                organization: (baseKnowledge && baseKnowledge.organization) || 'AppliCAD Public Company Limited (CI-3D Support)',
+                liveUrl: (baseKnowledge && baseKnowledge.liveUrl) || 'https://ci-3dteam.github.io/CI-Site-tool/',
+                updatedAt: formatBangkokTimestamp(new Date()),
+                productCount: products.length,
+                totals: {
+                    linksAndResources: totalLinks,
+                    faqs: totalFaqs
+                },
+                products: products
+            };
+        }
+
+        function buildOverridesJsContent() {
+            return `// CI-3D TOOLS — Permanent Admin Overrides (Published ${formatBangkokTimestamp(new Date())})\nwindow.CI3D_ADMIN_OVERRIDES = ${JSON.stringify(state.overrides, null, 2)};\n`;
+        }
+
+        function updatePublishIndicators() {
+            const cfg = loadGhCfg();
+            const editedSlugs = getEditedSlugs();
+            const curHash = computeOverridesHash();
+            const hasPending = editedSlugs.length > 0 && curHash !== cfg.lastPublishedHash;
+
+            const dot = document.getElementById('headerPublishDot');
+            const text = document.getElementById('headerPublishText');
+            const badge = document.getElementById('sidebarPublishBadge');
+
+            if (dot) {
+                dot.className = 'pub-dot ' + (hasPending ? 'pending' : (cfg.token ? 'connected' : ''));
+            }
+            if (text) {
+                text.textContent = hasPending ? `Publish ขึ้นเว็บ + AI (${editedSlugs.length})` : 'Publish ขึ้นเว็บ + AI';
+            }
+            if (badge) {
+                if (hasPending) {
+                    badge.textContent = `${editedSlugs.length} รอส่ง`;
+                    badge.style.background = 'rgba(245,158,11,0.16)';
+                    badge.style.color = '#d97706';
+                } else if (cfg.token) {
+                    badge.textContent = 'LIVE';
+                    badge.style.background = 'rgba(16,185,129,0.14)';
+                    badge.style.color = '#059669';
+                } else {
+                    badge.textContent = 'ตั้งค่า';
+                    badge.style.background = 'var(--accent-soft)';
+                    badge.style.color = 'var(--accent)';
+                }
+            }
+        }
+
+        const APPAI_CFG_KEY = 'ci3d_app_ai_config_v1';
+        const DEFAULT_BUDDY_PORTAL = 'https://app-ai.applicadthai.com/';
+
+        function openAppAiAdminModal() {
+            let localCfg = {};
+            try {
+                const raw = localStorage.getItem(APPAI_CFG_KEY);
+                if (raw) localCfg = JSON.parse(raw) || {};
+            } catch (e) {}
+            const ovUrl = state.overrides && state.overrides.appAiConfig && state.overrides.appAiConfig.buddyUrl;
+            const buddyUrl = ovUrl || localCfg.buddyUrl || DEFAULT_BUDDY_PORTAL;
+
+            document.getElementById('adminBuddyUrlInput').value = buddyUrl;
+            document.getElementById('adminAiProvider').value = localCfg.provider || 'none';
+            document.getElementById('adminAiEndpoint').value = localCfg.endpoint || '';
+            document.getElementById('adminAiModel').value = localCfg.model || '';
+            document.getElementById('adminAiKey').value = localCfg.apiKey || '';
+
+            document.getElementById('appAiAdminModal')?.classList.add('open');
+            lucide.createIcons();
+        }
+
+        function closeAppAiAdminModal() {
+            document.getElementById('appAiAdminModal')?.classList.remove('open');
+        }
+
+        function copyAdminKnowledgeApiUrl() {
+            navigator.clipboard?.writeText(LIVE_KNOWLEDGE_API_URL);
+            showToast('คัดลอก URL Knowledge API แล้วค่ะ');
+        }
+
+        function saveAppAiAdminSettings() {
+            const buddyUrl = (document.getElementById('adminBuddyUrlInput')?.value || '').trim() || DEFAULT_BUDDY_PORTAL;
+            const provider = document.getElementById('adminAiProvider')?.value || 'none';
+            const endpoint = (document.getElementById('adminAiEndpoint')?.value || '').trim();
+            const model = (document.getElementById('adminAiModel')?.value || '').trim();
+            const apiKey = (document.getElementById('adminAiKey')?.value || '').trim();
+
+            // Save full local config (including optional API key strictly in localStorage only)
+            try {
+                localStorage.setItem(APPAI_CFG_KEY, JSON.stringify({ buddyUrl, provider, endpoint, model, apiKey }));
+            } catch (e) {}
+
+            // Save public Buddy Connect URL into overrides so Publish shares it with all users (NEVER apiKey!)
+            state.overrides.appAiConfig = { buddyUrl };
+            persistOverrides();
+            renderPublishPanel();
+            closeAppAiAdminModal();
+            showToast('บันทึกการตั้งค่า APP.AI เรียบร้อยแล้วค่ะ');
+        }
+
+        function resetAppAiAdminSettings() {
+            localStorage.removeItem(APPAI_CFG_KEY);
+            delete state.overrides.appAiConfig;
+            persistOverrides();
+            renderPublishPanel();
+            closeAppAiAdminModal();
+            showToast('คืนค่าเริ่มต้น APP.AI แล้วค่ะ');
+        }
+
+        function openGhConfigModal() {
+            renderPublishPanel();
+            document.getElementById('ghConfigModal')?.classList.add('open');
+            lucide.createIcons();
+            setTimeout(() => document.getElementById('ghTokenInput')?.focus(), 60);
+        }
+
+        function closeGhConfigModal() {
+            document.getElementById('ghConfigModal')?.classList.remove('open');
+        }
+
+        function handlePublishClick() {
+            const cfg = loadGhCfg();
+            if (!cfg.token) {
+                openGhConfigModal();
+                showToast('กรุณาใส่ GitHub Token ครั้งแรกก่อน Publish ค่ะ', 'error');
+                return;
+            }
+            publishToGitHub();
+        }
+
+        function renderPublishPanel() {
+            const cfg = loadGhCfg();
+            const editedSlugs = getEditedSlugs();
+            const totals = computeLiveKnowledgeTotals();
+            const catalog = (window.CI3D_LIVE_CATALOG && window.CI3D_LIVE_CATALOG.products) || {};
+
+            const ownerEl = document.getElementById('ghOwnerInput');
+            const repoEl = document.getElementById('ghRepoInput');
+            const branchEl = document.getElementById('ghBranchInput');
+            const tokenEl = document.getElementById('ghTokenInput');
+            if (ownerEl) ownerEl.value = cfg.owner || 'ci-3dteam';
+            if (repoEl) repoEl.value = cfg.repo || 'CI-Site-tool';
+            if (branchEl) branchEl.value = cfg.branch || 'main';
+            if (tokenEl && document.activeElement !== tokenEl) tokenEl.value = cfg.token || '';
+
+            const pill = document.getElementById('ghConnPill');
+            if (pill) {
+                if (cfg.token) {
+                    pill.className = 'gh-status-pill connected';
+                    pill.textContent = cfg.user ? `พร้อมใช้งาน (@${cfg.user})` : 'เชื่อมต่อแล้ว';
+                } else {
+                    pill.className = 'gh-status-pill pending';
+                    pill.textContent = 'ยังไม่ได้ตั้งค่า GitHub';
+                }
+            }
+
+            const repoInfoEl = document.getElementById('ghInfoRepo');
+            if (repoInfoEl) repoInfoEl.textContent = `${cfg.owner || 'ci-3dteam'} / ${cfg.repo || 'CI-Site-tool'} (${cfg.branch || 'main'})`;
+
+            const names = editedSlugs.map(s => (catalog[s] && catalog[s].name) || s);
+            const editedEl = document.getElementById('ghInfoEdited');
+            if (editedEl) {
+                editedEl.textContent = names.length
+                    ? `${names.join(', ')} (${names.length} สินค้า)`
+                    : 'ยังไม่มีการแก้ไขใหม่';
+            }
+
+            const totalsEl = document.getElementById('ghInfoTotals');
+            if (totalsEl) {
+                totalsEl.textContent = `${Object.keys(catalog).length} สินค้า · ${totals.totalLinks} ลิงก์ · ${totals.totalFaqs} คำถาม FAQ`;
+            }
+
+            const lastEl = document.getElementById('ghLastPublishText');
+            if (lastEl) {
+                lastEl.textContent = cfg.lastPublishedAt
+                    ? `${cfg.lastPublishedAt}${cfg.lastPublishedCommit ? ` · ${cfg.lastPublishedCommit.slice(0, 7)}` : ''}`
+                    : 'ยังไม่เคย Publish จากเครื่องนี้';
+            }
+
+            updatePublishIndicators();
+            lucide.createIcons();
+        }
+
+        function setPublishLog(lines, mode = '') {
+            const box = document.getElementById('ghPublishLog');
+            if (!box) return;
+            box.className = 'gh-log-box show' + (mode ? ' ' + mode : '');
+            box.innerHTML = lines.map(l => `<div class="gh-log-line">${l}</div>`).join('');
+        }
+
+        function toggleGhTokenVisibility() {
+            const inp = document.getElementById('ghTokenInput');
+            if (!inp) return;
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
+        function readGhFormIntoCfg() {
+            const cfg = loadGhCfg();
+            cfg.owner = (document.getElementById('ghOwnerInput')?.value || 'ci-3dteam').trim();
+            cfg.repo = (document.getElementById('ghRepoInput')?.value || 'CI-Site-tool').trim();
+            cfg.branch = (document.getElementById('ghBranchInput')?.value || 'main').trim();
+            cfg.token = (document.getElementById('ghTokenInput')?.value || '').trim();
+            return cfg;
+        }
+
+        async function saveAndTestGitHubConfig() {
+            const cfg = readGhFormIntoCfg();
+            if (!cfg.owner || !cfg.repo || !cfg.branch) {
+                showToast('กรุณากรอก Owner, Repo และ Branch ให้ครบค่ะ', 'error');
+                return;
+            }
+            if (!cfg.token) {
+                showToast('กรุณาวาง GitHub Personal Access Token ก่อนค่ะ', 'error');
+                return;
+            }
+            const btn = document.getElementById('btnTestGhConn');
+            if (btn) btn.disabled = true;
+            setPublishLog(['⏳ กำลังตรวจสอบสิทธิ์ Token กับ GitHub...']);
+            try {
+                const user = await ghApiRequest(cfg, '/user');
+                const repo = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}`);
+                const canPush = Boolean(repo && repo.permissions && repo.permissions.push);
+                cfg.user = (user && user.login) || '';
+                saveGhCfg(cfg);
+                renderPublishPanel();
+                if (!canPush) {
+                    setPublishLog([
+                        `⚠️ เชื่อมต่อบัญชี <strong>@${esc(cfg.user)}</strong> สำเร็จ แต่ Token นี้ยังไม่มีสิทธิ์เขียน (<code>Contents: Read and write</code>) ในคลัง <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code>`
+                    ], 'err');
+                    showToast('Token ยังไม่มีสิทธิ์เขียนไฟล์ในคลังนี้ค่ะ', 'error');
+                } else {
+                    setPublishLog([
+                        `✅ เชื่อมต่อ GitHub สำเร็จ! บัญชี: <strong>@${esc(cfg.user)}</strong>`,
+                        `✅ ยืนยันสิทธิ์เขียนไฟล์ในคลัง <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code> (สาขา <code>${esc(cfg.branch)}</code>) พร้อมกด Publish แล้วค่ะ`
+                    ], 'ok');
+                    closeGhConfigModal();
+                    showToast('เชื่อมต่อ GitHub สำเร็จแล้วค่ะ');
+                }
+            } catch (err) {
+                setPublishLog([`❌ ${esc(err.message || String(err))}`], 'err');
+                showToast(err.message || 'เชื่อมต่อ GitHub ไม่สำเร็จค่ะ', 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function clearGitHubToken() {
+            const cfg = loadGhCfg();
+            cfg.token = '';
+            cfg.user = '';
+            saveGhCfg(cfg);
+            const inp = document.getElementById('ghTokenInput');
+            if (inp) inp.value = '';
+            renderPublishPanel();
+            setPublishLog(['🧹 ล้าง GitHub Token ออกจากเบราว์เซอร์เครื่องนี้เรียบร้อยแล้วค่ะ']);
+            showToast('ล้าง Token เรียบร้อยแล้วค่ะ');
+        }
+
+        async function publishToGitHub() {
+            const cfg = readGhFormIntoCfg();
+            if (!cfg.token) {
+                setPublishLog(['⚠️ กรุณากรอก GitHub Token ในกล่อง "ตั้งค่าการเชื่อมต่อ GitHub" ด้านล่าง แล้วกด "บันทึก & ทดสอบการเชื่อมต่อ" ก่อนนะคะ'], 'err');
+                document.getElementById('ghTokenInput')?.focus();
+                showToast('กรุณาตั้งค่า GitHub Token ก่อน Publish ค่ะ', 'error');
+                return;
+            }
+            saveGhCfg(cfg);
+
+            const btn = document.getElementById('btnPublishNow');
+            if (btn) btn.disabled = true;
+            const log = [];
+            const pushLog = (msg, mode = '') => { log.push(msg); setPublishLog(log, mode); };
+
+            try {
+                pushLog('⏳ <strong>ขั้นที่ 1/5:</strong> กำลังรวมข้อมูล Admin + สร้างไฟล์ <code>cms-overrides.js</code> และ <code>api/knowledge.json</code>...');
+                const baseKnowledge = await fetchBaseKnowledgeJson(cfg);
+                const knowledgePayload = buildLiveKnowledgePayload(baseKnowledge);
+                const knowledgeJsonStr = JSON.stringify(knowledgePayload, null, 2) + '\n';
+                const overridesJsStr = buildOverridesJsContent();
+                pushLog(`✓ เตรียมข้อมูลครบแล้ว: <strong>${knowledgePayload.productCount} สินค้า · ${knowledgePayload.totals.linksAndResources} ลิงก์ · ${knowledgePayload.totals.faqs} FAQ</strong>`);
+
+                pushLog(`⏳ <strong>ขั้นที่ 2/5:</strong> ตรวจสอบสถานะล่าสุดของสาขา <code>${esc(cfg.branch)}</code> บน GitHub...`);
+                const refData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/ref/heads/${encodeURIComponent(cfg.branch)}`);
+                const baseCommitSha = refData.object.sha;
+                const commitData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/commits/${baseCommitSha}`);
+                const baseTreeSha = commitData.tree.sha;
+
+                pushLog('⏳ <strong>ขั้นที่ 3/5:</strong> อัปโหลดไฟล์ <code>cms-overrides.js</code> และ <code>api/knowledge.json</code>...');
+                const [blobOverrides, blobKnowledge] = await Promise.all([
+                    ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
+                        method: 'POST',
+                        body: JSON.stringify({ content: overridesJsStr, encoding: 'utf-8' })
+                    }),
+                    ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
+                        method: 'POST',
+                        body: JSON.stringify({ content: knowledgeJsonStr, encoding: 'utf-8' })
+                    })
+                ]);
+
+                pushLog('⏳ <strong>ขั้นที่ 4/5:</strong> สร้าง Commit รวมทั้ง 2 ไฟล์ในครั้งเดียว...');
+                const treeData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/trees`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        base_tree: baseTreeSha,
+                        tree: [
+                            { path: 'cms-overrides.js', mode: '100644', type: 'blob', sha: blobOverrides.sha },
+                            { path: 'api/knowledge.json', mode: '100644', type: 'blob', sha: blobKnowledge.sha }
+                        ]
+                    })
+                });
+
+                const editedNames = getEditedSlugs().map(s => (window.CI3D_LIVE_CATALOG.products[s]?.name) || s);
+                const autoMsg = editedNames.length
+                    ? `Update CI-3D Admin & AI knowledge (${editedNames.join(', ')})`
+                    : `Sync CI-3D Admin & AI knowledge (${formatBangkokTimestamp(new Date()).slice(0, 16)})`;
+                const commitMsg = (document.getElementById('ghCommitMsg')?.value || '').trim() || autoMsg;
+                const newCommit = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/commits`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        message: commitMsg,
+                        tree: treeData.sha,
+                        parents: [baseCommitSha]
+                    })
+                });
+
+                pushLog('⏳ <strong>ขั้นที่ 5/5:</strong> เผยแพร่ขึ้นสาขา <code>' + esc(cfg.branch) + '</code>...');
+                await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/refs/heads/${encodeURIComponent(cfg.branch)}`, {
+                    method: 'PATCH',
+                    body: JSON.stringify({ sha: newCommit.sha, force: false })
+                });
+
+                cfg.lastPublishedAt = formatBangkokTimestamp(new Date());
+                cfg.lastPublishedCommit = newCommit.sha;
+                cfg.lastPublishedHash = computeOverridesHash();
+                saveGhCfg(cfg);
+                renderPublishPanel();
+
+                const commitUrl = `https://github.com/${cfg.owner}/${cfg.repo}/commit/${newCommit.sha}`;
+                pushLog(`✅ <strong>Publish สำเร็จเรียบร้อยแล้วค่ะ!</strong> Commit: <a href="${commitUrl}" target="_blank" rel="noopener">${newCommit.sha.slice(0, 7)} ↗</a>`, 'ok');
+                pushLog(`🌐 GitHub Pages จะอัปเดตหน้าเว็บและลิงก์ Buddy Connect API (<code>api/knowledge.json</code>) ภายในประมาณ <strong>30–60 วินาที</strong> (กดปุ่ม "ตรวจสอบ Live API" เพื่อเช็กเวลาอัปเดตได้ทันทีค่ะ)`, 'ok');
+                showToast('Publish ขึ้นเว็บ + อัปเดต AI สำเร็จแล้วค่ะ!');
+            } catch (err) {
+                pushLog(`❌ <strong>Publish ไม่สำเร็จ:</strong> ${esc(err.message || String(err))}`, 'err');
+                showToast('Publish ไม่สำเร็จ กรุณาตรวจสอบข้อความด้านล่างค่ะ', 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function syncFromGitHub() {
+            const cfg = readGhFormIntoCfg();
+            if (!cfg.token) {
+                openGhConfigModal();
+                showToast('กรุณาใส่ GitHub Token ก่อนดึงข้อมูลล่าสุดค่ะ', 'error');
+                return;
+            }
+            const btn = document.getElementById('btnSyncFromGh');
+            if (btn) btn.disabled = true;
+            setPublishLog(['⏳ กำลังดึงไฟล์ <code>cms-overrides.js</code> ล่าสุดจาก GitHub...']);
+            try {
+                const f = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/cms-overrides.js?ref=${encodeURIComponent(cfg.branch)}`);
+                const txt = decodeBase64Utf8(f.content || '');
+                const m = txt.match(/window\.CI3D_ADMIN_OVERRIDES\s*=\s*(\{[\s\S]*\})\s*;?/);
+                if (m && m[1]) {
+                    const parsed = JSON.parse(m[1]);
+                    state.overrides = (parsed && parsed.products) ? parsed : { products: {} };
+                } else {
+                    state.overrides = { products: {} };
+                }
+                persistOverrides();
+                cfg.lastPublishedHash = computeOverridesHash();
+                saveGhCfg(cfg);
+                renderSidebar();
+                renderPublishPanel();
+                const editedCount = getEditedSlugs().length;
+                setPublishLog([`✅ ดึงข้อมูลล่าสุดจาก GitHub เรียบร้อยแล้วค่ะ (พบการแก้ไขถาวรใน ${editedCount} สินค้า)`], 'ok');
+                showToast('ดึงข้อมูลล่าสุดจาก GitHub แล้วค่ะ');
+            } catch (err) {
+                setPublishLog([`❌ ดึงข้อมูลไม่สำเร็จ: ${esc(err.message || String(err))}`], 'err');
+                showToast('ดึงข้อมูลจาก GitHub ไม่สำเร็จค่ะ', 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function checkLiveKnowledgeApi() {
+            const btn = document.getElementById('btnCheckLiveApi');
+            if (btn) btn.disabled = true;
+            setPublishLog([`⏳ กำลังตรวจสอบ <code>${LIVE_KNOWLEDGE_API_URL}</code>...`]);
+            const t0 = performance.now();
+            try {
+                const res = await fetch(`${LIVE_KNOWLEDGE_API_URL}?t=${Date.now()}`, { cache: 'no-store' });
+                const ms = Math.round(performance.now() - t0);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                setPublishLog([
+                    `✅ <strong>Live API ทำงานปกติ (HTTP 200 OK · ${ms}ms)</strong>`,
+                    `📅 อัปเดตล่าสุดบนออนไลน์: <strong>${esc(data.updatedAt || '-')}</strong>`,
+                    `📦 ข้อมูลที่ Buddy Connect อ่านได้ตอนนี้: <strong>${data.productCount || 0} สินค้า · ${(data.totals && data.totals.linksAndResources) || 0} ลิงก์ · ${(data.totals && data.totals.faqs) || 0} FAQ</strong>`
+                ], 'ok');
+                showToast('Live API 200 OK พร้อมใช้งานค่ะ');
+            } catch (err) {
+                setPublishLog([`❌ ตรวจสอบ Live API ไม่สำเร็จ: ${esc(err.message || String(err))}`], 'err');
+                showToast('ไม่สามารถเชื่อมต่อ Live API ได้ค่ะ', 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function downloadKnowledgeJson() {
+            const cfg = loadGhCfg();
+            const baseKnowledge = await fetchBaseKnowledgeJson(cfg);
+            const payload = buildLiveKnowledgePayload(baseKnowledge);
+            const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'knowledge.json';
+            a.click();
+            showToast(`ดาวน์โหลด knowledge.json แล้ว (${payload.totals.linksAndResources} ลิงก์ · ${payload.totals.faqs} FAQ)`);
         }
 
         // ============================================================
@@ -2211,6 +3796,7 @@
             if (['install', 'trial', 'docs', 'sales', 'faq'].includes(reqTab)) state.tab = reqTab;
             renderSidebar();
             renderProductWorkspace();
+            updatePublishIndicators();
             lucide.createIcons();
         });
     </script>

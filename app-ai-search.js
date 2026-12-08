@@ -356,15 +356,27 @@
         return `พบข้อมูลที่เกี่ยวข้องกับ <strong>"${esc(query)}"</strong> ทั้งหมด <strong>${results.length} รายการ</strong> ใน <strong>${esc(topProds)}</strong> (${parts.join(' · ')}) สามารถกดเปิดลิงก์หรือคัดลอกส่งลูกค้าได้ทันทีค่ะ${snippet}`;
     }
 
+    function getAdminPublishedBuddyUrl() {
+        try {
+            const ov = loadAdminOverrides();
+            const u = ov && ov.appAiConfig && ov.appAiConfig.buddyUrl;
+            if (u && /^https?:\/\//i.test(String(u).trim())) return String(u).trim();
+        } catch (e) {}
+        return window.CI3D_BUDDY_CONNECT_URL || DEFAULT_APPAI_URL;
+    }
+
     function getApiConfig() {
+        const pubUrl = getAdminPublishedBuddyUrl();
         try {
             const raw = localStorage.getItem(API_CFG_KEY);
             if (raw) {
                 const parsed = JSON.parse(raw);
-                return Object.assign({ provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: window.CI3D_BUDDY_CONNECT_URL || DEFAULT_APPAI_URL }, parsed);
+                const merged = Object.assign({ provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: pubUrl }, parsed);
+                if (!merged.buddyUrl || merged.buddyUrl === DEFAULT_APPAI_URL) merged.buddyUrl = pubUrl;
+                return merged;
             }
         } catch (e) {}
-        return { provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: window.CI3D_BUDDY_CONNECT_URL || DEFAULT_APPAI_URL };
+        return { provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: pubUrl };
     }
 
     function getBuddyConnectUrl() {
@@ -558,9 +570,6 @@
                 </div>
                 <div class="ai-panel-top-right">
                     <button type="button" class="ai-top-btn" onclick="window.openAppAiPortal(true)">ถามต่อใน APP.AI ↗</button>
-                    <button type="button" class="ai-top-icon-btn" onclick="window.openAppAiSettings()" title="ตั้งค่าเชื่อมต่อ AI API">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                    </button>
                     <button type="button" class="ai-top-icon-btn" onclick="window.closeAppAiPanel()" title="ปิดผลลัพธ์">&times;</button>
                 </div>
             </div>
