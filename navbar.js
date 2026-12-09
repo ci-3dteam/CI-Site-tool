@@ -119,8 +119,8 @@ function renderNavbar(basePath) {
         }).join('');
 
         return `
-            <li class="dropdown">
-                <a href="${sec.href}" class="dropbtn ${sec.active ? 'active' : ''}">${sec.label} ${chevronDownSvg}</a>
+            <li class="dropdown nav-dropdown" data-nav-id="${sec.id}">
+                <button type="button" class="dropbtn ${sec.active ? 'active' : ''}" aria-haspopup="true" aria-expanded="false">${sec.label} ${chevronDownSvg}</button>
                 <div class="dropdown-content">${groupsHTML}</div>
             </li>
         `;
@@ -327,9 +327,13 @@ function renderNavbar(basePath) {
             padding: 0;
         }
 
-        .top-nav .nav-links li > a.dropbtn {
+        .top-nav .nav-links li > a.dropbtn,
+        .top-nav .nav-links li > button.dropbtn {
             padding: 7px 13px !important;
             border-radius: 9px;
+            border: none;
+            background: transparent;
+            font-family: 'Prompt', sans-serif;
             font-size: 13px !important;
             font-weight: 500;
             color: #475569;
@@ -337,36 +341,78 @@ function renderNavbar(basePath) {
             align-items: center;
             gap: 5px;
             white-space: nowrap;
+            cursor: pointer;
             transition: background-color 0.18s ease, color 0.18s ease;
         }
 
-        .top-nav .nav-links li > a.dropbtn::after {
+        .top-nav .nav-links li > a.dropbtn::after,
+        .top-nav .nav-links li > button.dropbtn::after {
             display: none !important;
         }
 
-        .top-nav .nav-links li > a.dropbtn:hover {
-            background-color: rgba(15, 23, 42, 0.05);
+        .top-nav .nav-links li > .dropbtn .nav-chevron {
+            transition: transform 0.2s ease;
+        }
+
+        .top-nav .nav-links li.dropdown.open > .dropbtn .nav-chevron {
+            transform: rotate(180deg);
+        }
+
+        .top-nav .nav-links li > a.dropbtn:hover,
+        .top-nav .nav-links li > button.dropbtn:hover,
+        .top-nav .nav-links li.dropdown.open > button.dropbtn {
+            background-color: rgba(15, 23, 42, 0.06);
             color: #0f172a;
         }
 
-        .top-nav .nav-links li > a.dropbtn.active {
-            background-color: rgba(37, 99, 235, 0.09);
+        .top-nav .nav-links li > a.dropbtn.active,
+        .top-nav .nav-links li > button.dropbtn.active,
+        .top-nav .nav-links li.dropdown.open > button.dropbtn.active {
+            background-color: rgba(37, 99, 235, 0.10);
             color: #1d4ed8;
             font-weight: 600;
         }
 
-        [data-theme="dark"] .top-nav .nav-links li > a.dropbtn {
+        [data-theme="dark"] .top-nav .nav-links li > a.dropbtn,
+        [data-theme="dark"] .top-nav .nav-links li > button.dropbtn {
             color: #cbd5e1;
         }
 
-        [data-theme="dark"] .top-nav .nav-links li > a.dropbtn:hover {
-            background-color: rgba(255, 255, 255, 0.07);
+        [data-theme="dark"] .top-nav .nav-links li > a.dropbtn:hover,
+        [data-theme="dark"] .top-nav .nav-links li > button.dropbtn:hover,
+        [data-theme="dark"] .top-nav .nav-links li.dropdown.open > button.dropbtn {
+            background-color: rgba(255, 255, 255, 0.09);
             color: #ffffff;
         }
 
-        [data-theme="dark"] .top-nav .nav-links li > a.dropbtn.active {
+        [data-theme="dark"] .top-nav .nav-links li > a.dropbtn.active,
+        [data-theme="dark"] .top-nav .nav-links li > button.dropbtn.active {
             background-color: rgba(59, 130, 246, 0.22);
             color: #93c5fd;
+        }
+
+        /* Full-page subtle dimmed backdrop when top menu / mobile drawer is open */
+        .ci3d-nav-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            background: rgba(15, 23, 42, 0.44);
+            backdrop-filter: blur(2.5px);
+            -webkit-backdrop-filter: blur(2.5px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        [data-theme="dark"] .ci3d-nav-backdrop {
+            background: rgba(2, 6, 23, 0.64);
+        }
+
+        .ci3d-nav-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
         }
 
         /* Right Actions */
@@ -555,11 +601,18 @@ function renderNavbar(basePath) {
             box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.68) !important;
         }
 
-        .top-nav .dropdown:hover .dropdown-content,
+        .top-nav .dropdown:hover .dropdown-content {
+            visibility: hidden !important;
+            opacity: 0 !important;
+            transform: translateY(6px) !important;
+            pointer-events: none;
+        }
+
         .top-nav .dropdown.open .dropdown-content {
             visibility: visible !important;
             opacity: 1 !important;
             transform: translateY(0) !important;
+            pointer-events: auto;
         }
 
         .top-nav .dropdown-content .dropdown-header {
@@ -1125,7 +1178,8 @@ function renderNavbar(basePath) {
         /* Tablet Breakpoint (<= 1120px) */
         @media (max-width: 1120px) {
             .nav-brand-sep { margin: 0 12px; }
-            .top-nav .nav-links li > a.dropbtn { padding: 6px 9px !important; font-size: 12px !important; }
+            .top-nav .nav-links li > a.dropbtn,
+            .top-nav .nav-links li > button.dropbtn { padding: 6px 9px !important; font-size: 12px !important; }
             .top-nav .search-container { width: 145px !important; }
         }
 
@@ -1308,10 +1362,40 @@ function renderNavbar(basePath) {
 
     document.getElementById('navbar-placeholder').innerHTML = navbarHTML;
 
+    // Ensure shared dimmed backdrop lives directly under body (below #navbar-placeholder z-index: 9999)
+    let navBackdrop = document.getElementById('ci3dNavBackdrop');
+    if (!navBackdrop) {
+        navBackdrop = document.createElement('div');
+        navBackdrop.id = 'ci3dNavBackdrop';
+        navBackdrop.className = 'ci3d-nav-backdrop';
+        navBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(navBackdrop);
+    }
+
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileNavDrawer');
     const profileDropdown = document.getElementById('profileDropdown');
     const profileBtn = document.getElementById('profileMenuBtn');
+    const navDropdowns = Array.from(document.querySelectorAll('.top-nav .nav-links li.nav-dropdown'));
+
+    function syncNavBackdrop() {
+        if (!navBackdrop) return;
+        const anyNavOpen = navDropdowns.some(li => li.classList.contains('open'));
+        const profileOpen = Boolean(profileDropdown && profileDropdown.classList.contains('open'));
+        const drawerOpen = Boolean(mobileDrawer && mobileDrawer.classList.contains('open'));
+        const shouldShow = anyNavOpen || profileOpen || drawerOpen;
+        navBackdrop.classList.toggle('open', shouldShow);
+        navBackdrop.setAttribute('aria-hidden', String(!shouldShow));
+    }
+
+    function closeNavDropdowns(exceptLi) {
+        navDropdowns.forEach(li => {
+            if (exceptLi && li === exceptLi) return;
+            li.classList.remove('open');
+            const btn = li.querySelector('button.dropbtn');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    }
 
     function closeMobileDrawer() {
         if (!mobileDrawer || !mobileBtn) return;
@@ -1327,15 +1411,49 @@ function renderNavbar(basePath) {
         profileBtn.setAttribute('aria-expanded', 'false');
     }
 
+    function closeAllNavMenus() {
+        closeNavDropdowns();
+        closeMobileDrawer();
+        closeProfileMenu();
+        syncNavBackdrop();
+    }
+
+    window.closeAllNavMenus = closeAllNavMenus;
+
+    navBackdrop.addEventListener('click', () => {
+        closeAllNavMenus();
+    });
+
+    // Click/Tap Toggle for Top Navbar Dropdowns (no direct navigation on parent header)
+    navDropdowns.forEach(li => {
+        const trigger = li.querySelector('button.dropbtn');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof window.closeUpdatesPopover === 'function') window.closeUpdatesPopover();
+            closeProfileMenu();
+            closeMobileDrawer();
+            const willOpen = !li.classList.contains('open');
+            closeNavDropdowns(li);
+            li.classList.toggle('open', willOpen);
+            trigger.setAttribute('aria-expanded', String(willOpen));
+            syncNavBackdrop();
+        });
+    });
+
     // Mobile & Tablet Drawer Toggle
     if (mobileBtn && mobileDrawer) {
         mobileBtn.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (typeof window.closeUpdatesPopover === 'function') window.closeUpdatesPopover();
+            closeNavDropdowns();
             closeProfileMenu();
             const isOpen = mobileDrawer.classList.toggle('open');
             mobileBtn.classList.toggle('is-open', isOpen);
             mobileBtn.setAttribute('aria-expanded', String(isOpen));
             mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+            syncNavBackdrop();
         });
 
         // Accordion Dropdown Toggle inside Mobile Drawer
@@ -1368,9 +1486,12 @@ function renderNavbar(basePath) {
     if (profileBtn && profileDropdown) {
         profileBtn.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (typeof window.closeUpdatesPopover === 'function') window.closeUpdatesPopover();
+            closeNavDropdowns();
             closeMobileDrawer();
             const isOpen = profileDropdown.classList.toggle('open');
             profileBtn.setAttribute('aria-expanded', String(isOpen));
+            syncNavBackdrop();
         });
     }
 
@@ -1407,8 +1528,7 @@ function renderNavbar(basePath) {
 
     function openAdminModal() {
         if (!adminModal) return;
-        closeProfileMenu();
-        closeMobileDrawer();
+        closeAllNavMenus();
         if (adminError) adminError.classList.remove('show');
         if (adminInput) {
             adminInput.value = '';
@@ -1465,18 +1585,25 @@ function renderNavbar(basePath) {
 
     // Close open menus on outside click or Escape
     document.addEventListener('click', (e) => {
+        let changed = false;
+        if (navDropdowns.some(li => li.classList.contains('open') && !li.contains(e.target))) {
+            closeNavDropdowns();
+            changed = true;
+        }
         if (mobileDrawer && mobileDrawer.classList.contains('open') && !mobileDrawer.contains(e.target) && !mobileBtn.contains(e.target)) {
             closeMobileDrawer();
+            changed = true;
         }
         if (profileDropdown && profileDropdown.classList.contains('open') && !profileDropdown.contains(e.target)) {
             closeProfileMenu();
+            changed = true;
         }
+        if (changed) syncNavBackdrop();
     });
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            closeMobileDrawer();
-            closeProfileMenu();
+            closeAllNavMenus();
             closeAdminModal();
         }
     });
