@@ -80,65 +80,72 @@
         }
         .hero-orb {
             position: absolute;
-            border-radius: 999px;
-            filter: blur(46px);
+            filter: blur(28px);
+            mix-blend-mode: screen;
             will-change: transform, opacity;
         }
         .hero-orb-cyan {
             width: 44%;
-            height: 150%;
-            left: 0%;
-            top: -32%;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 70%);
-            animation: heroOrbCyan 14s ease-in-out infinite alternate;
+            height: 145%;
+            left: -8%;
+            top: -36%;
+            border-radius: 55% 45% 60% 40%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(56, 189, 248, 0.58) 0%, rgba(14, 165, 233, 0.26) 44%, rgba(56, 189, 248, 0) 72%);
+            animation: heroOrbCyan 8.5s ease-in-out infinite alternate;
         }
         .hero-orb-violet {
             width: 42%;
-            height: 155%;
-            left: 30%;
-            top: -48%;
-            background: radial-gradient(circle, rgba(129, 140, 248, 0.24) 0%, rgba(129, 140, 248, 0) 70%);
-            animation: heroOrbViolet 18s ease-in-out infinite alternate;
+            height: 150%;
+            left: 28%;
+            top: -42%;
+            border-radius: 44% 56% 48% 52%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(168, 85, 247, 0.56) 0%, rgba(129, 140, 248, 0.28) 44%, rgba(139, 92, 246, 0) 72%);
+            animation: heroOrbViolet 10.5s ease-in-out infinite alternate;
         }
         .hero-orb-mint {
             width: 42%;
-            height: 145%;
-            right: 0%;
-            top: -20%;
-            background: radial-gradient(circle, rgba(45, 212, 191, 0.22) 0%, rgba(45, 212, 191, 0) 70%);
-            animation: heroOrbMint 16s ease-in-out infinite alternate;
+            height: 140%;
+            right: -8%;
+            top: -28%;
+            border-radius: 54% 46% 44% 56%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(52, 211, 153, 0.54) 0%, rgba(45, 212, 191, 0.24) 45%, rgba(45, 212, 191, 0) 72%);
+            animation: heroOrbMint 9.5s ease-in-out infinite alternate;
         }
         .hero-aurora-sheen {
             position: absolute;
-            inset: -20%;
+            inset: -30% -26%;
+            filter: blur(18px);
+            mix-blend-mode: screen;
             background: linear-gradient(
-                115deg,
-                transparent 28%,
-                rgba(125, 211, 252, 0.055) 45%,
-                rgba(167, 139, 250, 0.065) 52%,
-                transparent 68%
+                104deg,
+                transparent 20%,
+                rgba(52, 211, 153, 0.24) 34%,
+                rgba(56, 189, 248, 0.30) 47%,
+                rgba(168, 85, 247, 0.28) 59%,
+                transparent 75%
             );
-            background-size: 220% 220%;
-            animation: heroSheenSweep 15s ease-in-out infinite alternate;
+            will-change: transform, opacity;
+            animation: heroSheenSweep 7.5s ease-in-out infinite alternate;
         }
         @keyframes heroOrbCyan {
-            0%   { transform: translate3d(-4%, 2%, 0) scale(1); opacity: 0.88; }
-            50%  { transform: translate3d(12%, -8%, 0) scale(1.12); opacity: 1; }
-            100% { transform: translate3d(20%, 6%, 0) scale(0.96); opacity: 0.85; }
+            0%   { transform: translate3d(-10%, -8%, 0) rotate(-12deg) scale(1.0, 0.92); opacity: 0.78; }
+            50%  { transform: translate3d(42%, 14%, 0) rotate(8deg) scale(1.18, 1.08); opacity: 1; }
+            100% { transform: translate3d(82%, -6%, 0) rotate(-6deg) scale(0.96, 1.12); opacity: 0.84; }
         }
         @keyframes heroOrbViolet {
-            0%   { transform: translate3d(0%, 4%, 0) scale(1); opacity: 0.82; }
-            50%  { transform: translate3d(-14%, 10%, 0) scale(1.14); opacity: 1; }
-            100% { transform: translate3d(14%, -6%, 0) scale(0.98); opacity: 0.86; }
+            0%   { transform: translate3d(-34%, 14%, 0) rotate(-10deg) scale(1.04); opacity: 0.76; }
+            50%  { transform: translate3d(28%, -12%, 0) rotate(12deg) scale(1.2, 0.96); opacity: 1; }
+            100% { transform: translate3d(-6%, 18%, 0) rotate(-4deg) scale(0.95, 1.1); opacity: 0.82; }
         }
         @keyframes heroOrbMint {
-            0%   { transform: translate3d(4%, -4%, 0) scale(1); opacity: 0.82; }
-            50%  { transform: translate3d(-14%, 8%, 0) scale(1.12); opacity: 1; }
-            100% { transform: translate3d(-6%, -10%, 0) scale(0.96); opacity: 0.85; }
+            0%   { transform: translate3d(14%, 12%, 0) rotate(10deg) scale(1.02); opacity: 0.78; }
+            50%  { transform: translate3d(-40%, -14%, 0) rotate(-10deg) scale(1.2, 0.96); opacity: 1; }
+            100% { transform: translate3d(-78%, 10%, 0) rotate(6deg) scale(0.96, 1.1); opacity: 0.84; }
         }
         @keyframes heroSheenSweep {
-            0%   { background-position: 0% 50%; }
-            100% { background-position: 100% 50%; }
+            0%   { transform: translate3d(-22%, -5%, 0) skewX(-16deg) scaleY(0.96); opacity: 0.72; }
+            50%  { transform: translate3d(2%, 5%, 0) skewX(-8deg) scaleY(1.08); opacity: 1; }
+            100% { transform: translate3d(22%, -3%, 0) skewX(-14deg) scaleY(0.98); opacity: 0.78; }
         }
         @keyframes searchGlowShift {
             0%   { background-position: 0% 50%; opacity: 0.66; }
@@ -146,7 +153,10 @@
             100% { background-position: 0% 50%; opacity: 0.66; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .hero-orb, .hero-aurora-sheen, .ai-search-box-wrapper::before {
+            .hero-orb, .hero-aurora-sheen {
+                animation-duration: 24s;
+            }
+            .ai-search-box-wrapper::before {
                 animation: none !important;
             }
         }
@@ -159,18 +169,19 @@
             color: #ffffff;
             margin: 0 0 6px;
             letter-spacing: 0.5px;
-            text-shadow: 0 2px 16px rgba(56, 189, 248, 0.24);
+            text-shadow: 0 2px 14px rgba(2, 6, 23, 0.55), 0 0 22px rgba(56, 189, 248, 0.28);
         }
 
         .hero p {
             position: relative;
             z-index: 2;
             font-size: 13.5px;
-            color: #cbd5e1;
+            color: #e2e8f0;
             max-width: 660px;
             margin: 0 auto;
             line-height: 1.5;
             font-weight: 300;
+            text-shadow: 0 1px 8px rgba(2, 6, 23, 0.5);
         }
 
         /* --- MINIMALIST APP.AI SEARCH BAR (HIGH-CONTRAST CAPSULE ON DARK HERO) --- */
@@ -463,10 +474,9 @@
             justify-content: center;
         }
 
-        .ai-search-logo-img {
-            width: 24px;
-            height: 24px;
-            object-fit: contain;
+        .ai-search-icon svg {
+            width: 21px;
+            height: 21px;
             display: block;
             flex-shrink: 0;
         }
@@ -1327,12 +1337,8 @@
                 gap: 4px;
             }
             .ai-search-icon svg {
-                width: 15px;
-                height: 15px;
-            }
-            .ai-search-logo-img {
-                width: 20px;
-                height: 20px;
+                width: 18px;
+                height: 18px;
             }
             .ai-search-input {
                 font-size: 12px;
@@ -1460,7 +1466,9 @@
         <div class="ai-search-box-wrapper">
             <div class="ai-search-bar">
                 <span class="ai-search-icon" aria-hidden="true">
-                    <img src="images/ai-search-logo.png?v=2" alt="" class="ai-search-logo-img" width="24" height="24">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                    </svg>
                 </span>
                 <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP.AI">
                 <button type="button" id="clearAiBtn" class="ai-clear-btn" title="ล้างการค้นหา">&times;</button>
