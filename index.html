@@ -147,23 +147,28 @@
             50%  { transform: translate3d(2%, 5%, 0) skewX(-8deg) scaleY(1.08); opacity: 1; }
             100% { transform: translate3d(22%, -3%, 0) skewX(-14deg) scaleY(0.98); opacity: 0.78; }
         }
-        @keyframes searchGlowShift {
-            0%   { background-position: 0% 50%; opacity: 0.58; }
-            50%  { background-position: 100% 50%; opacity: 0.82; }
-            100% { background-position: 0% 50%; opacity: 0.58; }
+        @property --ai-rainbow-angle {
+            syntax: '<angle>';
+            inherits: false;
+            initial-value: 0deg;
         }
-        @keyframes searchSparkleRim {
-            0%   { background-position: 0% 50%; opacity: 0.86; }
-            50%  { background-position: 100% 50%; opacity: 1; }
-            100% { background-position: 0% 50%; opacity: 0.86; }
+        @keyframes aiRainbowSpin {
+            0%   { --ai-rainbow-angle: 0deg; }
+            100% { --ai-rainbow-angle: 360deg; }
+        }
+        @keyframes aiMicPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.55); }
+            70%  { box-shadow: 0 0 0 9px rgba(234, 67, 53, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(234, 67, 53, 0); }
         }
         @media (prefers-reduced-motion: reduce) {
             .hero-orb, .hero-aurora-sheen {
                 animation-duration: 24s;
             }
             .ai-search-box-wrapper::before,
-            .ai-search-box-wrapper::after {
-                animation-duration: 18s;
+            .ai-search-box-wrapper::after,
+            .card-upd-badge::before {
+                animation-duration: 8.5s;
             }
         }
 
@@ -192,62 +197,105 @@
 
         /* --- MINIMALIST APP.AI SEARCH BAR (HIGH-CONTRAST CAPSULE ON DARK HERO) --- */
         .ai-search-box-wrapper {
-            max-width: 680px;
+            max-width: 700px;
             width: 100%;
             margin: 16px auto 0;
             position: relative;
             z-index: 40;
             box-sizing: border-box;
         }
+        /* Soft diffused Google AI rainbow outer aura — blooms & activates on hover, focus, or voice */
         .ai-search-box-wrapper::before {
             content: '';
             position: absolute;
-            inset: -2.5px;
+            inset: -7px -9px;
             border-radius: 999px;
-            background: linear-gradient(
-                95deg,
-                rgba(56, 189, 248, 0.72) 0%,
-                rgba(255, 255, 255, 0.96) 24%,
-                rgba(125, 211, 252, 0.85) 48%,
-                rgba(240, 249, 255, 0.98) 72%,
-                rgba(56, 189, 248, 0.72) 100%
+            background: conic-gradient(
+                from var(--ai-rainbow-angle),
+                #4285f4 0deg,
+                #9b72cb 62deg,
+                #ea4335 128deg,
+                #fbbc05 205deg,
+                #34a853 280deg,
+                #4285f4 360deg
             );
-            background-size: 240% 100%;
-            filter: blur(3.5px);
-            opacity: 0.65;
+            filter: blur(12px);
+            opacity: 0;
+            transform: scale(0.95);
             z-index: 0;
             pointer-events: none;
-            animation: searchGlowShift 6s ease-in-out infinite;
-            transition: opacity 0.25s ease, filter 0.25s ease;
+            animation: aiRainbowSpin 2.8s linear infinite;
+            animation-play-state: paused;
+            transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.36s ease;
         }
+        /* Inner soft diffused rainbow mist hugging the capsule edge (blurred, not a crisp stroke) */
         .ai-search-box-wrapper::after {
             content: '';
             position: absolute;
-            inset: -2px;
+            inset: -3px -4px;
             border-radius: 999px;
-            background: linear-gradient(
-                100deg,
-                rgba(125, 211, 252, 0.78) 0%,
-                rgba(255, 255, 255, 1) 20%,
-                rgba(56, 189, 248, 0.92) 44%,
-                rgba(255, 255, 255, 1) 68%,
-                rgba(186, 230, 253, 0.84) 86%,
-                rgba(125, 211, 252, 0.78) 100%
+            background: conic-gradient(
+                from var(--ai-rainbow-angle),
+                #4285f4 0deg,
+                #9b72cb 62deg,
+                #ea4335 128deg,
+                #fbbc05 205deg,
+                #34a853 280deg,
+                #4285f4 360deg
             );
-            background-size: 260% 100%;
-            filter: none;
-            opacity: 0.95;
+            filter: blur(4px);
+            opacity: 0;
+            transform: scale(0.97);
             z-index: 1;
             pointer-events: none;
-            animation: searchSparkleRim 5.5s ease-in-out infinite;
-            transition: opacity 0.25s ease;
+            animation: aiRainbowSpin 2.8s linear infinite;
+            animation-play-state: paused;
+            transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.32s ease;
         }
-        .ai-search-box-wrapper:focus-within::before {
+        .ai-search-box-wrapper:hover::before,
+        .ai-search-box-wrapper:focus-within::before,
+        .ai-search-box-wrapper.is-listening::before,
+        .ai-search-box-wrapper.is-rainbow-active::before {
             opacity: 0.90;
-            filter: blur(4.5px);
+            transform: scale(1);
+            filter: blur(19px);
+            animation-play-state: running;
+            animation-duration: 2.8s;
         }
-        .ai-search-box-wrapper:focus-within::after {
-            opacity: 1;
+        .ai-search-box-wrapper:hover::after,
+        .ai-search-box-wrapper:focus-within::after,
+        .ai-search-box-wrapper.is-listening::after,
+        .ai-search-box-wrapper.is-rainbow-active::after {
+            opacity: 0.80;
+            transform: scale(1);
+            filter: blur(7.5px);
+            animation-play-state: running;
+            animation-duration: 2.8s;
+        }
+        .ai-search-box-wrapper.is-listening::before,
+        .ai-search-box-wrapper.is-listening::after {
+            animation-duration: 1.8s;
+        }
+        /* On touch devices without hover, show gentle resting glow and bloom full on tap/focus */
+        @media (hover: none) {
+            .ai-search-box-wrapper::before {
+                opacity: 0.38;
+                transform: scale(1);
+                filter: blur(16px);
+                animation-play-state: running;
+                animation-duration: 5.5s;
+            }
+            .ai-search-box-wrapper::after {
+                opacity: 0.26;
+                transform: scale(1);
+                filter: blur(6.5px);
+                animation-play-state: running;
+                animation-duration: 5.5s;
+            }
         }
 
         /* --- PERSISTENT 4-TOPIC UPDATE NOTIFICATION BELL (BACK OF SEARCH BAR) --- */
@@ -432,36 +480,67 @@
             border-top: 1px solid var(--border-color);
             text-align: center;
         }
-        /* Subtle persistent update pill on updated Product cards */
+        /* Compact New badge with soft diffused rainbow glow edge (no leading dot) */
         .card-upd-badge {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 9px;
+            right: 9px;
+            z-index: 2;
+            isolation: isolate;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            font-size: 10px;
+            justify-content: center;
+            font-size: 8.5px;
             font-weight: 600;
-            padding: 2px 8px;
+            line-height: 1;
+            letter-spacing: 0.25px;
+            padding: 3px 6.5px;
             border-radius: 999px;
-            background: rgba(37, 99, 235, 0.1);
-            color: #2563eb;
-            border: 1px solid rgba(37, 99, 235, 0.22);
+            background: transparent;
+            color: #1e293b;
             pointer-events: none;
         }
         .card-upd-badge::before {
             content: '';
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: #2563eb;
+            position: absolute;
+            inset: -2.5px -3.5px;
+            border-radius: 999px;
+            background: conic-gradient(
+                from var(--ai-rainbow-angle),
+                #4285f4 0deg,
+                #9b72cb 62deg,
+                #ea4335 128deg,
+                #fbbc05 205deg,
+                #34a853 280deg,
+                #4285f4 360deg
+            );
+            filter: blur(4px);
+            opacity: 0.82;
+            z-index: -2;
+            pointer-events: none;
+            animation: aiRainbowSpin 4.6s linear infinite;
+        }
+        .card-upd-badge::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            z-index: -1;
+            pointer-events: none;
         }
         [data-theme="dark"] .card-upd-badge {
-            background: rgba(59, 130, 246, 0.18);
-            color: #93c5fd;
-            border-color: rgba(96, 165, 250, 0.34);
+            color: #f1f5f9;
         }
-        [data-theme="dark"] .card-upd-badge::before { background: #60a5fa; }
+        [data-theme="dark"] .card-upd-badge::before {
+            filter: blur(4.5px);
+            opacity: 0.88;
+        }
+        [data-theme="dark"] .card-upd-badge::after {
+            background: #1e293b;
+            border-color: rgba(255, 255, 255, 0.14);
+        }
 
         .ai-search-bar {
             position: relative;
@@ -470,45 +549,37 @@
             align-items: center;
             gap: 6px;
             background: #ffffff;
-            border: 1px solid rgba(240, 249, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             border-radius: 999px;
             padding: 5px 6px 5px 16px;
-            box-shadow:
-                0 0 5px rgba(224, 242, 254, 0.65),
-                0 0 9px rgba(56, 189, 248, 0.30),
-                0 6px 16px -8px rgba(2, 6, 23, 0.42);
-            transition: all 0.22s ease;
+            box-shadow: 0 8px 24px -10px rgba(2, 6, 23, 0.45);
+            transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
             width: 100%;
             box-sizing: border-box;
         }
 
-        .ai-search-bar:focus-within {
+        .ai-search-box-wrapper:hover .ai-search-bar,
+        .ai-search-box-wrapper:focus-within .ai-search-bar,
+        .ai-search-box-wrapper.is-listening .ai-search-bar,
+        .ai-search-box-wrapper.is-rainbow-active .ai-search-bar {
             background: #ffffff;
-            border-color: #ffffff;
-            box-shadow:
-                0 0 0 1px rgba(224, 242, 254, 0.85),
-                0 0 7px rgba(240, 249, 255, 0.82),
-                0 0 12px rgba(56, 189, 248, 0.42),
-                0 8px 18px -8px rgba(2, 6, 23, 0.46);
+            border-color: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 10px 26px -10px rgba(2, 6, 23, 0.46);
         }
 
         [data-theme="dark"] .ai-search-bar {
             background: #1e293b;
-            border: 1px solid rgba(224, 242, 254, 0.62);
-            box-shadow:
-                0 0 5px rgba(186, 230, 253, 0.45),
-                0 0 9px rgba(56, 189, 248, 0.30),
-                0 8px 18px -8px rgba(0, 0, 0, 0.68);
+            border: 1px solid rgba(148, 163, 184, 0.30);
+            box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.72);
         }
 
-        [data-theme="dark"] .ai-search-bar:focus-within {
+        [data-theme="dark"] .ai-search-box-wrapper:hover .ai-search-bar,
+        [data-theme="dark"] .ai-search-box-wrapper:focus-within .ai-search-bar,
+        [data-theme="dark"] .ai-search-box-wrapper.is-listening .ai-search-bar,
+        [data-theme="dark"] .ai-search-box-wrapper.is-rainbow-active .ai-search-bar {
             background: #1e293b;
-            border-color: rgba(240, 249, 255, 0.92);
-            box-shadow:
-                0 0 0 1px rgba(186, 230, 253, 0.62),
-                0 0 7px rgba(224, 242, 254, 0.62),
-                0 0 12px rgba(56, 189, 248, 0.44),
-                0 10px 20px -8px rgba(0, 0, 0, 0.72);
+            border-color: rgba(255, 255, 255, 0.24);
+            box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.76);
         }
 
         .ai-search-icon {
@@ -578,6 +649,99 @@
 
         [data-theme="dark"] .ai-clear-btn:hover {
             color: #ffffff;
+        }
+
+        .ai-voice-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #475569;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+            transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+        }
+
+        .ai-voice-btn:hover {
+            background: rgba(66, 133, 244, 0.10);
+            color: #2563eb;
+        }
+
+        [data-theme="dark"] .ai-voice-btn {
+            color: #cbd5e1;
+        }
+
+        [data-theme="dark"] .ai-voice-btn:hover {
+            background: rgba(96, 165, 250, 0.16);
+            color: #93c5fd;
+        }
+
+        .ai-voice-btn.is-listening {
+            background: linear-gradient(135deg, #ea4335 0%, #f43f5e 100%);
+            color: #ffffff;
+            animation: aiMicPulse 1.4s ease-out infinite;
+        }
+
+        .ai-voice-btn.is-listening:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #e11d48 100%);
+            color: #ffffff;
+        }
+
+        .ai-voice-status {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.92);
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            font-size: 11.5px;
+            font-weight: 400;
+            white-space: nowrap;
+            max-width: calc(100vw - 32px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 8px 22px -6px rgba(2, 6, 23, 0.55);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 65;
+        }
+
+        .ai-voice-status.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .ai-voice-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ef4444;
+            flex-shrink: 0;
+            display: none;
+        }
+
+        .ai-voice-status.listening .ai-voice-dot {
+            display: inline-block;
+            animation: aiMicPulse 1.3s ease-out infinite;
+        }
+
+        .ai-voice-status.error {
+            background: rgba(127, 29, 29, 0.94);
+            border-color: rgba(248, 113, 113, 0.45);
+            color: #fee2e2;
         }
 
         .ai-ask-btn {
@@ -1375,8 +1539,8 @@
             .card-upd-badge {
                 top: 7px;
                 right: 7px;
-                font-size: 9px;
-                padding: 1px 6px;
+                font-size: 7.5px;
+                padding: 2.5px 5.5px;
             }
             .ai-search-bar {
                 padding: 4px 5px 4px 12px;
@@ -1389,6 +1553,14 @@
             .ai-search-input {
                 font-size: 12px;
                 padding: 3px 0;
+            }
+            .ai-voice-btn {
+                width: 28px;
+                height: 28px;
+            }
+            .ai-voice-btn svg {
+                width: 15px;
+                height: 15px;
             }
             .ai-ask-btn {
                 height: 28px;
@@ -1508,9 +1680,9 @@
         <h1>TOOL PRODUCTS</h1>
         <p>แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อการขาย</p>
         
-        <!-- APP.AI SMART SEARCH BAR + UPDATE BELL -->
-        <div class="ai-search-box-wrapper">
-            <div class="ai-search-bar">
+        <!-- APP.AI SMART SEARCH BAR + VOICE + UPDATE BELL -->
+        <div class="ai-search-box-wrapper" id="aiSearchWrapper">
+            <div class="ai-search-bar" id="aiSearchBar">
                 <span class="ai-search-icon" aria-hidden="true">
                     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
@@ -1518,6 +1690,14 @@
                 </span>
                 <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP.AI">
                 <button type="button" id="clearAiBtn" class="ai-clear-btn" title="ล้างการค้นหา">&times;</button>
+                <button type="button" id="voiceSearchBtn" class="ai-voice-btn" title="ค้นหาด้วยเสียง (ไมโครโฟน)" aria-label="ค้นหาด้วยเสียง" aria-pressed="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                        <path d="M5 10a7 7 0 0 0 14 0"></path>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                        <line x1="8.5" y1="21" x2="15.5" y2="21"></line>
+                    </svg>
+                </button>
                 <button type="button" id="askAppAiBtn" class="ai-ask-btn" title="ค้นหาและสรุปข้อมูลด้วย APP.AI"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.75 4.4A7.2 7.2 0 1 0 17.6 12.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.7 16.7L20.1 21.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 3.3L17.45 6.25L20.4 7.2L17.45 8.15L16.5 11.1L15.55 8.15L12.6 7.2L15.55 6.25Z" fill="currentColor"/><path d="M20.6 1.8L21.1 3.15L22.45 3.65L21.1 4.15L20.6 5.5L20.1 4.15L18.75 3.65L20.1 3.15Z" fill="currentColor"/><path d="M20.8 8.2L21.25 9.35L22.4 9.8L21.25 10.25L20.8 11.4L20.35 10.25L19.2 9.8L20.35 9.35Z" fill="currentColor"/></svg><span>ค้นหา</span></button>
                 <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิด Buddy Connect / APP.AI">APP.AI ↗</button>
                 <div class="upd-bell-wrap" id="updBellWrap">
@@ -1540,6 +1720,10 @@
                     </div>
                 </div>
             </div>
+            <div class="ai-voice-status" id="aiVoiceStatus" role="status" aria-live="polite">
+                <span class="ai-voice-dot" aria-hidden="true"></span>
+                <span id="aiVoiceStatusText"></span>
+            </div>
         </div>
     </header>
 
@@ -1556,7 +1740,7 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261210_v7"></script>
+    <script src="navbar.js?v=20261210_v8"></script>
     <script src="cms-data.js?v=20261206_v2"></script>
     <script src="cms-catalog.js?v=20261208_v4"></script>
     <script src="cms-overrides.js?v=20261208"></script>
@@ -1887,7 +2071,7 @@
 
                 const updatedSlugs = getLatestUpdatedSlugSet();
                 const updBadgeHtml = updatedSlugs.has(product.slug)
-                    ? '<span class="card-upd-badge">อัปเดตใหม่</span>'
+                    ? '<span class="card-upd-badge">New</span>'
                     : '';
                 grid.innerHTML += `
                 <a href="${product.link}" class="card" data-slug="${product.slug || ''}">
@@ -1902,13 +2086,27 @@
             });
         }
 
-        // APP.AI SEARCH ENGINE HOOK
+        // APP.AI SEARCH ENGINE + VOICE MICROPHONE HOOK
         function setupAiSearch() {
+            const aiWrapper = document.getElementById('aiSearchWrapper');
+            const aiBar = document.getElementById('aiSearchBar');
             const aiInput = document.getElementById('aiSearchInput');
             const clearBtn = document.getElementById('clearAiBtn');
+            const voiceBtn = document.getElementById('voiceSearchBtn');
+            const voiceStatus = document.getElementById('aiVoiceStatus');
+            const voiceStatusText = document.getElementById('aiVoiceStatusText');
             const askBtn = document.getElementById('askAppAiBtn');
 
             if (aiInput) {
+                // Clicking empty space on search capsule focuses input & triggers Google AI rainbow border
+                if (aiBar) {
+                    aiBar.addEventListener('click', function (e) {
+                        if (!e.target.closest('button') && !e.target.closest('.upd-popover')) {
+                            aiInput.focus();
+                        }
+                    });
+                }
+
                 aiInput.addEventListener('input', function () {
                     const q = this.value.trim();
                     if (clearBtn) clearBtn.style.display = q ? 'flex' : 'none';
@@ -1945,12 +2143,172 @@
 
                 // Keep placeholder crisp and unclipped on both desktop and narrow mobile screens
                 const syncSearchPlaceholder = function () {
+                    if (aiWrapper && aiWrapper.classList.contains('is-listening')) return;
                     aiInput.placeholder = window.innerWidth <= 520
-                        ? 'ค้นหาซอฟต์แวร์ คู่มือ หรือถาม AI'
+                        ? 'ค้นหาซอฟต์แวร์ หรือพูดถาม AI'
                         : 'ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP.AI';
                 };
                 syncSearchPlaceholder();
                 window.addEventListener('resize', syncSearchPlaceholder);
+
+                // Voice Search via Web Speech API (TH / EN auto-detect from navbar language)
+                if (voiceBtn) {
+                    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    let recognition = null;
+                    let isListening = false;
+                    let statusTimer = null;
+                    let latestTranscript = '';
+
+                    const isEnLang = function () {
+                        const btn = document.getElementById('navLangToggleBtn');
+                        return btn && btn.getAttribute('data-lang') === 'en';
+                    };
+
+                    const showVoiceStatus = function (msg, mode, autoHideMs) {
+                        if (!voiceStatus || !voiceStatusText) return;
+                        if (statusTimer) { clearTimeout(statusTimer); statusTimer = null; }
+                        voiceStatusText.textContent = msg;
+                        voiceStatus.className = 'ai-voice-status visible' + (mode ? ' ' + mode : '');
+                        if (autoHideMs) {
+                            statusTimer = setTimeout(function () {
+                                voiceStatus.classList.remove('visible', 'listening', 'error');
+                            }, autoHideMs);
+                        }
+                    };
+
+                    const hideVoiceStatus = function () {
+                        if (!voiceStatus) return;
+                        if (statusTimer) { clearTimeout(statusTimer); statusTimer = null; }
+                        voiceStatus.classList.remove('visible', 'listening', 'error');
+                    };
+
+                    const setListeningUi = function (active) {
+                        isListening = active;
+                        voiceBtn.classList.toggle('is-listening', active);
+                        voiceBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                        if (aiWrapper) aiWrapper.classList.toggle('is-listening', active);
+                        if (active) {
+                            aiInput.placeholder = isEnLang()
+                                ? 'Listening... speak now'
+                                : 'กำลังฟัง... พูดคำค้นหาได้เลย';
+                        } else {
+                            syncSearchPlaceholder();
+                        }
+                    };
+
+                    voiceBtn.addEventListener('click', function () {
+                        if (!SpeechRec) {
+                            showVoiceStatus(
+                                isEnLang()
+                                    ? 'Voice search is not supported in this browser (use Chrome / Edge / Safari)'
+                                    : 'เบราว์เซอร์นี้ไม่รองรับการค้นหาด้วยเสียง (แนะนำ Chrome / Edge / Safari)',
+                                'error',
+                                4500
+                            );
+                            return;
+                        }
+
+                        if (isListening && recognition) {
+                            try { recognition.stop(); } catch (_) {}
+                            return;
+                        }
+
+                        try {
+                            recognition = new SpeechRec();
+                            recognition.lang = isEnLang() ? 'en-US' : 'th-TH';
+                            recognition.interimResults = true;
+                            recognition.continuous = false;
+                            recognition.maxAlternatives = 1;
+                            latestTranscript = '';
+
+                            recognition.onstart = function () {
+                                setListeningUi(true);
+                                aiInput.focus();
+                                showVoiceStatus(
+                                    isEnLang()
+                                        ? 'Listening... tap mic again to stop'
+                                        : 'กำลังฟัง... พูดคำค้นหาได้เลย (แตะไมค์อีกครั้งเพื่อหยุด)',
+                                    'listening',
+                                    0
+                                );
+                            };
+
+                            recognition.onresult = function (event) {
+                                let interim = '';
+                                let finalText = '';
+                                for (let i = 0; i < event.results.length; i++) {
+                                    const piece = event.results[i][0].transcript;
+                                    if (event.results[i].isFinal) {
+                                        finalText += piece;
+                                    } else {
+                                        interim += piece;
+                                    }
+                                }
+                                const combined = (finalText || interim).trim();
+                                if (combined) {
+                                    latestTranscript = combined;
+                                    aiInput.value = combined;
+                                    if (clearBtn) clearBtn.style.display = 'flex';
+                                    executeAiSearch(combined, false);
+                                }
+                            };
+
+                            recognition.onerror = function (event) {
+                                const code = event && event.error ? event.error : '';
+                                setListeningUi(false);
+                                if (code === 'not-allowed' || code === 'service-not-allowed') {
+                                    showVoiceStatus(
+                                        isEnLang()
+                                            ? 'Microphone permission blocked — please allow mic access in browser settings'
+                                            : 'ไม่ได้รับสิทธิ์ใช้ไมโครโฟน กรุณาอนุญาตไมโครโฟนที่แถบที่อยู่ของเบราว์เซอร์',
+                                        'error',
+                                        5000
+                                    );
+                                } else if (code === 'no-speech') {
+                                    showVoiceStatus(
+                                        isEnLang()
+                                            ? 'No speech detected — tap mic and try again'
+                                            : 'ไม่ได้ยินเสียง ลองกดไมโครโฟนแล้วพูดอีกครั้ง',
+                                        'error',
+                                        3500
+                                    );
+                                } else if (code === 'aborted') {
+                                    hideVoiceStatus();
+                                } else {
+                                    showVoiceStatus(
+                                        isEnLang()
+                                            ? 'Could not capture audio — please try again'
+                                            : 'ไม่สามารถรับเสียงได้ในขณะนี้ ลองใหม่อีกครั้ง',
+                                        'error',
+                                        4000
+                                    );
+                                }
+                            };
+
+                            recognition.onend = function () {
+                                const spoken = latestTranscript.trim();
+                                setListeningUi(false);
+                                if (spoken) {
+                                    hideVoiceStatus();
+                                    executeAiSearch(spoken, true);
+                                } else if (voiceStatus && voiceStatus.classList.contains('listening')) {
+                                    hideVoiceStatus();
+                                }
+                            };
+
+                            recognition.start();
+                        } catch (err) {
+                            setListeningUi(false);
+                            showVoiceStatus(
+                                isEnLang()
+                                    ? 'Unable to start microphone right now'
+                                    : 'ไม่สามารถเปิดไมโครโฟนได้ในขณะนี้',
+                                'error',
+                                4000
+                            );
+                        }
+                    });
+                }
             }
         }
 

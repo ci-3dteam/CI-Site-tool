@@ -51,6 +51,7 @@
 
         .section-block {
             margin-bottom: 40px;
+            scroll-margin-top: 76px;
         }
 
         .section-heading {
@@ -131,6 +132,242 @@
             gap: 10px;
         }
 
+        /* --- SYSTEM UPDATE HISTORY SECTION --- */
+        .update-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .update-kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .update-kpi-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+        }
+
+        .update-kpi-card.primary {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(14, 165, 233, 0.05) 100%);
+            border-color: rgba(37, 99, 235, 0.26);
+        }
+
+        [data-theme="dark"] .update-kpi-card.primary {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(14, 165, 233, 0.10) 100%);
+            border-color: rgba(96, 165, 250, 0.34);
+        }
+
+        .update-kpi-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .update-kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+            letter-spacing: -0.3px;
+        }
+
+        .update-kpi-card.primary .update-kpi-value {
+            color: var(--accent-color);
+        }
+
+        .update-kpi-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .update-log-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .update-log-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .update-log-head-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .update-count-pill {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.10);
+            color: var(--accent-color);
+        }
+
+        .update-filter-group {
+            display: inline-flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .update-filter-btn {
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .update-filter-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .update-filter-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .update-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .update-row {
+            display: grid;
+            grid-template-columns: 56px 104px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 20px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.15s ease;
+        }
+
+        .update-row:last-child {
+            border-bottom: none;
+        }
+
+        .update-row:hover {
+            background: rgba(37, 99, 235, 0.035);
+        }
+
+        [data-theme="dark"] .update-row:hover {
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .update-num {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.09);
+            border-radius: 8px;
+            padding: 4px 0;
+            text-align: center;
+        }
+
+        .update-row.is-latest .update-num {
+            background: linear-gradient(135deg, #4f46e5, #2563eb, #0ea5e9);
+            color: #ffffff;
+        }
+
+        .update-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .update-desc {
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.5;
+            min-width: 0;
+            word-break: break-word;
+        }
+
+        .update-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            background: var(--primary-bg);
+        }
+
+        .update-tag.v2 {
+            color: #2563eb;
+            background: rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.22);
+        }
+
+        [data-theme="dark"] .update-tag.v2 {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.16);
+            border-color: rgba(96, 165, 250, 0.32);
+        }
+
+        .update-log-foot {
+            padding: 12px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(148, 163, 184, 0.05);
+        }
+
+        .update-foot-note {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .update-toggle-btn {
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--accent-color);
+            font-family: 'Prompt', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .update-toggle-btn:hover {
+            border-color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -142,11 +379,31 @@
             margin-top: auto;
         }
 
+        @media (max-width: 780px) {
+            .update-kpi-grid { grid-template-columns: 1fr; gap: 12px; }
+            .update-row {
+                grid-template-columns: 48px minmax(0, 1fr) auto;
+                gap: 8px 10px;
+                padding: 12px 14px;
+            }
+            .update-date {
+                grid-column: 2 / 4;
+                font-size: 11px;
+                order: 3;
+            }
+            .update-desc {
+                font-size: 12.5px;
+            }
+        }
+
         @media (max-width: 640px) {
             .hero-section { padding: 22px 16px 18px; }
             .hero-section h1 { font-size: 22px; }
             .content-container { padding: 20px 14px 40px; }
             .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+            .update-kpi-value { font-size: 24px; }
+            .update-log-head { padding: 13px 14px; }
+            .update-log-foot { padding: 11px 14px; }
         }
     </style>
 </head>
@@ -204,15 +461,170 @@
                 </div>
             </div>
         </div>
+
+        <!-- Section: Website Update History & Counter -->
+        <div class="section-block" id="updates">
+            <div class="section-heading">
+                <h2>ข้อมูลการอัปเดตเว็บไซต์ (Update History)</h2>
+            </div>
+
+            <div class="update-kpi-grid">
+                <div class="update-kpi-card primary">
+                    <span class="update-kpi-label">จำนวนการอัปเดตทั้งหมด (All-Time Updates)</span>
+                    <span class="update-kpi-value" id="updTotalCount">26 ครั้ง</span>
+                    <span class="update-kpi-sub">บันทึกครบจากประวัติการ Deploy ขึ้นระบบจริงตั้งแต่เริ่มต้น</span>
+                </div>
+                <div class="update-kpi-card">
+                    <span class="update-kpi-label">อัปเดตยุคโฉมใหม่ (CI-3D TOOLS v2)</span>
+                    <span class="update-kpi-value" id="updV2Count">21 ครั้ง</span>
+                    <span class="update-kpi-sub" id="updV1Sub">รุ่นเริ่มต้น (v1) 5 ครั้ง • ปรับโฉมใหม่ (v2) 21 ครั้ง</span>
+                </div>
+                <div class="update-kpi-card">
+                    <span class="update-kpi-label">อัปเดตล่าสุด (Latest Release)</span>
+                    <span class="update-kpi-value" id="updLatestDate" style="font-size: 22px; padding-top: 4px;">10 ธ.ค. 2569</span>
+                    <span class="update-kpi-sub" id="updLatestSummary">ครั้งที่ #26 • แสงรุ้งฟุ้ง Active ตอนชี้เมาส์, ไมโครโฟน AI และป้าย New โฉมใหม่</span>
+                </div>
+            </div>
+
+            <div class="update-log-panel">
+                <div class="update-log-head">
+                    <div class="update-log-head-title">
+                        <span>ประวัติการอัปเดตระบบ</span>
+                        <span class="update-count-pill" id="updBadgePill">รวม 26 ครั้ง</span>
+                    </div>
+                    <div class="update-filter-group" role="tablist" aria-label="กรองประวัติการอัปเดต">
+                        <button type="button" class="update-filter-btn active" data-filter="all">ทั้งหมด (26)</button>
+                        <button type="button" class="update-filter-btn" data-filter="v2">โฉมใหม่ v2 (21)</button>
+                        <button type="button" class="update-filter-btn" data-filter="v1">รุ่นเริ่มต้น v1 (5)</button>
+                    </div>
+                </div>
+                <div class="update-list" id="updateHistoryList"></div>
+                <div class="update-log-foot">
+                    <span class="update-foot-note" id="updFootNote">แสดงรายการล่าสุด 8 จากทั้งหมด 26 ครั้ง</span>
+                    <button type="button" class="update-toggle-btn" id="updToggleAllBtn">ดูประวัติทั้งหมด (26 ครั้ง)</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <footer>
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261210_v7"></script>
+    <script src="navbar.js?v=20261210_v8"></script>
     <script>
         renderNavbar('./');
+
+        // บันทึกประวัติการอัปเดตเว็บไซต์จริง (เรียงจากล่าสุดลงไปครั้งแรก)
+        const SITE_UPDATE_HISTORY = [
+            { num: 26, date: '10 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI/UI', shortTitle: 'แสงรุ้งฟุ้ง Active ตอนชี้เมาส์, ปุ่มไมโครโฟน และป้าย New โฉมใหม่', title: 'ปรับแสงรุ้งช่องค้นหาแบบฟุ้ง Active ทันทีเมื่อชี้เมาส์, เพิ่มปุ่มไมโครโฟนค้นหาด้วยเสียง, ย่อป้าย New ขอบฟุ้งสีรุ้งไร้จุดหน้า และเพิ่มระบบบันทึกจำนวนการอัปเดตในหน้า About Us' },
+            { num: 25, date: '10 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Mobile', title: 'ปรับแสงขอบช่องค้นหาและปิดกรอบไฮไลต์สีฟ้าตอนแตะบนโทรศัพท์ครบทุกหน้า' },
+            { num: 24, date: '9 ธ.ค. 2569', phase: 'v2', tag: 'v2 • UI', title: 'ขยายโลโก้ประกายดาวหน้าช่องค้นหา และเพิ่มแอนิเมชันแสงออโรร่าลอยเคลื่อนไหวบนพื้นหลังสีเข้ม' },
+            { num: 23, date: '9 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Nav', title: 'เพิ่มฉากหลังจางลงตอนเปิดเมนูหรือแจ้งเตือน และปรับปุ่มเมนูหลักให้กางรายการย่อยบนมือถือได้สะดวก' },
+            { num: 22, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Admin', title: 'อัปเกรดระบบจัดการ Admin (จัดลำดับ, แถบด้านข้าง, Logo Builder) และเพิ่มปุ่มแจ้งเตือนอัปเดต 4 หัวข้อหน้าแรก' },
+            { num: 21, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI', title: 'เชื่อมต่อ APP.AI กับ Buddy Connect พร้อมระบบทดสอบ Knowledge API และดัชนี FAQ 354 หัวข้อ' },
+            { num: 20, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI', title: 'เปิดตัวระบบค้นหา APP.AI หน้าแรก, JSON API สำหรับ Buddy Connect และแยกรายการไฟล์ที่ซ้อนกัน' },
+            { num: 19, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Products', title: 'อัปเกรดครบทั้ง 10 หน้าสินค้าสู่มาตรฐานเดียวกัน ย้ายข้อมูลจาก Google Sites และสร้างระบบ White-Framed Logo Builder' },
+            { num: 18, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Email', title: 'ปรับหัวข้อหน้าต่างส่งอีเมลให้กระชับ และจัดขนาดปุ่มท้ายทั้ง 3 ปุ่มให้เท่ากัน' },
+            { num: 17, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Mobile', title: 'ปรับ Pop-up เทคนิคการขาย Archicad ให้พอดี 1 หน้าจอมือถือโดยไม่ต้องเลื่อน' },
+            { num: 16, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • UX', title: 'จัดรูปแบบเทคนิคการขายเป็นแถวขยาย, ปรับช่องกรอกอีเมลพร้อมตัวอย่าง และปรับหน้าดาวน์โหลดให้สอดคล้องกับหน้าทดลองใช้' },
+            { num: 15, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Archicad', title: 'ขัดเกลารายละเอียด Archicad, ปรับปฏิทินอีเมล และตั้งค่าฟอนต์ .eml สำหรับ Outlook (TH Sarabun New 15pt)' },
+            { num: 14, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Archicad', title: 'นำปุ่มคัดลอกสคริปต์ออกจากหัวตารางเปรียบเทียบแผน Archicad' },
+            { num: 13, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Layout', title: 'รวมแถบทางลัดและปุ่มส่งอีเมลให้อยู่แถวเดียวสะอาดตาทั้งคอมพิวเตอร์และมือถือ' },
+            { num: 12, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Copy', title: 'กระชับข้อความหน้า Archicad ป้องกันการตัดคำตกบรรทัดและจัดส่วนท้ายตารางให้พอดีบรรทัดเดียว' },
+            { num: 11, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Archicad', title: 'นำปุ่มชิปซัพพอร์ตที่ซ้ำซ้อนออกจากแถบทางลัด Archicad' },
+            { num: 10, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Core', title: 'ปรับโฉมหน้า Archicad ใหม่ทั้งหน้า, เพิ่มปุ่มสลับภาษา TH/EN, คืนฟอนต์ Prompt และสร้างระบบส่งอีเมล HTML' },
+            { num: 9, date: '6 ธ.ค. 2569', phase: 'v2', tag: 'v2 • UI', title: 'เพิ่มหน้าต่าง Pop-up แบบ Liquid Glass และปรับฟอนต์ภาษาไทยให้อ่านสบายตาทั่วเว็บไซต์' },
+            { num: 8, date: '6 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Security', title: 'เพิ่มระบบล็อกอินรหัสผ่านหน้า Admin และปรับเมนูโปรไฟล์บนมือถือ' },
+            { num: 7, date: '6 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Mobile', title: 'เพิ่มเมนูมือถือแบบย่อ-ขยาย, คุมโทนเมนูโปรไฟล์ และนำการ์ด Admin ออกจากกริดสินค้าหน้าแรก' },
+            { num: 6, date: '6 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Launch', title: 'เปิดตัวเว็บไซต์ CI-3D TOOLS โฉมใหม่เต็มรูปแบบ (Responsive Navbar, Archicad 30, ครบทุกหน้าสินค้าและไฟล์ประกอบ)' },
+            { num: 5, date: '20 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Legacy', title: 'อัปเดตไฟล์เอกสาร doc_archicad.html (รุ่นเริ่มต้น)' },
+            { num: 4, date: '19 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Legacy', title: 'อัปเดตหน้าแรก index.html (รุ่นเริ่มต้น)' },
+            { num: 3, date: '19 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Legacy', title: 'เปลี่ยนชื่อไฟล์เอกสารเป็น doc_archicad.html' },
+            { num: 2, date: '19 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Legacy', title: 'จัดระเบียบชื่อหน้าเอกสาร Archicad รุ่นแรก' },
+            { num: 1, date: '19 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Init', title: 'อัปโหลดไฟล์เริ่มต้นของโปรเจกต์ CI-Site-tool ขึ้นระบบ GitHub' }
+        ];
+
+        (function initUpdateHistory() {
+            const total = SITE_UPDATE_HISTORY.length;
+            const v2Total = SITE_UPDATE_HISTORY.filter(i => i.phase === 'v2').length;
+            const v1Total = SITE_UPDATE_HISTORY.filter(i => i.phase === 'v1').length;
+            const latest = SITE_UPDATE_HISTORY[0];
+
+            const elTotal = document.getElementById('updTotalCount');
+            const elV2 = document.getElementById('updV2Count');
+            const elV1Sub = document.getElementById('updV1Sub');
+            const elLatestDate = document.getElementById('updLatestDate');
+            const elLatestSum = document.getElementById('updLatestSummary');
+            const elBadgePill = document.getElementById('updBadgePill');
+            const listEl = document.getElementById('updateHistoryList');
+            const footNote = document.getElementById('updFootNote');
+            const toggleBtn = document.getElementById('updToggleAllBtn');
+            const filterBtns = document.querySelectorAll('.update-filter-btn');
+
+            if (elTotal) elTotal.textContent = total + ' ครั้ง';
+            if (elV2) elV2.textContent = v2Total + ' ครั้ง';
+            if (elV1Sub) elV1Sub.textContent = 'รุ่นเริ่มต้น (v1) ' + v1Total + ' ครั้ง • ปรับโฉมใหม่ (v2) ' + v2Total + ' ครั้ง';
+            if (elLatestDate && latest) elLatestDate.textContent = latest.date;
+            if (elLatestSum && latest) elLatestSum.textContent = 'ครั้งที่ #' + latest.num + ' • ' + (latest.shortTitle || latest.title);
+            if (elBadgePill) elBadgePill.textContent = 'รวม ' + total + ' ครั้ง';
+
+            let currentFilter = 'all';
+            let showAll = false;
+            const DEFAULT_VISIBLE = 8;
+
+            function renderList() {
+                const filtered = currentFilter === 'all'
+                    ? SITE_UPDATE_HISTORY
+                    : SITE_UPDATE_HISTORY.filter(item => item.phase === currentFilter);
+                const visible = showAll ? filtered : filtered.slice(0, DEFAULT_VISIBLE);
+
+                listEl.innerHTML = visible.map((item, idx) => {
+                    const isLatest = item.num === total;
+                    return (
+                        '<div class="update-row' + (isLatest ? ' is-latest' : '') + '">' +
+                            '<span class="update-num">#' + item.num + '</span>' +
+                            '<span class="update-date">' + item.date + '</span>' +
+                            '<span class="update-desc">' + item.title + '</span>' +
+                            '<span class="update-tag ' + item.phase + '">' + item.tag + '</span>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                if (filtered.length <= DEFAULT_VISIBLE) {
+                    footNote.textContent = 'แสดงครบทั้ง ' + filtered.length + ' รายการ';
+                    toggleBtn.style.display = 'none';
+                } else {
+                    toggleBtn.style.display = 'inline-block';
+                    if (showAll) {
+                        footNote.textContent = 'แสดงครบทั้ง ' + filtered.length + ' รายการ';
+                        toggleBtn.textContent = 'ย่อเหลือ ' + DEFAULT_VISIBLE + ' รายการล่าสุด';
+                    } else {
+                        footNote.textContent = 'แสดงรายการล่าสุด ' + visible.length + ' จากทั้งหมด ' + filtered.length + ' ครั้ง';
+                        toggleBtn.textContent = 'ดูประวัติทั้งหมด (' + filtered.length + ' ครั้ง)';
+                    }
+                }
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.getAttribute('data-filter') || 'all';
+                    showAll = false;
+                    renderList();
+                });
+            });
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    showAll = !showAll;
+                    renderList();
+                });
+            }
+
+            renderList();
+        })();
     </script>
 </body>
 </html>
