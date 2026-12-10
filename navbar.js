@@ -96,7 +96,7 @@ function renderNavbar(basePath) {
                         { label: 'เกี่ยวกับ AppliCAD & CI-3D', href: `${basePath}about.html#company` },
                         { label: 'บริการที่ปรึกษา BIM Consulting', href: `${basePath}about.html#consulting` },
                         { label: 'ติดต่อเรา & ศูนย์บริการลูกค้า', href: `${basePath}about.html#contact`, badge: 'Contact' },
-                        { label: 'ข้อมูลการอัปเดตเว็บไซต์', href: `${basePath}about.html#updates`, badge: '26 ครั้ง' }
+                        { label: 'ข้อมูลการอัปเดตเว็บไซต์', href: `${basePath}about.html#updates`, badge: '27 ครั้ง' }
                     ]
                 }
             ]

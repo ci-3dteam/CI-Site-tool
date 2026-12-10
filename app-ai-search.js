@@ -48,19 +48,69 @@
     };
 
     const TAB_META = {
-        install: { label: 'ดาวน์โหลด', color: '#2563eb', bg: 'rgba(37,99,235,0.1)' },
-        trial: { label: 'ทดลองใช้', color: '#0d9488', bg: 'rgba(13,148,136,0.1)' },
-        docs: { label: 'คู่มือ', color: '#7c3aed', bg: 'rgba(124,58,237,0.1)' },
-        sales: { label: 'เอกสารฝ่ายขาย', color: '#d97706', bg: 'rgba(217,119,6,0.12)' },
-        faq: { label: 'คำถามที่พบบ่อย', color: '#4f46e5', bg: 'rgba(79,70,229,0.1)' }
+        install: { label: 'ดาวน์โหลด', color: '#2563eb', bg: 'rgba(37,99,235,0.1)', group: 'download' },
+        trial: { label: 'ทดลองใช้', color: '#0d9488', bg: 'rgba(13,148,136,0.1)', group: 'docs' },
+        docs: { label: 'คู่มือ', color: '#7c3aed', bg: 'rgba(124,58,237,0.1)', group: 'docs' },
+        sales: { label: 'เอกสารขาย', color: '#d97706', bg: 'rgba(217,119,6,0.12)', group: 'docs' },
+        faq: { label: 'FAQ', color: '#4f46e5', bg: 'rgba(79,70,229,0.1)', group: 'faq' },
+        webpage: { label: 'หน้าเว็บ', color: '#0ea5e9', bg: 'rgba(14,165,233,0.12)', group: 'webpage' }
     };
 
+    // Official pages inside CI-3D TOOLS for automatic on-site AI deep scan
+    const SITE_PAGES_TO_SCAN = [
+        { url: 'products/archicad.html', slug: 'archicad', productName: 'ARCHICAD', logo: 'images/Product logo/ARCHICAD.png' },
+        { url: 'products/gstarcad.html', slug: 'gstarcad', productName: 'GSTARCAD', logo: 'images/Product logo/GSTARCAD.png' },
+        { url: 'products/bluebeam.html', slug: 'bluebeam', productName: 'BLUEBEAM', logo: 'images/Product logo/BLUEBEAM.png' },
+        { url: 'products/solibri.html', slug: 'solibri', productName: 'SOLIBRI', logo: 'images/Product logo/SOLIBRI.jpg' },
+        { url: 'products/prota.html', slug: 'prota', productName: 'PROTA', logo: 'images/Product logo/PROTA.png' },
+        { url: 'products/idea-statica.html', slug: 'idea-statica', productName: 'IDEA STATICA', logo: 'images/Product logo/IDEA STATICA.jpg' },
+        { url: 'products/primavera-p6.html', slug: 'primavera-p6', productName: 'PRIMAVERA P6', logo: 'images/Product logo/PRIMAVARA P6.png' },
+        { url: 'products/render.html', slug: 'render', productName: 'RENDER', logo: 'images/Product logo/RENDER.jpg' },
+        { url: 'products/foxit-tools.html', slug: 'foxit-tools', productName: 'Foxit Tools', logo: 'images/Product logo/Foxit Tools.png' },
+        { url: 'products/site-around.html', slug: 'site-around', productName: 'SITE AROUND', logo: 'images/Product logo/SITE AROUND.jpg' },
+        { url: 'learn.html', slug: 'learn', productName: 'Learn & Training', logo: '' },
+        { url: 'community.html', slug: 'community', productName: 'Community', logo: '' },
+        { url: 'about.html', slug: 'about', productName: 'About Us', logo: '' }
+    ];
+
+    // Strict official domains for scoped web search fallback (only when query is relevant)
+    const OFFICIAL_PRODUCT_DOMAINS = {
+        'archicad': { label: 'Graphisoft / AppliCAD', domains: ['graphisoft.com', 'applicadthai.com'] },
+        'gstarcad': { label: 'GstarCAD / AppliCAD', domains: ['gstarcad.net', 'applicadthai.com'] },
+        'bluebeam': { label: 'Bluebeam / AppliCAD', domains: ['bluebeam.com', 'applicadthai.com'] },
+        'solibri': { label: 'Solibri / AppliCAD', domains: ['solibri.com', 'applicadthai.com'] },
+        'prota': { label: 'Prota / AppliCAD', domains: ['protasoftware.com', 'applicadthai.com'] },
+        'idea-statica': { label: 'IDEA StatiCa / AppliCAD', domains: ['ideastatica.com', 'applicadthai.com'] },
+        'primavera-p6': { label: 'Oracle Primavera / AppliCAD', domains: ['oracle.com', 'applicadthai.com'] },
+        'render': { label: 'Render / AppliCAD', domains: ['twinmotion.com', 'd5render.com', 'lumion.com', 'applicadthai.com'] },
+        'foxit-tools': { label: 'Foxit / AppliCAD', domains: ['foxit.com', 'applicadthai.com'] },
+        'site-around': { label: 'Site Around / AppliCAD', domains: ['applicadthai.com'] }
+    };
+
+    // Broad AEC / BIM / CAD / CI-3D domain relevance terms (prevents answering unrelated queries)
+    const DOMAIN_RELEVANCE_TERMS = [
+        'ci3d', 'ci-3d', 'applicad', 'แอพพลิแคด', 'bim', 'cad', 'aec', 'ifc', 'dwg', 'dxf', 'pdf', '3d', '2d',
+        'ก่อสร้าง', 'สถาปัตย', 'สถาปนิก', 'วิศวกร', 'โครงสร้าง', 'เขียนแบบ', 'ออกแบบ', 'ถอดแบบ', 'ถอดปริมาณ', 'boq',
+        'โมเดล', 'เรนเดอร์', 'หน้างาน', 'คุมงาน', 'แผนงาน', 'ตารางงาน', 'ตรวจแบบ', 'จุดต่อ', 'คอนกรีต', 'เหล็ก',
+        'ซอฟต์แวร์', 'โปรแกรม', 'ไลเซนส์', 'license', 'ลิขสิทธิ์', 'สเปค', 'spec', 'windows', 'mac', 'macos', 'cloud',
+        'อัปเดต', 'อัพเดท', 'เวอร์ชัน', 'version', 'ราคา', 'เช่า', 'ซื้อขาด', 'subscription', 'perpetual', 'trial',
+        'ทดลองใช้', 'ดาวน์โหลด', 'ติดตั้ง', 'คู่มือ', 'อบรม', 'สัมมนา', 'โบรชัวร์', 'เปรียบเทียบ', 'compare',
+        'support', 'ซัพพอร์ต', 'ติดต่อ', 'เบอร์โทร', 'ที่อยู่', 'อีเมล', 'line', 'bep', 'consulting', 'template',
+        'add-on', 'plugin', 'render', 'vr', 'animation', 'schedule', 'gantt', 'cpm', 'takeoff', 'markup', 'clash',
+        'construction', 'architecture', 'structural', 'engineering', 'drafting', 'modeling', 'detailing', 'steel', 'concrete',
+        'iso 19650', 'openbim', 'cobie', 'point cloud', 'lidar', 'cde', 'lod', 'revit', 'navisworks', 'sketchup', 'rhino', 'grasshopper', 'tekla', 'etabs', 'sap2000', 'civil 3d'
+    ];
+
     let searchIndex = [];
+    let sitePageIndex = null;
+    let sitePageIndexPromise = null;
     let activeFilterTab = 'all';
     let lastQuery = '';
     let lastResults = [];
     let showAllResults = false;
     let isCallingApi = false;
+    let searchRunId = 0;
+    let pageScanDebounceTimer = null;
 
     function esc(s) {
         return String(s || '')
@@ -320,6 +370,178 @@
         return dedup;
     }
 
+    function isDomainRelevantQuery(query) {
+        const lower = String(query || '').toLowerCase().trim();
+        if (!lower || lower.length < 2) return false;
+        if (detectTargetProducts(lower).length > 0) return true;
+        if (detectIntents(lower).length > 0) return true;
+        for (const slug of Object.keys(SYNONYMS)) {
+            if (lower.includes(slug)) return true;
+            if (SYNONYMS[slug].some(kw => kw.length >= 2 && lower.includes(kw))) return true;
+        }
+        if (DOMAIN_RELEVANCE_TERMS.some(term => lower.includes(term))) return true;
+        return false;
+    }
+
+    function buildOfficialScopedSearchUrl(query) {
+        const prods = detectTargetProducts(query);
+        let domains = ['applicadthai.com'];
+        let label = 'เว็บทางการ AppliCAD';
+        if (prods.length === 1 && OFFICIAL_PRODUCT_DOMAINS[prods[0]]) {
+            domains = OFFICIAL_PRODUCT_DOMAINS[prods[0]].domains;
+            label = OFFICIAL_PRODUCT_DOMAINS[prods[0]].label;
+        } else if (prods.length > 1) {
+            const set = new Set(['applicadthai.com']);
+            prods.forEach(p => {
+                (OFFICIAL_PRODUCT_DOMAINS[p]?.domains || []).forEach(d => set.add(d));
+            });
+            domains = Array.from(set).slice(0, 4);
+            label = 'เว็บทางการของซอฟต์แวร์';
+        }
+        const siteClause = domains.map(d => 'site:' + d).join(' OR ');
+        const q = `${query.trim()} (${siteClause})`;
+        return {
+            url: 'https://www.google.com/search?q=' + encodeURIComponent(q),
+            label
+        };
+    }
+
+    // Fetch & index visible text blocks from all 13 website pages once (same-origin, fast & strictly on-site)
+    async function ensureSitePageIndex() {
+        if (Array.isArray(sitePageIndex)) return sitePageIndex;
+        if (sitePageIndexPromise) return sitePageIndexPromise;
+
+        sitePageIndexPromise = (async () => {
+            const blocks = [];
+            const parser = new DOMParser();
+
+            await Promise.all(SITE_PAGES_TO_SCAN.map(async (page) => {
+                try {
+                    const resp = await fetch(page.url, { cache: 'default' });
+                    if (!resp.ok) return;
+                    const html = await resp.text();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const rawScripts = Array.from(doc.querySelectorAll('script')).map(s => s.textContent || '').join('\n');
+
+                    doc.querySelectorAll('script, style, noscript, nav, footer, #navbar-placeholder').forEach(el => el.remove());
+
+                    const syns = (SYNONYMS[page.slug] || []).join(' ');
+                    const candidates = doc.querySelectorAll('.info-card, .card, .update-row, article, tr, section');
+                    const seenText = new Set();
+
+                    candidates.forEach(el => {
+                        if (el.tagName === 'SECTION' && el.querySelector('.info-card, .card, .update-row')) return;
+                        const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                        if (text.length < 18 || text.length > 750) return;
+                        const sig = text.slice(0, 80);
+                        if (seenText.has(sig)) return;
+                        seenText.add(sig);
+
+                        const h = el.querySelector('h1, h2, h3, h4, strong');
+                        const heading = h ? (h.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90) : page.productName;
+                        const anchor = el.id ? ('#' + el.id) : '';
+                        blocks.push({
+                            type: 'webpage',
+                            slug: page.slug,
+                            productName: page.productName,
+                            productLogo: page.logo,
+                            pageUrl: page.url + anchor,
+                            title: heading || page.productName,
+                            desc: text.slice(0, 200),
+                            url: page.url + anchor,
+                            btnLabel: 'เปิดหน้าเว็บ',
+                            img: page.logo,
+                            logoType: 'web',
+                            searchBlob: `${page.productName} ${page.slug} ${syns} ${heading} ${text}`.toLowerCase()
+                        });
+                    });
+
+                    // Also extract structured inline Thai copy from product pages (e.g. comparison tables, details, sales pitch)
+                    const inlinePairs = [];
+                    const strMatches = rawScripts.match(/(?:title|subtitle|summary|desc|label|value|feature|question|answer|q|a)\s*:\s*['"`]([^'"`]{12,260})['"`]/g) || [];
+                    strMatches.slice(0, 140).forEach(m => {
+                        const val = m.replace(/^[^:'"`]+:\s*['"`]/, '').replace(/['"`]$/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                        if (val.length >= 14 && !val.startsWith('http') && !val.startsWith('../images')) {
+                            inlinePairs.push(val);
+                        }
+                    });
+                    if (inlinePairs.length) {
+                        for (let i = 0; i < inlinePairs.length; i += 3) {
+                            const chunk = inlinePairs.slice(i, i + 3).join(' · ');
+                            blocks.push({
+                                type: 'webpage',
+                                slug: page.slug,
+                                productName: page.productName,
+                                productLogo: page.logo,
+                                pageUrl: page.url,
+                                title: inlinePairs[i].slice(0, 90),
+                                desc: chunk.slice(0, 210),
+                                url: page.url,
+                                btnLabel: 'เปิดหน้า ' + page.productName,
+                                img: page.logo,
+                                logoType: 'web',
+                                searchBlob: `${page.productName} ${page.slug} ${syns} ${chunk}`.toLowerCase()
+                            });
+                        }
+                    }
+                } catch (e) {}
+            }));
+
+            sitePageIndex = blocks;
+            return blocks;
+        })();
+
+        return sitePageIndexPromise;
+    }
+
+    function searchSitePageBlocks(query, blocks) {
+        const q = String(query || '').trim().toLowerCase();
+        if (!q || !Array.isArray(blocks) || !blocks.length) return [];
+        const tokens = tokenize(q).filter(t => t.length >= 2);
+        const explicitProds = detectTargetProducts(q);
+        const scored = [];
+
+        blocks.forEach(entry => {
+            let score = 0;
+            const titleL = entry.title.toLowerCase();
+            const descL = entry.desc.toLowerCase();
+
+            if (titleL.includes(q)) score += 55;
+            else if (descL.includes(q)) score += 36;
+            else if (entry.searchBlob.includes(q)) score += 20;
+
+            let matched = 0;
+            tokens.forEach(tok => {
+                if (titleL.includes(tok)) { score += 16; matched++; }
+                else if (descL.includes(tok)) { score += 11; matched++; }
+                else if (entry.searchBlob.includes(tok)) { score += 5; matched++; }
+            });
+
+            if (score <= 0) return;
+            if (tokens.length > 1 && matched >= 2) score += matched * 8;
+            if (explicitProds.length > 0) {
+                if (explicitProds.includes(entry.slug)) score += 24;
+                else score -= 18;
+            }
+            if (score >= 18) {
+                scored.push({ entry, score });
+            }
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        const seen = new Set();
+        const dedup = [];
+        for (const s of scored) {
+            const key = s.entry.slug + '|' + s.entry.title.slice(0, 40);
+            if (!seen.has(key)) {
+                seen.add(key);
+                dedup.push(s);
+            }
+            if (dedup.length >= 8) break;
+        }
+        return dedup;
+    }
+
     function renderMiniLogo(entry) {
         if (entry.img) {
             return `<div class="ai-res-logo"><img src="${esc(entry.img)}" alt="${esc(entry.productName)}"></div>`;
@@ -328,32 +550,40 @@
         return `<div class="ai-res-logo" aria-hidden="true">${svg}</div>`;
     }
 
-    function buildLocalSummaryHtml(query, results) {
-        if (!results.length) {
-            return `ยังไม่พบรายการที่ตรงกับ <strong>"${esc(query)}"</strong> ในคลังข้อมูล CI-3D ค่ะ แนะนำลองพิมพ์คำสั้นลง เช่น ชื่อซอฟต์แวร์ หรือกดปุ่ม <strong>ถามต่อใน APP.AI ↗</strong> เพื่อค้นหาคำตอบเชิงลึกได้เลยค่ะ`;
-        }
-        const counts = { install: 0, trial: 0, docs: 0, sales: 0, faq: 0 };
-        const prodSet = new Set();
-        results.forEach(r => {
-            counts[r.entry.type] = (counts[r.entry.type] || 0) + 1;
-            prodSet.add(r.entry.productName);
-        });
-        const topProds = Array.from(prodSet).slice(0, 3).join(', ');
-        const parts = [];
-        if (counts.install) parts.push(`ดาวน์โหลด ${counts.install}`);
-        if (counts.sales) parts.push(`เอกสารฝ่ายขาย ${counts.sales}`);
-        if (counts.docs) parts.push(`คู่มือ ${counts.docs}`);
-        if (counts.trial) parts.push(`ทดลองใช้ ${counts.trial}`);
-        if (counts.faq) parts.push(`คำถามที่พบบ่อย ${counts.faq}`);
-
+    function buildConciseTopHighlightHtml(query, results) {
+        if (!results.length) return '';
         const topFaq = results.find(r => r.entry.type === 'faq');
-        let snippet = '';
         if (topFaq && (detectIntents(query).includes('faq') || results[0].entry.type === 'faq')) {
-            const shortAns = topFaq.entry.desc.length > 180 ? topFaq.entry.desc.slice(0, 180) + '...' : topFaq.entry.desc;
-            snippet = `<div class="ai-faq-highlight"><strong>สรุปคำตอบ (${esc(topFaq.entry.productName)}):</strong> ${esc(shortAns)}</div>`;
+            const shortAns = topFaq.entry.desc.length > 160 ? topFaq.entry.desc.slice(0, 160) + '…' : topFaq.entry.desc;
+            return `<div class="ai-summary-box" id="appAiSummaryText"><strong>${esc(topFaq.entry.productName)}:</strong> ${esc(shortAns)}</div>`;
+        }
+        return `<div class="ai-summary-box" id="appAiSummaryText" style="display:none;"></div>`;
+    }
+
+    function buildEmptyStateHtml(query, isScanningPages) {
+        if (isScanningPages) {
+            return `<div class="ai-empty-box" id="appAiSummaryText"><span class="ai-thinking"><span class="ai-dot-pulse"></span>กำลังค้นหาข้อมูลที่เกี่ยวข้องจากหน้าเว็บ CI-3D…</span></div>`;
         }
 
-        return `พบข้อมูลที่เกี่ยวข้องกับ <strong>"${esc(query)}"</strong> ทั้งหมด <strong>${results.length} รายการ</strong> ใน <strong>${esc(topProds)}</strong> (${parts.join(' · ')}) สามารถกดเปิดลิงก์หรือคัดลอกส่งลูกค้าได้ทันทีค่ะ${snippet}`;
+        const relevant = isDomainRelevantQuery(query);
+        if (!relevant) {
+            return `
+                <div class="ai-empty-box" id="appAiSummaryText">
+                    <div class="ai-empty-title">ไม่พบข้อมูลที่เกี่ยวข้องกับ <strong>"${esc(query)}"</strong></div>
+                    <div class="ai-empty-sub">ค้นหาได้เฉพาะข้อมูลซอฟต์แวร์ BIM / CAD งานก่อสร้าง และเนื้อหาในเว็บนี้เท่านั้น</div>
+                </div>
+            `;
+        }
+
+        const scoped = buildOfficialScopedSearchUrl(query);
+        return `
+            <div class="ai-empty-box" id="appAiSummaryText">
+                <div class="ai-empty-title">ยังไม่พบข้อมูล <strong>"${esc(query)}"</strong> บนหน้าเว็บ CI-3D</div>
+                <div class="ai-web-fallback-row">
+                    <a href="${esc(scoped.url)}" target="_blank" rel="noopener" class="ai-web-btn">ค้นหาเฉพาะเว็บทางการ (${esc(scoped.label)}) ↗</a>
+                </div>
+            </div>
+        `;
     }
 
     function getAdminPublishedBuddyUrl() {
@@ -399,33 +629,47 @@
     async function askLiveAiApi(query, results) {
         const cfg = getApiConfig();
         if (!isLiveApiConfigured()) return;
+        // Strict relevance guard: never call Live AI for unrelated / gibberish queries
+        if (!results.length && !isDomainRelevantQuery(query)) return;
+
         const summaryEl = document.getElementById('appAiSummaryText');
         if (!summaryEl) return;
 
         isCallingApi = true;
-        summaryEl.innerHTML = `<span class="ai-thinking"><span class="ai-dot-pulse"></span>APP.AI กำลังวิเคราะห์ข้อมูลจากคลัง CI-3D Tools...</span>`;
+        summaryEl.style.display = 'block';
+        summaryEl.innerHTML = `<span class="ai-thinking"><span class="ai-dot-pulse"></span>AI กำลังค้นหาและสรุปข้อมูลที่เกี่ยวข้อง…</span>`;
 
         const contextLines = results.slice(0, 8).map((r, i) => {
             const e = r.entry;
-            return `${i + 1}. [${e.productName} | ${TAB_META[e.type].label}] ${e.title} : ${e.desc} (${e.url})`;
+            const label = (TAB_META[e.type] && TAB_META[e.type].label) || 'หน้าเว็บ';
+            return `${i + 1}. [${e.productName} | ${label}] ${e.title} : ${e.desc} (${e.url})`;
         }).join('\n');
 
-        const systemPrompt = 'คุณคือผู้ช่วย APP.AI ของทีม CI-3D Support (บมจ. แอพพลิแคด) ตอบคำถามเป็นภาษาไทยที่สุภาพ (ใช้ ค่ะ) สั้นกระชับ ตรงประเด็น 2-4 บรรทัด โดยอ้างอิงจากข้อมูลคลัง CI-3D Tools ที่แนบมาเป็นหลัก ห้ามแต่งลิงก์ขึ้นเอง';
-        const userPrompt = `คำถาม: ${query}\n\nข้อมูลที่ค้นพบในระบบ CI-3D Tools:\n${contextLines || '(ไม่พบรายการตรงตัวในฐานข้อมูล)'}`;
+        const systemPrompt = 'คุณคือผู้ช่วย AI ของเว็บไซต์ CI-3D TOOLS (บมจ. แอพพลิแคด) ตอบเป็นภาษาไทยสั้นกระชับ 2-3 บรรทัด เฉพาะข้อมูลที่เกี่ยวข้องกับซอฟต์แวร์ BIM/CAD/งานก่อสร้างและสินค้าของ CI-3D เท่านั้น หากคำถามไม่เกี่ยวข้องให้ปฏิเสธสั้นๆ 1 บรรทัด ห้ามแต่งลิงก์ขึ้นเอง';
+        const userPrompt = `คำถาม: ${query}\n\nข้อมูลจากหน้าเว็บ CI-3D Tools:\n${contextLines || '(ยังไม่พบตรงตัวในหน้าเว็บ ให้สรุปเฉพาะข้อมูลทางการของซอฟต์แวร์ที่เกี่ยวข้องเท่านั้น)'}`;
 
         try {
             let replyText = '';
             if (cfg.provider === 'gemini') {
                 const model = (cfg.model || 'gemini-2.5-flash').trim();
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey.trim())}`;
-                const resp = await fetch(url, {
+                const baseBody = {
+                    contents: [{ role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
+                    generationConfig: { temperature: 0.25, maxOutputTokens: 320 }
+                };
+                // Enable Google Search grounding when info wasn't found locally, with automatic fallback
+                let resp = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
-                        generationConfig: { temperature: 0.3, maxOutputTokens: 350 }
-                    })
+                    body: JSON.stringify(!results.length ? Object.assign({}, baseBody, { tools: [{ google_search: {} }] }) : baseBody)
                 });
+                if (!resp.ok && !results.length) {
+                    resp = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(baseBody)
+                    });
+                }
                 if (!resp.ok) throw new Error('HTTP ' + resp.status);
                 const data = await resp.json();
                 replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
@@ -440,8 +684,8 @@
                     },
                     body: JSON.stringify({
                         model,
-                        temperature: 0.3,
-                        max_tokens: 350,
+                        temperature: 0.25,
+                        max_tokens: 320,
                         messages: [
                             { role: 'system', content: systemPrompt },
                             { role: 'user', content: userPrompt }
@@ -454,21 +698,32 @@
             }
 
             if (replyText.trim()) {
-                summaryEl.innerHTML = `<div class="ai-live-badge">ตอบโดย Live AI API</div>` + esc(replyText.trim()).replace(/\n/g, '<br>');
+                const badge = !results.length ? 'AI ค้นหาข้อมูลเกี่ยวข้อง' : 'AI สรุปคำตอบ';
+                summaryEl.innerHTML = `<span class="ai-live-badge">${badge}</span>` + esc(replyText.trim()).replace(/\n/g, '<br>');
+            } else if (!results.length) {
+                summaryEl.outerHTML = buildEmptyStateHtml(query, false);
             } else {
-                summaryEl.innerHTML = buildLocalSummaryHtml(query, results);
+                summaryEl.style.display = 'none';
             }
         } catch (err) {
-            summaryEl.innerHTML = buildLocalSummaryHtml(query, results) +
-                `<div class="ai-api-warn">ไม่สามารถเชื่อมต่อ Live API ได้ (${esc(err.message)}) จึงแสดงผลจาก APP.AI Smart Index แทนค่ะ</div>`;
+            if (!results.length) {
+                summaryEl.outerHTML = buildEmptyStateHtml(query, false);
+            } else {
+                summaryEl.style.display = 'none';
+            }
         } finally {
             isCallingApi = false;
         }
     }
 
-    function renderPanel(query, results, triggerLiveApi) {
+    function getCompactFilterGroup(type) {
+        return (TAB_META[type] && TAB_META[type].group) || 'docs';
+    }
+
+    function renderPanel(query, results, triggerLiveApi, opts) {
         const panel = document.getElementById('appAiPanel');
         if (!panel) return;
+        const options = opts || {};
 
         if (!query.trim()) {
             panel.style.display = 'none';
@@ -476,30 +731,35 @@
         }
 
         panel.style.display = 'block';
-        const counts = { all: results.length, install: 0, sales: 0, docs: 0, trial: 0, faq: 0 };
-        results.forEach(r => { counts[r.entry.type] = (counts[r.entry.type] || 0) + 1; });
 
-        if (activeFilterTab !== 'all' && !counts[activeFilterTab]) {
+        // Compact grouped counts (max 4 concise tabs instead of 6 noisy rows)
+        const groupCounts = { all: results.length, download: 0, docs: 0, faq: 0, webpage: 0 };
+        results.forEach(r => {
+            const grp = getCompactFilterGroup(r.entry.type);
+            groupCounts[grp] = (groupCounts[grp] || 0) + 1;
+        });
+
+        if (activeFilterTab !== 'all' && !groupCounts[activeFilterTab]) {
             activeFilterTab = 'all';
         }
 
         const filtered = activeFilterTab === 'all'
             ? results
-            : results.filter(r => r.entry.type === activeFilterTab);
+            : results.filter(r => getCompactFilterGroup(r.entry.type) === activeFilterTab);
 
         const limit = showAllResults ? 30 : 6;
         const visible = filtered.slice(0, limit);
 
         const filterDefs = [
             { id: 'all', label: 'ทั้งหมด' },
-            { id: 'install', label: 'ดาวน์โหลด' },
-            { id: 'sales', label: 'เอกสารขาย' },
-            { id: 'docs', label: 'คู่มือ' },
-            { id: 'trial', label: 'ทดลองใช้' },
-            { id: 'faq', label: 'FAQ' }
-        ].filter(f => f.id === 'all' || counts[f.id] > 0);
+            { id: 'download', label: 'ดาวน์โหลด' },
+            { id: 'docs', label: 'เอกสาร' },
+            { id: 'faq', label: 'FAQ' },
+            { id: 'webpage', label: 'หน้าเว็บ' }
+        ].filter(f => f.id === 'all' || groupCounts[f.id] > 0);
 
-        const modeLabel = isLiveApiConfigured() ? 'APP.AI Live API' : 'APP.AI Smart Search';
+        // Hide filter bar when results are small or only 1 category exists
+        const showFilterBar = results.length > 4 && filterDefs.length > 2;
 
         const cardsHtml = visible.length ? visible.map(({ entry }) => {
             const meta = TAB_META[entry.type] || TAB_META.docs;
@@ -510,9 +770,9 @@
                         <div class="ai-res-head">
                             ${renderMiniLogo(entry)}
                             <div class="ai-res-meta">
-                                <div class="ai-res-badges">
-                                    <span class="ai-prod-tag">${esc(entry.productName)}</span>
-                                    <span class="ai-cat-tag" style="color:${meta.color};background:${meta.bg};">${esc(meta.label)}</span>
+                                <div class="ai-res-subline">
+                                    <span class="ai-cat-dot" style="background:${meta.color};"></span>
+                                    <span>${esc(entry.productName)} · ${esc(meta.label)}</span>
                                 </div>
                                 <h4>${esc(entry.title)}</h4>
                             </div>
@@ -520,7 +780,28 @@
                         <p class="ai-faq-ans">${esc(entry.desc)}</p>
                         <div class="ai-res-actions">
                             <a href="${esc(entry.pageUrl)}" class="ai-act-link">เปิดหน้า ${esc(entry.productName)}</a>
-                            <button type="button" class="ai-act-copy" onclick="window.appAiCopy(event, '${escAttr(copyAnswer)}', 'คัดลอกคำตอบแล้ว')">คัดลอกคำตอบ</button>
+                            <button type="button" class="ai-act-copy" onclick="window.appAiCopy(event, '${escAttr(copyAnswer)}', 'คัดลอกแล้ว')">คัดลอก</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (entry.type === 'webpage') {
+                return `
+                    <div class="ai-res-card">
+                        <div class="ai-res-head">
+                            ${renderMiniLogo(entry)}
+                            <div class="ai-res-meta">
+                                <div class="ai-res-subline">
+                                    <span class="ai-cat-dot" style="background:${meta.color};"></span>
+                                    <span>${esc(entry.productName)} · พบในหน้าเว็บ</span>
+                                </div>
+                                <h4>${esc(entry.title)}</h4>
+                                ${entry.desc ? `<p>${esc(entry.desc)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="ai-res-actions">
+                            <a href="${esc(entry.url)}" class="ai-act-link primary">${esc(entry.btnLabel || 'เปิดหน้าเว็บ')}</a>
                         </div>
                     </div>
                 `;
@@ -538,9 +819,9 @@
                     <div class="ai-res-head">
                         ${renderMiniLogo(entry)}
                         <div class="ai-res-meta">
-                            <div class="ai-res-badges">
-                                <span class="ai-prod-tag">${esc(entry.productName)}</span>
-                                <span class="ai-cat-tag" style="color:${meta.color};background:${meta.bg};">${esc(meta.label)}</span>
+                            <div class="ai-res-subline">
+                                <span class="ai-cat-dot" style="background:${meta.color};"></span>
+                                <span>${esc(entry.productName)} · ${esc(meta.label)}</span>
                             </div>
                             <h4>${esc(entry.title)}</h4>
                             ${entry.desc ? `<p>${esc(entry.desc)}</p>` : ''}
@@ -549,37 +830,44 @@
                     <div class="ai-res-actions">
                         <a href="${esc(entry.url)}" target="_blank" rel="noopener" class="ai-act-link ${!entry.url2 ? 'primary' : ''}">${esc(entry.btnLabel)}</a>
                         ${btn2Html}
-                        <button type="button" class="ai-act-copy" onclick="window.appAiCopy(event, '${escAttr(copyPayload)}', 'คัดลอกลิงก์แล้ว')">คัดลอกลิงก์</button>
+                        <button type="button" class="ai-act-copy" onclick="window.appAiCopy(event, '${escAttr(copyPayload)}', 'คัดลอกลิงก์แล้ว')">คัดลอก</button>
                     </div>
                 </div>
             `;
         }).join('') : '';
 
         const moreBtnHtml = filtered.length > limit
-            ? `<div class="ai-more-wrap"><button type="button" class="ai-more-btn" onclick="window.appAiShowAll()">ดูผลลัพธ์ทั้งหมด (${filtered.length} รายการ)</button></div>`
+            ? `<div class="ai-more-wrap"><button type="button" class="ai-more-btn" onclick="window.appAiShowAll()">ดูเพิ่มอีก ${filtered.length - limit} รายการ</button></div>`
             : '';
+
+        const countBadgeHtml = options.scanningPages
+            ? `<span class="ai-count-pill">ค้นหาจากหน้าเว็บ…</span>`
+            : (results.length > 0
+                ? `<span class="ai-count-pill">${results.length} รายการ</span>`
+                : '');
+
+        const bodyTopHtml = results.length
+            ? buildConciseTopHighlightHtml(query, results)
+            : buildEmptyStateHtml(query, Boolean(options.scanningPages));
 
         panel.innerHTML = `
             <div class="ai-panel-top">
                 <div class="ai-panel-brand">
                     <span class="ai-spark-badge" aria-hidden="true">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
                     </span>
-                    <span class="ai-panel-title">APP.AI ผู้ช่วยค้นหาข้อมูล</span>
-                    <span class="ai-mode-pill">${esc(modeLabel)}</span>
+                    <span class="ai-panel-title">ผลลัพธ์ AI</span>
+                    ${countBadgeHtml}
                 </div>
-                <div class="ai-panel-top-right">
-                    <button type="button" class="ai-top-btn" onclick="window.openAppAiPortal(true)">ถามต่อใน APP.AI ↗</button>
-                    <button type="button" class="ai-top-icon-btn" onclick="window.closeAppAiPanel()" title="ปิดผลลัพธ์">&times;</button>
-                </div>
+                <button type="button" class="ai-top-icon-btn" onclick="window.closeAppAiPanel()" title="ปิด">&times;</button>
             </div>
-            <div class="ai-summary-box" id="appAiSummaryText">${buildLocalSummaryHtml(query, results)}</div>
-            ${filterDefs.length > 1 ? `
+            ${bodyTopHtml}
+            ${showFilterBar ? `
                 <div class="ai-filter-row">
                     ${filterDefs.map(f => `
                         <button type="button" class="ai-filter-chip ${activeFilterTab === f.id ? 'active' : ''}" onclick="window.setAppAiFilter('${f.id}')">
                             <span>${esc(f.label)}</span>
-                            <span class="ai-chip-cnt">${counts[f.id]}</span>
+                            <span class="ai-chip-cnt">${groupCounts[f.id]}</span>
                         </button>
                     `).join('')}
                 </div>
@@ -588,7 +876,7 @@
             ${moreBtnHtml}
         `;
 
-        if (triggerLiveApi && isLiveApiConfigured() && !isCallingApi) {
+        if (triggerLiveApi && isLiveApiConfigured() && !isCallingApi && !options.scanningPages) {
             askLiveAiApi(query, results);
         }
     }
@@ -781,14 +1069,59 @@
     window.runAppAiSearch = function (query, triggerLiveApi) {
         lastQuery = String(query || '').trim();
         showAllResults = false;
+        searchRunId++;
+        const currentRun = searchRunId;
+        if (pageScanDebounceTimer) {
+            clearTimeout(pageScanDebounceTimer);
+            pageScanDebounceTimer = null;
+        }
+
         if (!lastQuery) {
             lastResults = [];
             activeFilterTab = 'all';
             renderPanel('', [], false);
             return [];
         }
+
         lastResults = runSemanticSearch(lastQuery);
-        renderPanel(lastQuery, lastResults, Boolean(triggerLiveApi));
+
+        // If quick catalog found matches, render cleanly immediately
+        if (lastResults.length > 0) {
+            renderPanel(lastQuery, lastResults, Boolean(triggerLiveApi));
+            return lastResults;
+        }
+
+        // If already cached all 13 site pages, search them synchronously right now
+        if (Array.isArray(sitePageIndex)) {
+            const pageMatches = searchSitePageBlocks(lastQuery, sitePageIndex);
+            lastResults = pageMatches;
+            renderPanel(lastQuery, lastResults, Boolean(triggerLiveApi));
+            return lastResults;
+        }
+
+        // Only run deep 13-page scan automatically when query is >= 2 chars (or user explicitly clicked Search)
+        if (lastQuery.length < 2) {
+            renderPanel(lastQuery, [], false);
+            return [];
+        }
+
+        const runDeepPageScan = async () => {
+            if (currentRun !== searchRunId) return;
+            renderPanel(lastQuery, [], false, { scanningPages: true });
+            const blocks = await ensureSitePageIndex();
+            if (currentRun !== searchRunId) return;
+            const pageMatches = searchSitePageBlocks(lastQuery, blocks);
+            lastResults = pageMatches;
+            renderPanel(lastQuery, lastResults, Boolean(triggerLiveApi), { scanningPages: false });
+        };
+
+        if (triggerLiveApi) {
+            runDeepPageScan();
+        } else {
+            // Brief debounce while typing so we don't flash loading on every keystroke
+            renderPanel(lastQuery, [], false, { scanningPages: true });
+            pageScanDebounceTimer = setTimeout(runDeepPageScan, 260);
+        }
         return lastResults;
     };
 

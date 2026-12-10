@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
     <title>CI-3D TOOLS — ซอฟต์แวร์ด้านงานก่อสร้าง</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20261210_v6">
@@ -808,38 +810,39 @@
             color: #ffffff;
         }
 
-        /* --- APP.AI SMART ANSWER & RESULTS PANEL --- */
+        /* --- COMPACT MINIMAL AI SEARCH RESULTS PANEL --- */
         .app-ai-panel {
             display: none;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 16px 18px 18px;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+            padding: 13px 15px 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
         }
 
         .ai-panel-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
+            gap: 8px;
+            flex-wrap: nowrap;
+            margin-bottom: 10px;
         }
 
         .ai-panel-brand {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
+            gap: 7px;
+            min-width: 0;
+            flex: 1;
         }
 
         .ai-spark-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #4f46e5, #2563eb, #0ea5e9);
             color: #ffffff;
             display: inline-flex;
             align-items: center;
@@ -848,50 +851,29 @@
         }
 
         .ai-panel-title {
-            font-size: 14.5px;
+            font-size: 13.5px;
             font-weight: 600;
             color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .ai-mode-pill {
+        .ai-count-pill {
             font-size: 11px;
             font-weight: 600;
             padding: 2px 8px;
             border-radius: 999px;
-            background: rgba(37, 99, 235, 0.1);
+            background: rgba(37, 99, 235, 0.10);
             color: var(--accent-color);
-        }
-
-        .ai-panel-top-right {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .ai-top-btn {
-            background: rgba(37, 99, 235, 0.08);
-            color: var(--accent-color);
-            border: 1px solid rgba(37, 99, 235, 0.24);
-            border-radius: 8px;
-            padding: 5px 11px;
-            font-family: 'Prompt', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
             white-space: nowrap;
-            transition: all 0.16s ease;
-        }
-
-        .ai-top-btn:hover {
-            background: var(--accent-color);
-            color: #ffffff;
-            border-color: var(--accent-color);
+            flex-shrink: 0;
         }
 
         .ai-top-icon-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
             border: 1px solid var(--border-color);
             background: var(--search-bg);
             color: var(--text-muted);
@@ -899,8 +881,9 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 17px;
+            font-size: 16px;
             line-height: 1;
+            flex-shrink: 0;
             transition: all 0.16s ease;
         }
 
@@ -913,35 +896,81 @@
             background: var(--search-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 13px;
+            padding: 10px 12px;
+            font-size: 12.5px;
             color: var(--text-main);
-            line-height: 1.6;
-            margin-bottom: 12px;
+            line-height: 1.5;
+            margin-bottom: 10px;
         }
 
-        .ai-faq-highlight {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed var(--border-color);
-            font-size: 12.5px;
+        .ai-empty-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--search-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .ai-empty-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        .ai-empty-sub {
+            font-size: 11.5px;
             color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .ai-web-fallback-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+
+        .ai-web-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(37, 99, 235, 0.28);
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--accent-color);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .ai-web-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
         }
 
         .ai-live-badge {
             display: inline-block;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 600;
             padding: 1px 7px;
             border-radius: 999px;
             background: rgba(16, 185, 129, 0.14);
             color: #059669;
-            margin-bottom: 5px;
+            margin-right: 6px;
         }
 
         .ai-api-warn {
-            margin-top: 6px;
-            font-size: 11.5px;
+            margin-top: 5px;
+            font-size: 11px;
             color: #d97706;
         }
 
@@ -951,11 +980,12 @@
             gap: 8px;
             color: var(--accent-color);
             font-weight: 500;
+            font-size: 12.5px;
         }
 
         .ai-dot-pulse {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: var(--accent-color);
             animation: aiPulse 1s infinite ease-in-out;
@@ -966,27 +996,35 @@
             50% { opacity: 1; transform: scale(1.15); }
         }
 
+        /* Single compact horizontal tab bar (no multi-row clutter on mobile) */
         .ai-filter-row {
             display: flex;
             align-items: center;
             gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            margin-bottom: 10px;
+            padding-bottom: 2px;
         }
+        .ai-filter-row::-webkit-scrollbar { display: none; }
 
         .ai-filter-chip {
             border: 1px solid var(--border-color);
-            background: var(--card-bg);
+            background: transparent;
             color: var(--text-muted);
             font-family: 'Prompt', sans-serif;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 500;
-            padding: 4px 10px;
+            padding: 3px 10px;
             border-radius: 999px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
             transition: all 0.15s ease;
         }
 
@@ -997,34 +1035,26 @@
         }
 
         .ai-chip-cnt {
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 600;
-            padding: 0 6px;
-            border-radius: 999px;
-            background: var(--search-bg);
-            color: var(--text-muted);
-        }
-
-        .ai-filter-chip.active .ai-chip-cnt {
-            background: rgba(255, 255, 255, 0.25);
-            color: #ffffff;
+            opacity: 0.85;
         }
 
         .ai-res-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
+            gap: 9px;
         }
 
         .ai-res-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 12px 13px;
+            padding: 10px 12px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             min-width: 0;
             transition: border-color 0.16s ease;
         }
@@ -1036,22 +1066,21 @@
         .ai-res-head {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
+            gap: 9px;
             min-width: 0;
         }
 
         .ai-res-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            padding: 4px;
+            padding: 3px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
             overflow: hidden;
         }
 
@@ -1067,32 +1096,29 @@
             flex: 1;
         }
 
-        .ai-res-badges {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-            margin-bottom: 3px;
-        }
-
-        .ai-prod-tag {
+        .ai-res-subline {
             font-size: 10.5px;
             font-weight: 600;
             color: var(--text-muted);
-            background: var(--search-bg);
-            padding: 1px 7px;
-            border-radius: 999px;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .ai-cat-tag {
-            font-size: 10.5px;
-            font-weight: 600;
-            padding: 1px 7px;
-            border-radius: 999px;
+        .ai-cat-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
 
         .ai-res-meta h4 {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--text-main);
             margin: 0;
@@ -1100,24 +1126,14 @@
             word-break: break-word;
         }
 
-        .ai-res-meta p {
-            font-size: 12px;
+        .ai-res-meta p,
+        .ai-faq-ans {
+            font-size: 11.5px;
             color: var(--text-muted);
-            margin: 2px 0 0;
-            line-height: 1.4;
+            margin: 3px 0 0;
+            line-height: 1.45;
             display: -webkit-box;
             -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .ai-faq-ans {
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin: 0;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
@@ -1131,9 +1147,9 @@
 
         .ai-act-link {
             font-family: 'Prompt', sans-serif;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            padding: 4px 12px;
+            padding: 4px 11px;
             border-radius: 999px;
             border: 1.2px solid var(--accent-color);
             color: var(--accent-color);
@@ -1159,10 +1175,10 @@
 
         .ai-act-copy {
             font-family: 'Prompt', sans-serif;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 500;
-            padding: 4px 10px;
-            border-radius: 8px;
+            padding: 4px 9px;
+            border-radius: 999px;
             border: 1px solid var(--border-color);
             background: var(--search-bg);
             color: var(--text-muted);
@@ -1177,18 +1193,18 @@
         }
 
         .ai-more-wrap {
-            margin-top: 12px;
+            margin-top: 10px;
             text-align: center;
         }
 
         .ai-more-btn {
             font-family: 'Prompt', sans-serif;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
             color: var(--accent-color);
-            background: rgba(37, 99, 235, 0.08);
-            border: 1px solid rgba(37, 99, 235, 0.24);
-            padding: 6px 16px;
+            background: transparent;
+            border: 1px solid rgba(37, 99, 235, 0.28);
+            padding: 5px 14px;
             border-radius: 999px;
             cursor: pointer;
         }
@@ -1740,11 +1756,11 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261210_v8"></script>
+    <script src="navbar.js?v=20261211_v1"></script>
     <script src="cms-data.js?v=20261206_v2"></script>
     <script src="cms-catalog.js?v=20261208_v4"></script>
     <script src="cms-overrides.js?v=20261208"></script>
-    <script src="app-ai-search.js?v=20261208_v3"></script>
+    <script src="app-ai-search.js?v=20261211_v1"></script>
     <script>
         // Render Navbar with relative path
         renderNavbar('./');
