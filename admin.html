@@ -43,7 +43,11 @@
             --accent-soft: rgba(59, 130, 246, 0.16);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; -webkit-tap-highlight-color: transparent; }
+        a:focus:not(:focus-visible), button:focus:not(:focus-visible), [role="button"]:focus:not(:focus-visible) { outline: none; }
+        @media (hover: none), (pointer: coarse) {
+            a:focus, a:focus-visible, button:focus, button:focus-visible, [role="button"]:focus, [role="button"]:focus-visible { outline: none !important; }
+        }
         body {
             background: var(--bg-body);
             color: var(--text-main);

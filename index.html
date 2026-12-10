@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CI-3D TOOLS — ซอฟต์แวร์ด้านงานก่อสร้าง</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261207_v5">
+    <link rel="stylesheet" href="css/style.css?v=20261210_v6">
     <style>
         /* ====================================================================
            MODERN RESPONSIVE LAYOUT (DESKTOP / MOBILE / IFRAME OPTIMIZED)
@@ -148,16 +148,22 @@
             100% { transform: translate3d(22%, -3%, 0) skewX(-14deg) scaleY(0.98); opacity: 0.78; }
         }
         @keyframes searchGlowShift {
-            0%   { background-position: 0% 50%; opacity: 0.66; }
-            50%  { background-position: 100% 50%; opacity: 0.86; }
-            100% { background-position: 0% 50%; opacity: 0.66; }
+            0%   { background-position: 0% 50%; opacity: 0.58; }
+            50%  { background-position: 100% 50%; opacity: 0.82; }
+            100% { background-position: 0% 50%; opacity: 0.58; }
+        }
+        @keyframes searchSparkleRim {
+            0%   { background-position: 0% 50%; opacity: 0.86; }
+            50%  { background-position: 100% 50%; opacity: 1; }
+            100% { background-position: 0% 50%; opacity: 0.86; }
         }
         @media (prefers-reduced-motion: reduce) {
             .hero-orb, .hero-aurora-sheen {
                 animation-duration: 24s;
             }
-            .ai-search-box-wrapper::before {
-                animation: none !important;
+            .ai-search-box-wrapper::before,
+            .ai-search-box-wrapper::after {
+                animation-duration: 18s;
             }
         }
 
@@ -196,26 +202,52 @@
         .ai-search-box-wrapper::before {
             content: '';
             position: absolute;
-            inset: -2px 14px -5px 14px;
+            inset: -2.5px;
             border-radius: 999px;
             background: linear-gradient(
-                90deg,
-                rgba(56, 189, 248, 0.44),
-                rgba(99, 102, 241, 0.40),
-                rgba(45, 212, 191, 0.38),
-                rgba(56, 189, 248, 0.44)
+                95deg,
+                rgba(56, 189, 248, 0.72) 0%,
+                rgba(255, 255, 255, 0.96) 24%,
+                rgba(125, 211, 252, 0.85) 48%,
+                rgba(240, 249, 255, 0.98) 72%,
+                rgba(56, 189, 248, 0.72) 100%
             );
-            background-size: 220% 100%;
-            filter: blur(15px);
+            background-size: 240% 100%;
+            filter: blur(3.5px);
             opacity: 0.65;
             z-index: 0;
             pointer-events: none;
-            animation: searchGlowShift 9s ease-in-out infinite;
+            animation: searchGlowShift 6s ease-in-out infinite;
             transition: opacity 0.25s ease, filter 0.25s ease;
         }
+        .ai-search-box-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 999px;
+            background: linear-gradient(
+                100deg,
+                rgba(125, 211, 252, 0.78) 0%,
+                rgba(255, 255, 255, 1) 20%,
+                rgba(56, 189, 248, 0.92) 44%,
+                rgba(255, 255, 255, 1) 68%,
+                rgba(186, 230, 253, 0.84) 86%,
+                rgba(125, 211, 252, 0.78) 100%
+            );
+            background-size: 260% 100%;
+            filter: none;
+            opacity: 0.95;
+            z-index: 1;
+            pointer-events: none;
+            animation: searchSparkleRim 5.5s ease-in-out infinite;
+            transition: opacity 0.25s ease;
+        }
         .ai-search-box-wrapper:focus-within::before {
-            opacity: 0.92;
-            filter: blur(18px);
+            opacity: 0.90;
+            filter: blur(4.5px);
+        }
+        .ai-search-box-wrapper:focus-within::after {
+            opacity: 1;
         }
 
         /* --- PERSISTENT 4-TOPIC UPDATE NOTIFICATION BELL (BACK OF SEARCH BAR) --- */
@@ -438,31 +470,45 @@
             align-items: center;
             gap: 6px;
             background: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(240, 249, 255, 0.95);
             border-radius: 999px;
             padding: 5px 6px 5px 16px;
-            box-shadow: 0 12px 28px -10px rgba(2, 6, 23, 0.55), 0 2px 8px rgba(15, 23, 42, 0.2);
-            transition: all 0.2s ease;
+            box-shadow:
+                0 0 5px rgba(224, 242, 254, 0.65),
+                0 0 9px rgba(56, 189, 248, 0.30),
+                0 6px 16px -8px rgba(2, 6, 23, 0.42);
+            transition: all 0.22s ease;
             width: 100%;
             box-sizing: border-box;
         }
 
         .ai-search-bar:focus-within {
             background: #ffffff;
-            border-color: rgba(56, 189, 248, 0.92);
-            box-shadow: 0 14px 32px -10px rgba(2, 6, 23, 0.6), 0 0 0 3px rgba(56, 189, 248, 0.34);
+            border-color: #ffffff;
+            box-shadow:
+                0 0 0 1px rgba(224, 242, 254, 0.85),
+                0 0 7px rgba(240, 249, 255, 0.82),
+                0 0 12px rgba(56, 189, 248, 0.42),
+                0 8px 18px -8px rgba(2, 6, 23, 0.46);
         }
 
         [data-theme="dark"] .ai-search-bar {
             background: #1e293b;
-            border-color: rgba(148, 163, 184, 0.34);
-            box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.72);
+            border: 1px solid rgba(224, 242, 254, 0.62);
+            box-shadow:
+                0 0 5px rgba(186, 230, 253, 0.45),
+                0 0 9px rgba(56, 189, 248, 0.30),
+                0 8px 18px -8px rgba(0, 0, 0, 0.68);
         }
 
         [data-theme="dark"] .ai-search-bar:focus-within {
             background: #1e293b;
-            border-color: rgba(56, 189, 248, 0.78);
-            box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.75), 0 0 0 3px rgba(56, 189, 248, 0.24);
+            border-color: rgba(240, 249, 255, 0.92);
+            box-shadow:
+                0 0 0 1px rgba(186, 230, 253, 0.62),
+                0 0 7px rgba(224, 242, 254, 0.62),
+                0 0 12px rgba(56, 189, 248, 0.44),
+                0 10px 20px -8px rgba(0, 0, 0, 0.72);
         }
 
         .ai-search-icon {
@@ -1510,7 +1556,7 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261209_v6"></script>
+    <script src="navbar.js?v=20261210_v7"></script>
     <script src="cms-data.js?v=20261206_v2"></script>
     <script src="cms-catalog.js?v=20261208_v4"></script>
     <script src="cms-overrides.js?v=20261208"></script>

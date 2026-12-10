@@ -29,7 +29,30 @@
     --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+/* Remove blue tap flash & stuck focus outline on mobile/touch taps while keeping keyboard accessibility on desktop */
+html, body {
+    -webkit-tap-highlight-color: transparent;
+}
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+summary:focus:not(:focus-visible),
+label:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible) {
+    outline: none;
+}
+@media (hover: none), (pointer: coarse) {
+    a:focus, a:focus-visible,
+    button:focus, button:focus-visible,
+    summary:focus, summary:focus-visible,
+    label:focus, label:focus-visible,
+    [role="button"]:focus, [role="button"]:focus-visible,
+    [tabindex]:focus, [tabindex]:focus-visible {
+        outline: none !important;
+    }
+}
 
 body { 
     background-color: var(--primary-bg); 

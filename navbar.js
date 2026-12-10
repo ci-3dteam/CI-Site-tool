@@ -176,10 +176,32 @@ function renderNavbar(basePath) {
             box-sizing: border-box;
         }
 
+        #navbar-placeholder,
+        #navbar-placeholder *,
+        #navbar-placeholder *::before,
+        #navbar-placeholder *::after {
+            -webkit-tap-highlight-color: transparent !important;
+        }
+
         #navbar-placeholder a,
         #navbar-placeholder a:hover,
-        #navbar-placeholder a:focus {
+        #navbar-placeholder a:focus,
+        #navbar-placeholder button:focus {
             text-decoration: none !important;
+        }
+
+        #navbar-placeholder a:focus:not(:focus-visible),
+        #navbar-placeholder button:focus:not(:focus-visible) {
+            outline: none !important;
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            #navbar-placeholder a:focus,
+            #navbar-placeholder a:focus-visible,
+            #navbar-placeholder button:focus,
+            #navbar-placeholder button:focus-visible {
+                outline: none !important;
+            }
         }
 
         .top-nav {
@@ -493,25 +515,27 @@ function renderNavbar(basePath) {
             text-align: center;
         }
 
-        .top-nav .lang-toggle-btn:hover,
-        .top-nav .lang-toggle-btn:focus-visible {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-            background: rgba(37, 99, 235, 0.06);
-            outline: none;
+        @media (hover: hover) and (pointer: fine) {
+            .top-nav .lang-toggle-btn:hover,
+            .top-nav .lang-toggle-btn:focus-visible {
+                border-color: var(--accent-color);
+                color: var(--accent-color);
+                background: rgba(37, 99, 235, 0.06);
+                outline: none;
+            }
+
+            [data-theme="dark"] .top-nav .lang-toggle-btn:hover,
+            [data-theme="dark"] .top-nav .lang-toggle-btn:focus-visible {
+                border-color: #60a5fa;
+                color: #93c5fd;
+                background: rgba(59, 130, 246, 0.14);
+            }
         }
 
         [data-theme="dark"] .top-nav .lang-toggle-btn {
             background: rgba(15, 23, 42, 0.92);
             border-color: #334155;
             color: #cbd5e1;
-        }
-
-        [data-theme="dark"] .top-nav .lang-toggle-btn:hover,
-        [data-theme="dark"] .top-nav .lang-toggle-btn:focus-visible {
-            border-color: #60a5fa;
-            color: #93c5fd;
-            background: rgba(59, 130, 246, 0.14);
         }
 
         .top-nav .profile-dropdown .icon-btn,
