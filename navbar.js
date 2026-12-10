@@ -96,7 +96,7 @@ function renderNavbar(basePath) {
                         { label: 'เกี่ยวกับ AppliCAD & CI-3D', href: `${basePath}about.html#company` },
                         { label: 'บริการที่ปรึกษา BIM Consulting', href: `${basePath}about.html#consulting` },
                         { label: 'ติดต่อเรา & ศูนย์บริการลูกค้า', href: `${basePath}about.html#contact`, badge: 'Contact' },
-                        { label: 'ข้อมูลการอัปเดตเว็บไซต์', href: `${basePath}about.html#updates`, badge: '27 ครั้ง' }
+                        { label: 'ข้อมูลการอัปเดตเว็บไซต์', href: `${basePath}about.html#updates`, badge: '28 ครั้ง' }
                     ]
                 }
             ]
@@ -1200,22 +1200,33 @@ function renderNavbar(basePath) {
             color: #7dd3fc;
         }
 
-        /* Tablet Breakpoint (<= 1120px) */
-        @media (max-width: 1120px) {
-            .nav-brand-sep { margin: 0 12px; }
+        /* Medium Desktop / Compact Laptop (<= 1240px): Tighten spacing cleanly */
+        @media (max-width: 1240px) {
+            .top-nav { padding: 0 14px !important; gap: 8px; }
+            .nav-brand-sep { margin: 0 10px; }
+            .top-nav .nav-links { gap: 2px !important; }
             .top-nav .nav-links li > a.dropbtn,
-            .top-nav .nav-links li > button.dropbtn { padding: 6px 9px !important; font-size: 12px !important; }
-            .top-nav .search-container { width: 145px !important; }
+            .top-nav .nav-links li > button.dropbtn { padding: 6px 9px !important; font-size: 12px !important; gap: 3px; }
+            .top-nav .right-actions { gap: 7px !important; }
+            .top-nav .search-container { width: 132px !important; }
         }
 
-        /* Tablet Portrait & Narrow Windows (<= 940px): Switch to Drawer Menu */
-        @media (max-width: 940px) {
+        /* Narrow Desktop, Tablet & Mobile Desktop-Mode (<= 1110px): Switch cleanly to Drawer Menu (zero overlap) */
+        @media (max-width: 1110px) {
             #navbar-placeholder { padding: 8px 10px; }
-            .top-nav { padding: 0 14px !important; }
-            .nav-brand-sep { display: none; }
+            .top-nav { padding: 0 14px !important; gap: 10px; }
+            .nav-brand-sep { display: none !important; }
             .top-nav .nav-links { display: none !important; }
-            .mobile-menu-btn { display: inline-flex; }
-            .top-nav .search-container { width: 170px !important; }
+            .mobile-menu-btn { display: inline-flex !important; }
+            .top-nav .right-actions { gap: 8px !important; }
+            .top-nav .search-container { width: 168px !important; }
+        }
+
+        /* Small Tablet (<= 760px): Keep search bar compact so brand & actions never crowd */
+        @media (max-width: 760px) {
+            .top-nav { padding: 0 12px !important; gap: 6px; }
+            .top-nav .right-actions { gap: 6px !important; }
+            .top-nav .search-container { width: 126px !important; }
         }
 
         /* Mobile Breakpoint (<= 640px) */

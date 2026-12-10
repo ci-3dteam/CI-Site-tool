@@ -452,7 +452,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
             flex-wrap: wrap;
         }
         .upd-item-prod { font-size: 12px; font-weight: 600; color: var(--accent-color); }
@@ -464,6 +464,22 @@
             background: var(--bg-color);
             border: 1px solid var(--border-color);
             color: var(--text-muted);
+        }
+        .upd-item-new {
+            font-size: 9.5px;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: 0.2px;
+            padding: 1.5px 6.5px;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.10);
+            border: 1px solid rgba(239, 68, 68, 0.28);
+            color: #dc2626;
+        }
+        [data-theme="dark"] .upd-item-new {
+            background: rgba(248, 113, 113, 0.16);
+            border-color: rgba(248, 113, 113, 0.36);
+            color: #fca5a5;
         }
         .upd-item-title {
             font-size: 13px;
@@ -593,15 +609,51 @@
             justify-content: center;
         }
 
-        .ai-search-icon svg {
-            width: 21px;
-            height: 21px;
+        .ai-search-icon {
+            filter: drop-shadow(0 0 3px rgba(155, 114, 203, 0.26));
+            transition: filter 0.25s ease;
+        }
+
+        .ai-search-icon svg,
+        .ai-sparkle-rainbow {
+            width: 22px;
+            height: 22px;
             display: block;
             flex-shrink: 0;
         }
 
+        .ai-sparkle-rainbow {
+            background: conic-gradient(
+                from var(--ai-rainbow-angle),
+                #4285f4 0deg,
+                #9b72cb 72deg,
+                #ea4335 144deg,
+                #fbbc05 216deg,
+                #34a853 288deg,
+                #4285f4 360deg
+            );
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C12.75 7.55 16.45 11.25 22 12C16.45 12.75 12.75 16.45 12 22C11.25 16.45 7.55 12.75 2 12C7.55 11.25 11.25 7.55 12 2Z' fill='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C12.75 7.55 16.45 11.25 22 12C16.45 12.75 12.75 16.45 12 22C11.25 16.45 7.55 12.75 2 12C7.55 11.25 11.25 7.55 12 2Z' fill='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+            animation: aiRainbowSpin 4.8s linear infinite;
+            transition: transform 0.25s ease;
+        }
+
+        .ai-search-box-wrapper:hover .ai-search-icon,
+        .ai-search-box-wrapper:focus-within .ai-search-icon,
+        .ai-search-box-wrapper.is-listening .ai-search-icon,
+        .ai-search-box-wrapper.is-rainbow-active .ai-search-icon {
+            filter: drop-shadow(0 0 6px rgba(155, 114, 203, 0.48));
+        }
+
+        .ai-search-box-wrapper:hover .ai-sparkle-rainbow,
+        .ai-search-box-wrapper:focus-within .ai-sparkle-rainbow,
+        .ai-search-box-wrapper.is-listening .ai-sparkle-rainbow,
+        .ai-search-box-wrapper.is-rainbow-active .ai-sparkle-rainbow {
+            transform: scale(1.1);
+        }
+
         [data-theme="dark"] .ai-search-icon {
-            color: #60a5fa;
+            filter: drop-shadow(0 0 5px rgba(155, 114, 203, 0.44));
         }
 
         .ai-search-input {
@@ -1562,9 +1614,10 @@
                 padding: 4px 5px 4px 12px;
                 gap: 4px;
             }
-            .ai-search-icon svg {
-                width: 18px;
-                height: 18px;
+            .ai-search-icon svg,
+            .ai-sparkle-rainbow {
+                width: 19px;
+                height: 19px;
             }
             .ai-search-input {
                 font-size: 12px;
@@ -1700,9 +1753,7 @@
         <div class="ai-search-box-wrapper" id="aiSearchWrapper">
             <div class="ai-search-bar" id="aiSearchBar">
                 <span class="ai-search-icon" aria-hidden="true">
-                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
-                    </svg>
+                    <span class="ai-sparkle-rainbow"></span>
                 </span>
                 <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP.AI">
                 <button type="button" id="clearAiBtn" class="ai-clear-btn" title="ล้างการค้นหา">&times;</button>
@@ -1717,7 +1768,7 @@
                 <button type="button" id="askAppAiBtn" class="ai-ask-btn" title="ค้นหาและสรุปข้อมูลด้วย APP.AI"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.75 4.4A7.2 7.2 0 1 0 17.6 12.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.7 16.7L20.1 21.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 3.3L17.45 6.25L20.4 7.2L17.45 8.15L16.5 11.1L15.55 8.15L12.6 7.2L15.55 6.25Z" fill="currentColor"/><path d="M20.6 1.8L21.1 3.15L22.45 3.65L21.1 4.15L20.6 5.5L20.1 4.15L18.75 3.65L20.1 3.15Z" fill="currentColor"/><path d="M20.8 8.2L21.25 9.35L22.4 9.8L21.25 10.25L20.8 11.4L20.35 10.25L19.2 9.8L20.35 9.35Z" fill="currentColor"/></svg><span>ค้นหา</span></button>
                 <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิด Buddy Connect / APP.AI">APP.AI ↗</button>
                 <div class="upd-bell-wrap" id="updBellWrap">
-                    <button type="button" id="updBellBtn" class="upd-bell-btn" onclick="toggleUpdatesPopover(event)" aria-label="การแจ้งเตือนอัปเดตสินค้าล่าสุด" aria-expanded="false" title="อัปเดตล่าสุด (4 หัวข้อ)">
+                    <button type="button" id="updBellBtn" class="upd-bell-btn" onclick="toggleUpdatesPopover(event)" aria-label="การแจ้งเตือนอัปเดตสินค้าล่าสุด" aria-expanded="false" title="อัปเดตล่าสุด">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
@@ -1728,7 +1779,6 @@
                         <div class="upd-pop-head">
                             <span class="upd-pop-title">
                                 <span>อัปเดตล่าสุด</span>
-                                <span class="upd-pop-pill" id="updPopCount">4 หัวข้อ</span>
                             </span>
                             <button type="button" class="upd-pop-close" onclick="closeUpdatesPopover()" aria-label="ปิด">&times;</button>
                         </div>
@@ -1756,11 +1806,11 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261211_v1"></script>
+    <script src="navbar.js?v=20261211_v2"></script>
     <script src="cms-data.js?v=20261206_v2"></script>
     <script src="cms-catalog.js?v=20261208_v4"></script>
     <script src="cms-overrides.js?v=20261208"></script>
-    <script src="app-ai-search.js?v=20261211_v1"></script>
+    <script src="app-ai-search.js?v=20261211_v3"></script>
     <script>
         // Render Navbar with relative path
         renderNavbar('./');
@@ -1894,8 +1944,7 @@
                 tab: 'install',
                 tabLabel: 'ดาวน์โหลด',
                 title: 'Archicad 29 Tech Preview & Template งานไทย',
-                updatedAt: 'อัปเดตล่าสุด',
-                link: 'products/archicad.html'
+                link: 'products/archicad.html#tab-install'
             },
             {
                 slug: 'gstarcad',
@@ -1904,8 +1953,7 @@
                 tab: 'install',
                 tabLabel: 'ดาวน์โหลด',
                 title: 'GstarCAD 2027 & GstarBIM 2027 (Windows / Linux)',
-                updatedAt: 'อัปเดตล่าสุด',
-                link: 'products/gstarcad.html'
+                link: 'products/gstarcad.html#tab-install'
             },
             {
                 slug: 'prota',
@@ -1914,8 +1962,7 @@
                 tab: 'install',
                 tabLabel: 'ดาวน์โหลด',
                 title: 'ProtaStructure 2026 Suite & เอกสารเปรียบเทียบรุ่น',
-                updatedAt: 'อัปเดตล่าสุด',
-                link: 'products/prota.html'
+                link: 'products/prota.html#tab-install'
             },
             {
                 slug: 'render',
@@ -1924,8 +1971,7 @@
                 tab: 'sales',
                 tabLabel: 'เอกสารฝ่ายขาย',
                 title: 'Twinmotion 2026 · D5 Render 3.0 · Lumion 2026 Pro',
-                updatedAt: 'อัปเดตล่าสุด',
-                link: 'products/render.html'
+                link: 'products/render.html#tab-sales'
             }
         ];
 
@@ -1971,27 +2017,49 @@
             return (found && found.img) || 'images/Product logo/ARCHICAD.png';
         }
 
+        function mapUpdateTabId(tabKey) {
+            const k = String(tabKey || '').toLowerCase().trim().replace(/^#?tab-/, '');
+            if (k === 'install' || k === 'download' || k === 'downloads') return 'tab-install';
+            if (k === 'trial') return 'tab-trial';
+            if (k === 'docs' || k === 'doc' || k === 'document' || k === 'manual') return 'tab-docs';
+            if (k === 'sales' || k === 'sale') return 'tab-sales';
+            if (k === 'faq' || k === 'faqs') return 'tab-faq';
+            if (k === 'details' || k === 'overview') return 'tab-details';
+            return '';
+        }
+
+        function resolveUpdateHref(u) {
+            const raw = String((u && u.link) || ('products/' + (u && u.slug ? u.slug : '') + '.html')).trim();
+            if (/#tab-[a-z0-9_-]+$/i.test(raw)) return raw;
+            const tabId = mapUpdateTabId(u && u.tab);
+            const base = raw.split('#')[0];
+            return tabId ? `${base}#${tabId}` : raw;
+        }
+
         function renderUpdateNotifications() {
             const list = getRecentUpdates();
             const badge = document.getElementById('updBellBadge');
-            const count = document.getElementById('updPopCount');
             const body = document.getElementById('updPopList');
             if (badge) badge.textContent = String(list.length);
-            if (count) count.textContent = `${list.length} หัวข้อ`;
             if (!body) return;
-            body.innerHTML = list.map(u => `
-                <a class="upd-item" href="${escUpd(u.link || ('products/' + u.slug + '.html'))}">
+            body.innerHTML = list.map(u => {
+                const rawTime = String(u.updatedAt || '').trim();
+                const showTime = rawTime && !/^(อัปเดตล่าสุด|อัพเดตล่าสุด)$/.test(rawTime);
+                return `
+                <a class="upd-item" href="${escUpd(resolveUpdateHref(u))}">
                     <div class="upd-item-logo"><img src="${escUpd(resolveUpdateLogo(u))}" alt="${escUpd(u.productName)}"></div>
                     <div class="upd-item-body">
                         <div class="upd-item-top">
                             <span class="upd-item-prod">${escUpd(u.productName)}</span>
                             <span class="upd-item-tab">${escUpd(u.tabLabel || u.tab || 'อัปเดต')}</span>
+                            <span class="upd-item-new">New</span>
                         </div>
                         <div class="upd-item-title">${escUpd(u.title)}</div>
-                        <div class="upd-item-time">${escUpd(u.updatedAt || 'อัปเดตล่าสุด')}</div>
+                        ${showTime ? `<div class="upd-item-time">${escUpd(rawTime)}</div>` : ''}
                     </div>
                 </a>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function toggleUpdatesPopover(e) {

@@ -473,18 +473,18 @@
             <div class="update-kpi-grid">
                 <div class="update-kpi-card primary">
                     <span class="update-kpi-label">จำนวนการอัปเดตทั้งหมด (All-Time Updates)</span>
-                    <span class="update-kpi-value" id="updTotalCount">27 ครั้ง</span>
+                    <span class="update-kpi-value" id="updTotalCount">28 ครั้ง</span>
                     <span class="update-kpi-sub">บันทึกครบจากประวัติการ Deploy ขึ้นระบบจริงตั้งแต่เริ่มต้น</span>
                 </div>
                 <div class="update-kpi-card">
                     <span class="update-kpi-label">อัปเดตยุคโฉมใหม่ (CI-3D TOOLS v2)</span>
-                    <span class="update-kpi-value" id="updV2Count">22 ครั้ง</span>
-                    <span class="update-kpi-sub" id="updV1Sub">รุ่นเริ่มต้น (v1) 5 ครั้ง • ปรับโฉมใหม่ (v2) 22 ครั้ง</span>
+                    <span class="update-kpi-value" id="updV2Count">23 ครั้ง</span>
+                    <span class="update-kpi-sub" id="updV1Sub">รุ่นเริ่มต้น (v1) 5 ครั้ง • ปรับโฉมใหม่ (v2) 23 ครั้ง</span>
                 </div>
                 <div class="update-kpi-card">
                     <span class="update-kpi-label">อัปเดตล่าสุด (Latest Release)</span>
-                    <span class="update-kpi-value" id="updLatestDate" style="font-size: 22px; padding-top: 4px;">10 ธ.ค. 2569</span>
-                    <span class="update-kpi-sub" id="updLatestSummary">ครั้งที่ #26 • แสงรุ้งฟุ้ง Active ตอนชี้เมาส์, ไมโครโฟน AI และป้าย New โฉมใหม่</span>
+                    <span class="update-kpi-value" id="updLatestDate" style="font-size: 22px; padding-top: 4px;">11 ธ.ค. 2569</span>
+                    <span class="update-kpi-sub" id="updLatestSummary">ครั้งที่ #28 • แจ้งเตือนคลิกตรงแท็บ + ป้าย New, แก้แถบเมนูซ้อน, โลโก้ Minimal และดาวสีรุ้ง</span>
                 </div>
             </div>
 
@@ -492,18 +492,18 @@
                 <div class="update-log-head">
                     <div class="update-log-head-title">
                         <span>ประวัติการอัปเดตระบบ</span>
-                        <span class="update-count-pill" id="updBadgePill">รวม 27 ครั้ง</span>
+                        <span class="update-count-pill" id="updBadgePill">รวม 28 ครั้ง</span>
                     </div>
                     <div class="update-filter-group" role="tablist" aria-label="กรองประวัติการอัปเดต">
-                        <button type="button" class="update-filter-btn active" data-filter="all">ทั้งหมด (26)</button>
-                        <button type="button" class="update-filter-btn" data-filter="v2">โฉมใหม่ v2 (21)</button>
+                        <button type="button" class="update-filter-btn active" data-filter="all">ทั้งหมด (28)</button>
+                        <button type="button" class="update-filter-btn" data-filter="v2">โฉมใหม่ v2 (23)</button>
                         <button type="button" class="update-filter-btn" data-filter="v1">รุ่นเริ่มต้น v1 (5)</button>
                     </div>
                 </div>
                 <div class="update-list" id="updateHistoryList"></div>
                 <div class="update-log-foot">
-                    <span class="update-foot-note" id="updFootNote">แสดงรายการล่าสุด 8 จากทั้งหมด 27 ครั้ง</span>
-                    <button type="button" class="update-toggle-btn" id="updToggleAllBtn">ดูประวัติทั้งหมด (27 ครั้ง)</button>
+                    <span class="update-foot-note" id="updFootNote">แสดงรายการล่าสุด 8 จากทั้งหมด 28 ครั้ง</span>
+                    <button type="button" class="update-toggle-btn" id="updToggleAllBtn">ดูประวัติทั้งหมด (28 ครั้ง)</button>
                 </div>
             </div>
         </div>
@@ -513,12 +513,13 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261211_v1"></script>
+    <script src="navbar.js?v=20261211_v2"></script>
     <script>
         renderNavbar('./');
 
         // บันทึกประวัติการอัปเดตเว็บไซต์จริง (เรียงจากล่าสุดลงไปครั้งแรก)
         const SITE_UPDATE_HISTORY = [
+            { num: 28, date: '11 ธ.ค. 2569', phase: 'v2', tag: 'v2 • UI/UX', shortTitle: 'แจ้งเตือนคลิกตรงแท็บ + ป้าย New, แก้แถบเมนูซ้อน, โลโก้ Minimal และดาวสีรุ้ง', title: 'ปรับกล่องแจ้งเตือนอัปเดต (ตัดคำว่า 4 หัวข้อและคำซ้ำ, เพิ่มป้าย New และคลิกเปิดตรงแท็บสินค้าทั้ง 10 หน้า), แก้แถบเมนูบนสุดซ้อนทับกันบนจอเล็ก/จอกลาง, เปลี่ยนโลโก้เว็บไซต์และโฟลเดอร์เป็นสไตล์ Minimal ครบทุกหน้า และปรับประกายดาวหน้าช่องค้นหาเป็นสีรุ้ง' },
             { num: 27, date: '11 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI/Privacy', shortTitle: 'กล่องผลลัพธ์ AI โฉมกระชับ, ค้นหาลึก 13 หน้า และซ่อนเว็บจาก Google', title: 'ปรับดีไซน์กล่องผลลัพธ์ AI ให้กระชับสั้นลง, เพิ่มระบบ AI สแกนค้นหาลึกครบ 13 หน้าแบบกรองเฉพาะข้อมูลที่เกี่ยวข้อง และใส่ระบบซ่อนหน้าเว็บจาก Google/บอทสาธารณะ (noindex & robots.txt) ครบทุกหน้า' },
             { num: 26, date: '10 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI/UI', shortTitle: 'แสงรุ้งฟุ้ง Active ตอนชี้เมาส์, ปุ่มไมโครโฟน และป้าย New โฉมใหม่', title: 'ปรับแสงรุ้งช่องค้นหาแบบฟุ้ง Active ทันทีเมื่อชี้เมาส์, เพิ่มปุ่มไมโครโฟนค้นหาด้วยเสียง, ย่อป้าย New ขอบฟุ้งสีรุ้งไร้จุดหน้า และเพิ่มระบบบันทึกจำนวนการอัปเดตในหน้า About Us' },
             { num: 25, date: '10 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Mobile', title: 'ปรับแสงขอบช่องค้นหาและปิดกรอบไฮไลต์สีฟ้าตอนแตะบนโทรศัพท์ครบทุกหน้า' },
