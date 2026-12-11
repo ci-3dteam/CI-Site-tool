@@ -734,7 +734,11 @@
         const sec = document.getElementById(sectionId);
         if (sec) {
             sec.querySelectorAll('.dl-sub-tab').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-cat') === window.__activeGroupCats[tabKey]);
+                const isActive = btn.getAttribute('data-cat') === window.__activeGroupCats[tabKey];
+                btn.classList.toggle('active', isActive);
+                if (isActive && typeof btn.scrollIntoView === 'function') {
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
             });
         }
         filterGroupedTab(tabKey, sectionId, true);

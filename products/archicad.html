@@ -320,6 +320,7 @@
 
         .content-section {
             display: none;
+            scroll-margin-top: 90px;
         }
 
         .content-section.active-section {
@@ -397,54 +398,66 @@
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
-        /* Option 1: Downloads Segmented Sub-Tabs */
+        /* Single-Row Minimal Pill Sub-Tabs */
         .dl-sub-tabs {
             display: flex;
             align-items: center;
             gap: 6px;
-            flex-wrap: wrap;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 5px;
-            margin-bottom: 18px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 2px 2px 6px;
+            margin-bottom: 14px;
+        }
+
+        .dl-sub-tabs::-webkit-scrollbar {
+            display: none;
         }
 
         .dl-sub-tab {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 13px;
-            border-radius: 8px;
-            border: none;
-            background: transparent;
+            gap: 5px;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
             color: var(--text-muted);
             font-family: 'Prompt', sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 500;
             cursor: pointer;
             white-space: nowrap;
-            transition: all 0.18s ease;
+            transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
 
         .dl-sub-tab:hover {
             color: var(--text-main);
+            border-color: rgba(37, 99, 235, 0.35);
             background: var(--dropdown-hover);
         }
 
         .dl-sub-tab.active {
             background: var(--accent-color);
+            border-color: var(--accent-color);
             color: #ffffff;
             font-weight: 600;
-            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+            box-shadow: 0 3px 10px -4px rgba(37, 99, 235, 0.5);
         }
 
         .dl-sub-cnt {
             font-size: 11px;
             font-weight: 600;
-            padding: 1px 6px;
+            padding: 0 6px;
+            line-height: 17px;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.07);
+            background: rgba(15, 23, 42, 0.06);
             color: inherit;
         }
 
@@ -453,7 +466,7 @@
         }
 
         .dl-sub-tab.active .dl-sub-cnt {
-            background: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.24);
             color: #ffffff;
         }
 
@@ -486,6 +499,7 @@
         .dl-group-dot.green { background: #059669; }
         .dl-group-dot.purple { background: #7c3aed; }
         .dl-group-dot.amber { background: #d97706; }
+        .dl-group-dot.slate { background: #64748b; }
 
         .dl-group-pill {
             font-size: 11px;
@@ -498,11 +512,13 @@
         .dl-group-pill.green { background: rgba(5, 150, 105, 0.1); color: #059669; }
         .dl-group-pill.purple { background: rgba(124, 58, 237, 0.1); color: #7c3aed; }
         .dl-group-pill.amber { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+        .dl-group-pill.slate { background: rgba(100, 116, 139, 0.12); color: #475569; }
 
         [data-theme="dark"] .dl-group-pill.blue { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
         [data-theme="dark"] .dl-group-pill.green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
         [data-theme="dark"] .dl-group-pill.purple { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
         [data-theme="dark"] .dl-group-pill.amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+        [data-theme="dark"] .dl-group-pill.slate { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
 
         .meta-pill.pill-pro {
             background: rgba(37, 99, 235, 0.11);
@@ -2940,8 +2956,29 @@
                 width: 48px;
                 height: 48px;
             }
+            .hero-title-row {
+                gap: 7px;
+            }
             .page-title {
-                font-size: 21px;
+                font-size: 18.5px;
+            }
+            .version-pill {
+                font-size: 11px;
+                padding: 2px 8px;
+                white-space: nowrap;
+            }
+            .compare-head {
+                padding: 13px 16px;
+            }
+            .compare-head h3 {
+                font-size: 14px;
+            }
+            .faq-list details {
+                padding: 13px 14px;
+            }
+            .faq-list summary {
+                font-size: 13.5px;
+                line-height: 1.45;
             }
             .card-grid {
                 grid-template-columns: 1fr;
@@ -3247,7 +3284,7 @@
     </footer>
 
     <script src="../cms-overrides.js?v=20261208"></script>
-    <script src="../navbar.js?v=20261211_v2"></script>
+    <script src="../navbar.js?v=20261211_v3"></script>
     <script>
         renderNavbar('../');
     </script>
@@ -3373,7 +3410,7 @@
                         'แจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยค่ะ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ค่ะ'
                     ].join('\n'),
                     compareRefLabel: 'อ้างอิงจาก Graphisoft Thailand',
-                    compareRefLinkText: 'ดูแผนทางการ',
+                    compareRefLinkText: 'ดู Official Plans',
                     compareRefUrl: OFFICIAL_PRICING_URL,
                     compareCols: {
                         feature: 'รายการเปรียบเทียบ',
@@ -3452,34 +3489,34 @@
                         {
                             id: 'pitch',
                             color: 'blue',
-                            tabLabel: 'สไลด์ & เปรียบเทียบ',
-                            title: 'สไลด์และตารางเปรียบเทียบ',
+                            tabLabel: 'Slide & Compare',
+                            title: 'Slide & Compare',
                             items: [
                                 {
                                     logoType: 'ppt',
-                                    title: 'สไลด์นำเสนอ Archicad',
-                                    desc: 'Presentation Deck จุดเด่นและภาพรวมนำเสนอลูกค้า',
+                                    title: 'Archicad Presentation',
+                                    desc: 'Slide จุดเด่นและภาพรวมนำเสนอลูกค้า',
                                     url: 'https://app-service.synology.me:8080/sharing/Qzi8ieSLD',
                                     btnLabel: 'ดาวน์โหลด'
                                 },
                                 {
                                     logoType: 'excel',
-                                    title: 'เทียบ Archicad / Revit / SketchUp',
-                                    desc: 'ตารางเปรียบเทียบจุดเด่นเทียบคู่แข่ง',
+                                    title: 'Archicad vs Revit / SketchUp',
+                                    desc: 'ตาราง Compare จุดเด่นเทียบคู่แข่ง',
                                     url: 'https://app-service.synology.me:8080/sharing/Hjnj8gM4J',
                                     btnLabel: 'ดาวน์โหลด'
                                 },
                                 {
                                     logoType: 'excel',
-                                    title: 'เอกสารเทียบสิทธิ์ Archicad',
-                                    desc: 'ตารางเปรียบเทียบสิทธิ์การใช้งานแต่ละรุ่น',
+                                    title: 'Compare สิทธิ์ Archicad',
+                                    desc: 'ตารางเทียบสิทธิ์การใช้งานแต่ละรุ่น',
                                     url: 'https://app-service.synology.me:8080/sharing/wyHeH9PHg',
                                     btnLabel: 'เปิดเอกสาร'
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'เอกสารแผน Subscription',
-                                    desc: 'รายละเอียดแพ็กเกจ Subscription ก่อนเสนอราคา',
+                                    title: 'Subscription Plan Guide',
+                                    desc: 'รายละเอียดแพ็กเกจก่อนเสนอราคา',
                                     url: 'https://app-service.synology.me:8080/sharing/3gjdkaW6A',
                                     btnLabel: 'เปิดเอกสาร'
                                 }
@@ -3488,37 +3525,37 @@
                         {
                             id: 'ref',
                             color: 'green',
-                            tabLabel: 'อบรม & สเปค',
-                            title: 'อบรม สเปค และแผนทางการ',
+                            tabLabel: 'Training & Spec',
+                            title: 'Training, Spec & Official Plans',
                             items: [
                                 {
                                     logoType: 'word',
-                                    title: 'หลักสูตรอบรม Archicad',
+                                    title: 'Archicad Training Course',
                                     desc: 'Course Outline สำหรับแนบใบเสนอราคา',
                                     url: 'https://workdrive.zoho.com/folder/u03w6a0590bc870cb40dfaadbe3705715fb15',
                                     btnLabel: 'เปิดโฟลเดอร์'
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'สเปคคอมพิวเตอร์ที่แนะนำ',
+                                    title: 'System Spec ที่แนะนำ',
                                     desc: 'Hardware Spec ตรวจสอบก่อนสั่งซื้อ',
                                     url: 'https://app-service.synology.me:8080/sharing/H2G7d12x7',
                                     btnLabel: 'ดาวน์โหลด'
                                 },
                                 {
                                     logoType: 'web',
-                                    title: 'แผนการใช้งานทางการ Graphisoft',
-                                    desc: 'รายละเอียด Studio, Collaborate และ Max ล่าสุด',
+                                    title: 'Graphisoft Official Plans',
+                                    desc: 'รายละเอียด Studio, Collaborate & Max',
                                     url: OFFICIAL_PRICING_URL,
-                                    btnLabel: 'เปิดเว็บทางการ'
+                                    btnLabel: 'Official Site'
                                 }
                             ]
                         },
                         {
                             id: 'eptar',
                             color: 'purple',
-                            tabLabel: 'เอกสาร Eptar',
-                            title: 'เอกสารการขาย Eptar Reinforcement',
+                            tabLabel: 'Eptar',
+                            title: 'Eptar Reinforcement',
                             items: [
                                 {
                                     logoType: 'pdf',
@@ -3536,8 +3573,8 @@
                                 },
                                 {
                                     logoType: 'word',
-                                    title: 'รายละเอียด Eptar 4.0',
-                                    desc: 'เอกสารสรุปความสามารถและรายละเอียดผลิตภัณฑ์',
+                                    title: 'Eptar 4.0 Overview',
+                                    desc: 'สรุปฟีเจอร์และรายละเอียดผลิตภัณฑ์',
                                     url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view',
                                     btnLabel: 'เปิดเอกสาร'
                                 }
@@ -3555,7 +3592,7 @@
                             id: 'core',
                             color: 'blue',
                             tabLabel: 'โปรแกรมหลัก',
-                            title: 'โปรแกรมหลัก (Archicad)',
+                            title: 'Archicad',
                             items: [
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
@@ -3640,17 +3677,12 @@
                                     btnLabel: 'ดาวน์โหลด v26',
                                     btnPrimary: true,
                                     url: 'https://app-service.synology.me:8080/sharing/OuNw09Jyb',
-                                    drawerLabel: '4 เวอร์ชัน & คู่มือ',
+                                    drawerLabel: '4 เวอร์ชัน',
                                     subItems: [
                                         { title: 'ThaiBIM Archicad 26', sub: 'For Softkey (ล่าสุด)', latest: true, url: 'https://app-service.synology.me:8080/sharing/OuNw09Jyb' },
                                         { title: 'ThaiBIM Archicad 25', sub: 'Add-On & Object', url: 'https://app-service.synology.me:8080/sharing/S57aYUH0z' },
                                         { title: 'ThaiBIM Archicad 24', sub: 'Add-On & Object', url: 'https://app-service.synology.me:8080/sharing/xjoX9R63d' },
                                         { title: 'ThaiBIM Archicad 23', sub: 'Add-On & Object', url: 'https://app-service.synology.me:8080/sharing/4BmEeBOgT' }
-                                    ],
-                                    subResourcesTitle: 'คู่มือและวิดีโอสอนใช้งาน ThaiBIM',
-                                    subResources: [
-                                        { title: 'คู่มือติดตั้ง Add-On ThaiBIM', sub: 'เอกสาร PDF ขั้นตอนการติดตั้ง', btnLabel: 'เปิดคู่มือ', url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn' },
-                                        { title: 'รายการบอกให้ BIM (37 EP)', sub: 'YouTube Playlist สอนใช้งาน', btnLabel: 'เปิดวิดีโอ', url: 'https://youtube.com/playlist?list=PLOlTyskhMTyaH24xNyIjzTnfe1ftFR96w&si=h_efmFZ1MAjXFFgf' }
                                     ]
                                 }
                             ]
@@ -3659,7 +3691,7 @@
                             id: 'addon',
                             color: 'purple',
                             tabLabel: 'Add-On',
-                            title: 'Add-On เสริม',
+                            title: 'Add-On',
                             items: [
                                 {
                                     id: 'eptar_pkg',
@@ -3669,7 +3701,7 @@
                                     btnLabel: 'ดาวน์โหลด v7.0',
                                     btnPrimary: true,
                                     url: 'https://www.eptar.hu/cad_content/download_manager.php?eid=895',
-                                    drawerLabel: '10 เวอร์ชัน & คู่มือ',
+                                    drawerLabel: '10 เวอร์ชัน',
                                     subItems: [
                                         { title: 'Eptar Reinforcement 7.0', sub: 'Archicad 23–28 (ล่าสุด 2025)', latest: true, btnLabel: 'Windows', btnPrimary: true, url: 'https://www.eptar.hu/cad_content/download_manager.php?eid=895' },
                                         { title: 'Eptar Reinforcement 6.1.2', sub: 'Archicad 23–28', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/Qib1z44ZX' },
@@ -3681,15 +3713,6 @@
                                         { title: 'Eptar Reinforcement 3.1.0', sub: 'Archicad 23–24', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/TBeUg11sg' },
                                         { title: 'Eptar Reinforcement 2.1.0', sub: 'Archicad 22–23', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/OO9NLEfHL' },
                                         { title: 'Eptar Reinforcement 2.0.08', sub: 'Archicad 20–22', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/MF3f3rkq5' }
-                                    ],
-                                    subResourcesTitle: 'คู่มือติดตั้งและเอกสารเปรียบเทียบ Eptar',
-                                    subResources: [
-                                        { title: 'คู่มือติดตั้ง Eptar 7.0', sub: 'วิธีติดตั้งและลงทะเบียนรุ่น 7.0', btnLabel: 'เปิดคู่มือ', url: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ' },
-                                        { title: 'คู่มือติดตั้ง Eptar 6.0', sub: 'วิธีติดตั้งและลงทะเบียนรุ่น 6.0', btnLabel: 'เปิดคู่มือ', url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view' },
-                                        { title: 'คู่มือติดตั้ง Eptar 3.5', sub: 'คู่มือรุ่นเดิม', btnLabel: 'เปิดคู่มือ', url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view' },
-                                        { title: 'Features Compare 6.0', sub: 'เอกสารเปรียบเทียบฟีเจอร์รุ่น 6.0', btnLabel: 'เปิด PDF', url: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing' },
-                                        { title: 'Features Compare 5.0', sub: 'เอกสารเปรียบเทียบฟีเจอร์รุ่น 5.0', btnLabel: 'เปิด PDF', url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view' },
-                                        { title: 'รายละเอียด Eptar 4.0', sub: 'เอกสารข้อมูลผลิตภัณฑ์', btnLabel: 'เปิดเอกสาร', url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view' }
                                     ]
                                 },
                                 {
@@ -3709,8 +3732,8 @@
                         {
                             id: 'license',
                             color: 'amber',
-                            tabLabel: 'License & Driver',
-                            title: 'เครื่องมือ License & Driver',
+                            tabLabel: 'License',
+                            title: 'License & Driver',
                             items: [
                                 {
                                     img: '../images/LMT.jpg',
@@ -3738,11 +3761,11 @@
                             id: 'register',
                             color: 'blue',
                             tabLabel: 'ลงทะเบียน',
-                            title: 'ลงทะเบียนและบัญชีใช้งาน',
+                            title: 'ลงทะเบียน Trial',
                             items: [
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'ลงทะเบียนทดลองใช้ 30 วัน',
+                                    title: 'ลงทะเบียน Trial 30 วัน',
                                     desc: 'สมัคร Free Trial ผ่านบัญชี Graphisoft ID',
                                     url: 'https://www.graphisoft.com/en-th/trial/archicad/',
                                     btnLabel: 'ลงทะเบียน',
@@ -3760,19 +3783,19 @@
                         {
                             id: 'guide',
                             color: 'green',
-                            tabLabel: 'คู่มือทดลองใช้',
-                            title: 'เอกสารและคู่มือติดตั้ง Trial',
+                            tabLabel: 'คู่มือ Trial',
+                            title: 'คู่มือติดตั้ง Trial',
                             items: [
                                 {
                                     logoType: 'pdf',
-                                    title: 'ขั้นตอนขอสิทธิ์ทดลองใช้งานฟรี',
+                                    title: 'ขั้นตอนขอ Free Trial',
                                     desc: 'เอกสารขั้นตอนขอ Trial สำหรับส่งลูกค้า',
                                     url: 'https://app-service.synology.me:8080/sharing/1wguUt5AT',
                                     btnLabel: 'เปิดเอกสาร'
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'คู่มือติดตั้งรุ่น Trial',
+                                    title: 'คู่มือติดตั้ง Trial',
                                     desc: 'วิธีติดตั้งและเปิดใช้งานโหมด Trial',
                                     url: 'https://drive.google.com/file/d/1Qg2WdFWrKMJ10HzVvSkm1IJVUWxFNUJr/view?usp=drive_link',
                                     btnLabel: 'เปิดเอกสาร'
@@ -3790,8 +3813,8 @@
                         {
                             id: 'setup',
                             color: 'blue',
-                            tabLabel: 'ติดตั้ง & อัปเดต',
-                            title: 'ติดตั้งและอัปเดตโปรแกรม',
+                            tabLabel: 'Install & Update',
+                            title: 'Install & Update',
                             items: [
                                 {
                                     logoType: 'pdf',
@@ -3802,14 +3825,14 @@
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'วิธีย้ายเครื่องและอัปเดตเวอร์ชัน',
+                                    title: 'ย้ายเครื่อง & Update เวอร์ชัน',
                                     desc: 'คืนสิทธิ์ก่อนย้ายเครื่องและอัปเดต Patch',
                                     url: 'https://app-service.synology.me:8080/sharing/qlc5rrwI0',
                                     btnLabel: 'ดาวน์โหลด'
                                 },
                                 {
                                     logoType: 'folder',
-                                    title: 'คลังคู่มือติดตั้งและแก้ปัญหา',
+                                    title: 'คลังคู่มือ & Support',
                                     desc: 'รวมไฟล์เอกสารเทคนิคสำหรับซัพพอร์ต',
                                     url: 'https://app-service.synology.me:8080/fsdownload/zWiSsbdKw/',
                                     btnLabel: 'เปิดคลังไฟล์'
@@ -3819,19 +3842,19 @@
                         {
                             id: 'license',
                             color: 'amber',
-                            tabLabel: 'License & Driver',
-                            title: 'จัดการสิทธิ์ License & Driver',
+                            tabLabel: 'License',
+                            title: 'License & Driver',
                             items: [
                                 {
                                     logoType: 'pdf',
-                                    title: 'วิธีดึงและฝากสิทธิ์ Softkey (LMT)',
+                                    title: 'ดึง/ฝากสิทธิ์ Softkey (LMT)',
                                     desc: 'จัดการ License ผ่าน License Manager Tool',
                                     url: 'https://app-service.synology.me:8080/sharing/boDN2oUNU',
                                     btnLabel: 'ดาวน์โหลด'
                                 },
                                 {
                                     logoType: 'pdf',
-                                    title: 'วิธีอัปเกรด CodeMeter Driver',
+                                    title: 'อัปเกรด CodeMeter Driver',
                                     desc: 'อัปเดต Driver และ Firmware คีย์เดิม',
                                     url: 'https://app-service.synology.me:8080/sharing/V5lnEMwtN',
                                     btnLabel: 'ดาวน์โหลด'
@@ -3841,8 +3864,8 @@
                         {
                             id: 'addon',
                             color: 'purple',
-                            tabLabel: 'Add-On & วิดีโอ',
-                            title: 'คู่มือ Add-On (ThaiBIM / Eptar) & วิดีโอ',
+                            tabLabel: 'Add-On',
+                            title: 'คู่มือ Add-On',
                             items: [
                                 {
                                     logoType: 'pdf',
@@ -3871,11 +3894,19 @@
                                     desc: 'วิธีติดตั้งและลงทะเบียนสำหรับรุ่นเดิม',
                                     url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view',
                                     btnLabel: 'เปิดคู่มือ'
-                                },
+                                }
+                            ]
+                        },
+                        {
+                            id: 'other',
+                            color: 'slate',
+                            tabLabel: 'อื่นๆ',
+                            title: 'อื่นๆ (วิดีโอ & สื่อเรียนรู้)',
+                            items: [
                                 {
                                     logoType: 'video',
                                     title: 'รายการบอกให้ BIM (37 EP)',
-                                    desc: 'เพลย์ลิสต์ YouTube สอนใช้งาน ThaiBIM & Archicad',
+                                    desc: 'YouTube Playlist สอนใช้งาน ThaiBIM & Archicad',
                                     url: 'https://youtube.com/playlist?list=PLOlTyskhMTyaH24xNyIjzTnfe1ftFR96w&si=h_efmFZ1MAjXFFgf',
                                     btnLabel: 'เปิดวิดีโอ'
                                 }
@@ -3900,7 +3931,7 @@
                             a: 'ให้ลูกค้าสมัครบัญชี Graphisoft ID และลงทะเบียนในหมวดทดลองใช้ เพื่อรับสิทธิ์ Free Trial 30 วัน พร้อมส่งคู่มือการติดตั้งให้เริ่มต้นได้ทันที'
                         },
                         {
-                            q: 'สเปคคอมพิวเตอร์ที่แนะนำสำหรับ Archicad 30 คืออะไร?',
+                            q: 'System Spec ที่แนะนำสำหรับ Archicad 30 คืออะไร?',
                             a: 'รองรับ Windows 10/11 (64-bit) หรือ macOS Ventura ขึ้นไป แนะนำ CPU Intel Core i5 / Ryzen 5 / Apple Silicon ขึ้นไป RAM เริ่มต้น 16 GB (งานขนาดกลาง–ใหญ่แนะนำ 32–64 GB) การ์ดจอแยก 4 GB VRAM ขึ้นไป (8 GB+ หากใช้ Redshift) และพื้นที่ NVMe SSD'
                         },
                         {
@@ -3912,7 +3943,7 @@
                             a: 'AI Visualizer รุ่นใหม่ทำงานบนระบบคลาวด์เต็มรูปแบบ (ไม่กิน VRAM การ์ดจอในเครื่อง) ช่วยสร้างภาพเรนเดอร์จากโมเดลได้ทันที ส่วน AI Assistant เป็นผู้ช่วยในตัวโปรแกรมที่ช่วยค้นหาข้อมูลโมเดลและแนะนำขั้นตอนทำงาน โดยทั้งสองฟีเจอร์รวมอยู่ในแผน Subscription ค่ะ'
                         },
                         {
-                            q: 'Archicad 30 รองรับเครื่อง Mac ชิป Apple Silicon (M1-M4) และ BIMcloud บน macOS หรือไม่?',
+                            q: 'Archicad 30 รองรับ Mac ชิป M1–M4 และ BIMcloud ไหม?',
                             a: 'ตัวโปรแกรม Archicad รันแบบ Native บน Mac ชิป M1-M4 ได้เต็มประสิทธิภาพค่ะ แต่สำหรับระบบเซิร์ฟเวอร์ BIMcloud / BIMcloud Basic แบบติดตั้งเอง (On-Premise) ทาง Graphisoft ทยอยยุติการรองรับบน macOS แล้ว จึงแนะนำให้ทีมที่ใช้ Mac ติดตั้ง BIMcloud บน Windows Server หรือใช้งาน BIMcloud SaaS แทนค่ะ'
                         },
                         {
@@ -3924,7 +3955,7 @@
                             a: 'BIMcloud Basic ฟรีในรุ่น Studio เหมาะกับทีมที่ทำงานในเครือข่าย LAN ออฟฟิศเดียวกันและตั้งเซิร์ฟเวอร์เอง ส่วน BIMcloud SaaS (รวมใน Collaborate และ Max) ทำงานผ่านคลาวด์ได้จากทุกที่ ไม่ต้องดูแลเซิร์ฟเวอร์ รองรับทีมงานนอกสถานที่และแบ่งสิทธิ์ละเอียดค่ะ'
                         },
                         {
-                            q: 'ลูกค้าที่ใช้ License ซื้อขาด (Perpetual) รุ่นเก่า สามารถย้ายมาเป็น Subscription และเปิดไฟล์เดิมได้ไหม?',
+                            q: 'License ซื้อขาดเดิม ย้ายมา Subscription เปิดไฟล์เก่าได้ไหม?',
                             a: 'เปิดไฟล์โครงการเดิมได้ค่ะ โดยแนะนำให้ตรวจอัปเดต Template และ Global Libraries ตามคู่มือ Migration Guide ส่วนการเปลี่ยนจาก Perpetual เดิมมาเป็นแผน Subscription สามารถปรึกษาทีมขาย CI-3D เพื่อรับเงื่อนไขราคาพิเศษสำหรับลูกค้าเดิมค่ะ'
                         }
                     ]
@@ -4092,8 +4123,8 @@
                         {
                             id: 'pitch',
                             color: 'blue',
-                            tabLabel: 'Decks & Compare',
-                            title: 'Presentations & Comparisons',
+                            tabLabel: 'Slide & Compare',
+                            title: 'Slide & Compare',
                             items: [
                                 {
                                     logoType: 'ppt',
@@ -4157,8 +4188,8 @@
                         {
                             id: 'eptar',
                             color: 'purple',
-                            tabLabel: 'Eptar Docs',
-                            title: 'Eptar Reinforcement Sales Materials',
+                            tabLabel: 'Eptar',
+                            title: 'Eptar Reinforcement',
                             items: [
                                 {
                                     logoType: 'pdf',
@@ -4280,17 +4311,12 @@
                                     btnLabel: 'Download v26',
                                     btnPrimary: true,
                                     url: 'https://app-service.synology.me:8080/sharing/OuNw09Jyb',
-                                    drawerLabel: '4 versions & guide',
+                                    drawerLabel: '4 versions',
                                     subItems: [
                                         { title: 'ThaiBIM Archicad 26', sub: 'For Softkey (Latest)', latest: true, url: 'https://app-service.synology.me:8080/sharing/OuNw09Jyb' },
                                         { title: 'ThaiBIM Archicad 25', sub: 'Add-On & Objects', url: 'https://app-service.synology.me:8080/sharing/S57aYUH0z' },
                                         { title: 'ThaiBIM Archicad 24', sub: 'Add-On & Objects', url: 'https://app-service.synology.me:8080/sharing/xjoX9R63d' },
                                         { title: 'ThaiBIM Archicad 23', sub: 'Add-On & Objects', url: 'https://app-service.synology.me:8080/sharing/4BmEeBOgT' }
-                                    ],
-                                    subResourcesTitle: 'ThaiBIM Setup Manual & Training Playlist',
-                                    subResources: [
-                                        { title: 'ThaiBIM Add-On Setup Manual', sub: 'Step-by-step PDF guide', btnLabel: 'Open Manual', url: 'https://app-service.synology.me:8080/sharing/Ajbufkmfn' },
-                                        { title: 'Bok Hai BIM Video Series (37 EP)', sub: 'YouTube training playlist', btnLabel: 'Watch', url: 'https://youtube.com/playlist?list=PLOlTyskhMTyaH24xNyIjzTnfe1ftFR96w&si=h_efmFZ1MAjXFFgf' }
                                     ]
                                 }
                             ]
@@ -4299,7 +4325,7 @@
                             id: 'addon',
                             color: 'purple',
                             tabLabel: 'Add-Ons',
-                            title: 'Add-Ons & Extensions',
+                            title: 'Add-Ons',
                             items: [
                                 {
                                     id: 'eptar_pkg',
@@ -4309,7 +4335,7 @@
                                     btnLabel: 'Download v7.0',
                                     btnPrimary: true,
                                     url: 'https://www.eptar.hu/cad_content/download_manager.php?eid=895',
-                                    drawerLabel: '10 versions & docs',
+                                    drawerLabel: '10 versions',
                                     subItems: [
                                         { title: 'Eptar Reinforcement 7.0', sub: 'Archicad 23–28 (Latest 2025)', latest: true, btnLabel: 'Windows', btnPrimary: true, url: 'https://www.eptar.hu/cad_content/download_manager.php?eid=895' },
                                         { title: 'Eptar Reinforcement 6.1.2', sub: 'Archicad 23–28', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/Qib1z44ZX' },
@@ -4321,15 +4347,6 @@
                                         { title: 'Eptar Reinforcement 3.1.0', sub: 'Archicad 23–24', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/TBeUg11sg' },
                                         { title: 'Eptar Reinforcement 2.1.0', sub: 'Archicad 22–23', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/OO9NLEfHL' },
                                         { title: 'Eptar Reinforcement 2.0.08', sub: 'Archicad 20–22', btnLabel: 'Windows', url: 'https://app-service.synology.me:8080/sharing/MF3f3rkq5' }
-                                    ],
-                                    subResourcesTitle: 'Eptar Setup Manuals & Feature Comparisons',
-                                    subResources: [
-                                        { title: 'Eptar 7.0 Install Manual', sub: 'Setup & registration (v7.0)', btnLabel: 'Open Manual', url: 'https://app-service.synology.me:8080/sharing/NSZfwCGHZ' },
-                                        { title: 'Eptar 6.0 Install Manual', sub: 'Setup & registration (v6.0)', btnLabel: 'Open Manual', url: 'https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view' },
-                                        { title: 'Eptar 3.5 Install Manual', sub: 'Legacy setup guide', btnLabel: 'Open Manual', url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view' },
-                                        { title: 'Features Compare 6.0', sub: 'Feature comparison (v6.0)', btnLabel: 'Open PDF', url: 'https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing' },
-                                        { title: 'Features Compare 5.0', sub: 'Feature comparison (v5.0)', btnLabel: 'Open PDF', url: 'https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view' },
-                                        { title: 'Eptar 4.0 Overview', sub: 'Product details document', btnLabel: 'Open Doc', url: 'https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view' }
                                     ]
                                 },
                                 {
@@ -4349,8 +4366,8 @@
                         {
                             id: 'license',
                             color: 'amber',
-                            tabLabel: 'License & Driver',
-                            title: 'License & Driver Tools',
+                            tabLabel: 'License',
+                            title: 'License & Driver',
                             items: [
                                 {
                                     img: '../images/LMT.jpg',
@@ -4377,8 +4394,8 @@
                         {
                             id: 'register',
                             color: 'blue',
-                            tabLabel: 'Registration',
-                            title: 'Trial Registration & Account',
+                            tabLabel: 'Register',
+                            title: 'Trial Registration',
                             items: [
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
@@ -4401,7 +4418,7 @@
                             id: 'guide',
                             color: 'green',
                             tabLabel: 'Trial Guides',
-                            title: 'Trial Request & Setup Manuals',
+                            title: 'Trial Guides',
                             items: [
                                 {
                                     logoType: 'pdf',
@@ -4431,7 +4448,7 @@
                             id: 'setup',
                             color: 'blue',
                             tabLabel: 'Install & Update',
-                            title: 'Installation & Updates',
+                            title: 'Install & Update',
                             items: [
                                 {
                                     logoType: 'pdf',
@@ -4459,8 +4476,8 @@
                         {
                             id: 'license',
                             color: 'amber',
-                            tabLabel: 'License & Driver',
-                            title: 'License & Driver Management',
+                            tabLabel: 'License',
+                            title: 'License & Driver',
                             items: [
                                 {
                                     logoType: 'pdf',
@@ -4481,8 +4498,8 @@
                         {
                             id: 'addon',
                             color: 'purple',
-                            tabLabel: 'Add-Ons & Videos',
-                            title: 'Add-On Manuals (ThaiBIM / Eptar) & Videos',
+                            tabLabel: 'Add-Ons',
+                            title: 'Add-On Manuals',
                             items: [
                                 {
                                     logoType: 'pdf',
@@ -4511,7 +4528,15 @@
                                     desc: 'Legacy setup and registration guide',
                                     url: 'https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view',
                                     btnLabel: 'Open Manual'
-                                },
+                                }
+                            ]
+                        },
+                        {
+                            id: 'other',
+                            color: 'slate',
+                            tabLabel: 'Other',
+                            title: 'Other (Videos & Learning)',
+                            items: [
                                 {
                                     logoType: 'video',
                                     title: 'Bok Hai BIM Video Series (37 EP)',
@@ -4548,15 +4573,15 @@
                             a: 'Graphisoft transitioned new subscriptions to Studio, Collaborate, and Max so individual architects on Studio receive the full professional feature set without core restrictions.'
                         },
                         {
-                            q: 'How do AI Visualizer and AI Assistant work in Archicad 29-30, and do they need a heavy GPU?',
+                            q: 'How do AI Visualizer & Assistant work? Need a heavy GPU?',
                             a: 'The latest AI Visualizer runs in the cloud without heavy local VRAM requirements, turning 3D models into concept renders in seconds. AI Assistant helps query model data and streamline daily tasks directly inside active Subscription plans.'
                         },
                         {
-                            q: 'Does Archicad 30 run natively on Apple Silicon Macs (M1-M4), and what about BIMcloud on macOS?',
+                            q: 'Does Archicad 30 run natively on Mac M1–M4 & BIMcloud?',
                             a: 'Archicad desktop runs natively on Apple Silicon M1-M4 Macs at full speed. However, Graphisoft is phasing out on-premise macOS BIMcloud servers, so Mac offices should host BIMcloud on Windows Server or move to BIMcloud SaaS.'
                         },
                         {
-                            q: 'How well does Archicad collaborate with Revit, AutoCAD, and OpenBIM IFC teams?',
+                            q: 'How does Archicad work with Revit, AutoCAD & IFC?',
                             a: 'Archicad supports native OpenBIM workflows (IFC4, IDS, BCF) plus direct RVT (Revit) and DWG/DXF exchange, enabling seamless multidisciplinary coordination with structural and MEP engineers.'
                         },
                         {
@@ -4564,7 +4589,7 @@
                             a: 'BIMcloud Basic (included in Studio) is self-hosted for local LAN office teams. BIMcloud SaaS (included in Collaborate and Max) is fully cloud-hosted for remote Teamwork access anywhere with zero server maintenance.'
                         },
                         {
-                            q: 'Can legacy Perpetual users migrate to Subscription and open older project files?',
+                            q: 'Can Perpetual users move to Subscription & open old files?',
                             a: 'Yes. Legacy projects open cleanly in newer releases by following the official Migration Guide for office templates and Global Libraries. Existing Perpetual customers can contact CI-3D sales for transition options.'
                         }
                     ]
@@ -5016,7 +5041,11 @@
             const sec = document.getElementById(sectionId);
             if (sec) {
                 sec.querySelectorAll('.dl-sub-tab').forEach(btn => {
-                    btn.classList.toggle('active', btn.getAttribute('data-cat') === window.__activeGroupCats[tabKey]);
+                    const isActive = btn.getAttribute('data-cat') === window.__activeGroupCats[tabKey];
+                    btn.classList.toggle('active', isActive);
+                    if (isActive && typeof btn.scrollIntoView === 'function') {
+                        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
                 });
             }
             filterGroupedTab(tabKey, sectionId, true);

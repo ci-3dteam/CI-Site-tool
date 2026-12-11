@@ -8,13 +8,13 @@
     <title>RENDER (Visualization Suite) | CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261210_v6">
-    <link rel="stylesheet" href="product-shell.css?v=20261208_v4">
+    <link rel="stylesheet" href="product-shell.css?v=20261211_v6">
 </head>
 <body data-custom-page="true">
     <div id="navbar-placeholder"></div>
     <div id="productAppRoot"></div>
 
-    <script src="../navbar.js?v=20261211_v2"></script>
+    <script src="../navbar.js?v=20261211_v3"></script>
     <script>renderNavbar('../');</script>
     <script>
     window.PRODUCT_CONFIG = {
@@ -58,14 +58,14 @@
             ]
         },
         presetLinks: {
-            overview: ['sales_0', 'sales_1', 'trial_0'],
+            overview: ['sales_0', 'sales_5', 'trial_0', 'trial_1'],
             demo: ['sales_0', 'trial_1'],
-            install: ['install_0_0', 'install_0_1', 'docs_0'],
-            compare: ['sales_0', 'sales_3']
+            install: ['install_0_0', 'install_1_0', 'docs_0', 'docs_2'],
+            compare: ['sales_0', 'sales_5', 'sales_6', 'sales_7']
         },
         th: {
             docTitle: 'RENDER (Visualization Suite) | CI-3D TOOLS',
-            versionPill: '2026 Suite',
+            versionPill: '2026',
             heroDesc: 'ชุดซอฟต์แวร์เรนเดอร์ Real-time, ภาพนิ่ง, แอนิเมชัน และ VR ครบทุกเวิร์กโฟลว์ ทั้ง Twinmotion, D5 Render, Lumion และ Chaos',
             details: {
                 summaryItems: [
@@ -80,44 +80,44 @@
                     '• D5 Render 3.0 : เด่นด้าน AI Real-time Path Tracing พร้อมคลัง Cloud Asset กว่า 16,000 รายการและ AI Tools',
                     '• Lumion 2026 Pro : เด่นด้านงานภูมิสถาปัตย์ คลังต้นไม้ละเอียดสูง และทำวิดีโอนำเสนอโครงการไว',
                     '• Chaos Enscape 4 & V-Ray 7 : เรนเดอร์สดในหน้าต่าง BIM/CAD พร้อมคลัง Chaos Cosmos และคุณภาพแสง Photorealistic',
-                    'หากต้องการคำแนะนำเลือกตัวที่เหมาะกับทีมและสเปคเครื่อง แจ้งได้เลยนะคะ'
+                    'หากต้องการคำแนะนำเลือกตัวที่เหมาะกับทีมและ Spec เครื่อง แจ้งได้เลยนะคะ'
                 ].join('\n'),
-                compareTitle: 'ตารางเปรียบเทียบโปรแกรมเรนเดอร์หลักในชุด RENDER',
-                compareFeatureCol: 'รายการเปรียบเทียบ',
+                compareTitle: 'Compare โปรแกรมในชุด RENDER',
+                compareFeatureCol: 'หัวข้อ Compare',
                 compareCols: [
                     { label: 'Twinmotion 2026', tag: 'UE5' },
                     { label: 'D5 Render 3.0', tag: 'แนะนำ', featured: true },
-                    { label: 'Lumion 2026 Pro', tag: 'ภูมิสถาปัตย์' },
+                    { label: 'Lumion 2026 Pro', tag: 'Landscape' },
                     { label: 'Chaos Enscape 4', tag: 'In-CAD' }
                 ],
                 compareRows: [
-                    { feature: 'รูปแบบการทำงานหลัก', values: ['Standalone + Direct Link', 'Standalone + LiveSync', 'Standalone + LiveSync', 'ปลั๊กอินในตัว BIM/CAD'] },
-                    { feature: 'เทคโนโลยีเรนเดอร์', values: ['UE5 Path Tracer / Nanite', 'AI Real-time Path Tracing', 'Ray Tracing + Raster', 'Real-time Ray Tracing'] },
-                    { feature: 'ซิงค์ Archicad / Revit / SketchUp', values: [true, true, true, true] },
-                    { feature: 'รองรับระบบปฏิบัติการ', values: ['Windows / macOS', 'Windows (RTX GPU)', 'Windows (RTX GPU)', 'Windows / macOS'] },
-                    { feature: 'จุดเด่นด้านคลัง Asset & AI', values: ['Quixel & Photo Match', '16,000+ Assets & AI', 'คลังต้นไม้/ฉากขนาดใหญ่', 'Chaos Cosmos & Veras AI'] },
-                    { feature: 'ส่งออก VR / พาโนรามา / Cloud', values: ['VR / Twinmotion Cloud', 'VR / 16K / 4K 120FPS', 'VR / Lumion Cloud', 'VR / Chaos Cloud'] },
-                    { feature: 'รูปแบบ License ทางการ', values: ['ฟรี (<$1M) / $445 ต่อปี', 'Community / Pro / Teams', 'Standard / Pro รายปี', 'Solo / Premium / ArchDesign'] }
+                    { feature: 'รูปแบบการทำงาน', values: ['Standalone + Direct Link', 'Standalone + LiveSync', 'Standalone + LiveSync', 'Plugin ในตัว BIM/CAD'] },
+                    { feature: 'Engine เรนเดอร์', values: ['UE5 Path Tracer / Nanite', 'AI Real-time Path Tracing', 'Ray Tracing + Raster', 'Real-time Ray Tracing'] },
+                    { feature: 'ซิงค์ Archicad / Revit / SKP', values: [true, true, true, true] },
+                    { feature: 'ระบบปฏิบัติการ (OS)', values: ['Windows / macOS', 'Windows (RTX GPU)', 'Windows (RTX GPU)', 'Windows / macOS'] },
+                    { feature: 'จุดเด่น Asset & AI', values: ['Quixel & Photo Match', '16,000+ Assets & AI', 'คลังต้นไม้/ฉากใหญ่', 'Chaos Cosmos & Veras AI'] },
+                    { feature: 'VR / 360° / Cloud', values: ['VR / Twinmotion Cloud', 'VR / 16K / 4K 120FPS', 'VR / Lumion Cloud', 'VR / Chaos Cloud'] },
+                    { feature: 'Official License', values: ['ฟรี (<$1M) / $445 ต่อปี', 'Community / Pro / Teams', 'Standard / Pro รายปี', 'Solo / Premium / ArchDesign'] }
                 ],
-                compareRefLabel: 'อ้างอิงจากเว็บทางการทุกค่าย',
+                compareRefLabel: 'อ้างอิงจาก Official Site ทุกค่าย',
                 compareRefUrl: 'https://www.twinmotion.com/license',
-                compareRefLinkText: 'ดูแผนทางการ',
+                compareRefLinkText: 'ดู Official Plans',
                 compareCopyText: [
-                    'สรุปเปรียบเทียบโปรแกรมเรนเดอร์หลักในชุด RENDER เพื่อช่วยเลือกรุ่นที่เหมาะกับทีมค่ะ :',
+                    'สรุป Compare โปรแกรมในชุด RENDER เพื่อช่วยเลือกรุ่นที่เหมาะกับทีมค่ะ :',
                     '• Twinmotion 2026 : เหมาะกับผู้ใช้ Archicad/Revit ที่ต้องการงานไว รองรับทั้ง Windows/macOS และย้ายเครื่องสะดวกด้วย Epic Account',
                     '• D5 Render 3.0 (แนะนำ) : เหมาะกับทีมที่ต้องการภาพสมจริงระดับ Path Tracing, คลัง Asset กว่า 16,000 ชิ้น และเครื่องมือ AI ช่วยจัดแสง/ฉาก',
                     '• Lumion 2026 Pro : เหมาะกับงานผังโครงการขนาดใหญ่ งานภูมิสถาปัตย์ และงานวิดีโอพรีเซนต์ลูกค้าที่ต้องการจบงานเร็ว',
                     '• Chaos Enscape 4 : เหมาะกับทีมออกแบบที่อยากเห็นภาพเรนเดอร์สดทันทีในหน้าต่าง Archicad/Revit/SketchUp และต่อยอดสู่ V-Ray 7',
-                    'แจ้งโปรแกรมออกแบบหลักและสเปคการ์ดจอของทีมได้เลยนะคะ เดี๋ยวช่วยแนะนำตัวที่คุ้มค่าที่สุดให้ค่ะ'
+                    'แจ้งโปรแกรมออกแบบหลักและ Spec การ์ดจอของทีมได้เลยนะคะ เดี๋ยวช่วยแนะนำตัวที่คุ้มค่าที่สุดให้ค่ะ'
                 ].join('\n')
             },
             glass: {
                 storyLabel: 'แนวทางเล่าเรื่องและปิดการขายหน้างาน',
-                salesStoryHtml: 'เริ่มจากถามลูกค้า 2 ข้อค่ะ คือ <strong>ใช้โปรแกรมขึ้นโมเดลตัวไหน</strong> และ <strong>ใช้ Windows หรือ macOS</strong> จากนั้นจับคู่ให้ตรงจุด: ถ้าเน้นงานภาพสมจริงพร้อม AI และคลังโมเดลใหญ่แนะนำ <strong>D5 Render 3.0</strong>, ถ้าใช้ Mac หรือทีม Archicad ที่เน้นความคล่องตัวแนะนำ <strong>Twinmotion 2026</strong>, ถ้างานแลนด์สเคป/วิดีโอใหญ่แนะนำ <strong>Lumion 2026</strong> และถ้าอยากเรนเดอร์สดในจอ BIM เลยแนะนำ <strong>Enscape 4</strong> ค่ะ',
+                salesStoryHtml: 'เริ่มจากถามลูกค้า 2 ข้อค่ะ คือ <strong>ใช้โปรแกรมขึ้นโมเดลตัวไหน</strong> และ <strong>ใช้ Windows หรือ macOS</strong> จากนั้นจับคู่ให้ตรงจุด: ถ้าเน้นภาพสมจริงพร้อม AI และคลังโมเดลใหญ่แนะนำ <strong>D5 Render 3.0</strong>, ถ้าใช้ Mac หรือทีม Archicad ที่เน้นความคล่องตัวแนะนำ <strong>Twinmotion 2026</strong>, ถ้างาน Landscape/วิดีโอใหญ่แนะนำ <strong>Lumion 2026</strong> และถ้าอยากเรนเดอร์สดในจอ BIM เลยแนะนำ <strong>Enscape 4</strong> ค่ะ',
                 pillars: [
-                    { title: 'ซิงค์โมเดลสดจาก BIM/CAD ในคลิกเดียว', desc: 'แก้โมเดลใน Archicad, Revit หรือ SketchUp แล้วอัปเดตเข้าฉากเรนเดอร์ทันที ไม่ต้องส่งออกใหม่ซ้ำซ้อน' },
-                    { title: 'AI & Real-time Ray Tracing ปิดงานไวขึ้น', desc: 'สร้างภาพนิ่ง แอนิเมชัน 4K และพาโนรามา VR สมจริงได้ในไม่กี่นาที ช่วยให้ลูกค้าตัดสินใจอนุมัติแบบเร็วขึ้น' },
-                    { title: 'เลือกจับคู่ได้ครบตามงบและสเปคเครื่อง', desc: 'มีตัวเลือกครบทั้งกลุ่ม Real-time (Twinmotion, D5, Lumion, Enscape) และกลุ่ม High-end (V-Ray 7, Corona 12)' }
+                    { title: 'ซิงค์โมเดลสดจาก BIM/CAD คลิกเดียว', desc: 'แก้โมเดลใน Archicad, Revit หรือ SketchUp แล้วอัปเดตฉากเรนเดอร์ทันที' },
+                    { title: 'AI & Real-time Ray Tracing ปิดงานไว', desc: 'สร้างภาพนิ่ง วิดีโอ 4K และ VR สมจริงได้ในไม่กี่นาที ช่วยตัดสินใจเร็วขึ้น' },
+                    { title: 'ครบทุกงบและ Spec เครื่อง', desc: 'มีครบทั้งกลุ่ม Real-time (Twinmotion, D5, Lumion, Enscape) และ V-Ray / Corona' }
                 ],
                 salesCopyText: [
                     'สวัสดีค่ะ แนะนำชุดซอฟต์แวร์เรนเดอร์ 3 มิติ (RENDER Suite) สำหรับงานนำเสนอสถาปัตยกรรมและอสังหาริมทรัพย์ค่ะ :',
@@ -125,15 +125,15 @@
                     '• Twinmotion 2026 : ขับเคลื่อนด้วย Unreal Engine 5 รองรับทั้ง Windows/macOS ย้ายเครื่องได้ทันทีผ่าน Epic Account',
                     '• Lumion 2026 Pro : เด่นงานแลนด์สเคป สภาพแวดล้อม และเรนเดอร์วิดีโอพรีเซนต์โครงการขนาดใหญ่ได้รวดเร็ว',
                     '• Chaos Enscape 4 & V-Ray 7 : เรนเดอร์สดในโปรแกรมออกแบบและต่อยอดความสมจริงระดับ Photorealistic',
-                    'สนใจทดลองใช้ฟรีหรือให้ช่วยแนะนำตัวที่เหมาะกับสเปคเครื่องของทีม แจ้งได้เลยนะคะ'
+                    'สนใจทดลองใช้ฟรีหรือให้ช่วยแนะนำตัวที่เหมาะกับ Spec เครื่องของทีม แจ้งได้เลยนะคะ'
                 ].join('\n')
             },
             email: {
                 subjects: {
                     overview: 'แจ้งข้อมูลชุดซอฟต์แวร์เรนเดอร์ 3 มิติ (Twinmotion / D5 / Lumion / Chaos) : AppliCAD',
                     demo: 'ยืนยันนัดหมายเข้าพบเพื่อ Demo ซอฟต์แวร์เรนเดอร์ 3 มิติ (RENDER Suite) : บมจ. แอพพลิแคด',
-                    install: 'ส่งลิงก์ดาวน์โหลดโปรแกรมเรนเดอร์ ปลั๊กอินซิงค์ และคู่มือการติดตั้ง : CI-3D Support',
-                    compare: 'สรุปตารางเปรียบเทียบโปรแกรมเรนเดอร์ (Twinmotion / D5 / Lumion / Enscape) : บมจ. แอพพลิแคด'
+                    install: 'ส่งลิงก์ดาวน์โหลดโปรแกรมเรนเดอร์ Plugin ซิงค์ และคู่มือการติดตั้ง : CI-3D Support',
+                    compare: 'สรุปตาราง Compare โปรแกรมเรนเดอร์ (Twinmotion / D5 / Lumion / Enscape) : บมจ. แอพพลิแคด'
                 },
                 overviewHeadline: 'RENDER Suite : ชุดซอฟต์แวร์เรนเดอร์ Real-time แอนิเมชัน และ VR สำหรับงานสถาปัตยกรรม',
                 overviewIntro: 'ขอส่งข้อมูลภาพรวมชุดซอฟต์แวร์เรนเดอร์ระดับมืออาชีพ (Twinmotion 2026, D5 Render 3.0, Lumion 2026 Pro, Chaos Enscape 4 และ V-Ray 7) ที่เชื่อมต่อตรงกับโมเดล BIM/CAD เพื่อยกระดับภาพนิ่ง แอนิเมชัน และ VR พรีเซนต์ลูกค้าค่ะ',
@@ -145,23 +145,23 @@
                 overviewCards: [
                     { title: 'D5 Render 3.0', desc: 'AI Path Tracing และคลัง Asset กว่า 16,000 ชิ้น' },
                     { title: 'Twinmotion 2026', desc: 'Unreal Engine 5 รองรับ Windows/macOS' },
-                    { title: 'Lumion / Enscape', desc: 'เด่นงานแลนด์สเคปและเรนเดอร์สดในจอ BIM' }
+                    { title: 'Lumion / Enscape', desc: 'เด่นงาน Landscape และเรนเดอร์สดในจอ BIM' }
                 ],
                 overviewFeaturesTitle: 'ซอฟต์แวร์หลักในชุด RENDER Suite มีดังนี้ :',
                 overviewFeatures: [
                     'Twinmotion 2026 (Epic Games) : เรนเดอร์ภาพนิ่ง วิดีโอ พาโนรามา และ VR ขับเคลื่อนด้วย Unreal Engine 5 พร้อม Nanite และ Photo Match',
                     'D5 Render 3.0 : เรนเดอร์ Real-time Path Tracing พร้อม AI Tools และคลังวัสดุ/ต้นไม้บนคลาวด์กว่า 16,000 รายการ',
                     'Lumion 2026 Pro : เหมาะกับงานผังเมือง ภูมิสถาปัตย์ และวิดีโอนำเสนอความเร็วสูง พร้อม Lumion Cloud',
-                    'Chaos Enscape 4 : ปลั๊กอินเรนเดอร์สดในหน้าต่าง Archicad, Revit, SketchUp, Rhino พร้อมคลัง Chaos Cosmos',
+                    'Chaos Enscape 4 : Plugin เรนเดอร์สดในหน้าต่าง Archicad, Revit, SketchUp, Rhino พร้อมคลัง Chaos Cosmos',
                     'Chaos V-Ray 7 & Corona 12 : เครื่องมือเรนเดอร์ระดับ High-end สำหรับควบคุมแสงและวัสดุอย่างละเอียด'
                 ],
-                demoSummary: 'AppliCAD ให้บริการซอฟต์แวร์ด้านการออกแบบและงานเรนเดอร์มากว่า 30 ปี ดูแลลูกค้ากว่า 10,000 ราย พร้อมทีมวิศวกรช่วยประเมินสเปคการ์ดจอ ติดตั้งปลั๊กอินซิงค์ และจัดอบรมการใช้งานให้ทีมค่ะ',
+                demoSummary: 'AppliCAD ให้บริการซอฟต์แวร์ด้านการออกแบบและงานเรนเดอร์มากว่า 30 ปี ดูแลลูกค้ากว่า 10,000 ราย พร้อมทีมวิศวกรช่วยประเมิน GPU Spec ติดตั้ง Plugin ซิงค์ และจัด Training การใช้งานให้ทีมค่ะ',
                 installSteps: [
-                    { title: 'ตรวจสอบสเปคการ์ดจอและระบบปฏิบัติการ', desc: 'แนะนำการ์ดจอแยกที่รองรับ Ray Tracing (เช่น NVIDIA RTX VRAM 8 GB ขึ้นไป) และอัปเดตไดรเวอร์ล่าสุด' },
-                    { title: 'ติดตั้งโปรแกรมหลักและลงชื่อเข้าใช้บัญชี', desc: 'รันตัวติดตั้ง Twinmotion (ผ่าน Epic Games Launcher), D5 Render, Lumion หรือ Chaos แล้วล็อกอินบัญชีสิทธิ์ใช้งาน' },
-                    { title: 'ติดตั้งปลั๊กอินเชื่อมโมเดล (Datasmith / LiveSync)', desc: 'ติดตั้งปลั๊กอินให้ตรงกับเวอร์ชัน Archicad, Revit หรือ SketchUp ที่ใช้อยู่เพื่อซิงค์งานได้ในคลิกเดียว' }
+                    { title: 'ตรวจสอบ GPU Spec & OS', desc: 'แนะนำการ์ดจอแยกที่รองรับ Ray Tracing (เช่น NVIDIA RTX VRAM 8 GB ขึ้นไป) และอัปเดตไดรเวอร์ล่าสุด' },
+                    { title: 'ติดตั้งโปรแกรมหลักและลงชื่อเข้าใช้', desc: 'รันตัวติดตั้ง Twinmotion (ผ่าน Epic Games Launcher), D5 Render, Lumion หรือ Chaos แล้วล็อกอินบัญชีสิทธิ์ใช้งาน' },
+                    { title: 'ติดตั้ง Plugin (Datasmith / LiveSync)', desc: 'ติดตั้ง Plugin ให้ตรงกับรุ่น Archicad, Revit หรือ SketchUp ที่ใช้อยู่เพื่อซิงค์งานได้ในคลิกเดียว' }
                 ],
-                compareIntro: 'ขอส่งตารางเปรียบเทียบจุดเด่นของโปรแกรมเรนเดอร์หลักทั้ง 4 ตัว เพื่อช่วยเลือกโซลูชันที่เหมาะกับลักษณะงานและสเปคเครื่องของทีมค่ะ :'
+                compareIntro: 'ขอส่งตาราง Compare จุดเด่นของโปรแกรมเรนเดอร์หลักทั้ง 4 ตัว เพื่อช่วยเลือกโซลูชันที่เหมาะกับลักษณะงานและ Spec เครื่องของทีมค่ะ :'
             },
             install: {
             "heading": "ดาวน์โหลด",
@@ -172,11 +172,11 @@
                         {
                                     "id": "twinmotion",
                                     "color": "blue",
-                                    "tabLabel": "Twinmotion & Plugins",
-                                    "title": "Twinmotion & ปลั๊กอิน Datasmith",
+                                    "tabLabel": "Twinmotion",
+                                    "title": "Twinmotion (Epic Games)",
                                     "items": [
                                                 {
-                                                            "img": "../images/Product logo/RENDER.jpg",
+                                                            "img": "../images/Logo BIM/EP2/Twinmotion.jpg",
                                                             "title": "Twinmotion (EpicInstaller)",
                                                             "desc": "ตัวติดตั้ง EpicInstaller 15.17.1 (ลิงก์หลัก)",
                                                             "btnLabel": "ดาวน์โหลด",
@@ -184,7 +184,7 @@
                                                             "url": "https://app-service.synology.me:8080/sharing/uBhx08A1D"
                                                 },
                                                 {
-                                                            "img": "../images/Product logo/RENDER.jpg",
+                                                            "img": "../images/Logo BIM/EP2/Twinmotion.jpg",
                                                             "title": "Twinmotion (ลิงก์สำรอง)",
                                                             "desc": "ตัวติดตั้ง EpicInstaller 15.17.1 (Synology สำรอง)",
                                                             "btnLabel": "ดาวน์โหลด",
@@ -192,59 +192,83 @@
                                                 },
                                                 {
                                                             "img": "../images/Product logo/Archicad new logo.png",
-                                                            "title": "Datasmith Exporter for Archicad",
-                                                            "desc": "ปลั๊กอิน Direct Link ซิงค์โมเดลจาก Archicad แบบเรียลไทม์",
+                                                            "title": "Datasmith for Archicad",
+                                                            "desc": "Plugin Direct Link ซิงค์โมเดลจาก Archicad",
                                                             "btnLabel": "ดาวน์โหลด",
                                                             "url": "https://www.twinmotion.com/en-US/plugins/archicad"
                                                 },
                                                 {
                                                             "img": "../images/Add-On.png",
-                                                            "title": "Datasmith Exporter for Revit",
-                                                            "desc": "ปลั๊กอิน Direct Link ซิงค์โมเดลจาก Autodesk Revit",
+                                                            "title": "Datasmith for Revit",
+                                                            "desc": "Plugin Direct Link ซิงค์โมเดลจาก Revit",
                                                             "btnLabel": "ดาวน์โหลด",
                                                             "url": "https://www.twinmotion.com/en-US/plugins/revit"
                                                 }
                                     ]
                         },
                         {
-                                    "id": "suite",
-                                    "color": "purple",
-                                    "tabLabel": "D5 / Lumion / Chaos",
-                                    "title": "ซอฟต์แวร์เรนเดอร์อื่นในชุด RENDER",
+                                    "id": "d5",
+                                    "color": "green",
+                                    "tabLabel": "D5 Render",
+                                    "title": "D5 Render",
                                     "items": [
                                                 {
                                                             "img": "../images/Logo BIM/D5.png",
                                                             "title": "D5 Render 3.0 & LiveSync",
-                                                            "desc": "Real-time Path Tracing พร้อม AI Asset และ LiveSync",
+                                                            "desc": "ตัวติดตั้ง D5 Render พร้อม Plugin LiveSync",
                                                             "btnLabel": "ดาวน์โหลด",
+                                                            "btnPrimary": true,
                                                             "url": "https://www.d5render.com/download"
-                                                },
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "lumion",
+                                    "color": "amber",
+                                    "tabLabel": "Lumion",
+                                    "title": "Lumion",
+                                    "items": [
                                                 {
                                                             "img": "../images/Logo BIM/Lumion.png",
                                                             "title": "Lumion 2026 Pro",
-                                                            "desc": "เรนเดอร์สถาปัตยกรรมและงานภูมิทัศน์พร้อม 16K AI Upscaler",
+                                                            "desc": "ตัวติดตั้ง Lumion พร้อม 16K AI Upscaler",
                                                             "btnLabel": "ดาวน์โหลด",
                                                             "url": "https://lumion.com/product/free-trial"
                                                 },
                                                 {
+                                                            "img": "../images/Logo BIM/Lumion.png",
+                                                            "title": "Lumion LiveSync Plugins",
+                                                            "desc": "Plugin ซิงค์สดจาก Archicad / Revit / SketchUp",
+                                                            "btnLabel": "ดาวน์โหลด",
+                                                            "url": "https://lumion.com/product/livesync"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "chaos",
+                                    "color": "purple",
+                                    "tabLabel": "Chaos",
+                                    "title": "Chaos (Enscape / V-Ray / Corona)",
+                                    "items": [
+                                                {
                                                             "img": "../images/Logo BIM/EP2/Enscape.jpg",
                                                             "title": "Chaos Enscape 4",
-                                                            "desc": "ปลั๊กอินเรนเดอร์เรียลไทม์ในตัว Archicad / Revit / SketchUp",
-                                                            "btnLabel": "เปิดเว็บทางการ",
+                                                            "desc": "Plugin เรนเดอร์สดใน Archicad / Revit / SketchUp",
+                                                            "btnLabel": "Official Site",
                                                             "url": "https://www.chaos.com/enscape"
                                                 },
                                                 {
                                                             "img": "../images/Product logo/RENDER.jpg",
                                                             "title": "Chaos V-Ray 7",
-                                                            "desc": "เรนเดอร์ระดับภาพถ่ายสำหรับ SketchUp / 3ds Max / Revit",
-                                                            "btnLabel": "เปิดเว็บทางการ",
+                                                            "desc": "เรนเดอร์ Photorealistic สำหรับ SketchUp / 3ds Max / Revit",
+                                                            "btnLabel": "Official Site",
                                                             "url": "https://www.chaos.com/vray"
                                                 },
                                                 {
                                                             "img": "../images/Product logo/RENDER.jpg",
                                                             "title": "Chaos Corona 12",
                                                             "desc": "เรนเดอร์สถาปัตยกรรมแสงธรรมชาติใช้งานง่าย",
-                                                            "btnLabel": "เปิดเว็บทางการ",
+                                                            "btnLabel": "Official Site",
                                                             "url": "https://www.chaos.com/corona"
                                                 }
                                     ]
@@ -258,10 +282,10 @@
             "unitLabel": "รายการ",
             "groups": [
                         {
-                                    "id": "realtime",
+                                    "id": "twinmotion",
                                     "color": "blue",
-                                    "tabLabel": "Real-time Render",
-                                    "title": "ทดลองใช้งานซอฟต์แวร์เรนเดอร์",
+                                    "tabLabel": "Twinmotion",
+                                    "title": "Twinmotion",
                                     "items": [
                                                 {
                                                             "img": "../images/Logo BIM/EP2/Twinmotion.jpg",
@@ -270,33 +294,58 @@
                                                             "url": "https://www.twinmotion.com/download",
                                                             "btnLabel": "ดาวน์โหลด",
                                                             "btnPrimary": true
-                                                },
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "d5",
+                                    "color": "green",
+                                    "tabLabel": "D5 Render",
+                                    "title": "D5 Render",
+                                    "items": [
                                                 {
                                                             "img": "../images/Logo BIM/D5.png",
                                                             "title": "D5 Render 3.0",
-                                                            "desc": "Community ใช้งานฟรี และทดลองใช้รุ่น Pro 14 วัน",
+                                                            "desc": "Community ฟรี และทดลองใช้รุ่น Pro 14 วัน",
                                                             "url": "https://www.d5render.com/download",
-                                                            "btnLabel": "ดาวน์โหลด"
-                                                },
+                                                            "btnLabel": "ดาวน์โหลด",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "lumion",
+                                    "color": "amber",
+                                    "tabLabel": "Lumion",
+                                    "title": "Lumion",
+                                    "items": [
                                                 {
                                                             "img": "../images/Logo BIM/Lumion.png",
                                                             "title": "Lumion 2026 Pro (14 วัน)",
                                                             "desc": "ทดลองใช้งานเต็มความสามารถฟรี 14 วัน",
                                                             "url": "https://lumion.com/product/free-trial",
                                                             "btnLabel": "ลงทะเบียน"
-                                                },
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "chaos",
+                                    "color": "purple",
+                                    "tabLabel": "Chaos",
+                                    "title": "Chaos (Enscape / V-Ray)",
+                                    "items": [
                                                 {
-                                                            "img": "../images/Product logo/RENDER.jpg",
+                                                            "img": "../images/Logo BIM/EP2/Enscape.jpg",
                                                             "title": "Chaos Enscape Trial (14 วัน)",
-                                                            "desc": "ทดลองใช้ Real-time Render ปลั๊กอินใน CAD/BIM",
-                                                            "btnLabel": "ขอทดลองใช้",
+                                                            "desc": "ทดลองใช้ Real-time Render Plugin ใน CAD/BIM",
+                                                            "btnLabel": "ขอ Trial",
                                                             "url": "https://www.chaos.com/enscape"
                                                 },
                                                 {
                                                             "img": "../images/Product logo/RENDER.jpg",
                                                             "title": "Chaos V-Ray Trial (30 วัน)",
-                                                            "desc": "ทดลองใช้เรนเดอร์ระดับภาพถ่าย V-Ray 7 ฟรี",
-                                                            "btnLabel": "ขอทดลองใช้",
+                                                            "desc": "ทดลองใช้เรนเดอร์ Photorealistic V-Ray 7 ฟรี",
+                                                            "btnLabel": "ขอ Trial",
                                                             "url": "https://www.chaos.com/vray"
                                                 }
                                     ]
@@ -310,10 +359,10 @@
             "unitLabel": "รายการ",
             "groups": [
                         {
-                                    "id": "setup",
+                                    "id": "twinmotion",
                                     "color": "blue",
-                                    "tabLabel": "ติดตั้ง & สเปค",
-                                    "title": "ขั้นตอนติดตั้งและสเปคเครื่อง",
+                                    "tabLabel": "Twinmotion",
+                                    "title": "Twinmotion",
                                     "items": [
                                                 {
                                                             "logoType": "pdf",
@@ -324,25 +373,84 @@
                                                 },
                                                 {
                                                             "logoType": "web",
-                                                            "title": "System Requirements Twinmotion",
-                                                            "desc": "สเปคการ์ดจอ GPU / VRAM ที่แนะนำอย่างเป็นทางการ",
+                                                            "title": "System Spec Twinmotion",
+                                                            "desc": "GPU / VRAM Spec ที่แนะนำอย่างเป็นทางการ",
                                                             "url": "https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion",
-                                                            "btnLabel": "ดูสเปคเครื่อง"
+                                                            "btnLabel": "ดู Spec"
                                                 }
                                     ]
                         },
                         {
-                                    "id": "video",
+                                    "id": "d5",
+                                    "color": "green",
+                                    "tabLabel": "D5 Render",
+                                    "title": "D5 Render",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "D5 Render Docs & Spec",
+                                                            "desc": "คู่มือติดตั้ง LiveSync และ GPU Spec ที่แนะนำ",
+                                                            "url": "https://docs.d5render.com/",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "lumion",
+                                    "color": "amber",
+                                    "tabLabel": "Lumion",
+                                    "title": "Lumion",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "System Spec Lumion",
+                                                            "desc": "ตรวจสอบ GPU, RAM และ System Spec ทางการ",
+                                                            "url": "https://lumion.com/product/system-requirements",
+                                                            "btnLabel": "ดู Spec"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "chaos",
                                     "color": "purple",
-                                    "tabLabel": "วิดีโอสอน",
-                                    "title": "วิดีโอเทคนิคการเรนเดอร์",
+                                    "tabLabel": "Chaos",
+                                    "title": "Chaos (Enscape / V-Ray / Corona)",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Chaos Docs & Spec",
+                                                            "desc": "คู่มือติดตั้ง License และ System Spec ทุกตัว",
+                                                            "url": "https://documentation.chaos.com/",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "other",
+                                    "color": "slate",
+                                    "tabLabel": "อื่นๆ",
+                                    "title": "อื่นๆ (วิดีโอสอน)",
                                     "items": [
                                                 {
                                                             "logoType": "video",
                                                             "title": "Twinmotion Video Playlists",
-                                                            "desc": "รวมวิดีโอสอนจัดแสง วัสดุ และงานแอนิเมชัน",
+                                                            "desc": "รวมวิดีโอสอนจัดแสง วัสดุ และแอนิเมชัน",
                                                             "url": "https://www.youtube.com/@Twinmotion/playlists",
-                                                            "btnLabel": "เปิด YouTube"
+                                                            "btnLabel": "เปิดวิดีโอ"
+                                                },
+                                                {
+                                                            "logoType": "video",
+                                                            "title": "D5 Render YouTube",
+                                                            "desc": "วิดีโอสอนใช้งาน D5 Render, AI และ LiveSync",
+                                                            "url": "https://www.youtube.com/@D5Render",
+                                                            "btnLabel": "เปิดวิดีโอ"
+                                                },
+                                                {
+                                                            "logoType": "video",
+                                                            "title": "Lumion YouTube",
+                                                            "desc": "วิดีโอสอนจัดฉาก Landscape และทำแอนิเมชัน",
+                                                            "url": "https://www.youtube.com/@Lumion3D",
+                                                            "btnLabel": "เปิดวิดีโอ"
                                                 }
                                     ]
                         }
@@ -355,54 +463,91 @@
             "unitLabel": "รายการ",
             "groups": [
                         {
-                                    "id": "pitch",
+                                    "id": "twinmotion",
                                     "color": "blue",
-                                    "tabLabel": "สไลด์ & โบรชัวร์",
-                                    "title": "สไลด์นำเสนอและโบรชัวร์ Twinmotion",
+                                    "tabLabel": "Twinmotion",
+                                    "title": "Twinmotion",
                                     "items": [
                                                 {
                                                             "logoType": "ppt",
-                                                            "title": "เอกสารนำเสนอ Twinmotion (Canva)",
-                                                            "desc": "สไลด์นำเสนอจุดเด่นการเรนเดอร์เรียลไทม์สำหรับลูกค้า",
+                                                            "title": "Twinmotion Deck (Canva)",
+                                                            "desc": "Slide นำเสนอจุดเด่นการเรนเดอร์ Real-time",
                                                             "url": "https://www.canva.com/design/DAGP3EjHCQo/7JBibmy3m8AFHlBCrKKZ0w/edit",
-                                                            "btnLabel": "เปิดสไลด์",
+                                                            "btnLabel": "เปิด Slide",
                                                             "btnPrimary": true
                                                 },
                                                 {
                                                             "logoType": "pdf",
                                                             "title": "Twinmotion Brochure (PDF)",
-                                                            "desc": "ไฟล์โบรชัวร์แนะนำผลิตภัณฑ์ Twinmotion",
+                                                            "desc": "Brochure แนะนำผลิตภัณฑ์ Twinmotion",
                                                             "btnLabel": "เปิด PDF",
                                                             "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
                                                 },
                                                 {
                                                             "logoType": "folder",
                                                             "title": "คลังเอกสาร Twinmotion (Zoho)",
-                                                            "desc": "โฟลเดอร์รวมโบรชัวร์และเอกสารขายบน Zoho",
+                                                            "desc": "โฟลเดอร์รวม Brochure และเอกสารขายบน Zoho",
                                                             "btnLabel": "เปิดโฟลเดอร์",
                                                             "url": "https://workdrive.zoho.com/folder/cwc2r10556950ec734560a8be63caa0819e0f"
-                                                }
-                                    ]
-                        },
-                        {
-                                    "id": "ref",
-                                    "color": "green",
-                                    "tabLabel": "อบรม & สิทธิ์ใช้งาน",
-                                    "title": "หลักสูตรอบรมและเงื่อนไข License",
-                                    "items": [
+                                                },
                                                 {
                                                             "logoType": "word",
-                                                            "title": "หลักสูตรอบรม Twinmotion",
-                                                            "desc": "หัวข้อการฝึกอบรมสำหรับแนบใบเสนอราคา",
+                                                            "title": "Twinmotion Training",
+                                                            "desc": "หลักสูตร Training สำหรับแนบใบเสนอราคา",
                                                             "url": "https://workdrive.zoho.com/folder/u03w69420511549f440aeafdce7fa534bbd86",
                                                             "btnLabel": "เปิดโฟลเดอร์"
                                                 },
                                                 {
                                                             "logoType": "web",
-                                                            "title": "เงื่อนไขสิทธิ์ Twinmotion",
-                                                            "desc": "ตรวจสอบเงื่อนไขสิทธิ์ Free vs Commercial Seat",
+                                                            "title": "Twinmotion License Terms",
+                                                            "desc": "เงื่อนไขสิทธิ์ Free vs Commercial Seat",
                                                             "url": "https://www.twinmotion.com/license",
-                                                            "btnLabel": "เปิดเว็บทางการ"
+                                                            "btnLabel": "Official Site"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "d5",
+                                    "color": "green",
+                                    "tabLabel": "D5 Render",
+                                    "title": "D5 Render",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "D5 Render Plans & Pricing",
+                                                            "desc": "Compare แผน Community / Pro / Teams ทางการ",
+                                                            "url": "https://www.d5render.com/pricing",
+                                                            "btnLabel": "Official Site"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "lumion",
+                                    "color": "amber",
+                                    "tabLabel": "Lumion",
+                                    "title": "Lumion",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Lumion Plans & Pricing",
+                                                            "desc": "Compare แผน Standard / Pro และ Lumion Cloud",
+                                                            "url": "https://lumion.com/product/pricing",
+                                                            "btnLabel": "Official Site"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "chaos",
+                                    "color": "purple",
+                                    "tabLabel": "Chaos",
+                                    "title": "Chaos (Enscape / V-Ray / Corona)",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Chaos Enscape Plans & Pricing",
+                                                            "desc": "Compare แผน Solo / Premium / ArchDesign",
+                                                            "url": "https://www.chaos.com/enscape#pricing",
+                                                            "btnLabel": "Official Site"
                                                 }
                                     ]
                         }
@@ -410,13 +555,13 @@
 },
             faq: {
                 heading: 'คำถามที่พบบ่อย',
-                filterPlaceholder: 'ค้นหาคำถาม เช่น License, Mac, ซิงค์, สเปค...',
+                filterPlaceholder: 'ค้นหาคำถาม เช่น License, Mac, ซิงค์, Spec...',
                 items: [
                     { q: 'การสั่งซื้อและเปิดใช้งาน License ของ Twinmotion ต้องใช้ข้อมูลใด?', a: 'ใช้อีเมลที่ผูกกับบัญชี Epic Account ของลูกค้าในการสั่งซื้อ โดยสิทธิ์จะผูกเข้ากับ Account Email อัตโนมัติ และย้ายเครื่องใช้งานได้ทันทีเพียงล็อกอินผ่าน Epic Games Launcher ค่ะ' },
                     { q: 'เงื่อนไขการใช้ Twinmotion ฟรี กับแบบซื้อสิทธิ์รายปีต่างกันอย่างไร?', a: 'องค์กรหรือบุคคลที่มีรายได้รวมต่อปีไม่เกิน 1 ล้านดอลลาร์สหรัฐสามารถใช้งาน Twinmotion ได้ฟรีไม่มีลายน้ำ ส่วนองค์กรที่มีรายได้เกิน 1 ล้านดอลลาร์สหรัฐต่อปี หรือต้องการใช้ Twinmotion Cloud ต้องซื้อสิทธิ์แบบ Seat Subscription รายปีค่ะ' },
                     { q: 'Twinmotion เชื่อมต่อกับโมเดล Archicad หรือ Revit อย่างไร?', a: 'ติดตั้งปลั๊กอิน Datasmith Exporter (ดาวน์โหลดได้ในแท็บดาวน์โหลดทั้งรุ่น Archicad และ Revit) เพื่อซิงค์โมเดล 3 มิติและวัสดุแบบ Direct Link เข้าสู่ Twinmotion ได้ในคลิกเดียวค่ะ' },
                     { q: 'ควรแนะนำ D5 Render, Lumion, Enscape หรือ V-Ray ให้ลูกค้ากลุ่มไหน?', a: 'D5 Render 3.0 เหมาะกับงานภาพสมจริงพร้อม AI และคลัง Asset ใหญ่, Lumion 2026 Pro เหมาะกับงานแลนด์สเคปและวิดีโอโครงการ, Enscape 4 เหมาะกับการเรนเดอร์สดในหน้าต่าง BIM/CAD และรองรับ macOS ส่วน V-Ray 7 / Corona 12 เหมาะกับงาน Photorealistic ขั้นสูงค่ะ' },
-                    { q: 'โปรแกรมเรนเดอร์ตัวไหนใช้งานบนเครื่อง Mac (Apple Silicon M1-M4) ได้บ้าง และมีข้อจำกัดอะไร?', a: 'ตัวที่รัน Native บน Mac ชิป M1-M4 ได้คือ Twinmotion 2026 และ Chaos Enscape 4 (สำหรับ Archicad, SketchUp, Rhino, Vectorworks; แนะนำ RAM 32 GB+ แต่บน Mac ยังไม่รองรับ VR และ Path Tracer ใน Twinmotion) ส่วน D5 Render 3.0 และ Lumion 2026 รองรับเฉพาะ Windows PC ที่มีการ์ดจอแยกเท่านั้นค่ะ' },
+                    { q: 'โปรแกรมเรนเดอร์ตัวไหนใช้บน Mac (M1–M4) ได้บ้าง?', a: 'ตัวที่รัน Native บน Mac ชิป M1-M4 ได้คือ Twinmotion 2026 และ Chaos Enscape 4 (สำหรับ Archicad, SketchUp, Rhino, Vectorworks; แนะนำ RAM 32 GB+ แต่บน Mac ยังไม่รองรับ VR และ Path Tracer ใน Twinmotion) ส่วน D5 Render 3.0 และ Lumion 2026 รองรับเฉพาะ Windows PC ที่มีการ์ดจอแยกเท่านั้นค่ะ' },
                     { q: 'ต้องใช้การ์ดจอ (GPU) และ VRAM เท่าไรสำหรับงานเรนเดอร์ Real-time ปี 2026?', a: 'ขั้นต่ำสำหรับการ์ดจอแยกฝั่ง Windows แนะนำ NVIDIA RTX ระดับ 8 GB VRAM ขึ้นไป (สำหรับ D5 / Lumion / Enscape / Twinmotion) แต่หากทำฉากอาคารขนาดใหญ่ แลนด์สเคป หรือเรนเดอร์วิดีโอ 4K แนะนำ RTX ที่มี VRAM 12-24 GB เพื่อความลื่นไหลค่ะ' },
                     { q: 'D5 Render 3.0 มีฟีเจอร์ AI อะไรเด่นที่ช่วยให้ทำงานไวขึ้นบ้าง?', a: 'D5 Render 3.0 เด่นมากเรื่อง AI ในตัว ได้แก่ AI Image-to-3D สร้างโมเดลจากภาพ, AI Atmosphere Match จัดแสงตามภาพอ้างอิง, AI PBR Material Snap และ AI Upscaler/Inpainting ช่วยจบงานพรีเซนต์ได้เร็วขึ้นหลายเท่าค่ะ' },
                     { q: 'Lumion 2026 Pro มีความสามารถใหม่ด้าน AI และการแชร์งานให้ลูกค้าอย่างไร?', a: 'Lumion 2026 Pro พัฒนาระบบ Ray Tracing ให้คมชัดขึ้น มาพร้อม 16K AI Image Upscaler สำหรับงานพิมพ์ขนาดใหญ่และป้ายโฆษณา รวมถึง Lumion Cloud สำหรับส่งลิงก์ให้เจ้าของโครงการเปิดดูภาพและคอมเมนต์ออนไลน์ได้ทันทีค่ะ' },
@@ -427,7 +572,7 @@
         },
         en: {
             docTitle: 'RENDER (Visualization Suite) | CI-3D TOOLS',
-            versionPill: '2026 Suite',
+            versionPill: '2026',
             heroDesc: 'Real-time 3D rendering, animation, and VR suite featuring Twinmotion, D5 Render, Lumion, and Chaos tools.',
             details: {
                 summaryItems: [
@@ -534,11 +679,11 @@
                         {
                                     "id": "twinmotion",
                                     "color": "blue",
-                                    "tabLabel": "Twinmotion & Plugins",
-                                    "title": "Twinmotion & Datasmith Plugins",
+                                    "tabLabel": "Twinmotion",
+                                    "title": "Twinmotion (Epic Games)",
                                     "items": [
                                                 {
-                                                            "img": "../images/Product logo/RENDER.jpg",
+                                                            "img": "../images/Logo BIM/EP2/Twinmotion.jpg",
                                                             "title": "Twinmotion (EpicInstaller)",
                                                             "desc": "EpicInstaller 15.17.1 primary download",
                                                             "btnLabel": "Download",
@@ -546,7 +691,7 @@
                                                             "url": "https://app-service.synology.me:8080/sharing/uBhx08A1D"
                                                 },
                                                 {
-                                                            "img": "../images/Product logo/RENDER.jpg",
+                                                            "img": "../images/Logo BIM/EP2/Twinmotion.jpg",
                                                             "title": "Twinmotion (Mirror Link)",
                                                             "desc": "EpicInstaller 15.17.1 backup mirror",
                                                             "btnLabel": "Download",
@@ -554,59 +699,83 @@
                                                 },
                                                 {
                                                             "img": "../images/Product logo/Archicad new logo.png",
-                                                            "title": "Datasmith Exporter for Archicad",
+                                                            "title": "Datasmith for Archicad",
                                                             "desc": "Real-time Direct Link plugin for Archicad",
                                                             "btnLabel": "Download",
                                                             "url": "https://www.twinmotion.com/en-US/plugins/archicad"
                                                 },
                                                 {
                                                             "img": "../images/Add-On.png",
-                                                            "title": "Datasmith Exporter for Revit",
-                                                            "desc": "Real-time Direct Link plugin for Autodesk Revit",
+                                                            "title": "Datasmith for Revit",
+                                                            "desc": "Real-time Direct Link plugin for Revit",
                                                             "btnLabel": "Download",
                                                             "url": "https://www.twinmotion.com/en-US/plugins/revit"
                                                 }
                                     ]
                         },
                         {
-                                    "id": "suite",
-                                    "color": "purple",
-                                    "tabLabel": "D5 / Lumion / Chaos",
-                                    "title": "Other RENDER Suite Applications",
+                                    "id": "d5",
+                                    "color": "green",
+                                    "tabLabel": "D5 Render",
+                                    "title": "D5 Render",
                                     "items": [
                                                 {
                                                             "img": "../images/Logo BIM/D5.png",
                                                             "title": "D5 Render 3.0 & LiveSync",
-                                                            "desc": "Real-time path tracing with AI asset library",
+                                                            "desc": "D5 Render installer with LiveSync plugins",
                                                             "btnLabel": "Download",
+                                                            "btnPrimary": true,
                                                             "url": "https://www.d5render.com/download"
-                                                },
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "lumion",
+                                    "color": "amber",
+                                    "tabLabel": "Lumion",
+                                    "title": "Lumion",
+                                    "items": [
                                                 {
                                                             "img": "../images/Logo BIM/Lumion.png",
                                                             "title": "Lumion 2026 Pro",
-                                                            "desc": "Architectural visualization with 16K AI Upscaler",
+                                                            "desc": "Lumion installer with 16K AI Upscaler",
                                                             "btnLabel": "Download",
                                                             "url": "https://lumion.com/product/free-trial"
                                                 },
                                                 {
+                                                            "img": "../images/Logo BIM/Lumion.png",
+                                                            "title": "Lumion LiveSync Plugins",
+                                                            "desc": "Live sync for Archicad, Revit & SketchUp",
+                                                            "btnLabel": "Download",
+                                                            "url": "https://lumion.com/product/livesync"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "chaos",
+                                    "color": "purple",
+                                    "tabLabel": "Chaos",
+                                    "title": "Chaos (Enscape / V-Ray / Corona)",
+                                    "items": [
+                                                {
                                                             "img": "../images/Logo BIM/EP2/Enscape.jpg",
                                                             "title": "Chaos Enscape 4",
-                                                            "desc": "Native real-time plugin inside Archicad, Revit & SketchUp",
-                                                            "btnLabel": "Open Site",
+                                                            "desc": "Live real-time plugin inside BIM & CAD",
+                                                            "btnLabel": "Official Site",
                                                             "url": "https://www.chaos.com/enscape"
                                                 },
                                                 {
                                                             "img": "../images/Product logo/RENDER.jpg",
                                                             "title": "Chaos V-Ray 7",
                                                             "desc": "Photorealistic renderer for SketchUp, 3ds Max & Revit",
-                                                            "btnLabel": "Open Site",
+                                                            "btnLabel": "Official Site",
                                                             "url": "https://www.chaos.com/vray"
                                                 },
                                                 {
                                                             "img": "../images/Product logo/RENDER.jpg",
                                                             "title": "Chaos Corona 12",
                                                             "desc": "High-realism architectural renderer",
-                                                            "btnLabel": "Open Site",
+                                                            "btnLabel": "Official Site",
                                                             "url": "https://www.chaos.com/corona"
                                                 }
                                     ]
@@ -620,10 +789,10 @@
             "unitLabel": "items",
             "groups": [
                         {
-                                    "id": "realtime",
+                                    "id": "twinmotion",
                                     "color": "blue",
-                                    "tabLabel": "Render Trials",
-                                    "title": "Free Trial Downloads",
+                                    "tabLabel": "Twinmotion",
+                                    "title": "Twinmotion",
                                     "items": [
                                                 {
                                                             "img": "../images/Logo BIM/EP2/Twinmotion.jpg",
@@ -632,23 +801,48 @@
                                                             "url": "https://www.twinmotion.com/download",
                                                             "btnLabel": "Download",
                                                             "btnPrimary": true
-                                                },
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "d5",
+                                    "color": "green",
+                                    "tabLabel": "D5 Render",
+                                    "title": "D5 Render",
+                                    "items": [
                                                 {
                                                             "img": "../images/Logo BIM/D5.png",
                                                             "title": "D5 Render 3.0",
                                                             "desc": "Free Community edition & 14-day Pro trial",
                                                             "url": "https://www.d5render.com/download",
-                                                            "btnLabel": "Download"
-                                                },
+                                                            "btnLabel": "Download",
+                                                            "btnPrimary": true
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "lumion",
+                                    "color": "amber",
+                                    "tabLabel": "Lumion",
+                                    "title": "Lumion",
+                                    "items": [
                                                 {
                                                             "img": "../images/Logo BIM/Lumion.png",
                                                             "title": "Lumion 2026 Pro (14-Day)",
                                                             "desc": "Full-featured 14-day free trial",
                                                             "url": "https://lumion.com/product/free-trial",
                                                             "btnLabel": "Register"
-                                                },
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "chaos",
+                                    "color": "purple",
+                                    "tabLabel": "Chaos",
+                                    "title": "Chaos (Enscape / V-Ray)",
+                                    "items": [
                                                 {
-                                                            "img": "../images/Product logo/RENDER.jpg",
+                                                            "img": "../images/Logo BIM/EP2/Enscape.jpg",
                                                             "title": "Chaos Enscape Trial (14 Days)",
                                                             "desc": "Free real-time CAD/BIM rendering trial",
                                                             "btnLabel": "Start Trial",
@@ -672,21 +866,21 @@
             "unitLabel": "items",
             "groups": [
                         {
-                                    "id": "setup",
+                                    "id": "twinmotion",
                                     "color": "blue",
-                                    "tabLabel": "Setup & Specs",
-                                    "title": "Installation & Hardware Specs",
+                                    "tabLabel": "Twinmotion",
+                                    "title": "Twinmotion",
                                     "items": [
                                                 {
                                                             "logoType": "pdf",
-                                                            "title": "Twinmotion Installation Guide",
-                                                            "desc": "Step-by-step Epic Launcher & Twinmotion setup",
+                                                            "title": "Twinmotion Install Guide",
+                                                            "desc": "Epic Launcher & Twinmotion setup steps",
                                                             "url": "https://app-service.synology.me:8080/sharing/h44VSUeuk",
                                                             "btnLabel": "Download"
                                                 },
                                                 {
                                                             "logoType": "web",
-                                                            "title": "Twinmotion System Requirements",
+                                                            "title": "Twinmotion System Specs",
                                                             "desc": "Recommended GPU & VRAM specs",
                                                             "url": "https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion",
                                                             "btnLabel": "View Specs"
@@ -694,17 +888,76 @@
                                     ]
                         },
                         {
-                                    "id": "video",
+                                    "id": "d5",
+                                    "color": "green",
+                                    "tabLabel": "D5 Render",
+                                    "title": "D5 Render",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "D5 Render Docs & Specs",
+                                                            "desc": "LiveSync setup & hardware specs",
+                                                            "url": "https://docs.d5render.com/",
+                                                            "btnLabel": "Open Docs"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "lumion",
+                                    "color": "amber",
+                                    "tabLabel": "Lumion",
+                                    "title": "Lumion",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Lumion System Specs",
+                                                            "desc": "Official GPU, RAM & OS requirements",
+                                                            "url": "https://lumion.com/product/system-requirements",
+                                                            "btnLabel": "View Specs"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "chaos",
                                     "color": "purple",
-                                    "tabLabel": "Videos",
-                                    "title": "Official Video Tutorials",
+                                    "tabLabel": "Chaos",
+                                    "title": "Chaos (Enscape / V-Ray / Corona)",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Chaos Docs & Specs",
+                                                            "desc": "Setup, licensing & system specs",
+                                                            "url": "https://documentation.chaos.com/",
+                                                            "btnLabel": "Open Docs"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "other",
+                                    "color": "slate",
+                                    "tabLabel": "Other",
+                                    "title": "Other (Videos)",
                                     "items": [
                                                 {
                                                             "logoType": "video",
                                                             "title": "Twinmotion Official Playlists",
-                                                            "desc": "Lighting, materials and animation tutorials",
+                                                            "desc": "Lighting, materials & animation tutorials",
                                                             "url": "https://www.youtube.com/@Twinmotion/playlists",
-                                                            "btnLabel": "Open YouTube"
+                                                            "btnLabel": "Watch"
+                                                },
+                                                {
+                                                            "logoType": "video",
+                                                            "title": "D5 Render YouTube",
+                                                            "desc": "Official D5 Render, AI & LiveSync tutorials",
+                                                            "url": "https://www.youtube.com/@D5Render",
+                                                            "btnLabel": "Watch"
+                                                },
+                                                {
+                                                            "logoType": "video",
+                                                            "title": "Lumion YouTube",
+                                                            "desc": "Landscape staging & architectural video guides",
+                                                            "url": "https://www.youtube.com/@Lumion3D",
+                                                            "btnLabel": "Watch"
                                                 }
                                     ]
                         }
@@ -717,14 +970,14 @@
             "unitLabel": "items",
             "groups": [
                         {
-                                    "id": "pitch",
+                                    "id": "twinmotion",
                                     "color": "blue",
-                                    "tabLabel": "Decks & Brochures",
-                                    "title": "Twinmotion Presentation & Brochure",
+                                    "tabLabel": "Twinmotion",
+                                    "title": "Twinmotion",
                                     "items": [
                                                 {
                                                             "logoType": "ppt",
-                                                            "title": "Twinmotion Presentation (Canva)",
+                                                            "title": "Twinmotion Deck (Canva)",
                                                             "desc": "Client presentation deck for real-time visualization",
                                                             "url": "https://www.canva.com/design/DAGP3EjHCQo/7JBibmy3m8AFHlBCrKKZ0w/edit",
                                                             "btnLabel": "Open Deck",
@@ -743,15 +996,7 @@
                                                             "desc": "Brochures and sales assets on Zoho",
                                                             "btnLabel": "Open Folder",
                                                             "url": "https://workdrive.zoho.com/folder/cwc2r10556950ec734560a8be63caa0819e0f"
-                                                }
-                                    ]
-                        },
-                        {
-                                    "id": "ref",
-                                    "color": "green",
-                                    "tabLabel": "Training & License",
-                                    "title": "Course Outline & Licensing",
-                                    "items": [
+                                                },
                                                 {
                                                             "logoType": "word",
                                                             "title": "Twinmotion Training Outline",
@@ -761,10 +1006,55 @@
                                                 },
                                                 {
                                                             "logoType": "web",
-                                                            "title": "Official Twinmotion Licensing",
+                                                            "title": "Twinmotion License Terms",
                                                             "desc": "Free vs Commercial licensing terms",
                                                             "url": "https://www.twinmotion.com/license",
-                                                            "btnLabel": "Open Site"
+                                                            "btnLabel": "Official Site"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "d5",
+                                    "color": "green",
+                                    "tabLabel": "D5 Render",
+                                    "title": "D5 Render",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "D5 Render Plans & Pricing",
+                                                            "desc": "Compare Community, Pro & Teams plans",
+                                                            "url": "https://www.d5render.com/pricing",
+                                                            "btnLabel": "Official Site"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "lumion",
+                                    "color": "amber",
+                                    "tabLabel": "Lumion",
+                                    "title": "Lumion",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Lumion Plans & Pricing",
+                                                            "desc": "Compare Standard, Pro & Lumion Cloud",
+                                                            "url": "https://lumion.com/product/pricing",
+                                                            "btnLabel": "Official Site"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": "chaos",
+                                    "color": "purple",
+                                    "tabLabel": "Chaos",
+                                    "title": "Chaos (Enscape / V-Ray / Corona)",
+                                    "items": [
+                                                {
+                                                            "logoType": "web",
+                                                            "title": "Chaos Enscape Plans & Pricing",
+                                                            "desc": "Compare Solo, Premium & ArchDesign plans",
+                                                            "url": "https://www.chaos.com/enscape#pricing",
+                                                            "btnLabel": "Official Site"
                                                 }
                                     ]
                         }
@@ -779,18 +1069,18 @@
                     { q: 'How do Archicad and Revit connect to Twinmotion?', a: 'Install the official Datasmith Exporter plugin (available in the Downloads tab for both Archicad and Revit) to sync 3D geometry and materials via one-click Direct Link.' },
                     { q: 'Which renderer should we recommend for different client needs?', a: 'Recommend D5 Render 3.0 for AI path-traced realism and huge asset libraries, Lumion 2026 Pro for landscapes and movies, Enscape 4 for in-BIM live rendering (including macOS), and V-Ray 7 or Corona 12 for studio-grade photorealism.' },
                     { q: 'Which rendering tools run natively on Apple Silicon Macs (M1-M4)?', a: 'Twinmotion 2026 and Chaos Enscape 4 (for Archicad, SketchUp, Rhino, Vectorworks; 32 GB+ unified memory recommended) support Apple Silicon natively, though VR and Twinmotion Path Tracer remain Windows-only. D5 Render 3.0 and Lumion 2026 require dedicated Windows GPUs.' },
-                    { q: 'What GPU and VRAM specs are recommended for 2026 real-time rendering?', a: 'On Windows, an NVIDIA RTX GPU with at least 8 GB VRAM is recommended as a baseline, while 12-24 GB VRAM is ideal for large masterplans, ray-traced interiors, and 4K animations.' },
+                    { q: 'What GPU & VRAM specs are needed for 2026 rendering?', a: 'On Windows, an NVIDIA RTX GPU with at least 8 GB VRAM is recommended as a baseline, while 12-24 GB VRAM is ideal for large masterplans, ray-traced interiors, and 4K animations.' },
                     { q: 'What standout AI features are included in D5 Render 3.0?', a: 'D5 Render 3.0 integrates AI Image-to-3D model generation, AI Atmosphere Match, AI PBR material creation, and AI upscaling/inpainting to dramatically accelerate architectural visualization.' },
                     { q: 'What are the key upgrades in Lumion 2026 Pro for marketing deliverables?', a: 'Lumion 2026 Pro enhances real-time ray tracing, introduces a 16K AI Image Upscaler for billboards and print marketing, and includes Lumion Cloud for online client review.' },
                     { q: 'Can Chaos Enscape 4 and V-Ray 7 work together in one workflow?', a: 'Yes. Through the Chaos ecosystem, architects iterate live in Enscape 4 with Chaos Cosmos and AI assets, then pass scenes with lighting and materials straight into V-Ray 7 for final studio production.' },
-                    { q: 'Can clients view 360 panoramas or VR walkthroughs without installing software?', a: 'Yes. Twinmotion Cloud, D5 Panorama, Lumion Cloud, and Chaos Cloud all publish browser-ready 360 panorama links and QR codes for instant mobile, tablet, or VR review.' }
+                    { q: 'Can clients view 360 panoramas or VR without installing?', a: 'Yes. Twinmotion Cloud, D5 Panorama, Lumion Cloud, and Chaos Cloud all publish browser-ready 360 panorama links and QR codes for instant mobile, tablet, or VR review.' }
                 ]
             }
         }
     };
     </script>
     <script src="../cms-overrides.js?v=20261208"></script>
-    <script src="product-shell.js?v=20261211_v3"></script>
+    <script src="product-shell.js?v=20261211_v4"></script>
     <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

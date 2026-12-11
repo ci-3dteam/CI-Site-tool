@@ -8,13 +8,13 @@
     <title>Foxit Tools | CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261210_v6">
-    <link rel="stylesheet" href="product-shell.css?v=20261208_v4">
+    <link rel="stylesheet" href="product-shell.css?v=20261211_v6">
 </head>
 <body data-custom-page="true">
     <div id="navbar-placeholder"></div>
     <div id="productAppRoot"></div>
 
-    <script src="../navbar.js?v=20261211_v2"></script>
+    <script src="../navbar.js?v=20261211_v3"></script>
     <script>renderNavbar('../');</script>
     <script>
     window.PRODUCT_CONFIG = {
@@ -59,7 +59,7 @@
         },
         th: {
             docTitle: 'Foxit Tools | CI-3D TOOLS',
-            versionPill: 'v2026 / v14',
+            versionPill: 'v2026',
             heroDesc: 'โปรแกรมจัดการ แก้ไข แปลงไฟล์ OCR และลงนามเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร มีทั้งแบบซื้อขาดและเช่าใช้รายปี',
             details: {
                 summaryItems: [
@@ -76,8 +76,8 @@
                     '• แผนการใช้งาน : Perpetual v14 (ซื้อขาดบน Desktop), Subscription PDF Editor และ Subscription PDF Editor+ (ครบทุกอุปกรณ์ + eSign)',
                     'สนใจทดลองใช้งานฟรี 14 วัน หรือขอใบเสนอราคาเปรียบเทียบแผน แจ้งได้เลยนะคะ'
                 ].join('\n'),
-                compareTitle: 'ตารางเปรียบเทียบแผน Foxit PDF Editor ล่าสุด',
-                compareFeatureCol: 'รายการเปรียบเทียบ',
+                compareTitle: 'Compare แผน Foxit PDF Editor ล่าสุด',
+                compareFeatureCol: 'หัวข้อ Compare',
                 compareCols: [
                     { label: 'PDF Editor (Perpetual)', tag: 'ซื้อขาด v14' },
                     { label: 'PDF Editor (Sub)', tag: 'รายปี v2026' },
@@ -97,7 +97,7 @@
                 ],
                 compareRefLabel: 'อ้างอิงจาก Foxit Official',
                 compareRefUrl: 'https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/',
-                compareRefLinkText: 'ดูแผนทางการ',
+                compareRefLinkText: 'ดู Official Plans',
                 compareCopyText: [
                     'สรุปการเปรียบเทียบแผน Foxit PDF Editor เพื่อประกอบการพิจารณาค่ะ :',
                     '• PDF Editor (Perpetual v14) : ซื้อขาดจ่ายครั้งเดียว ใช้งานบน Desktop ด้วย License Key เหมาะกับองค์กรที่เน้นตัดงบรายปีและใช้ฟังก์ชันหลักครบ',
@@ -110,7 +110,7 @@
                 storyLabel: 'แนวทางเล่าเรื่องและปิดการขายหน้างาน',
                 salesStoryHtml: 'ลูกค้าองค์กรจำนวนมากกำลังมองหาทางเลือกที่ <strong>คุ้มค่ากว่าและเปิดไฟล์ไวกว่า</strong> โดยไม่ต้องเปลี่ยนพฤติกรรมการใช้งานค่ะ จุดขายสำคัญของ <strong>Foxit PDF Editor</strong> คือเมนู Ribbon คุ้นมือเหมือน Microsoft Office, มีทั้งรุ่น <strong>Perpetual v14 ซื้อขาด</strong> สำหรับองค์กรที่ไม่ต้องการจ่ายรายปี และรุ่น <strong>Editor+ v2026</strong> ที่รวม AI Assistant + Foxit eSign ครบในสิทธิ์เดียวค่ะ',
                 pillars: [
-                    { title: 'เปิดไฟล์ใหญ่ไว กินสเปคเครื่องน้อย', desc: 'สถาปัตยกรรม 64-bit แท้ เปิดแบบ PDF และเอกสารหลายร้อยหน้าได้ลื่นไหล เมนูคุ้นมือแบบ Microsoft Office' },
+                    { title: 'เปิดไฟล์ใหญ่ไว กิน Spec น้อย', desc: 'สถาปัตยกรรม 64-bit แท้ เปิดแบบ PDF และเอกสารหลายร้อยหน้าได้ลื่นไหล เมนูคุ้นมือแบบ Microsoft Office' },
                     { title: 'เลือกได้ทั้งซื้อขาด (v14) และรายปี (v2026)', desc: 'ตอบโจทย์ทั้งฝ่ายจัดซื้อที่ต้องการงบซื้อขาดครั้งเดียว และทีมยุคใหม่ที่ต้องการ Cloud, Mobile และอัปเดตตลอด' },
                     { title: 'AI Assistant + Foxit eSign ครบจบในชุดเดียว', desc: 'รุ่น Editor+ ช่วยสรุปเอกสารด้วย AI ปิดบังข้อมูลลับด้วย AI Smart Redact และส่งเซ็นออนไลน์ถูกกฎหมายได้ทันที' }
                 ],
@@ -154,7 +154,7 @@
                 installSteps: [
                     { title: 'เลือกตัวติดตั้งให้ตรงกับประเภทสิทธิ์', desc: 'แยกไฟล์ติดตั้งระหว่างรุ่น Perpetual v14 (ใช้ License Key) และรุ่น Subscription v2026 (ล็อกอินด้วยอีเมล)' },
                     { title: 'ติดตั้งและเปิดใช้งานสิทธิ์', desc: 'รันตัวติดตั้งจนเสร็จ แล้วกรอก License Key (Perpetual) หรือลงชื่อเข้าใช้ด้วย Foxit Account (Subscription)' },
-                    { title: 'การย้ายเครื่องสำหรับรุ่นซื้อขาด (Perpetual)', desc: 'ต้องกด Deactivate สิทธิ์ออกจากเครื่องเดิมทุกครั้งก่อนลบโปรแกรมหรือย้ายไปติดตั้งบนเครื่องใหม่' }
+                    { title: 'ย้ายเครื่องรุ่น Perpetual', desc: 'ต้องกด Deactivate สิทธิ์ออกจากเครื่องเดิมทุกครั้งก่อนลบโปรแกรมหรือย้ายไปติดตั้งบนเครื่องใหม่' }
                 ],
                 compareIntro: 'ขอส่งตารางเปรียบเทียบความแตกต่างระหว่าง Foxit PDF Editor แบบซื้อขาด (Perpetual v14) และแบบเช่าใช้รายปี (Subscription / Editor+ v2026) เพื่อประกอบการพิจารณาค่ะ :'
             },
@@ -167,8 +167,8 @@
                         {
                                     "id": "current",
                                     "color": "blue",
-                                    "tabLabel": "เวอร์ชันล่าสุด",
-                                    "title": "ตัวติดตั้ง Foxit PDF Editor รุ่นปัจจุบัน",
+                                    "tabLabel": "รุ่นล่าสุด",
+                                    "title": "Foxit PDF Editor รุ่นล่าสุด",
                                     "items": [
                                                 {
                                                             "img": "../images/Product logo/Foxit Tools.png",
@@ -179,40 +179,26 @@
                                                             "url": "https://www.foxit.com/downloads/"
                                                 },
                                                 {
-                                                            "logoType": "pdf",
-                                                            "title": "คู่มือโหลด Subscription (8Baht)",
-                                                            "desc": "วิธีดาวน์โหลดและล็อกอินใช้งานแบบ Subscription",
-                                                            "btnLabel": "เปิดคู่มือ",
-                                                            "url": "https://8bahtapp.github.io/docs/foxit/subscription/"
-                                                },
-                                                {
                                                             "img": "../images/Product logo/Foxit Tools.png",
                                                             "title": "Foxit Perpetual (v14)",
                                                             "desc": "ตัวติดตั้งรุ่นซื้อขาดสำหรับ Windows / macOS",
                                                             "btnLabel": "ดาวน์โหลด v14",
                                                             "btnPrimary": true,
                                                             "url": "https://8bahtapp.github.io/docs/foxit/perpetual/"
-                                                },
-                                                {
-                                                            "logoType": "key",
-                                                            "title": "แจ้งช่วยเคลียร์สิทธิ์ (8Baht)",
-                                                            "desc": "ศูนย์ช่วยเหลือตรวจสอบคีย์และย้ายเครื่อง",
-                                                            "btnLabel": "เปิดศูนย์ช่วย",
-                                                            "url": "https://8baht.com/help"
                                                 }
                                     ]
                         },
                         {
                                     "id": "legacy",
                                     "color": "amber",
-                                    "tabLabel": "เวอร์ชันเดิม",
-                                    "title": "ตัวติดตั้งเวอร์ชันก่อนหน้า (ลูกค้าสิทธิ์เดิม)",
+                                    "tabLabel": "รุ่นเดิม",
+                                    "title": "เวอร์ชันเดิม (Legacy)",
                                     "items": [
                                                 {
                                                             "img": "../images/Product logo/Foxit Tools.png",
-                                                            "title": "Foxit 13 / V11–V12 (รุ่นเดิม)",
+                                                            "title": "Foxit 13 / V11–V12",
                                                             "desc": "รวมตัวติดตั้งสำหรับลูกค้าที่ถือ License รุ่นเก่า",
-                                                            "btnLabel": "ดาวน์โหลดรุ่นเดิม",
+                                                            "btnLabel": "ดาวน์โหลด",
                                                             "url": "https://8bahtapp.github.io/docs/foxit/older/"
                                                 }
                                     ]
@@ -228,8 +214,8 @@
                         {
                                     "id": "trial",
                                     "color": "blue",
-                                    "tabLabel": "รุ่นทดลองใช้",
-                                    "title": "ดาวน์โหลดชุดทดลองใช้ฟรี 14 วัน",
+                                    "tabLabel": "Free Trial",
+                                    "title": "ทดลองใช้ฟรี 14 วัน",
                                     "items": [
                                                 {
                                                             "img": "../images/Product logo/Foxit Tools.png",
@@ -259,37 +245,44 @@
                         {
                                     "id": "license",
                                     "color": "blue",
-                                    "tabLabel": "จัดการสิทธิ์",
-                                    "title": "การย้ายเครื่องและเคลียร์สิทธิ์",
+                                    "tabLabel": "Install & License",
+                                    "title": "Install & ย้ายสิทธิ์ License",
                                     "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "คู่มือโหลด Sub (8Baht)",
+                                                            "desc": "วิธีดาวน์โหลดและล็อกอินใช้งานแบบ Subscription",
+                                                            "url": "https://8bahtapp.github.io/docs/foxit/subscription/",
+                                                            "btnLabel": "เปิดคู่มือ"
+                                                },
                                                 {
                                                             "logoType": "pdf",
                                                             "title": "วิธี Deactivate สิทธิ์ Foxit",
                                                             "desc": "ขั้นตอนถอนสิทธิ์จากเครื่องเก่าเพื่อย้ายไปเครื่องใหม่",
                                                             "url": "https://8bahtapp.github.io/docs/foxit/manage/#decivate",
                                                             "btnLabel": "เปิดคู่มือ"
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "ศูนย์แจ้งเคลียร์สิทธิ์ (8Baht)",
-                                                            "desc": "ติดต่อทีมงานเมื่อเครื่องเสียหรือย้ายสิทธิ์ไม่ได้",
-                                                            "url": "https://8baht.com/help",
-                                                            "btnLabel": "เปิดศูนย์ช่วยเหลือ"
                                                 }
                                     ]
                         },
                         {
-                                    "id": "history",
-                                    "color": "green",
-                                    "tabLabel": "ประวัติอัปเดต",
-                                    "title": "ประวัติการอัปเดตเวอร์ชัน",
+                                    "id": "other",
+                                    "color": "slate",
+                                    "tabLabel": "อื่นๆ",
+                                    "title": "อื่นๆ (Help & Changelog)",
                                     "items": [
+                                                {
+                                                            "logoType": "key",
+                                                            "title": "ศูนย์เคลียร์สิทธิ์ (8Baht)",
+                                                            "desc": "ติดต่อทีมงานเมื่อเครื่องเสียหรือย้ายสิทธิ์ไม่ได้",
+                                                            "url": "https://8baht.com/help",
+                                                            "btnLabel": "เปิดศูนย์ช่วย"
+                                                },
                                                 {
                                                             "logoType": "web",
                                                             "title": "Foxit Version History",
                                                             "desc": "ตรวจสอบรายการอัปเดตและแพตช์ความปลอดภัยล่าสุด",
                                                             "url": "https://www.foxit.com/pdf-editor/version-history/",
-                                                            "btnLabel": "ดูประวัติเวอร์ชัน"
+                                                            "btnLabel": "ดูประวัติ"
                                                 }
                                     ]
                         }
@@ -304,42 +297,42 @@
                         {
                                     "id": "compare",
                                     "color": "blue",
-                                    "tabLabel": "ตารางเปรียบเทียบ",
-                                    "title": "ตารางเปรียบเทียบ Subscription vs Perpetual",
+                                    "tabLabel": "Compare",
+                                    "title": "Compare Sub vs Perpetual",
                                     "items": [
                                                 {
                                                             "logoType": "excel",
-                                                            "title": "เทียบ Sub vs Perpetual (ชุด 1)",
-                                                            "desc": "ตารางเปรียบเทียบสิทธิ์และฟีเจอร์ชุดที่ 1",
+                                                            "title": "Compare Sub vs Perpetual (ชุด 1)",
+                                                            "desc": "ตาราง Compare สิทธิ์และฟีเจอร์ชุดที่ 1",
                                                             "btnLabel": "เปิดตาราง",
                                                             "url": "https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view"
                                                 },
                                                 {
                                                             "logoType": "excel",
-                                                            "title": "เทียบ Sub vs Perpetual (ชุด 2)",
-                                                            "desc": "ตารางเปรียบเทียบสิทธิ์และฟีเจอร์ชุดที่ 2",
+                                                            "title": "Compare Sub vs Perpetual (ชุด 2)",
+                                                            "desc": "ตาราง Compare สิทธิ์และฟีเจอร์ชุดที่ 2",
                                                             "btnLabel": "เปิดตาราง",
                                                             "url": "https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing"
                                                 },
                                                 {
                                                             "logoType": "web",
-                                                            "title": "ตารางเทียบรุ่น Foxit (Official)",
+                                                            "title": "Foxit Official Compare",
                                                             "desc": "All-Products Feature Comparison Datasheet ล่าสุด",
                                                             "url": "https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/",
-                                                            "btnLabel": "เปิดเว็บทางการ"
+                                                            "btnLabel": "Official Site"
                                                 }
                                     ]
                         },
                         {
                                     "id": "datasheet",
                                     "color": "green",
-                                    "tabLabel": "Data Sheet & ข้อมูล",
-                                    "title": "เอกสารแนะนำผลิตภัณฑ์และพอร์ทัล 8Baht",
+                                    "tabLabel": "Datasheet",
+                                    "title": "Datasheet & 8Baht Portal",
                                     "items": [
                                                 {
                                                             "logoType": "pdf",
                                                             "title": "Foxit PDF Editor Data Sheet",
-                                                            "desc": "เอกสารสรุปสเปคและความสามารถ PDF Editor",
+                                                            "desc": "สรุป Spec และฟีเจอร์ PDF Editor",
                                                             "btnLabel": "เปิด PDF",
                                                             "url": "https://drive.google.com/file/d/1fcld_YtxjDdg-YgEsOeVE-gApsYPGUtT/view?usp=sharing"
                                                 },
@@ -355,7 +348,7 @@
                                                             "title": "ข้อมูล Foxit Tools (8Baht)",
                                                             "desc": "หน้าสรุปรวมข้อมูลผลิตภัณฑ์และบริการหลังการขาย",
                                                             "url": "https://8bahtapp.github.io/th/foxit/",
-                                                            "btnLabel": "เปิดหน้าข้อมูล"
+                                                            "btnLabel": "เปิดข้อมูล"
                                                 }
                                     ]
                         }
@@ -370,17 +363,17 @@
                     { q: 'Foxit Perpetual หากคอมพิวเตอร์เสียหรือต้องการย้ายเครื่องต้องทำอย่างไร?', a: 'รุ่นซื้อขาดต้องกด Deactivate สิทธิ์ออกจากเครื่องเดิมก่อนย้ายเครื่องทุกครั้ง หากเครื่องเดิมเสียไม่สามารถกด Deactivate ได้ ให้เปิดเคสที่ https://8baht.com/help พร้อมแจ้ง License Key (SN) และชื่อเครื่องเดิมค่ะ' },
                     { q: 'ทำไมบางองค์กรถึงเลือกแบบ Perpetual แทน Subscription?', a: 'องค์กรที่เน้นตัดงบลงทุนครั้งเดียวและใช้งานเฉพาะบนเครื่อง Desktop โดยไม่ต้องใช้แอปมือถือหรือ eSign มักเลือก Perpetual v14 แต่หากต้องการอัปเดตเวอร์ชันใหม่ต่อเนื่องและฟีเจอร์ AI/Cloud ครบ แนะนำ Subscription ค่ะ' },
                     { q: 'Foxit PDF Editor เทียบกับ Adobe Acrobat แล้วคุ้มค่าและเปิดไฟล์แทนกันได้ 100% ไหม?', a: 'เปิด แก้ไข คอมเมนต์ เซ็นเอกสาร และแปลงไฟล์ PDF มาตรฐานสากลร่วมกับ Adobe Acrobat ได้ 100% ค่ะ โดยจุดเด่นของ Foxit คือเปิดไฟล์เร็ว กินทรัพยากรเครื่องน้อยกว่า ประหยัดงบประมาณองค์กรได้ราว 30-40% และยังมีรุ่นซื้อขาด (Perpetual) ให้เลือกซึ่ง Adobe ยกเลิกไปแล้วค่ะ' },
-                    { q: 'ระบบ AI Assistant ของ Foxit ปลอดภัยกับเอกสารความลับองค์กรหรือไม่ และ Local AI (BYOM) คืออะไร?', a: 'ปลอดภัยสูงค่ะ เพราะ Foxit รองรับโหมด On-Device / Local AI ที่รันโมเดลขนาดเล็ก (SLM) ในเครื่องแบบออฟไลน์ 100% โดยไม่ส่งไฟล์ขึ้นคลาวด์ และรองรับ BYOM (Bring Your Own Model) ให้ฝ่าย IT เชื่อมต่อโมเดลเฉพาะขององค์กรได้ เหมาะกับงานกฎหมาย การเงิน และภาครัฐค่ะ' },
-                    { q: 'Foxit รองรับการทำ OCR แปลงไฟล์สแกนภาษาไทยเป็นข้อความและไฟล์ Word/Excel แม่นยำไหม?', a: 'รองรับภาษาไทยเต็มรูปแบบค่ะ สามารถทำ OCR แปลงเอกสารสแกนหรือรูปภาพ PDF ให้ค้นหาข้อความ แก้ไข และส่งออกเป็น Microsoft Word / Excel / PowerPoint พร้อมเครื่องมือตรวจแก้คำที่ระบบไม่แน่ใจ (Suspect OCR) ค่ะ' },
+                    { q: 'Foxit AI ปลอดภัยกับความลับองค์กรไหม และ Local AI คืออะไร?', a: 'ปลอดภัยสูงค่ะ เพราะ Foxit รองรับโหมด On-Device / Local AI ที่รันโมเดลขนาดเล็ก (SLM) ในเครื่องแบบออฟไลน์ 100% โดยไม่ส่งไฟล์ขึ้นคลาวด์ และรองรับ BYOM (Bring Your Own Model) ให้ฝ่าย IT เชื่อมต่อโมเดลเฉพาะขององค์กรได้ เหมาะกับงานกฎหมาย การเงิน และภาครัฐค่ะ' },
+                    { q: 'OCR ภาษาไทยของ Foxit แปลงสแกนเป็น Word/Excel แม่นไหม?', a: 'รองรับภาษาไทยเต็มรูปแบบค่ะ สามารถทำ OCR แปลงเอกสารสแกนหรือรูปภาพ PDF ให้ค้นหาข้อความ แก้ไข และส่งออกเป็น Microsoft Word / Excel / PowerPoint พร้อมเครื่องมือตรวจแก้คำที่ระบบไม่แน่ใจ (Suspect OCR) ค่ะ' },
                     { q: 'Foxit eSign ในรุ่น PDF Editor+ มีผลทางกฎหมายและจำกัดจำนวนซองเอกสารหรือไม่?', a: 'Foxit eSign รองรับการส่งเซ็นเอกสารอิเล็กทรอนิกส์พร้อมบันทึกประวัติ Audit Trail และใบรับรองดิจิทัลตามมาตรฐานสากล (ในแพ็กเกจ Editor+ รวมโควต้าส่งเซ็นมาตรฐาน เช่น 150 ซอง/ปี) ช่วยลดค่าใช้จ่ายไม่ต้องซื้อระบบ eSign แยกต่างหากค่ะ' },
                     { q: 'Foxit PDF Editor ใช้งานบนเครื่อง Mac (macOS) และมือถือได้ไหม?', a: 'รองรับค่ะ ทั้งรุ่น Perpetual v14 และ Subscription มีตัวติดตั้งสำหรับ Windows และ macOS ส่วนรุ่น PDF Editor+ (Subscription) เพิ่มแอป Foxit PDF Editor Mobile บน iOS/Android และใช้งานผ่านเว็บเบราว์เซอร์ครบทุกอุปกรณ์ค่ะ' },
-                    { q: 'หากองค์กรซื้อหลายสิทธิ์ มีระบบ Admin Console สำหรับโอนย้าย License ระหว่างพนักงานไหม?', a: 'มีค่ะ สำหรับแบบ Subscription องค์กรสามารถบริหารจัดการสิทธิ์ผ่าน Foxit Admin Console เพื่อเพิ่ม ลบ หรือโยกย้าย License เมื่อพนักงานเข้า-ออกงานได้ทันทีจากส่วนกลางโดยไม่ต้องเดินไปปลดล็อกทีละเครื่องค่ะ' }
+                    { q: 'องค์กรมี Admin Console โอนย้ายสิทธิ์ระหว่างพนักงานไหม?', a: 'มีค่ะ สำหรับแบบ Subscription องค์กรสามารถบริหารจัดการสิทธิ์ผ่าน Foxit Admin Console เพื่อเพิ่ม ลบ หรือโยกย้าย License เมื่อพนักงานเข้า-ออกงานได้ทันทีจากส่วนกลางโดยไม่ต้องเดินไปปลดล็อกทีละเครื่องค่ะ' }
                 ]
             }
         },
         en: {
             docTitle: 'Foxit Tools | CI-3D TOOLS',
-            versionPill: 'v2026 / v14',
+            versionPill: 'v2026',
             heroDesc: 'Fast, lightweight enterprise PDF editing, OCR, eSign, and AI workspace available in Perpetual and Subscription plans.',
             details: {
                 summaryItems: [
@@ -500,40 +493,26 @@
                                                             "url": "https://www.foxit.com/downloads/"
                                                 },
                                                 {
-                                                            "logoType": "pdf",
-                                                            "title": "Subscription Guide (8Baht)",
-                                                            "desc": "Download & sign-in walkthrough",
-                                                            "btnLabel": "Open Guide",
-                                                            "url": "https://8bahtapp.github.io/docs/foxit/subscription/"
-                                                },
-                                                {
                                                             "img": "../images/Product logo/Foxit Tools.png",
                                                             "title": "Foxit Perpetual (v14)",
                                                             "desc": "Perpetual desktop installer (Win / macOS)",
                                                             "btnLabel": "Download v14",
                                                             "btnPrimary": true,
                                                             "url": "https://8bahtapp.github.io/docs/foxit/perpetual/"
-                                                },
-                                                {
-                                                            "logoType": "key",
-                                                            "title": "License Support (8Baht Help)",
-                                                            "desc": "Key reset and machine transfer support",
-                                                            "btnLabel": "Open Help",
-                                                            "url": "https://8baht.com/help"
                                                 }
                                     ]
                         },
                         {
                                     "id": "legacy",
                                     "color": "amber",
-                                    "tabLabel": "Legacy Versions",
+                                    "tabLabel": "Legacy",
                                     "title": "Previous Perpetual Versions",
                                     "items": [
                                                 {
                                                             "img": "../images/Product logo/Foxit Tools.png",
-                                                            "title": "Foxit 13 & V11–V12 (Legacy Perpetual)",
+                                                            "title": "Foxit 13 / V11–V12 (Legacy)",
                                                             "desc": "Archive installers for existing legacy licenses",
-                                                            "btnLabel": "Download Legacy",
+                                                            "btnLabel": "Download",
                                                             "url": "https://8bahtapp.github.io/docs/foxit/older/"
                                                 }
                                     ]
@@ -580,31 +559,38 @@
                         {
                                     "id": "license",
                                     "color": "blue",
-                                    "tabLabel": "License Transfer",
-                                    "title": "Deactivation & License Support",
+                                    "tabLabel": "Install & License",
+                                    "title": "Install & License Transfer",
                                     "items": [
+                                                {
+                                                            "logoType": "pdf",
+                                                            "title": "Subscription Guide (8Baht)",
+                                                            "desc": "Download & sign-in walkthrough",
+                                                            "url": "https://8bahtapp.github.io/docs/foxit/subscription/",
+                                                            "btnLabel": "Open Guide"
+                                                },
                                                 {
                                                             "logoType": "pdf",
                                                             "title": "How to Deactivate Foxit Perpetual",
                                                             "desc": "Release license before moving to a new computer",
                                                             "url": "https://8bahtapp.github.io/docs/foxit/manage/#decivate",
                                                             "btnLabel": "Open Guide"
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "8Baht Help Center",
-                                                            "desc": "Support and license reset requests",
-                                                            "url": "https://8baht.com/help",
-                                                            "btnLabel": "Open Help"
                                                 }
                                     ]
                         },
                         {
-                                    "id": "history",
-                                    "color": "green",
-                                    "tabLabel": "Release Notes",
-                                    "title": "Version Update History",
+                                    "id": "other",
+                                    "color": "slate",
+                                    "tabLabel": "Other",
+                                    "title": "Other (Help & Changelog)",
                                     "items": [
+                                                {
+                                                            "logoType": "key",
+                                                            "title": "8Baht Help Center",
+                                                            "desc": "Support and license reset requests",
+                                                            "url": "https://8baht.com/help",
+                                                            "btnLabel": "Open Help"
+                                                },
                                                 {
                                                             "logoType": "web",
                                                             "title": "Foxit Version History",
@@ -690,8 +676,8 @@
                     { q: 'What is the difference between Foxit PDF Editor and PDF Editor+?', a: 'Both include desktop/web editing, Office conversion, OCR, and AI Assistant. Editor+ adds full mobile apps (iOS/Android), built-in Foxit eSign, AI Smart Redact, and up to 150 GB cloud storage.' },
                     { q: 'How do I transfer a Perpetual license if a computer fails?', a: 'Always deactivate Perpetual licenses before moving PCs. If the original PC cannot boot, open a support case at https://8baht.com/help with your License Key (SN) and previous computer name.' },
                     { q: 'When should a client choose Perpetual vs. Subscription?', a: 'Choose Perpetual v14 for one-time desktop budgets without mobile/eSign needs, or Subscription v2026/Editor+ for continuous major upgrades, AI Workspace, cloud sync, and eSign.' },
-                    { q: 'How does Foxit PDF Editor compare to Adobe Acrobat in compatibility and cost?', a: 'Foxit is 100% ISO PDF compatible with Adobe Acrobat while running faster with a lighter footprint, typically reducing licensing costs by 30-40%, and still offering a true Perpetual option that Adobe retired.' },
-                    { q: 'Is Foxit AI safe for confidential documents, and what is Local AI / BYOM?', a: 'Yes. Foxit v14/v2026 supports On-Device Local AI (offline Small Language Models) so confidential PDFs never leave your PC, plus BYOM (Bring Your Own Model) settings for enterprise compliance.' },
+                    { q: 'How does Foxit PDF Editor compare to Adobe Acrobat?', a: 'Foxit is 100% ISO PDF compatible with Adobe Acrobat while running faster with a lighter footprint, typically reducing licensing costs by 30-40%, and still offering a true Perpetual option that Adobe retired.' },
+                    { q: 'Is Foxit AI safe for private docs, and what is BYOM?', a: 'Yes. Foxit v14/v2026 supports On-Device Local AI (offline Small Language Models) so confidential PDFs never leave your PC, plus BYOM (Bring Your Own Model) settings for enterprise compliance.' },
                     { q: 'Does Foxit OCR accurately convert scanned Thai PDFs to Word or Excel?', a: 'Yes. Foxit includes multi-language OCR with strong Thai language support, Suspect OCR verification, and accurate conversion from scanned PDFs to searchable PDF, Word, Excel, and PowerPoint.' },
                     { q: 'Is Foxit eSign legally binding and included in PDF Editor+?', a: 'Yes. Foxit eSign (bundled in PDF Editor+ with an annual envelope allowance such as 150/year) provides tracked, audit-logged electronic signatures and digital certificate support without needing a costly third-party signing tool.' },
                     { q: 'Does Foxit PDF Editor work on macOS and mobile devices?', a: 'Yes. Both Windows and macOS desktop installers are supported, and PDF Editor+ Subscription additionally includes full iOS, Android, and Web PDF editing.' },
@@ -702,7 +688,7 @@
     };
     </script>
     <script src="../cms-overrides.js?v=20261208"></script>
-    <script src="product-shell.js?v=20261211_v3"></script>
+    <script src="product-shell.js?v=20261211_v4"></script>
     <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>
