@@ -1968,25 +1968,56 @@
             faq: 'คำถามที่พบบ่อย'
         };
 
-        function recordRecentUpdate(slug, tabKey, itemTitle, actionLabel) {
+        const UPDATE_TAB_LABELS_EN = {
+            install: 'Downloads',
+            trial: 'Free Trial',
+            docs: 'Manuals & Setup',
+            sales: 'Sales Docs',
+            faq: 'FAQ',
+            home: 'Home Page'
+        };
+
+        function formatShortEnDate(dateObj) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const d = dateObj || new Date();
+            return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+        }
+
+        function recordRecentUpdate(slug, tabKey, itemTitle, actionLabel, extraMeta) {
             if (!slug || !itemTitle) return;
-            const prod = getBaseProduct(slug);
+            const now = new Date();
+            const prod = slug === 'home' ? { name: 'Home Page', homeLogo: '', pageUrl: 'index.html' } : getBaseProduct(slug);
+            const meta = extraMeta || {};
+            const isEdit = String(actionLabel || '').includes('อัปเดต') || String(actionLabel || '').includes('แก้ไข');
             const entry = {
                 id: `${slug}:${tabKey}:${Date.now()}`,
                 slug: slug,
-                productName: (prod && prod.name) || slug,
+                productName: meta.productName || (prod && prod.name) || slug,
                 logo: (prod && prod.homeLogo) || '',
                 tab: tabKey,
-                tabLabel: UPDATE_TAB_LABELS[tabKey] || tabKey,
+                tabLabel: UPDATE_TAB_LABELS[tabKey] || (tabKey === 'home' ? 'การ์ดหน้าแรก' : tabKey),
+                tabEn: UPDATE_TAB_LABELS_EN[tabKey] || tabKey,
                 title: String(itemTitle).trim(),
-                action: actionLabel || 'อัปเดตใหม่',
-                updatedAt: typeof formatBangkokTimestamp === 'function' ? formatBangkokTimestamp(new Date()) : new Date().toISOString().slice(0, 16),
-                link: `${((prod && prod.pageUrl) || `products/${slug}.html`).split('#')[0]}${tabKey ? `#tab-${tabKey}` : ''}`
+                desc: String(meta.desc || '').trim(),
+                url: String(meta.url || '').trim(),
+                groupTitle: String(meta.groupTitle || '').trim(),
+                action: actionLabel || 'เพิ่มใหม่',
+                actionEn: isEdit ? 'Updated' : 'Added',
+                dateEn: formatShortEnDate(now),
+                isoDate: now.toISOString(),
+                updatedAt: typeof formatBangkokTimestamp === 'function' ? formatBangkokTimestamp(now) : now.toISOString().slice(0, 16),
+                link: meta.link || `${((prod && prod.pageUrl) || `products/${slug}.html`).split('#')[0]}${tabKey && tabKey !== 'home' ? `#tab-${tabKey}` : ''}`
             };
-            const list = Array.isArray(state.overrides.recentUpdates) ? state.overrides.recentUpdates.slice() : [];
-            const filtered = list.filter(u => !(u && u.slug === entry.slug && u.tab === entry.tab && u.title === entry.title));
-            filtered.unshift(entry);
-            state.overrides.recentUpdates = filtered.slice(0, 4);
+            if (slug !== 'home') {
+                const list = Array.isArray(state.overrides.recentUpdates) ? state.overrides.recentUpdates.slice() : [];
+                const filtered = list.filter(u => !(u && u.slug === entry.slug && u.tab === entry.tab && u.title === entry.title));
+                filtered.unshift(entry);
+                state.overrides.recentUpdates = filtered.slice(0, 4);
+            }
+            const history = Array.isArray(state.overrides.releaseHistory) ? state.overrides.releaseHistory.slice() : [];
+            const histFiltered = history.filter(u => !(u && u.slug === entry.slug && u.tab === entry.tab && u.title === entry.title && u.dateEn === entry.dateEn));
+            histFiltered.unshift(entry);
+            state.overrides.releaseHistory = histFiltered.slice(0, 50);
             persistOverrides();
         }
 
@@ -2360,7 +2391,11 @@
 
             const wasEdit = Boolean(state.editLoc);
             writeProductTabGroups(state.slug, state.lang, state.tab, groups);
-            recordRecentUpdate(state.slug, state.tab, title, wasEdit ? 'อัปเดต' : 'เพิ่มใหม่');
+            recordRecentUpdate(state.slug, state.tab, title, wasEdit ? 'อัปเดต' : 'เพิ่มใหม่', {
+                desc: desc,
+                url: url1,
+                groupTitle: (groups[targetGi] && (groups[targetGi].title || groups[targetGi].tabLabel)) || ''
+            });
             renderSidebar();
             renderProductWorkspace();
             showToast('บันทึกข้อมูลแล้ว (ซิงก์หน้าผู้ใช้ทันที)');
@@ -2574,7 +2609,9 @@
             else arr.unshift({ q, a });
             const wasFaqEdit = state.editFaqIdx !== null;
             writeProductFaq(state.slug, state.lang, arr);
-            recordRecentUpdate(state.slug, 'faq', q, wasFaqEdit ? 'อัปเดต' : 'เพิ่มใหม่');
+            recordRecentUpdate(state.slug, 'faq', q, wasFaqEdit ? 'อัปเดต' : 'เพิ่มใหม่', {
+                desc: a
+            });
             renderProductWorkspace();
             showToast('บันทึกคำถาม FAQ แล้ว');
         }
@@ -3019,9 +3056,16 @@
             if (!title || !link) { showToast('กรุณากรอกชื่อและลิงก์ค่ะ', 'error'); return; }
             const list = window.CI3D_CMS.getHomeProducts();
             const entry = { id: 'home_' + Date.now(), slug: title.toLowerCase().replace(/\s+/g, '-'), title, link, img, desc, isCustomIcon: false };
-            if (state.editHomeIdx !== null) list[state.editHomeIdx] = Object.assign({}, list[state.editHomeIdx], entry);
+            const wasHomeEdit = state.editHomeIdx !== null;
+            if (wasHomeEdit) list[state.editHomeIdx] = Object.assign({}, list[state.editHomeIdx], entry);
             else list.push(entry);
             window.CI3D_CMS.saveHomeProducts(list);
+            recordRecentUpdate('home', 'home', title, wasHomeEdit ? 'อัปเดต' : 'เพิ่มใหม่', {
+                productName: 'Home Page',
+                desc: desc,
+                url: link,
+                link: link || 'index.html'
+            });
             resetHomeForm();
             renderHomeCardsList();
             showToast('บันทึกการ์ดหน้าแรกแล้ว');

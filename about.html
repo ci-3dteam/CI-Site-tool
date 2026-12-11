@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-    <title>เกี่ยวกับเรา & ติดต่อ (About Us) — CI-3D TOOLS</title>
+    <title>ติดต่อฝ่ายบริการและสนับสนุนลูกค้า &amp; Release Update — CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20261210_v6">
     <style>
@@ -17,619 +17,942 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .hero-section {
-            background-color: var(--header-bg);
-            color: #ffffff;
-            padding: 36px 20px 28px;
-            text-align: center;
+        /* Clean Minimal Editorial Header */
+        .page-header {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 24px 26px;
+            box-sizing: border-box;
             border-bottom: 1px solid var(--border-color);
         }
 
-        .hero-section h1 {
+        .page-header h1 {
             font-size: 28px;
             font-weight: 700;
+            letter-spacing: -0.3px;
             margin: 0 0 8px;
-            color: #ffffff;
+            color: var(--text-main);
+            line-height: 1.3;
         }
 
-        .hero-section p {
-            font-size: 14px;
-            color: #94a3b8;
+        .page-header p {
+            font-size: 14.5px;
+            color: var(--text-muted);
             max-width: 680px;
-            margin: 0 auto;
-            line-height: 1.6;
-            font-weight: 300;
+            margin: 0;
+            line-height: 1.65;
+            font-weight: 400;
         }
 
+        /* Main Content */
         .content-container {
-            max-width: 1180px;
+            max-width: 960px;
             margin: 0 auto;
-            padding: 32px 20px 60px;
+            padding: 0 24px 72px;
             width: 100%;
             box-sizing: border-box;
         }
 
         .section-block {
-            margin-bottom: 40px;
+            padding: 36px 0;
+            border-bottom: 1px solid var(--border-color);
             scroll-margin-top: 76px;
         }
 
-        .section-heading {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--border-color);
+        .section-block:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
-        .section-heading h2 {
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .section-head h2 {
             font-size: 20px;
             font-weight: 600;
+            letter-spacing: -0.2px;
             margin: 0;
             color: var(--text-main);
         }
 
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 20px;
-        }
-
-        .info-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 24px;
+        /* Single-Column Vertical Contact Stack (No Boxes, No Icons) */
+        .contact-stack {
             display: flex;
             flex-direction: column;
-            transition: all 0.25s ease;
-            color: inherit;
+            gap: 28px;
         }
 
-        .info-card:hover {
-            border-color: var(--accent-color);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        .contact-group {
+            min-width: 0;
         }
 
-        .card-tag {
-            align-self: flex-start;
-            font-size: 11px;
+        .contact-group + .contact-group {
+            padding-top: 26px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-group h3 {
+            font-size: 16px;
             font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-            background: rgba(37, 99, 235, 0.08);
-            color: var(--accent-color);
-        }
-
-        .info-card h3 {
-            font-size: 17px;
-            font-weight: 600;
-            margin: 0 0 10px;
+            margin: 0 0 12px;
             color: var(--text-main);
-        }
-
-        .info-card p {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin: 0 0 14px;
-        }
-
-        .contact-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .contact-list li {
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* --- SYSTEM UPDATE HISTORY SECTION --- */
-        .update-kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .update-kpi-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .update-kpi-card:hover {
-            border-color: var(--accent-color);
-            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
-        }
-
-        .update-kpi-card.primary {
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(14, 165, 233, 0.05) 100%);
-            border-color: rgba(37, 99, 235, 0.26);
-        }
-
-        [data-theme="dark"] .update-kpi-card.primary {
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(14, 165, 233, 0.10) 100%);
-            border-color: rgba(96, 165, 250, 0.34);
-        }
-
-        .update-kpi-label {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-muted);
-        }
-
-        .update-kpi-value {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.2;
-            letter-spacing: -0.3px;
-        }
-
-        .update-kpi-card.primary .update-kpi-value {
-            color: var(--accent-color);
-        }
-
-        .update-kpi-sub {
-            font-size: 12px;
-            color: var(--text-muted);
             line-height: 1.45;
         }
 
-        .update-log-panel {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .update-log-head {
-            padding: 15px 20px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .update-log-head-title {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-main);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .update-count-pill {
-            font-size: 11.5px;
-            font-weight: 600;
-            padding: 2px 9px;
-            border-radius: 999px;
-            background: rgba(37, 99, 235, 0.10);
-            color: var(--accent-color);
-        }
-
-        .update-filter-group {
-            display: inline-flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .update-filter-btn {
-            border: 1px solid var(--border-color);
-            background: transparent;
-            color: var(--text-muted);
-            font-family: 'Prompt', sans-serif;
-            font-size: 12px;
-            font-weight: 500;
-            padding: 4px 11px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.16s ease;
-        }
-
-        .update-filter-btn:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
-
-        .update-filter-btn.active {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            color: #ffffff;
-        }
-
-        .update-list {
+        /* Borderless Full-Width Definition List (No Boxes, No Icons) */
+        .info-rows {
             display: flex;
             flex-direction: column;
+            gap: 9px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
         }
 
-        .update-row {
+        .info-rows li {
             display: grid;
-            grid-template-columns: 56px 104px minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 12px;
-            padding: 13px 20px;
+            grid-template-columns: 112px minmax(0, 1fr);
+            gap: 14px;
+            font-size: 14px;
+            line-height: 1.65;
+            align-items: baseline;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 13.5px;
+        }
+
+        .info-value {
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .info-value a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+        }
+
+        .info-value a:hover {
+            text-decoration: underline;
+            opacity: 0.85;
+        }
+
+        /* Release Update Section (Minimal Changelog, No Counts, No Filters) */
+        .release-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .release-item {
             border-bottom: 1px solid var(--border-color);
             transition: background 0.15s ease;
         }
 
-        .update-row:last-child {
-            border-bottom: none;
+        .release-row {
+            display: grid;
+            grid-template-columns: 74px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 4px;
         }
 
-        .update-row:hover {
-            background: rgba(37, 99, 235, 0.035);
-        }
-
-        [data-theme="dark"] .update-row:hover {
-            background: rgba(59, 130, 246, 0.08);
-        }
-
-        .update-num {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--accent-color);
-            background: rgba(37, 99, 235, 0.09);
-            border-radius: 8px;
-            padding: 4px 0;
-            text-align: center;
-        }
-
-        .update-row.is-latest .update-num {
-            background: linear-gradient(135deg, #4f46e5, #2563eb, #0ea5e9);
-            color: #ffffff;
-        }
-
-        .update-date {
-            font-size: 12px;
-            color: var(--text-muted);
+        .release-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
             white-space: nowrap;
         }
 
-        .update-desc {
+        .release-ver {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.09);
+            border-radius: 6px;
+            padding: 3px 8px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .release-ver {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.16);
+        }
+
+        .release-ver.is-latest {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .release-ver.is-v1 {
+            color: var(--text-muted);
+            background: rgba(148, 163, 184, 0.14);
+        }
+
+        .release-ver.is-system {
+            color: #047857;
+            background: rgba(16, 185, 129, 0.13);
+        }
+
+        [data-theme="dark"] .release-ver.is-system {
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.20);
+        }
+
+        .release-summary {
             font-size: 13.5px;
             color: var(--text-main);
             line-height: 1.5;
             min-width: 0;
-            word-break: break-word;
-        }
-
-        .update-tag {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 999px;
             white-space: nowrap;
-            border: 1px solid var(--border-color);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .release-date {
+            font-size: 12.5px;
             color: var(--text-muted);
-            background: var(--primary-bg);
+            white-space: nowrap;
+            text-align: right;
         }
 
-        .update-tag.v2 {
-            color: #2563eb;
-            background: rgba(37, 99, 235, 0.08);
-            border-color: rgba(37, 99, 235, 0.22);
-        }
-
-        [data-theme="dark"] .update-tag.v2 {
-            color: #93c5fd;
-            background: rgba(59, 130, 246, 0.16);
-            border-color: rgba(96, 165, 250, 0.32);
-        }
-
-        .update-log-foot {
-            padding: 12px 20px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            background: rgba(148, 163, 184, 0.05);
-        }
-
-        .update-foot-note {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .update-toggle-btn {
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
+        .release-more-btn {
+            border: none;
+            background: transparent;
             color: var(--accent-color);
             font-family: 'Prompt', sans-serif;
             font-size: 12.5px;
-            font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 999px;
+            font-weight: 500;
+            padding: 4px 6px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.16s ease;
+            white-space: nowrap;
+            transition: background 0.15s ease, opacity 0.15s ease;
         }
 
-        .update-toggle-btn:hover {
-            border-color: var(--accent-color);
+        .release-more-btn:hover {
             background: rgba(37, 99, 235, 0.08);
+        }
+
+        [data-theme="dark"] .release-more-btn {
+            color: #93c5fd;
+        }
+
+        .release-detail {
+            display: none;
+            padding: 0 4px 16px 88px;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .release-item.expanded .release-detail {
+            display: block;
+        }
+
+        .release-detail-text {
+            margin: 0;
+        }
+
+        .release-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-top: 8px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .release-detail-meta strong {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .release-detail-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .release-detail-link:hover {
+            text-decoration: underline;
+        }
+
+        .release-empty {
+            padding: 28px 4px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Numbered Pagination (1 2 3 4) */
+        .release-pagination {
+            padding-top: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .release-page-btn {
+            min-width: 34px;
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+        }
+
+        .release-page-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .release-page-btn.active {
+            border-color: var(--accent-color);
+            background: var(--accent-color);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .release-page-btn:hover:not(.active) {
+            color: #93c5fd;
+            border-color: #60a5fa;
+            background: rgba(59, 130, 246, 0.14);
         }
 
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 22px 20px;
             font-size: 12.5px;
             font-weight: 300;
             color: var(--text-muted);
             border-top: 1px solid var(--border-color);
-            background-color: var(--card-bg);
             margin-top: auto;
         }
 
-        @media (max-width: 780px) {
-            .update-kpi-grid { grid-template-columns: 1fr; gap: 12px; }
-            .update-row {
-                grid-template-columns: 48px minmax(0, 1fr) auto;
-                gap: 8px 10px;
-                padding: 12px 14px;
+        @media (max-width: 760px) {
+            .page-header {
+                padding: 28px 18px 20px;
             }
-            .update-date {
-                grid-column: 2 / 4;
-                font-size: 11px;
-                order: 3;
+            .page-header h1 {
+                font-size: 23px;
             }
-            .update-desc {
+            .content-container {
+                padding: 0 18px 52px;
+            }
+            .section-block {
+                padding: 28px 0;
+            }
+            .contact-stack {
+                gap: 22px;
+            }
+            .contact-group + .contact-group {
+                padding-top: 22px;
+            }
+            .release-row {
+                grid-template-columns: 64px minmax(0, 1fr);
+                gap: 6px 10px;
+                padding: 13px 0;
+                align-items: start;
+            }
+            .release-summary {
+                white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
+                font-size: 13px;
+            }
+            .release-meta {
+                grid-column: 2;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin-top: 2px;
+            }
+            .release-date {
+                text-align: left;
+                font-size: 11.5px;
+            }
+            .release-more-btn {
+                padding: 0;
+                font-size: 12px;
+            }
+            .release-detail {
+                padding: 4px 0 14px 74px;
                 font-size: 12.5px;
             }
         }
 
-        @media (max-width: 640px) {
-            .hero-section { padding: 22px 16px 18px; }
-            .hero-section h1 { font-size: 22px; }
-            .content-container { padding: 20px 14px 40px; }
-            .cards-grid { grid-template-columns: 1fr; gap: 14px; }
-            .update-kpi-value { font-size: 24px; }
-            .update-log-head { padding: 13px 14px; }
-            .update-log-foot { padding: 11px 14px; }
+        @media (max-width: 480px) {
+            .info-rows li {
+                grid-template-columns: 88px minmax(0, 1fr);
+                gap: 10px;
+                font-size: 13px;
+            }
+            .release-detail {
+                padding: 4px 0 14px 0;
+            }
         }
     </style>
 </head>
 <body>
     <div id="navbar-placeholder"></div>
 
-    <div class="hero-section">
-        <h1>เกี่ยวกับเรา &amp; ติดต่อ (About Us)</h1>
-        <p>CI-3D TOOLS แพลตฟอร์มรวบรวมโซลูชันนวัตกรรมซอฟต์แวร์เพื่องานก่อสร้าง วิศวกรรม และสถาปัตยกรรม ภายใต้การดูแลของทีมงานมืออาชีพ</p>
-    </div>
+    <header class="page-header">
+        <h1>ติดต่อ &amp; Release Update</h1>
+        <p>ช่องทางติดต่อฝ่ายบริการ สนับสนุนลูกค้า และบันทึกการอัปเดตระบบ CI-3D TOOLS</p>
+    </header>
 
-    <div class="content-container">
-        <!-- Section: Company Profile -->
-        <div class="section-block" id="company">
-            <div class="section-heading">
-                <h2>เกี่ยวกับ AppliCAD &amp; CI-3D Solutions</h2>
+    <main class="content-container">
+        <!-- Section: Contact & Support (Single-Column Stack, No Boxes, No Icons, No English Subheadings) -->
+        <section class="section-block" id="contact">
+            <div class="section-head">
+                <h2>ติดต่อฝ่ายบริการและสนับสนุนลูกค้า</h2>
             </div>
-            <div class="cards-grid">
-                <div class="info-card">
-                    <span class="card-tag">Leadership in AEC</span>
-                    <h3>ผู้นำด้านเทคโนโลยีงานออกแบบก่อสร้าง</h3>
-                    <p>บริษัท แอพพลิแคด จำกัด (มหาชน) ผู้แทนจำหน่ายและให้บริการโซลูชันด้านการออกแบบสถาปัตยกรรม วิศวกรรม และ BIM ครบวงจรในประเทศไทย มุ่งมั่นยกระดับอุตสาหกรรมก่อสร้างไทยสู่อนาคตดิจิทัล</p>
-                </div>
-                <div class="info-card" id="consulting">
-                    <span class="card-tag">Consulting Service</span>
-                    <h3>บริการที่ปรึกษาการวางระบบ BIM (BIM Consulting)</h3>
-                    <p>ให้คำปรึกษาแก่เจ้าของโครงการ ผู้รับเหมา และสถาปนิก ในการนำกระบวนการ BIM มาใช้งานจริง ตั้งแต่การวางแผน Execution Plan (BEP) การจัดทำมาตรฐาน Template จนถึงการฝึกอบรมบุคลากร</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section: Contact & Support -->
-        <div class="section-block" id="contact">
-            <div class="section-heading">
-                <h2>ติดต่อฝ่ายบริการและสนับสนุนลูกค้า (Contact Support)</h2>
-            </div>
-            <div class="cards-grid">
-                <div class="info-card">
-                    <span class="card-tag">Headquarters</span>
+            <div class="contact-stack">
+                <div class="contact-group">
                     <h3>บริษัท แอพพลิแคด จำกัด (มหาชน)</h3>
-                    <ul class="contact-list">
-                        <li>📍 69 ซอยสุขุมวิท 68 ถนนสุขุมวิท แขวงบางนาเหนือ เขตบางนา กรุงเทพฯ 10260</li>
-                        <li>📞 โทรศัพท์: 02-744-9045</li>
-                        <li>🌐 เว็บไซต์: <a href="https://www.applicadthai.com" target="_blank" rel="noopener" style="color: var(--accent-color); text-decoration: none;">www.applicadthai.com</a></li>
+                    <ul class="info-rows">
+                        <li>
+                            <span class="info-label">ที่อยู่</span>
+                            <span class="info-value">69 ซอยสุขุมวิท 68 ถนนสุขุมวิท แขวงบางนาเหนือ เขตบางนา กรุงเทพฯ 10260</span>
+                        </li>
+                        <li>
+                            <span class="info-label">โทรศัพท์</span>
+                            <span class="info-value"><a href="tel:027449045">02-744-9045</a></span>
+                        </li>
+                        <li>
+                            <span class="info-label">เว็บไซต์</span>
+                            <span class="info-value"><a href="https://www.applicadthai.com" target="_blank" rel="noopener">www.applicadthai.com</a></span>
+                        </li>
                     </ul>
                 </div>
-                <div class="info-card">
-                    <span class="card-tag">Technical Support</span>
+                <div class="contact-group">
                     <h3>ศูนย์บริการฝ่ายขายและซัพพอร์ต CI-3D</h3>
-                    <ul class="contact-list">
-                        <li>💬 LINE Official: @applicad-aec</li>
-                        <li>✉️ อีเมล: support@applicadthai.com</li>
-                        <li>⏰ เวลาทำการ: จันทร์ - ศุกร์ 08:30 - 17:30 น.</li>
+                    <ul class="info-rows">
+                        <li>
+                            <span class="info-label">LINE Official</span>
+                            <span class="info-value">@applicad-aec</span>
+                        </li>
+                        <li>
+                            <span class="info-label">อีเมล</span>
+                            <span class="info-value"><a href="mailto:support@applicadthai.com">support@applicadthai.com</a></span>
+                        </li>
+                        <li>
+                            <span class="info-label">เวลาทำการ</span>
+                            <span class="info-value">จันทร์ - ศุกร์ 08:30 - 17:30 น.</span>
+                        </li>
                     </ul>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Section: Website Update History & Counter -->
-        <div class="section-block" id="updates">
-            <div class="section-heading">
-                <h2>ข้อมูลการอัปเดตเว็บไซต์ (Update History)</h2>
+        <!-- Section: Release Update (Numeric Version / System Front, Short EN Summary, Date Back, ดูเพิ่มเติม, Pagination 1 2 3 4) -->
+        <section class="section-block" id="updates">
+            <div class="section-head">
+                <h2>Release Update</h2>
             </div>
 
-            <div class="update-kpi-grid">
-                <div class="update-kpi-card primary">
-                    <span class="update-kpi-label">จำนวนการอัปเดตทั้งหมด (All-Time Updates)</span>
-                    <span class="update-kpi-value" id="updTotalCount">29 ครั้ง</span>
-                    <span class="update-kpi-sub">บันทึกครบจากประวัติการ Deploy ขึ้นระบบจริงตั้งแต่เริ่มต้น</span>
-                </div>
-                <div class="update-kpi-card">
-                    <span class="update-kpi-label">อัปเดตยุคโฉมใหม่ (CI-3D TOOLS v2)</span>
-                    <span class="update-kpi-value" id="updV2Count">24 ครั้ง</span>
-                    <span class="update-kpi-sub" id="updV1Sub">รุ่นเริ่มต้น (v1) 5 ครั้ง • ปรับโฉมใหม่ (v2) 24 ครั้ง</span>
-                </div>
-                <div class="update-kpi-card">
-                    <span class="update-kpi-label">อัปเดตล่าสุด (Latest Release)</span>
-                    <span class="update-kpi-value" id="updLatestDate" style="font-size: 22px; padding-top: 4px;">11 ธ.ค. 2569</span>
-                    <span class="update-kpi-sub" id="updLatestSummary">ครั้งที่ #29 • แถบหมวดหมู่ 1 แถว, แยก RENDER รายตัว, ปรับทับศัพท์ และหัวข้อ 1 บรรทัดบนมือถือ</span>
-                </div>
-            </div>
+            <div class="release-list" id="releaseUpdateList"></div>
 
-            <div class="update-log-panel">
-                <div class="update-log-head">
-                    <div class="update-log-head-title">
-                        <span>ประวัติการอัปเดตระบบ</span>
-                        <span class="update-count-pill" id="updBadgePill">รวม 29 ครั้ง</span>
-                    </div>
-                    <div class="update-filter-group" role="tablist" aria-label="กรองประวัติการอัปเดต">
-                        <button type="button" class="update-filter-btn active" data-filter="all">ทั้งหมด (29)</button>
-                        <button type="button" class="update-filter-btn" data-filter="v2">โฉมใหม่ v2 (24)</button>
-                        <button type="button" class="update-filter-btn" data-filter="v1">รุ่นเริ่มต้น v1 (5)</button>
-                    </div>
-                </div>
-                <div class="update-list" id="updateHistoryList"></div>
-                <div class="update-log-foot">
-                    <span class="update-foot-note" id="updFootNote">แสดงรายการล่าสุด 8 จากทั้งหมด 29 ครั้ง</span>
-                    <button type="button" class="update-toggle-btn" id="updToggleAllBtn">ดูประวัติทั้งหมด (29 ครั้ง)</button>
-                </div>
-            </div>
-        </div>
-    </div>
+            <nav class="release-pagination" id="releasePagination" aria-label="หน้าประวัติการอัปเดต" style="display: none;"></nav>
+        </section>
+    </main>
 
     <footer>
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261211_v3"></script>
+    <script src="cms-overrides.js?v=20261211_v3"></script>
+    <script src="navbar.js?v=20261211_v5"></script>
     <script>
         renderNavbar('./');
 
-        // บันทึกประวัติการอัปเดตเว็บไซต์จริง (เรียงจากล่าสุดลงไปครั้งแรก)
-        const SITE_UPDATE_HISTORY = [
-            { num: 29, date: '11 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Mobile/UX', shortTitle: 'แถบหมวดหมู่ 1 แถว, แยก RENDER รายตัว, ปรับทับศัพท์ และหัวข้อ 1 บรรทัดบนมือถือ', title: 'ออกแบบแถบหมวดหมู่ใหม่เป็น Pill Bar 1 แถวเดียว, แยกหมวดอื่นๆ และแยกโปรแกรมในหน้า RENDER Suite รายตัว (Twinmotion, D5 Render, Lumion, Chaos) ครบทั้ง 10 สินค้า, ปรับคำทับศัพท์ให้กระชับ และปรับหัวข้อหลัก ป้ายเวอร์ชัน หัวข้อตารางเปรียบเทียบ จุดขายใน Pop-up เทคนิคการขาย รวมถึงคำถาม FAQ ให้แสดงผลสวยงาม 1 บรรทัดบนมือถือทั้งไทยและอังกฤษ' },
-            { num: 28, date: '11 ธ.ค. 2569', phase: 'v2', tag: 'v2 • UI/UX', shortTitle: 'แจ้งเตือนคลิกตรงแท็บ + ป้าย New, แก้แถบเมนูซ้อน, โลโก้ Minimal และดาวสีรุ้ง', title: 'ปรับกล่องแจ้งเตือนอัปเดต (ตัดคำว่า 4 หัวข้อและคำซ้ำ, เพิ่มป้าย New และคลิกเปิดตรงแท็บสินค้าทั้ง 10 หน้า), แก้แถบเมนูบนสุดซ้อนทับกันบนจอเล็ก/จอกลาง, เปลี่ยนโลโก้เว็บไซต์และโฟลเดอร์เป็นสไตล์ Minimal ครบทุกหน้า และปรับประกายดาวหน้าช่องค้นหาเป็นสีรุ้ง' },
-            { num: 27, date: '11 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI/Privacy', shortTitle: 'กล่องผลลัพธ์ AI โฉมกระชับ, ค้นหาลึก 13 หน้า และซ่อนเว็บจาก Google', title: 'ปรับดีไซน์กล่องผลลัพธ์ AI ให้กระชับสั้นลง, เพิ่มระบบ AI สแกนค้นหาลึกครบ 13 หน้าแบบกรองเฉพาะข้อมูลที่เกี่ยวข้อง และใส่ระบบซ่อนหน้าเว็บจาก Google/บอทสาธารณะ (noindex & robots.txt) ครบทุกหน้า' },
-            { num: 26, date: '10 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI/UI', shortTitle: 'แสงรุ้งฟุ้ง Active ตอนชี้เมาส์, ปุ่มไมโครโฟน และป้าย New โฉมใหม่', title: 'ปรับแสงรุ้งช่องค้นหาแบบฟุ้ง Active ทันทีเมื่อชี้เมาส์, เพิ่มปุ่มไมโครโฟนค้นหาด้วยเสียง, ย่อป้าย New ขอบฟุ้งสีรุ้งไร้จุดหน้า และเพิ่มระบบบันทึกจำนวนการอัปเดตในหน้า About Us' },
-            { num: 25, date: '10 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Mobile', title: 'ปรับแสงขอบช่องค้นหาและปิดกรอบไฮไลต์สีฟ้าตอนแตะบนโทรศัพท์ครบทุกหน้า' },
-            { num: 24, date: '9 ธ.ค. 2569', phase: 'v2', tag: 'v2 • UI', title: 'ขยายโลโก้ประกายดาวหน้าช่องค้นหา และเพิ่มแอนิเมชันแสงออโรร่าลอยเคลื่อนไหวบนพื้นหลังสีเข้ม' },
-            { num: 23, date: '9 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Nav', title: 'เพิ่มฉากหลังจางลงตอนเปิดเมนูหรือแจ้งเตือน และปรับปุ่มเมนูหลักให้กางรายการย่อยบนมือถือได้สะดวก' },
-            { num: 22, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Admin', title: 'อัปเกรดระบบจัดการ Admin (จัดลำดับ, แถบด้านข้าง, Logo Builder) และเพิ่มปุ่มแจ้งเตือนอัปเดต 4 หัวข้อหน้าแรก' },
-            { num: 21, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI', title: 'เชื่อมต่อ APP.AI กับ Buddy Connect พร้อมระบบทดสอบ Knowledge API และดัชนี FAQ 354 หัวข้อ' },
-            { num: 20, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • AI', title: 'เปิดตัวระบบค้นหา APP.AI หน้าแรก, JSON API สำหรับ Buddy Connect และแยกรายการไฟล์ที่ซ้อนกัน' },
-            { num: 19, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Products', title: 'อัปเกรดครบทั้ง 10 หน้าสินค้าสู่มาตรฐานเดียวกัน ย้ายข้อมูลจาก Google Sites และสร้างระบบ White-Framed Logo Builder' },
-            { num: 18, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Email', title: 'ปรับหัวข้อหน้าต่างส่งอีเมลให้กระชับ และจัดขนาดปุ่มท้ายทั้ง 3 ปุ่มให้เท่ากัน' },
-            { num: 17, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Mobile', title: 'ปรับ Pop-up เทคนิคการขาย Archicad ให้พอดี 1 หน้าจอมือถือโดยไม่ต้องเลื่อน' },
-            { num: 16, date: '8 ธ.ค. 2569', phase: 'v2', tag: 'v2 • UX', title: 'จัดรูปแบบเทคนิคการขายเป็นแถวขยาย, ปรับช่องกรอกอีเมลพร้อมตัวอย่าง และปรับหน้าดาวน์โหลดให้สอดคล้องกับหน้าทดลองใช้' },
-            { num: 15, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Archicad', title: 'ขัดเกลารายละเอียด Archicad, ปรับปฏิทินอีเมล และตั้งค่าฟอนต์ .eml สำหรับ Outlook (TH Sarabun New 15pt)' },
-            { num: 14, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Archicad', title: 'นำปุ่มคัดลอกสคริปต์ออกจากหัวตารางเปรียบเทียบแผน Archicad' },
-            { num: 13, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Layout', title: 'รวมแถบทางลัดและปุ่มส่งอีเมลให้อยู่แถวเดียวสะอาดตาทั้งคอมพิวเตอร์และมือถือ' },
-            { num: 12, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Copy', title: 'กระชับข้อความหน้า Archicad ป้องกันการตัดคำตกบรรทัดและจัดส่วนท้ายตารางให้พอดีบรรทัดเดียว' },
-            { num: 11, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Archicad', title: 'นำปุ่มชิปซัพพอร์ตที่ซ้ำซ้อนออกจากแถบทางลัด Archicad' },
-            { num: 10, date: '7 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Core', title: 'ปรับโฉมหน้า Archicad ใหม่ทั้งหน้า, เพิ่มปุ่มสลับภาษา TH/EN, คืนฟอนต์ Prompt และสร้างระบบส่งอีเมล HTML' },
-            { num: 9, date: '6 ธ.ค. 2569', phase: 'v2', tag: 'v2 • UI', title: 'เพิ่มหน้าต่าง Pop-up แบบ Liquid Glass และปรับฟอนต์ภาษาไทยให้อ่านสบายตาทั่วเว็บไซต์' },
-            { num: 8, date: '6 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Security', title: 'เพิ่มระบบล็อกอินรหัสผ่านหน้า Admin และปรับเมนูโปรไฟล์บนมือถือ' },
-            { num: 7, date: '6 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Mobile', title: 'เพิ่มเมนูมือถือแบบย่อ-ขยาย, คุมโทนเมนูโปรไฟล์ และนำการ์ด Admin ออกจากกริดสินค้าหน้าแรก' },
-            { num: 6, date: '6 ธ.ค. 2569', phase: 'v2', tag: 'v2 • Launch', title: 'เปิดตัวเว็บไซต์ CI-3D TOOLS โฉมใหม่เต็มรูปแบบ (Responsive Navbar, Archicad 30, ครบทุกหน้าสินค้าและไฟล์ประกอบ)' },
-            { num: 5, date: '20 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Legacy', title: 'อัปเดตไฟล์เอกสาร doc_archicad.html (รุ่นเริ่มต้น)' },
-            { num: 4, date: '19 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Legacy', title: 'อัปเดตหน้าแรก index.html (รุ่นเริ่มต้น)' },
-            { num: 3, date: '19 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Legacy', title: 'เปลี่ยนชื่อไฟล์เอกสารเป็น doc_archicad.html' },
-            { num: 2, date: '19 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Legacy', title: 'จัดระเบียบชื่อหน้าเอกสาร Archicad รุ่นแรก' },
-            { num: 1, date: '19 มิ.ย. 2568', phase: 'v1', tag: 'v1 • Init', title: 'อัปโหลดไฟล์เริ่มต้นของโปรเจกต์ CI-Site-tool ขึ้นระบบ GitHub' }
+        const OVERRIDES_KEY = 'ci3d_admin_overrides_v3';
+        const PAGE_SIZE = 8;
+
+        // Core System Releases (Numeric version without "v", short English summary, date at back, full detail on "ดูเพิ่มเติม")
+        const CORE_RELEASES = [
+            {
+                id: 'rel-2-25',
+                version: '2.25',
+                phase: '2',
+                summary: 'Minimal editorial Contact & Release Update page with live System feed',
+                date: '11 Dec 2026',
+                detail: 'ออกแบบหน้าติดต่อและ Release Update ใหม่แบบมินิมอลไร้กล่องและไร้ไอคอน จัดข้อมูลติดต่อเรียงแนวตั้งเต็มความกว้าง แสดงเลขเวอร์ชันด้านหน้า สรุปภาษาอังกฤษ วันที่ด้านหลัง ปุ่มดูเพิ่มเติม เลขหน้า 1 2 3 4 และดึงรายการที่เพิ่มจากระบบมาแสดงด้วยป้าย System อัตโนมัติ'
+            },
+            {
+                id: 'rel-2-24',
+                version: '2.24',
+                phase: '2',
+                summary: 'Single-line mobile headers, 1-row pill bar & per-app RENDER view',
+                date: '11 Dec 2026',
+                detail: 'ออกแบบแถบหมวดหมู่ใหม่เป็น Pill Bar 1 แถวเดียว, แยกหมวดอื่นๆ และแยกโปรแกรมในหน้า RENDER Suite รายตัว (Twinmotion, D5 Render, Lumion, Chaos) ครบทั้ง 10 สินค้า, ปรับคำทับศัพท์ให้กระชับ และปรับหัวข้อหลัก ป้ายเวอร์ชัน หัวข้อตารางเปรียบเทียบ จุดขาย Pop-up และ FAQ ให้แสดงผลสวยบนมือถือทั้งไทยและอังกฤษ'
+            },
+            {
+                id: 'rel-2-23',
+                version: '2.23',
+                phase: '2',
+                summary: 'Direct-tab notifications, minimal web/folder icons & rainbow search star',
+                date: '11 Dec 2026',
+                detail: 'ปรับกล่องแจ้งเตือนอัปเดต (เพิ่มป้าย New และคลิกเปิดตรงแท็บสินค้าทั้ง 10 หน้า), แก้แถบเมนูบนสุดซ้อนทับกันบนจอเล็ก/จอกลาง, เปลี่ยนโลโก้เว็บไซต์และโฟลเดอร์เป็นสไตล์ Minimal ครบทุกหน้า และปรับประกายดาวหน้าช่องค้นหาเป็นสีรุ้ง'
+            },
+            {
+                id: 'rel-2-22',
+                version: '2.22',
+                phase: '2',
+                summary: 'Compact AI search results, 13-page deep index & search privacy rules',
+                date: '11 Dec 2026',
+                detail: 'ปรับดีไซน์กล่องผลลัพธ์ AI ให้กระชับสั้นลง เพิ่มระบบ AI สแกนค้นหาลึกครบ 13 หน้าแบบกรองเฉพาะข้อมูลที่เกี่ยวข้อง และใส่ระบบซ่อนหน้าเว็บจาก Google/บอทสาธารณะ (noindex & robots.txt) ครบทุกหน้า'
+            },
+            {
+                id: 'rel-2-21',
+                version: '2.21',
+                phase: '2',
+                summary: 'Hover rainbow search glow, voice input button & compact New badge',
+                date: '10 Dec 2026',
+                detail: 'ปรับแสงรุ้งช่องค้นหาแบบฟุ้ง Active ทันทีเมื่อชี้เมาส์ เพิ่มปุ่มไมโครโฟนค้นหาด้วยเสียง ย่อป้าย New ขอบฟุ้งสีรุ้งไร้จุดหน้า และเพิ่มระบบบันทึกประวัติการอัปเดตในหน้า About Us'
+            },
+            {
+                id: 'rel-2-20',
+                version: '2.20',
+                phase: '2',
+                summary: 'Search bar glow refinement & mobile tap highlight cleanup',
+                date: '10 Dec 2026',
+                detail: 'ปรับแสงขอบช่องค้นหาและปิดกรอบไฮไลต์สีฟ้าตอนแตะบนโทรศัพท์ครบทุกหน้า'
+            },
+            {
+                id: 'rel-2-19',
+                version: '2.19',
+                phase: '2',
+                summary: 'Enlarged search sparkle icon & dark-mode aurora background motion',
+                date: '9 Dec 2026',
+                detail: 'ขยายโลโก้ประกายดาวหน้าช่องค้นหา และเพิ่มแอนิเมชันแสงออโรร่าลอยเคลื่อนไหวบนพื้นหลังสีเข้ม'
+            },
+            {
+                id: 'rel-2-18',
+                version: '2.18',
+                phase: '2',
+                summary: 'Backdrop blur for dropdowns & touch-friendly mobile navigation menu',
+                date: '9 Dec 2026',
+                detail: 'เพิ่มฉากหลังจางลงตอนเปิดเมนูหรือแจ้งเตือน และปรับปุ่มเมนูหลักให้กางรายการย่อยบนมือถือได้สะดวก'
+            },
+            {
+                id: 'rel-2-17',
+                version: '2.17',
+                phase: '2',
+                summary: 'System CMS drag-reorder, Logo Studio & home notification bell',
+                date: '8 Dec 2026',
+                detail: 'อัปเกรดระบบจัดการหลังบ้าน (จัดลำดับ, แถบด้านข้าง, Logo Builder) และเพิ่มปุ่มแจ้งเตือนอัปเดตหน้าแรก'
+            },
+            {
+                id: 'rel-2-16',
+                version: '2.16',
+                phase: '2',
+                summary: 'APP.AI Buddy Connect integration & 354-item knowledge API',
+                date: '8 Dec 2026',
+                detail: 'เชื่อมต่อ APP.AI กับ Buddy Connect พร้อมระบบทดสอบ Knowledge API และดัชนี FAQ 354 หัวข้อ'
+            },
+            {
+                id: 'rel-2-15',
+                version: '2.15',
+                phase: '2',
+                summary: 'Home semantic AI search & JSON knowledge feed launch',
+                date: '8 Dec 2026',
+                detail: 'เปิดตัวระบบค้นหา APP.AI หน้าแรก, JSON API สำหรับ Buddy Connect และแยกรายการไฟล์ที่ซ้อนกัน'
+            },
+            {
+                id: 'rel-2-14',
+                version: '2.14',
+                phase: '2',
+                summary: 'Unified 10-product page architecture & White-Framed Logo Builder',
+                date: '8 Dec 2026',
+                detail: 'อัปเกรดครบทั้ง 10 หน้าสินค้าสู่มาตรฐานเดียวกัน ย้ายข้อมูลจาก Google Sites และสร้างระบบ White-Framed Logo Builder'
+            },
+            {
+                id: 'rel-2-13',
+                version: '2.13',
+                phase: '2',
+                summary: 'Email composer header polish & balanced action footer buttons',
+                date: '8 Dec 2026',
+                detail: 'ปรับหัวข้อหน้าต่างส่งอีเมลให้กระชับ และจัดขนาดปุ่มท้ายทั้ง 3 ปุ่มให้เท่ากัน'
+            },
+            {
+                id: 'rel-2-12',
+                version: '2.12',
+                phase: '2',
+                summary: 'Single-screen mobile layout for Archicad sales pitch modal',
+                date: '8 Dec 2026',
+                detail: 'ปรับ Pop-up เทคนิคการขาย Archicad ให้พอดี 1 หน้าจอมือถือโดยไม่ต้องเลื่อน'
+            },
+            {
+                id: 'rel-2-11',
+                version: '2.11',
+                phase: '2',
+                summary: 'Expandable sales pillars, live email preview & unified downloads UI',
+                date: '8 Dec 2026',
+                detail: 'จัดรูปแบบเทคนิคการขายเป็นแถวขยาย ปรับช่องกรอกอีเมลพร้อมตัวอย่าง และปรับหน้าดาวน์โหลดให้สอดคล้องกับหน้าทดลองใช้'
+            },
+            {
+                id: 'rel-2-10',
+                version: '2.10',
+                phase: '2',
+                summary: 'Outlook .eml export (TH Sarabun New 15pt) & appointment picker',
+                date: '7 Dec 2026',
+                detail: 'ขัดเกลารายละเอียด Archicad ปรับปฏิทินอีเมล และตั้งค่าฟอนต์ .eml สำหรับ Outlook (TH Sarabun New 15pt)'
+            },
+            {
+                id: 'rel-2-9',
+                version: '2.9',
+                phase: '2',
+                summary: 'Cleaner comparison table header without duplicate copy button',
+                date: '7 Dec 2026',
+                detail: 'นำปุ่มคัดลอกสคริปต์ออกจากหัวตารางเปรียบเทียบแผน Archicad'
+            },
+            {
+                id: 'rel-2-8',
+                version: '2.8',
+                phase: '2',
+                summary: 'Single-row details toolbar & mobile-friendly quick email chip',
+                date: '7 Dec 2026',
+                detail: 'รวมแถบทางลัดและปุ่มส่งอีเมลให้อยู่แถวเดียวสะอาดตาทั้งคอมพิวเตอร์และมือถือ'
+            },
+            {
+                id: 'rel-2-7',
+                version: '2.7',
+                phase: '2',
+                summary: 'Concise Archicad copy & single-line comparison table footer',
+                date: '7 Dec 2026',
+                detail: 'กระชับข้อความหน้า Archicad ป้องกันการตัดคำตกบรรทัดและจัดส่วนท้ายตารางให้พอดีบรรทัดเดียว'
+            },
+            {
+                id: 'rel-2-6',
+                version: '2.6',
+                phase: '2',
+                summary: 'Streamlined Archicad shortcut bar by removing redundant chip',
+                date: '7 Dec 2026',
+                detail: 'นำปุ่มชิปซัพพอร์ตที่ซ้ำซ้อนออกจากแถบทางลัด Archicad'
+            },
+            {
+                id: 'rel-2-5',
+                version: '2.5',
+                phase: '2',
+                summary: 'Archicad page redesign with TH/EN toggle & HTML email composer',
+                date: '7 Dec 2026',
+                detail: 'ปรับโฉมหน้า Archicad ใหม่ทั้งหน้า เพิ่มปุ่มสลับภาษา TH/EN คืนฟอนต์ Prompt และสร้างระบบส่งอีเมล HTML'
+            },
+            {
+                id: 'rel-2-4',
+                version: '2.4',
+                phase: '2',
+                summary: 'Liquid Glass sales modal & improved Thai typography site-wide',
+                date: '6 Dec 2026',
+                detail: 'เพิ่มหน้าต่าง Pop-up แบบ Liquid Glass และปรับฟอนต์ภาษาไทยให้อ่านสบายตาทั่วเว็บไซต์'
+            },
+            {
+                id: 'rel-2-3',
+                version: '2.3',
+                phase: '2',
+                summary: 'System password gate & mobile profile menu layout polish',
+                date: '6 Dec 2026',
+                detail: 'เพิ่มระบบล็อกอินรหัสผ่านหน้าจัดการระบบ และปรับเมนูโปรไฟล์บนมือถือ'
+            },
+            {
+                id: 'rel-2-2',
+                version: '2.2',
+                phase: '2',
+                summary: 'Collapsible mobile menu & cleaner home product grid',
+                date: '6 Dec 2026',
+                detail: 'เพิ่มเมนูมือถือแบบย่อ-ขยาย คุมโทนเมนูโปรไฟล์ และจัดระเบียบกริดสินค้าหน้าแรก'
+            },
+            {
+                id: 'rel-2-1',
+                version: '2.1',
+                phase: '2',
+                summary: 'CI-3D TOOLS 2.0 platform launch with responsive navigation',
+                date: '6 Dec 2026',
+                detail: 'เปิดตัวเว็บไซต์ CI-3D TOOLS โฉมใหม่เต็มรูปแบบ (Responsive Navbar, Archicad 30, ครบทุกหน้าสินค้าและไฟล์ประกอบ)'
+            },
+            {
+                id: 'rel-1-5',
+                version: '1.5',
+                phase: '1',
+                summary: 'Legacy Archicad documentation update',
+                date: '20 Jun 2025',
+                detail: 'อัปเดตไฟล์เอกสาร doc_archicad.html (รุ่นเริ่มต้น)'
+            },
+            {
+                id: 'rel-1-4',
+                version: '1.4',
+                phase: '1',
+                summary: 'Legacy Archicad documentation page added',
+                date: '20 Jun 2025',
+                detail: 'เพิ่มหน้าคู่มือ doc_archicad.html (รุ่นเริ่มต้น)'
+            },
+            {
+                id: 'rel-1-3',
+                version: '1.3',
+                phase: '1',
+                summary: 'Legacy installer links update for Archicad',
+                date: '20 Jun 2025',
+                detail: 'ปรับปรุงหน้าดาวน์โหลด install_archicad.html (รุ่นเริ่มต้น)'
+            },
+            {
+                id: 'rel-1-2',
+                version: '1.2',
+                phase: '1',
+                summary: 'Legacy homepage navigation & link adjustments',
+                date: '19 Jun 2025',
+                detail: 'ปรับปรุงหน้าแรกและลิงก์รวมสินค้า index.html (รุ่นเริ่มต้น)'
+            },
+            {
+                id: 'rel-1-1',
+                version: '1.1',
+                phase: '1',
+                summary: 'Initial CI-3D TOOLS repository & portal setup',
+                date: '19 Jun 2025',
+                detail: 'สร้างโปรเจกต์เว็บไซต์ CI-3D TOOLS เวอร์ชันแรกขึ้นระบบออนไลน์'
+            }
         ];
 
-        (function initUpdateHistory() {
-            const total = SITE_UPDATE_HISTORY.length;
-            const v2Total = SITE_UPDATE_HISTORY.filter(i => i.phase === 'v2').length;
-            const v1Total = SITE_UPDATE_HISTORY.filter(i => i.phase === 'v1').length;
-            const latest = SITE_UPDATE_HISTORY[0];
+        const TAB_EN_MAP = {
+            install: 'Downloads',
+            trial: 'Free Trial',
+            docs: 'Manuals & Setup',
+            sales: 'Sales Docs',
+            faq: 'FAQ',
+            home: 'Home Page'
+        };
 
-            const elTotal = document.getElementById('updTotalCount');
-            const elV2 = document.getElementById('updV2Count');
-            const elV1Sub = document.getElementById('updV1Sub');
-            const elLatestDate = document.getElementById('updLatestDate');
-            const elLatestSum = document.getElementById('updLatestSummary');
-            const elBadgePill = document.getElementById('updBadgePill');
-            const listEl = document.getElementById('updateHistoryList');
-            const footNote = document.getElementById('updFootNote');
-            const toggleBtn = document.getElementById('updToggleAllBtn');
-            const filterBtns = document.querySelectorAll('.update-filter-btn');
+        const TAB_TH_MAP = {
+            install: 'ดาวน์โหลด',
+            trial: 'ทดลองใช้',
+            docs: 'คู่มือและวิธีการติดตั้ง',
+            sales: 'เอกสารฝ่ายขาย',
+            faq: 'คำถามที่พบบ่อย',
+            home: 'การ์ดหน้าแรก'
+        };
 
-            if (elTotal) elTotal.textContent = total + ' ครั้ง';
-            if (elV2) elV2.textContent = v2Total + ' ครั้ง';
-            if (elV1Sub) elV1Sub.textContent = 'รุ่นเริ่มต้น (v1) ' + v1Total + ' ครั้ง • ปรับโฉมใหม่ (v2) ' + v2Total + ' ครั้ง';
-            if (elLatestDate && latest) elLatestDate.textContent = latest.date;
-            if (elLatestSum && latest) elLatestSum.textContent = 'ครั้งที่ #' + latest.num + ' • ' + (latest.shortTitle || latest.title);
-            if (elBadgePill) elBadgePill.textContent = 'รวม ' + total + ' ครั้ง';
+        let currentPage = 1;
+        const expandedIds = new Set();
 
-            let currentFilter = 'all';
-            let showAll = false;
-            const DEFAULT_VISIBLE = 8;
+        function escHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
-            function renderList() {
-                const filtered = currentFilter === 'all'
-                    ? SITE_UPDATE_HISTORY
-                    : SITE_UPDATE_HISTORY.filter(item => item.phase === currentFilter);
-                const visible = showAll ? filtered : filtered.slice(0, DEFAULT_VISIBLE);
-
-                listEl.innerHTML = visible.map((item, idx) => {
-                    const isLatest = item.num === total;
-                    return (
-                        '<div class="update-row' + (isLatest ? ' is-latest' : '') + '">' +
-                            '<span class="update-num">#' + item.num + '</span>' +
-                            '<span class="update-date">' + item.date + '</span>' +
-                            '<span class="update-desc">' + item.title + '</span>' +
-                            '<span class="update-tag ' + item.phase + '">' + item.tag + '</span>' +
-                        '</div>'
-                    );
-                }).join('');
-
-                if (filtered.length <= DEFAULT_VISIBLE) {
-                    footNote.textContent = 'แสดงครบทั้ง ' + filtered.length + ' รายการ';
-                    toggleBtn.style.display = 'none';
-                } else {
-                    toggleBtn.style.display = 'inline-block';
-                    if (showAll) {
-                        footNote.textContent = 'แสดงครบทั้ง ' + filtered.length + ' รายการ';
-                        toggleBtn.textContent = 'ย่อเหลือ ' + DEFAULT_VISIBLE + ' รายการล่าสุด';
-                    } else {
-                        footNote.textContent = 'แสดงรายการล่าสุด ' + visible.length + ' จากทั้งหมด ' + filtered.length + ' ครั้ง';
-                        toggleBtn.textContent = 'ดูประวัติทั้งหมด (' + filtered.length + ' ครั้ง)';
-                    }
+        function formatSystemDate(item) {
+            if (item.dateEn) return item.dateEn;
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const src = item.isoDate || item.updatedAt;
+            if (src) {
+                const m = String(src).match(/^(\d{4})-(\d{2})-(\d{2})/);
+                if (m) {
+                    const mo = Math.max(0, Math.min(11, parseInt(m[2], 10) - 1));
+                    return `${parseInt(m[3], 10)} ${months[mo]} ${m[1]}`;
                 }
             }
+            const d = new Date();
+            return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+        }
 
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    currentFilter = btn.getAttribute('data-filter') || 'all';
-                    showAll = false;
-                    renderList();
+        function getSystemReleaseEntries() {
+            const rawLists = [];
+            try {
+                const stored = localStorage.getItem(OVERRIDES_KEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (parsed) {
+                        if (Array.isArray(parsed.releaseHistory)) rawLists.push(parsed.releaseHistory);
+                        if (Array.isArray(parsed.recentUpdates)) rawLists.push(parsed.recentUpdates);
+                    }
+                }
+            } catch (e) {}
+
+            if (window.CI3D_ADMIN_OVERRIDES) {
+                if (Array.isArray(window.CI3D_ADMIN_OVERRIDES.releaseHistory)) rawLists.push(window.CI3D_ADMIN_OVERRIDES.releaseHistory);
+                if (Array.isArray(window.CI3D_ADMIN_OVERRIDES.recentUpdates)) rawLists.push(window.CI3D_ADMIN_OVERRIDES.recentUpdates);
+            }
+
+            const merged = [];
+            const seen = new Set();
+            rawLists.forEach(arr => {
+                arr.forEach((u, idx) => {
+                    if (!u || !u.title) return;
+                    const key = `${u.slug || ''}|${u.tab || ''}|${u.title}|${u.updatedAt || ''}`;
+                    if (seen.has(key)) return;
+                    seen.add(key);
+
+                    const tabEn = u.tabEn || TAB_EN_MAP[u.tab] || u.tab || 'Content';
+                    const tabTh = u.tabLabel || TAB_TH_MAP[u.tab] || u.tab || 'ข้อมูลสินค้า';
+                    const isEdit = String(u.action || '').includes('อัปเดต') || String(u.action || '').includes('แก้ไข') || u.actionEn === 'Updated';
+                    const verbEn = isEdit ? 'Updated' : 'Added';
+                    const verbTh = isEdit ? 'แก้ไขข้อมูล' : 'เพิ่มข้อมูลใหม่';
+                    const prodName = u.productName || u.slug || 'CI-3D';
+                    const summaryEn = `${verbEn} ${prodName} (${tabEn}): ${u.title}`;
+
+                    merged.push({
+                        id: u.id || `system-${idx}-${u.slug || 'item'}`,
+                        version: 'System',
+                        phase: 'system',
+                        summary: summaryEn,
+                        date: formatSystemDate(u),
+                        isSystem: true,
+                        systemMeta: {
+                            actionTh: verbTh,
+                            productName: prodName,
+                            tabTh: tabTh,
+                            groupTitle: u.groupTitle || '',
+                            title: u.title,
+                            desc: u.desc || '',
+                            updatedAt: u.updatedAt || '',
+                            link: u.link || ''
+                        }
+                    });
                 });
             });
 
-            if (toggleBtn) {
-                toggleBtn.addEventListener('click', () => {
-                    showAll = !showAll;
-                    renderList();
-                });
+            return merged;
+        }
+
+        function buildReleaseFeed() {
+            const systemItems = getSystemReleaseEntries();
+            return [...systemItems, ...CORE_RELEASES];
+        }
+
+        function toggleReleaseDetail(id) {
+            if (expandedIds.has(id)) expandedIds.delete(id);
+            else expandedIds.add(id);
+            renderReleaseList();
+        }
+
+        function goToReleasePage(pageNum) {
+            currentPage = pageNum;
+            renderReleaseList();
+            const sec = document.getElementById('updates');
+            if (sec) {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top < 0) {
+                    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        function renderReleaseList() {
+            const listEl = document.getElementById('releaseUpdateList');
+            const pagEl = document.getElementById('releasePagination');
+            if (!listEl) return;
+
+            const allItems = buildReleaseFeed();
+            if (!allItems.length) {
+                listEl.innerHTML = `<div class="release-empty">ยังไม่มีรายการอัปเดต</div>`;
+                if (pagEl) pagEl.style.display = 'none';
+                return;
             }
 
-            renderList();
-        })();
+            const totalPages = Math.max(1, Math.ceil(allItems.length / PAGE_SIZE));
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const startIdx = (currentPage - 1) * PAGE_SIZE;
+            const visible = allItems.slice(startIdx, startIdx + PAGE_SIZE);
+            const firstCoreId = CORE_RELEASES[0] ? CORE_RELEASES[0].id : '';
+
+            listEl.innerHTML = visible.map(item => {
+                const isOpen = expandedIds.has(item.id);
+                const displayVer = item.isSystem
+                    ? 'System'
+                    : String(item.version || '').replace(/^v(?=\d)/i, '');
+                const verCls = item.isSystem
+                    ? 'is-system'
+                    : (item.id === firstCoreId ? 'is-latest' : (item.phase === '1' ? 'is-v1' : ''));
+
+                let detailHtml = '';
+                if (item.isSystem && item.systemMeta) {
+                    const m = item.systemMeta;
+                    detailHtml = `
+                        <p class="release-detail-text"><strong>${escHtml(m.actionTh)}:</strong> ${escHtml(m.title)}</p>
+                        ${m.desc ? `<p class="release-detail-text" style="margin-top:4px;">${escHtml(m.desc)}</p>` : ''}
+                        <div class="release-detail-meta">
+                            <span><strong>สินค้า:</strong> ${escHtml(m.productName)}</span>
+                            <span><strong>หมวดหมู่:</strong> ${escHtml(m.tabTh)}${m.groupTitle ? ` · ${escHtml(m.groupTitle)}` : ''}</span>
+                            ${m.updatedAt ? `<span><strong>บันทึกเมื่อ:</strong> ${escHtml(m.updatedAt)}</span>` : ''}
+                        </div>
+                        ${m.link ? `<a class="release-detail-link" href="${escHtml(m.link)}">เปิดดูรายการนี้ ↗</a>` : ''}
+                    `;
+                } else {
+                    detailHtml = `<p class="release-detail-text">${escHtml(item.detail || item.summary)}</p>`;
+                }
+
+                return `
+                    <div class="release-item ${isOpen ? 'expanded' : ''}" data-release-id="${escHtml(item.id)}">
+                        <div class="release-row">
+                            <span class="release-ver ${verCls}">${escHtml(displayVer)}</span>
+                            <span class="release-summary" title="${escHtml(item.summary)}">${escHtml(item.summary)}</span>
+                            <span class="release-meta">
+                                <span class="release-date">${escHtml(item.date)}</span>
+                                <button type="button" class="release-more-btn" aria-expanded="${isOpen ? 'true' : 'false'}" onclick="toggleReleaseDetail('${escHtml(item.id)}')">${isOpen ? 'ซ่อน' : 'ดูเพิ่มเติม'}</button>
+                            </span>
+                        </div>
+                        <div class="release-detail">
+                            ${detailHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (pagEl) {
+                if (totalPages > 1) {
+                    pagEl.style.display = 'flex';
+                    let btns = '';
+                    for (let p = 1; p <= totalPages; p++) {
+                        const isActive = p === currentPage;
+                        btns += `<button type="button" class="release-page-btn${isActive ? ' active' : ''}" ${isActive ? 'aria-current="page"' : ''} aria-label="หน้า ${p}" onclick="goToReleasePage(${p})">${p}</button>`;
+                    }
+                    pagEl.innerHTML = btns;
+                } else {
+                    pagEl.style.display = 'none';
+                    pagEl.innerHTML = '';
+                }
+            }
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === OVERRIDES_KEY) renderReleaseList();
+        });
+
+        renderReleaseList();
     </script>
 </body>
 </html>
