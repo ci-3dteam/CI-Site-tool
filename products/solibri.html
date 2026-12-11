@@ -8,7 +8,7 @@
     <title>Solibri | CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261210_v6">
-    <link rel="stylesheet" href="product-shell.css?v=20261211_v6">
+    <link rel="stylesheet" href="product-shell.css?v=20261211_v7">
 </head>
 <body data-custom-page="true">
     <div id="navbar-placeholder"></div>
@@ -346,7 +346,8 @@
                     { q: 'Autorun กับ Superrun ใน Solibri 26.9 ต่างกันอย่างไร และ Token คืออะไร?', a: 'Autorun (ในแผน Advanced แถม 1,750 Tokens) ใช้รันสคริปต์ตรวจโมเดลและส่งออกรายงาน BCF อัตโนมัติตามเวลา ส่วน Superrun (ในแผน Premium แถม 17,500 Tokens) เป็นระบบ Visual Workflow ระดับองค์กรที่ตั้งค่าตรวจเช็กต่อเนื่องข้ามหลายโครงการได้ง่ายแบบไม่ต้องเขียนโค้ดค่ะ' },
                     { q: 'หากโครงการเป็นหน่วยงานภาครัฐหรือโครงสร้างพื้นฐานที่ห้ามต่ออินเทอร์เน็ต ใช้ Solibri ได้ไหม?', a: 'ได้ค่ะ Solibri มีรุ่นพิเศษ Security+ ที่ทำงานแบบออฟไลน์ 100% (Air-gapped) ไม่ส่งข้อมูล Telemetry ออกภายนอก ออกแบบมาเฉพาะสำหรับหน่วยงานความมั่นคง ภาครัฐ และโครงการโครงสร้างพื้นฐานค่ะ' },
                     { q: 'Solibri สามารถเปิดไฟล์ Revit (.rvt) โดยตรงโดยไม่ต้องแปลงเป็น IFC ก่อนได้ไหม?', a: 'ได้ค่ะ ตั้งแต่แผน Solibri Essential ขึ้นไปรองรับการนำเข้าไฟล์ Revit โดยตรงควบคู่กับไฟล์มาตรฐาน IFC ช่วยให้ทีมประสานงานรวมโมเดลหลายสกุลได้สะดวกรวดเร็วขึ้นค่ะ' },
-                    { q: 'การตรวจเทียบ Point Cloud (Reality Capture) รองรับในแผนไหนของ Solibri?', a: 'ฟีเจอร์ตรวจเทียบโมเดล BIM กับข้อมูลสแกนเลเซอร์ Point Cloud เพื่อตรวจสอบความคลาดเคลื่อนระหว่างหน้างานจริงกับแบบก่อสร้าง (As-Built Validation) รวมถึงปลั๊กอินเฉพาะองค์กรและ AI อยู่ในแผน Solibri Premium ค่ะ' }
+                    { q: 'การตรวจเทียบ Point Cloud (Reality Capture) รองรับในแผนไหนของ Solibri?', a: 'ฟีเจอร์ตรวจเทียบโมเดล BIM กับข้อมูลสแกนเลเซอร์ Point Cloud เพื่อตรวจสอบความคลาดเคลื่อนระหว่างหน้างานจริงกับแบบก่อสร้าง (As-Built Validation) รวมถึงปลั๊กอินเฉพาะองค์กรและ AI อยู่ในแผน Solibri Premium ค่ะ' },
+                    { q: 'Solibri ส่งประเด็น (BCF) กลับไปแก้ใน Archicad/Revit ได้อย่างไร?', a: 'ใช้ BCF Live Connector เชื่อมต่อตรงกับแพลตฟอร์มประสานงานอย่าง BIMcollab, Autodesk Construction Cloud (ACC) หรือ BIMcloud รวมถึงส่งออกไฟล์ .bcfzip เพื่อให้ทีมสถาปนิก/วิศวกรใน Archicad และ Revit กดเด้งไปยังมุมกล้องและชิ้นงานที่มีปัญหาได้ทันทีค่ะ' }
                 ]
             }
         },
@@ -634,14 +635,15 @@
                     { q: 'How do Autorun & Superrun differ, and what are tokens?', a: 'Autorun (Advanced tier, 1,750 tokens) automates scheduled XML checking and BCF/report exports. Superrun (Premium tier, 17,500 tokens) provides visual drag-and-drop workflow pipelines for continuous multi-project quality governance.' },
                     { q: 'Is there an offline Solibri option for secure projects?', a: 'Yes. Solibri Security+ is a dedicated 100% air-gapped, offline edition with zero telemetry built for government, defense, and critical infrastructure environments.' },
                     { q: 'Can Solibri open native Revit (.rvt) files directly alongside IFC?', a: 'Yes. Starting from Solibri Essential and above, teams can federate native Revit models directly alongside OpenBIM IFC models without extra manual conversion.' },
-                    { q: 'Which Solibri tier supports Point Cloud (As-Built) validation and AI workflows?', a: 'Point cloud reality-capture comparison, custom organizational rule extensions, and AI-assisted checking workflows are included in the Solibri Premium tier.' }
+                    { q: 'Which Solibri tier supports Point Cloud (As-Built) validation and AI workflows?', a: 'Point cloud reality-capture comparison, custom organizational rule extensions, and AI-assisted checking workflows are included in the Solibri Premium tier.' },
+                    { q: 'How does Solibri send BCF issues back to Archicad or Revit?', a: 'Via BCF Live Connector synced with BIMcollab, Autodesk Construction Cloud (ACC), or BIMcloud—or standard .bcfzip export—so Archicad and Revit authors jump directly to the flagged camera view and model element.' }
                 ]
             }
         }
     };
     </script>
     <script src="../cms-overrides.js?v=20261208"></script>
-    <script src="product-shell.js?v=20261211_v4"></script>
+    <script src="product-shell.js?v=20261211_v5"></script>
     <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

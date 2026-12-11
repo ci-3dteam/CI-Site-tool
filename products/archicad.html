@@ -12,6 +12,7 @@
     <style>
         html {
             scroll-behavior: smooth;
+            scrollbar-gutter: stable;
         }
 
         /* =========================================
@@ -417,6 +418,11 @@
 
         .dl-sub-tabs::-webkit-scrollbar {
             display: none;
+        }
+
+        .dl-groups-container,
+        .content-area {
+            overflow-anchor: none;
         }
 
         .dl-sub-tab {
@@ -3957,6 +3963,22 @@
                         {
                             q: 'License ซื้อขาดเดิม ย้ายมา Subscription เปิดไฟล์เก่าได้ไหม?',
                             a: 'เปิดไฟล์โครงการเดิมได้ค่ะ โดยแนะนำให้ตรวจอัปเดต Template และ Global Libraries ตามคู่มือ Migration Guide ส่วนการเปลี่ยนจาก Perpetual เดิมมาเป็นแผน Subscription สามารถปรึกษาทีมขาย CI-3D เพื่อรับเงื่อนไขราคาพิเศษสำหรับลูกค้าเดิมค่ะ'
+                        },
+                        {
+                            q: 'ThaiBIM Template คืออะไร และใช้กับ Archicad รุ่นไหนได้?',
+                            a: 'ThaiBIM Template เป็นชุดเทมเพลตมาตรฐานงานออกแบบอาคารของไทยที่พัฒนาโดยทีม AppliCAD มีครบทั้งสัญลักษณ์แบบไทย วัสดุ เลเยอร์ ตารางถอดปริมาณ BOQ และหน้ากระดาษมาตรฐาน รองรับ Archicad เวอร์ชันหลักที่ดาวน์โหลดได้ในแท็บดาวน์โหลดค่ะ'
+                        },
+                        {
+                            q: 'BIMx เปิดดูโมเดล 3D บนมือถือและแท็บเล็ตฟรีไหม?',
+                            a: 'แอป BIMx สำหรับเปิดดูโมเดล 3D และแบบ 2D (Hyper-model) บน iOS, Android และเว็บเบราว์เซอร์ใช้งานได้ฟรีค่ะ เหมาะสำหรับส่งให้เจ้าของโครงการเดินชมแบบและเช็กขนาดงานได้ทันที ส่วนฟีเจอร์แชร์คลาวด์และประสานงานขั้นสูงจะรวมอยู่ในแผน Collaborate และ Max ค่ะ'
+                        },
+                        {
+                            q: 'มี Add-On งานเหล็กเสริม (Eptar) หรือส่งออกเรนเดอร์ไหม?',
+                            a: 'มีครบค่ะ สามารถติดตั้ง Add-On Eptar Reinforcement สำหรับสร้างเหล็กเสริมคอนกรีต 3D และถอดตารางเหล็ก รวมถึงปลั๊กอินเชื่อมต่อเรนเดอร์แบบเรียลไทม์อย่าง Datasmith Exporter (Twinmotion), D5 LiveSync, Lumion LiveSync และ Enscape ได้จากแท็บดาวน์โหลดค่ะ'
+                        },
+                        {
+                            q: 'เปิดไฟล์ Archicad เวอร์ชันเก่ามาก (v18–v24) ทำอย่างไร?',
+                            a: 'สามารถใช้ชุด Archicad File Converter (มีให้ดาวน์โหลดในแท็บดาวน์โหลด) เพื่อแปลงไฟล์ .pln รุ่นเก่าข้ามเวอร์ชันอย่างเป็นขั้นตอน ก่อนนำมาเปิดทำงานต่อใน Archicad 29–30 ได้อย่างสมบูรณ์ค่ะ'
                         }
                     ]
                 }
@@ -4591,6 +4613,22 @@
                         {
                             q: 'Can Perpetual users move to Subscription & open old files?',
                             a: 'Yes. Legacy projects open cleanly in newer releases by following the official Migration Guide for office templates and Global Libraries. Existing Perpetual customers can contact CI-3D sales for transition options.'
+                        },
+                        {
+                            q: 'What is ThaiBIM Template and which versions support it?',
+                            a: 'ThaiBIM Template is AppliCAD Thailand’s localized Archicad template pre-configured with Thai drawing standards, layers, materials, BOQ schedules, and title blocks. Compatible packages are available in the Download tab.'
+                        },
+                        {
+                            q: 'Is BIMx free for viewing 3D models on mobile and tablet?',
+                            a: 'Yes. Clients can download the BIMx viewer app for free on iOS, Android, or view via web browser to explore linked 3D models and 2D sheets (Hyper-models). Expanded cloud sharing and collaboration features come with Collaborate and Max plans.'
+                        },
+                        {
+                            q: 'Are Eptar Rebar and render live-sync Add-Ons available?',
+                            a: 'Yes. Eptar Reinforcement handles 3D rebar modeling and bar schedules, while Datasmith Exporter (Twinmotion), D5 LiveSync, Lumion LiveSync, and Enscape plugins connect Archicad directly to real-time visualization tools.'
+                        },
+                        {
+                            q: 'How do I open legacy Archicad files (v18–v24) in v30?',
+                            a: 'Use the official Graphisoft File Converter packages (linked in the Download tab) to step-migrate older .pln project files cleanly before opening them in Archicad 29 or 30.'
                         }
                     ]
                 }
@@ -4955,17 +4993,95 @@
             if (k === 'details' || k === 'overview') return 'tab-details';
             return '';
         }
+        function scrollWindowInstant(y) {
+            const html = document.documentElement;
+            const prev = html.style.scrollBehavior;
+            html.style.scrollBehavior = 'auto';
+            window.scrollTo(0, Math.max(0, y));
+            html.style.scrollBehavior = prev;
+        }
+
+        function clearScrollLockMinHeights() {
+            document.querySelectorAll('.dl-groups-container, .content-area').forEach(el => {
+                if (el.dataset && el.dataset.scrollLockMin === '1') {
+                    el.style.minHeight = '';
+                    delete el.dataset.scrollLockMin;
+                }
+            });
+        }
+
+        if (!window.__ci3dScrollLockCleanupBound) {
+            window.__ci3dScrollLockCleanupBound = true;
+            window.addEventListener('scroll', () => {
+                if ((window.scrollY || window.pageYOffset || 0) <= 12) {
+                    clearScrollLockMinHeights();
+                }
+            }, { passive: true });
+        }
+
+        function lockScrollHeight(container, targetScrollY) {
+            if (!container || targetScrollY <= 0) return;
+            const neededDocH = Math.ceil(targetScrollY + window.innerHeight);
+            if (document.documentElement.scrollHeight >= neededDocH) return;
+
+            const curScrollY = window.scrollY || window.pageYOffset || 0;
+            const containerAbsTop = container.getBoundingClientRect().top + curScrollY;
+            let minH = Math.ceil(Math.max(container.offsetHeight, neededDocH - containerAbsTop));
+            container.style.minHeight = minH + 'px';
+            container.dataset.scrollLockMin = '1';
+
+            let curDocH = document.documentElement.scrollHeight;
+            if (curDocH > neededDocH) {
+                minH = Math.max(0, minH - (curDocH - neededDocH));
+                container.style.minHeight = minH + 'px';
+                curDocH = document.documentElement.scrollHeight;
+            }
+            if (curDocH < neededDocH) {
+                container.style.minHeight = Math.ceil(minH + (neededDocH - curDocH)) + 'px';
+            }
+        }
+
+        function nudgeHorizontalOnly(bar, btn) {
+            if (!bar || !btn || bar.scrollWidth <= bar.clientWidth + 1) return;
+            const btnLeft = btn.offsetLeft;
+            const btnRight = btnLeft + btn.offsetWidth;
+            const viewLeft = bar.scrollLeft;
+            const viewRight = viewLeft + bar.clientWidth;
+            if (btnLeft < viewLeft + 6 || btnRight > viewRight - 6) {
+                const targetLeft = Math.max(0, btnLeft - (bar.clientWidth - btn.offsetWidth) / 2);
+                bar.scrollTo({ left: targetLeft, behavior: 'smooth' });
+            }
+        }
+
         function activateTabById(tabId, updateUrl) {
             if (!tabId) return false;
             const targetLink = document.querySelector(`.sidebar-menu a[data-tab="${tabId}"]`);
             const targetEl = document.getElementById(tabId);
             if (!targetLink || !targetEl) return false;
+
+            const prevScrollY = window.scrollY || window.pageYOffset || 0;
+            const contentArea = document.querySelector('.content-area');
+            const contentAbsTop = contentArea ? (contentArea.getBoundingClientRect().top + prevScrollY) : 0;
+            clearScrollLockMinHeights();
+
             menuLinks.forEach(item => item.classList.remove('active'));
             sections.forEach(sec => sec.classList.remove('active-section'));
             targetLink.classList.add('active');
             targetEl.classList.add('active-section');
-            if (updateUrl && window.history && window.history.replaceState) {
-                try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
+
+            if (updateUrl) {
+                if (window.history && window.history.replaceState) {
+                    try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
+                }
+                if (prevScrollY > 0) {
+                    const isMobile = window.innerWidth <= 900;
+                    const stickyTop = Math.max(0, Math.round(contentAbsTop - 82));
+                    const targetY = isMobile ? prevScrollY : Math.min(prevScrollY, stickyTop);
+                    lockScrollHeight(contentArea, targetY);
+                    scrollWindowInstant(targetY);
+                }
+                const sideMenu = targetLink.closest('.sidebar-menu');
+                nudgeHorizontalOnly(sideMenu, targetLink);
             }
             return true;
         }
@@ -5034,21 +5150,44 @@
             if (text) writeTextSafe(text, PAGE_DATA[currentLang].toastScriptCopied);
         }
 
-        // Unified Grouped Sub-Tab + Search + Smart Drawer Auto-Expand
+        // Unified Grouped Sub-Tab + Search + Smart Drawer Auto-Expand (Scroll-Locked)
         function setGroupedTabCategory(tabKey, sectionId, cat) {
             if (!window.__activeGroupCats) window.__activeGroupCats = {};
             window.__activeGroupCats[tabKey] = cat || 'all';
             const sec = document.getElementById(sectionId);
+            const bar = sec ? sec.querySelector('.dl-sub-tabs') : null;
+            const container = sec ? sec.querySelector('.dl-groups-container') : null;
+            const prevScrollY = window.scrollY || window.pageYOffset || 0;
+            const beforeBarTop = bar ? bar.getBoundingClientRect().top : null;
+            let activeBtn = null;
+
             if (sec) {
                 sec.querySelectorAll('.dl-sub-tab').forEach(btn => {
                     const isActive = btn.getAttribute('data-cat') === window.__activeGroupCats[tabKey];
                     btn.classList.toggle('active', isActive);
-                    if (isActive && typeof btn.scrollIntoView === 'function') {
-                        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                    }
+                    if (isActive) activeBtn = btn;
                 });
             }
+            if (container) {
+                container.style.minHeight = '';
+                delete container.dataset.scrollLockMin;
+            }
+
             filterGroupedTab(tabKey, sectionId, true);
+
+            if (prevScrollY > 0) {
+                lockScrollHeight(container, prevScrollY);
+                scrollWindowInstant(prevScrollY);
+                if (bar && beforeBarTop !== null) {
+                    const diff = bar.getBoundingClientRect().top - beforeBarTop;
+                    if (Math.abs(diff) > 0.5) {
+                        const adjustedY = Math.max(0, (window.scrollY || window.pageYOffset || 0) + diff);
+                        lockScrollHeight(container, adjustedY);
+                        scrollWindowInstant(adjustedY);
+                    }
+                }
+            }
+            nudgeHorizontalOnly(bar, activeBtn);
         }
         window.setGroupedTabCategory = setGroupedTabCategory;
 
@@ -5453,8 +5592,11 @@
         }
 
         function setLinkCategory(cat) {
+            const body = document.querySelector('.email-modal-body');
+            const prevTop = body ? body.scrollTop : 0;
             activeLinkCategory = cat;
             renderPageLinksSelector();
+            if (body) body.scrollTop = prevTop;
         }
 
         function togglePageLink(id) {

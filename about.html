@@ -9,6 +9,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20261210_v6">
     <style>
+        html {
+            scrollbar-gutter: stable;
+        }
         body {
             background-color: var(--primary-bg);
             color: var(--text-main);
@@ -501,6 +504,14 @@
         // Core System Releases (Numeric version without "v", short English summary, date at back, full detail on "ดูเพิ่มเติม")
         const CORE_RELEASES = [
             {
+                id: 'rel-2-26',
+                version: '2.26',
+                phase: '2',
+                summary: 'Scroll-locked menus & flexible per-product FAQ counts (119 FAQs)',
+                date: '11 Dec 2026',
+                detail: 'แก้ไขอาการหน้าเว็บเด้งขึ้นด้านบนเมื่อคลิกปุ่มหมวดหมู่ แท็บเมนู หน้าต่างส่งอีเมล หน้า Release Update และ Admin ให้ล็อกตำแหน่งนิ่งทั้งเดสก์ท็อปและมือถือ พร้อมปรับคำถามที่พบบ่อย (FAQ) ให้ยืดหยุ่นตามแต่ละสินค้า (9–15 ข้อต่อสินค้า รวม 119 ข้อ ทั้งไทยและอังกฤษ) และซิงก์เข้าฐานข้อมูล Admin กับ AI Knowledge Base ครบทุกไฟล์'
+            },
+            {
                 id: 'rel-2-25',
                 version: '2.25',
                 phase: '2',
@@ -852,19 +863,45 @@
         }
 
         function toggleReleaseDetail(id) {
+            const prevScrollY = window.scrollY || window.pageYOffset || 0;
             if (expandedIds.has(id)) expandedIds.delete(id);
             else expandedIds.add(id);
             renderReleaseList();
+            if (prevScrollY > 0) scrollWindowInstant(prevScrollY);
+        }
+
+        function scrollWindowInstant(y) {
+            const html = document.documentElement;
+            const prev = html.style.scrollBehavior;
+            html.style.scrollBehavior = 'auto';
+            window.scrollTo(0, Math.max(0, y));
+            html.style.scrollBehavior = prev;
         }
 
         function goToReleasePage(pageNum) {
+            const listEl = document.getElementById('releaseUpdateList');
+            const pagEl = document.getElementById('releasePagination');
+            const prevScrollY = window.scrollY || window.pageYOffset || 0;
+            const beforePagTop = pagEl ? pagEl.getBoundingClientRect().top : null;
+            const prevListH = listEl ? listEl.offsetHeight : 0;
+
             currentPage = pageNum;
             renderReleaseList();
-            const sec = document.getElementById('updates');
-            if (sec) {
-                const rect = sec.getBoundingClientRect();
-                if (rect.top < 0) {
-                    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            if (listEl) {
+                const lockedH = Math.max(parseFloat(listEl.dataset.baseMinH || '0') || 0, prevListH);
+                if (lockedH > 0) {
+                    listEl.dataset.baseMinH = String(lockedH);
+                    listEl.style.minHeight = lockedH + 'px';
+                }
+            }
+            if (prevScrollY > 0) {
+                scrollWindowInstant(prevScrollY);
+                if (pagEl && beforePagTop !== null) {
+                    const diff = pagEl.getBoundingClientRect().top - beforePagTop;
+                    if (Math.abs(diff) > 0.5) {
+                        scrollWindowInstant((window.scrollY || window.pageYOffset || 0) + diff);
+                    }
                 }
             }
         }

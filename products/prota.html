@@ -8,7 +8,7 @@
     <title>ProtaStructure | CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261210_v6">
-    <link rel="stylesheet" href="product-shell.css?v=20261211_v6">
+    <link rel="stylesheet" href="product-shell.css?v=20261211_v7">
 </head>
 <body data-custom-page="true">
     <div id="navbar-placeholder"></div>
@@ -658,6 +658,14 @@ window.PRODUCT_CONFIG = {
                 {
                     "q": "ProtaSteel กับ IDEA StatiCa ทำงานเสริมกันอย่างไร?",
                     "a": "ProtaSteel (รวมในรุ่น Enterprise) ใช้สร้างโมเดลเหล็ก ออกแบบจุดต่อมาตรฐาน และออก Steel Shop Drawing / NC Files ส่วนจุดต่อเหล็กที่รูปทรงซับซ้อนหรือต้องตรวจวิเคราะห์เฉพาะทางแบบ CBFEM สามารถส่งโมเดลและแรงเข้า IDEA StatiCa Checkbot ได้โดยตรงค่ะ"
+                },
+                {
+                    "q": "ProtaDetails สร้างแบบขยายและรายการคำนวณอัตโนมัติได้แค่ไหน?",
+                    "a": "สร้างแบบขยายโครงสร้าง คสล. (คาน เสา พื้น ฐานราก บันได กำแพงรับแรงเฉือน) เป็นไฟล์ .dwg พร้อมตารางเหล็กเสริม (Rebar Schedule), ถอดปริมาณ BOQ และรายการคำนวณครบชุด ช่วยลดเวลาเขียนแบบขยายได้หลายเท่าค่ะ"
+                },
+                {
+                    "q": "System Spec คอมพิวเตอร์ที่แนะนำสำหรับ ProtaStructure 2026?",
+                    "a": "แนะนำ Windows 10/11 64-bit, ซีพียู Intel Core i7 / AMD Ryzen 7 ขึ้นไป, RAM 16–32 GB (อาคารขนาดใหญ่แนะนำ 32 GB+), SSD และการ์ดจอแยกที่รองรับ OpenGL เพื่อให้การวิเคราะห์ไฟไนต์เอลิเมนต์ (FE) และงาน 3D ลื่นไหลค่ะ"
                 }
             ]
         }
@@ -1231,6 +1239,14 @@ window.PRODUCT_CONFIG = {
                 {
                     "q": "How do ProtaSteel and IDEA StatiCa complement each other?",
                     "a": "ProtaSteel (included in Enterprise) automates standard steel connections, 3D detailing, and fabrication shop drawings, while highly irregular joints can be exported with internal forces directly into IDEA StatiCa Checkbot for CBFEM verification."
+                },
+                {
+                    "q": "What drawings and reports does ProtaDetails automate?",
+                    "a": "ProtaDetails automatically generates RC beam, column, slab, footing, stair, and shear-wall detail drawings (.dwg), complete with rebar schedules, BOQ quantities, and calculation reports ready for review."
+                },
+                {
+                    "q": "What are the recommended PC specs for ProtaStructure 2026?",
+                    "a": "Windows 10/11 64-bit, multi-core Intel Core i7 / AMD Ryzen 7 or higher, 16–32 GB+ RAM, NVMe SSD, and a dedicated OpenGL-capable GPU for smooth 3D modeling and finite-element analysis."
                 }
             ]
         }
@@ -1238,7 +1254,7 @@ window.PRODUCT_CONFIG = {
 };
     </script>
     <script src="../cms-overrides.js?v=20261208"></script>
-    <script src="product-shell.js?v=20261211_v4"></script>
+    <script src="product-shell.js?v=20261211_v5"></script>
     <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

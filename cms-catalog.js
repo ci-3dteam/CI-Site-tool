@@ -596,6 +596,22 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "License ซื้อขาดเดิม ย้ายมา Subscription เปิดไฟล์เก่าได้ไหม?",
             "a": "เปิดไฟล์โครงการเดิมได้ค่ะ โดยแนะนำให้ตรวจอัปเดต Template และ Global Libraries ตามคู่มือ Migration Guide ส่วนการเปลี่ยนจาก Perpetual เดิมมาเป็นแผน Subscription สามารถปรึกษาทีมขาย CI-3D เพื่อรับเงื่อนไขราคาพิเศษสำหรับลูกค้าเดิมค่ะ"
+          },
+          {
+            "q": "ThaiBIM Template คืออะไร และใช้กับ Archicad รุ่นไหนได้?",
+            "a": "ThaiBIM Template เป็นชุดเทมเพลตมาตรฐานงานออกแบบอาคารของไทยที่พัฒนาโดยทีม AppliCAD มีครบทั้งสัญลักษณ์แบบไทย วัสดุ เลเยอร์ ตารางถอดปริมาณ BOQ และหน้ากระดาษมาตรฐาน รองรับ Archicad เวอร์ชันหลักที่ดาวน์โหลดได้ในแท็บดาวน์โหลดค่ะ"
+          },
+          {
+            "q": "BIMx เปิดดูโมเดล 3D บนมือถือและแท็บเล็ตฟรีไหม?",
+            "a": "แอป BIMx สำหรับเปิดดูโมเดล 3D และแบบ 2D (Hyper-model) บน iOS, Android และเว็บเบราว์เซอร์ใช้งานได้ฟรีค่ะ เหมาะสำหรับส่งให้เจ้าของโครงการเดินชมแบบและเช็กขนาดงานได้ทันที ส่วนฟีเจอร์แชร์คลาวด์และประสานงานขั้นสูงจะรวมอยู่ในแผน Collaborate และ Max ค่ะ"
+          },
+          {
+            "q": "มี Add-On งานเหล็กเสริม (Eptar) หรือส่งออกเรนเดอร์ไหม?",
+            "a": "มีครบค่ะ สามารถติดตั้ง Add-On Eptar Reinforcement สำหรับสร้างเหล็กเสริมคอนกรีต 3D และถอดตารางเหล็ก รวมถึงปลั๊กอินเชื่อมต่อเรนเดอร์แบบเรียลไทม์อย่าง Datasmith Exporter (Twinmotion), D5 LiveSync, Lumion LiveSync และ Enscape ได้จากแท็บดาวน์โหลดค่ะ"
+          },
+          {
+            "q": "เปิดไฟล์ Archicad เวอร์ชันเก่ามาก (v18–v24) ทำอย่างไร?",
+            "a": "สามารถใช้ชุด Archicad File Converter (มีให้ดาวน์โหลดในแท็บดาวน์โหลด) เพื่อแปลงไฟล์ .pln รุ่นเก่าข้ามเวอร์ชันอย่างเป็นขั้นตอน ก่อนนำมาเปิดทำงานต่อใน Archicad 29–30 ได้อย่างสมบูรณ์ค่ะ"
           }
         ]
       },
@@ -1186,6 +1202,22 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "Can Perpetual users move to Subscription & open old files?",
             "a": "Yes. Legacy projects open cleanly in newer releases by following the official Migration Guide for office templates and Global Libraries. Existing Perpetual customers can contact CI-3D sales for transition options."
+          },
+          {
+            "q": "What is ThaiBIM Template and which versions support it?",
+            "a": "ThaiBIM Template is AppliCAD Thailand’s localized Archicad template pre-configured with Thai drawing standards, layers, materials, BOQ schedules, and title blocks. Compatible packages are available in the Download tab."
+          },
+          {
+            "q": "Is BIMx free for viewing 3D models on mobile and tablet?",
+            "a": "Yes. Clients can download the BIMx viewer app for free on iOS, Android, or view via web browser to explore linked 3D models and 2D sheets (Hyper-models). Expanded cloud sharing and collaboration features come with Collaborate and Max plans."
+          },
+          {
+            "q": "Are Eptar Rebar and render live-sync Add-Ons available?",
+            "a": "Yes. Eptar Reinforcement handles 3D rebar modeling and bar schedules, while Datasmith Exporter (Twinmotion), D5 LiveSync, Lumion LiveSync, and Enscape plugins connect Archicad directly to real-time visualization tools."
+          },
+          {
+            "q": "How do I open legacy Archicad files (v18–v24) in v30?",
+            "a": "Use the official Graphisoft File Converter packages (linked in the Download tab) to step-migrate older .pln project files cleanly before opening them in Archicad 29 or 30."
           }
         ]
       }
@@ -1805,6 +1837,18 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "เมื่อเปิดไฟล์งานขนาดใหญ่หรือ Xref ซับซ้อน GstarCAD ทำงานเร็วแค่ไหน?",
             "a": "GstarCAD 2027 ปรับปรุงเอ็นจินจัดการหน่วยความจำและการเร่งความเร็ว GPU ให้เปิดไฟล์ DWG ขนาดใหญ่ แพน ซูม และจัดการ Xref/PDF Underlay ได้ลื่นไหลกว่าเดิมมาก โดยใช้สเปกเครื่องประหยัดกว่า CAD ค่ายหลักค่ะ"
+          },
+          {
+            "q": "เปิดแบบแล้วฟอนต์ไทย (SHX) เพี้ยนหรือสระลอย แก้ไขอย่างไร?",
+            "a": "สามารถดาวน์โหลดชุดฟอนต์ไทยมาตรฐาน (Thai SHX Font Pack) จากแท็บดาวน์โหลดไปวางในโฟลเดอร์ Fonts ของ GstarCAD และตั้งค่า FONTALT ให้ตรงกับชุดฟอนต์ที่องค์กรใช้งาน จะแสดงผลภาษาไทยได้ถูกต้องไม่เพี้ยนค่ะ"
+          },
+          {
+            "q": "USB Dongle กับ Softkey (Standalone / Network) ต่างกันอย่างไร?",
+            "a": "USB Dongle เป็นคีย์ฮาร์ดแวร์เสียบย้ายเครื่องแบบออฟไลน์ได้ทันที เหมาะกับหน้างานที่ไม่มีเน็ต, Softkey Standalone ผูกสิทธิ์ด้วยรหัสกับเครื่องเดียว (ย้ายเครื่องผ่านระบบคืนสิทธิ์), ส่วน Network (GNLM) แชร์สิทธิ์ใช้ร่วมกันทั้งองค์กรผ่าน LAN/VPN ค่ะ"
+          },
+          {
+            "q": "ย้ายจาก AutoCAD มาใช้ GstarCAD ต้องเรียนรู้ใหม่นานไหม?",
+            "a": "ปรับตัวได้ภายในไม่กี่ชั่วโมงค่ะ เพราะหน้าตา Ribbon/Classic, คำสั่งย่อ (Command Alias), ไฟล์ตั้งค่าพิมพ์ .ctb/.stb, เทมเพลต .dwt และสคริปต์ AutoLISP/VLX ใช้รูปแบบเดียวกับ AutoCAD แทบทั้งหมดค่ะ"
           }
         ]
       },
@@ -2415,6 +2459,18 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "How does GstarCAD perform on large drawings with heavy Xrefs?",
             "a": "GstarCAD 2027 features an optimized memory engine and hardware acceleration for fast opening, panning, zooming, and PDF/Xref handling even on mid-range workstations."
+          },
+          {
+            "q": "How do I fix broken Thai SHX fonts in DWG drawings?",
+            "a": "Copy the standard Thai SHX font pack (available in the Download tab) into the GstarCAD Fonts folder and map FONTALT to your preferred fallback font so Thai characters and vowels render cleanly."
+          },
+          {
+            "q": "How do USB Dongle, Softkey, and Network licenses differ?",
+            "a": "USB Dongle is a plug-and-play physical key ideal for offline PCs; Softkey Standalone activates via license code on one machine (transferable via return/activate); Network (GNLM) pools floating seats across LAN/VPN."
+          },
+          {
+            "q": "How fast can AutoCAD users transition to GstarCAD?",
+            "a": "Most users adapt within hours—GstarCAD shares the familiar Ribbon/Classic workspace, command aliases, .ctb/.stb plot styles, .dwt templates, and AutoLISP/VLX workflows."
           }
         ]
       }
@@ -2607,6 +2663,14 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "ผู้ใช้งาน Revu 20 รุ่นซื้อขาด (Perpetual) เดิม ควรอัปเกรดเป็น Revu 21 หรือไม่?",
             "a": "Revu 20 ยุติการจำหน่ายและพัฒนาฟีเจอร์ใหม่แล้ว การเปลี่ยนมาใช้ Revu 21 Subscription จะได้ฟีเจอร์ล่าสุดอย่าง Bluebeam Web & Mobile, พื้นที่คลาวด์ไม่จำกัด, รองรับ Windows 11 ARM และอัปเดตความปลอดภัยต่อเนื่องค่ะ"
+          },
+          {
+            "q": "Studio Projects กับ Studio Sessions ต่างกันอย่างไร?",
+            "a": "Studio Projects ใช้เป็นคลังเก็บและจัดการไฟล์แบบก่อสร้างบนคลาวด์แบบ Check-in/Check-out เพื่อคุมเวอร์ชันเอกสาร ส่วน Studio Sessions ใช้เปิดแบบ PDF คอมเมนต์และมาร์กอัปร่วมกันแบบเรียลไทม์พร้อมกันหลายคนในไฟล์เดียวค่ะ"
+          },
+          {
+            "q": "Overlay Pages และ Compare Documents ช่วยเทียบแบบแก้อย่างไร?",
+            "a": "Overlay Pages ซ้อนแบบ 2 เวอร์ชันแยกสีให้เห็นจุดเปลี่ยนชัดเจนทันที ส่วน Compare Documents ตีกรอบเมฆ (Cloud Markup) ระบุทุกตำแหน่งที่แก้ไขพร้อมสรุปรายการ ช่วยลดโอกาสตกหล่นระหว่างตรวจแบบ Revision ใหม่ค่ะ"
           }
         ]
       },
@@ -2790,6 +2854,14 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "Why should legacy Revu 20 Perpetual users upgrade to Revu 21?",
             "a": "Revu 20 is discontinued for new sales and feature updates. Moving to Revu 21 Subscription unlocks Bluebeam Web & Mobile, unlimited cloud storage, Windows 11 ARM support, and continuous feature and security updates."
+          },
+          {
+            "q": "What is the difference between Studio Projects and Sessions?",
+            "a": "Studio Projects acts as a cloud document repository with check-in/check-out version control, while Studio Sessions lets multiple stakeholders mark up and review the same PDF drawings together in real time."
+          },
+          {
+            "q": "How do Overlay Pages and Compare Documents catch revisions?",
+            "a": "Overlay Pages layers two drawing versions in distinct colors for instant visual comparison, while Compare Documents automatically clouds every detected difference into a reviewable revision summary."
           }
         ]
       }
@@ -3011,6 +3083,10 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "การตรวจเทียบ Point Cloud (Reality Capture) รองรับในแผนไหนของ Solibri?",
             "a": "ฟีเจอร์ตรวจเทียบโมเดล BIM กับข้อมูลสแกนเลเซอร์ Point Cloud เพื่อตรวจสอบความคลาดเคลื่อนระหว่างหน้างานจริงกับแบบก่อสร้าง (As-Built Validation) รวมถึงปลั๊กอินเฉพาะองค์กรและ AI อยู่ในแผน Solibri Premium ค่ะ"
+          },
+          {
+            "q": "Solibri ส่งประเด็น (BCF) กลับไปแก้ใน Archicad/Revit ได้อย่างไร?",
+            "a": "ใช้ BCF Live Connector เชื่อมต่อตรงกับแพลตฟอร์มประสานงานอย่าง BIMcollab, Autodesk Construction Cloud (ACC) หรือ BIMcloud รวมถึงส่งออกไฟล์ .bcfzip เพื่อให้ทีมสถาปนิก/วิศวกรใน Archicad และ Revit กดเด้งไปยังมุมกล้องและชิ้นงานที่มีปัญหาได้ทันทีค่ะ"
           }
         ]
       },
@@ -3223,6 +3299,10 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "Which Solibri tier supports Point Cloud (As-Built) validation and AI workflows?",
             "a": "Point cloud reality-capture comparison, custom organizational rule extensions, and AI-assisted checking workflows are included in the Solibri Premium tier."
+          },
+          {
+            "q": "How does Solibri send BCF issues back to Archicad or Revit?",
+            "a": "Via BCF Live Connector synced with BIMcollab, Autodesk Construction Cloud (ACC), or BIMcloud—or standard .bcfzip export—so Archicad and Revit authors jump directly to the flagged camera view and model element."
           }
         ]
       }
@@ -3611,6 +3691,14 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "ProtaSteel กับ IDEA StatiCa ทำงานเสริมกันอย่างไร?",
             "a": "ProtaSteel (รวมในรุ่น Enterprise) ใช้สร้างโมเดลเหล็ก ออกแบบจุดต่อมาตรฐาน และออก Steel Shop Drawing / NC Files ส่วนจุดต่อเหล็กที่รูปทรงซับซ้อนหรือต้องตรวจวิเคราะห์เฉพาะทางแบบ CBFEM สามารถส่งโมเดลและแรงเข้า IDEA StatiCa Checkbot ได้โดยตรงค่ะ"
+          },
+          {
+            "q": "ProtaDetails สร้างแบบขยายและรายการคำนวณอัตโนมัติได้แค่ไหน?",
+            "a": "สร้างแบบขยายโครงสร้าง คสล. (คาน เสา พื้น ฐานราก บันได กำแพงรับแรงเฉือน) เป็นไฟล์ .dwg พร้อมตารางเหล็กเสริม (Rebar Schedule), ถอดปริมาณ BOQ และรายการคำนวณครบชุด ช่วยลดเวลาเขียนแบบขยายได้หลายเท่าค่ะ"
+          },
+          {
+            "q": "System Spec คอมพิวเตอร์ที่แนะนำสำหรับ ProtaStructure 2026?",
+            "a": "แนะนำ Windows 10/11 64-bit, ซีพียู Intel Core i7 / AMD Ryzen 7 ขึ้นไป, RAM 16–32 GB (อาคารขนาดใหญ่แนะนำ 32 GB+), SSD และการ์ดจอแยกที่รองรับ OpenGL เพื่อให้การวิเคราะห์ไฟไนต์เอลิเมนต์ (FE) และงาน 3D ลื่นไหลค่ะ"
           }
         ]
       },
@@ -3990,6 +4078,14 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "How do ProtaSteel and IDEA StatiCa complement each other?",
             "a": "ProtaSteel (included in Enterprise) automates standard steel connections, 3D detailing, and fabrication shop drawings, while highly irregular joints can be exported with internal forces directly into IDEA StatiCa Checkbot for CBFEM verification."
+          },
+          {
+            "q": "What drawings and reports does ProtaDetails automate?",
+            "a": "ProtaDetails automatically generates RC beam, column, slab, footing, stair, and shear-wall detail drawings (.dwg), complete with rebar schedules, BOQ quantities, and calculation reports ready for review."
+          },
+          {
+            "q": "What are the recommended PC specs for ProtaStructure 2026?",
+            "a": "Windows 10/11 64-bit, multi-core Intel Core i7 / AMD Ryzen 7 or higher, 16–32 GB+ RAM, NVMe SSD, and a dedicated OpenGL-capable GPU for smooth 3D modeling and finite-element analysis."
           }
         ]
       }
@@ -4203,6 +4299,10 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "งานคอนกรีต Detail 3D ในเวอร์ชัน 26.1 ทำอะไรได้บ้าง และส่งออกไฟล์แบบได้ไหม?",
             "a": "Detail 3D (วิธี CSFM) ช่วยวิเคราะห์ชิ้นส่วนคอนกรีต 3 มิติที่ซับซ้อน เช่น ฐานราก หัวเสา ผนังรับแรงเฉือน และงานยึดสมอ Anchor Bolts ครบทั้งความแข็งแรง รอยร้าว และการยึดเกาะเหล็กเสริม พร้อมส่งออกตารางปริมาณเหล็ก (Rebar BOM) และไฟล์ DXF ไปทำแบบต่อได้ทันทีค่ะ"
+          },
+          {
+            "q": "IDEA StatiCa รองรับมาตรฐานออกแบบใดบ้าง (AISC, EC, ACI)?",
+            "a": "รองรับมาตรฐานสากลครบทั้ง AISC (LRFD/ASD), Eurocode (EN), ACI, AS, CSA, SP, HKG และ IS พร้อมออกรายงานรายการคำนวณ (Calculation Report) ที่มีสูตรตรวจเช็กและกราฟความเค้นพร้อมส่งอนุมัติแบบค่ะ"
           }
         ]
       },
@@ -4407,6 +4507,10 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "What can Concrete Detail 3D in v26.1 analyze and export?",
             "a": "Detail 3D (CSFM) checks complex 3D concrete footings, column heads, walls, and 3D anchor bolts for strength, cracks, and anchorage, and directly exports rebar BOM schedules and DXF drawings."
+          },
+          {
+            "q": "Which structural design codes does IDEA StatiCa support?",
+            "a": "IDEA StatiCa supports major international codes including AISC (LRFD/ASD), Eurocode (EN), ACI, AS, CSA, SP, HKG, and IS, generating transparent calculation reports ready for submission."
           }
         ]
       }
@@ -4655,6 +4759,14 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "ทำไมงานใหญ่และ EPC นิยมใช้ Primavera P6 แทน MS Project?",
             "a": "เพราะ P6 รองรับกิจกรรมระดับหลายหมื่นถึงแสนรายการโดยไม่หน่วง, จัดการหลาย Baseline พร้อมกันได้ไม่จำกัด, ทำ Cross-Project CPM และ Enterprise Resource Pool ข้ามโครงการได้แม่นยำ และเป็นมาตรฐานไฟล์ .XER ที่เจ้าของโครงการและที่ปรึกษาส่วนใหญ่กำหนดไว้ในสัญญา TOR ค่ะ"
+          },
+          {
+            "q": "ไฟล์ .xer ของ Primavera P6 เปิดข้ามเวอร์ชันได้หรือไม่?",
+            "a": "เปิดข้ามเวอร์ชันได้ค่ะ โดยรุ่นใหม่สามารถเปิดไฟล์ .xer จากรุ่นเก่าได้ทันที และตอนส่งออก (Export) สามารถเลือกระบุเวอร์ชันเป้าหมายของไฟล์ .xer หรือใช้รูปแบบ .xml เพื่อให้ทีมที่ใช้ P6 เวอร์ชันเก่ากว่าเปิดต่อได้โดยไม่ติดปัญหาค่ะ"
+          },
+          {
+            "q": "Primavera P6 รองรับการทำ Baseline และ Earned Value (EVM) ไหม?",
+            "a": "รองรับเต็มรูปแบบค่ะ สามารถเก็บแผนตั้งต้น (Baseline) ได้หลายชุดเพื่อเทียบแผนเดิมกับแผนจริง วิเคราะห์ค่า SPI/CPI, สร้างกราฟ S-Curve และทำ Delay Analysis สำหรับรายงานความก้าวหน้าโครงการขนาดใหญ่และงาน EPC ค่ะ"
           }
         ]
       },
@@ -4894,6 +5006,14 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "Why do large EPC tenders specify P6 over MS Project?",
             "a": "P6 handles tens to hundreds of thousands of activities reliably, supports unlimited baselines, cross-project CPM, and enterprise resource pools, and produces contract-standard .XER files mandated by major project owners."
+          },
+          {
+            "q": "Can Primavera P6 .xer files be shared across versions?",
+            "a": "Yes. Newer P6 releases open older .xer schedules directly, and when exporting you can target an earlier .xer release version or use Primavera XML so partners on older versions open files cleanly."
+          },
+          {
+            "q": "Does Primavera P6 support Baselines and Earned Value (EVM)?",
+            "a": "Yes. P6 supports unlimited project baselines, SPI/CPI Earned Value tracking, S-Curve reporting, and delay/variance analysis required by EPC and infrastructure owners."
           }
         ]
       }
@@ -5337,6 +5457,26 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "สามารถส่งออกงานเป็น VR หรือพาโนรามา 360 องศาให้เจ้าของโครงการเปิดดูบนมือถือได้ไหม?",
             "a": "ได้ทุกโปรแกรมในกลุ่ม Real-time ค่ะ ทั้ง Twinmotion Cloud, D5 Panorama, Lumion Cloud และ Chaos Cloud ช่วยสร้างลิงก์หรือ QR Code ให้เจ้าของโครงการเปิดหมุนดูภาพ 360 องศาและเดินชมโครงการผ่านมือถือหรือแว่น VR ได้ทันทีค่ะ"
+          },
+          {
+            "q": "Twinmotion Cloud แชร์งานให้ลูกค้าดูผ่านลิงก์ได้อย่างไร?",
+            "a": "สามารถอัปโหลดฉากเป็น Presentation หรือ Panorama Set ขึ้น Twinmotion Cloud แล้วส่งลิงก์หรือ QR Code ให้ลูกค้าเปิดหมุนดูภาพและเดินชมโปรเจกต์ผ่านเว็บเบราว์เซอร์ได้ทันทีโดยไม่ต้องติดตั้งโปรแกรมหรือใช้เครื่องสเปกแรงค่ะ"
+          },
+          {
+            "q": "D5 Render แบบฟรี (Community) กับ Pro / Teams ต่างกันอย่างไร?",
+            "a": "รุ่น Community ใช้งานฟรีเพื่อเริ่มต้นเรียนรู้ ส่วนรุ่น Pro ปลดล็อกคลังโมเดล-วัสดุครบเต็มชุด ฟีเจอร์ AI เรนเดอร์ขั้นสูง และการส่งออกความละเอียดสูง ส่วนรุ่น Teams เพิ่มคลัง Asset กลางสำหรับทีมและระบบจัดการสิทธิ์ระดับองค์กรค่ะ"
+          },
+          {
+            "q": "Lumion LiveSync รองรับโปรแกรมออกแบบตัวไหนบ้าง?",
+            "a": "Lumion LiveSync เชื่อมต่อแบบเรียลไทม์กับซอฟต์แวร์หลักได้ครบ ทั้ง Archicad, Revit, SketchUp, Rhino, Vectorworks, AutoCAD, BricsCAD และ Allplan เมื่อแก้โมเดลฝั่งออกแบบภาพใน Lumion จะอัปเดตตามทันทีค่ะ"
+          },
+          {
+            "q": "Chaos Enscape, V-Ray และ Corona ต่างกันอย่างไร?",
+            "a": "Enscape เน้นเรนเดอร์เรียลไทม์เร็วทันใจในหน้าต่าง CAD/BIM เพื่อพรีเซนต์งานไว, V-Ray เน้นความสมจริงระดับสตูดิโอควบคุมแสงวัสดุได้ละเอียดทั้งสถาปัตย์และแอนิเมชัน ส่วน Corona เด่นด้านงานตกแต่งภายในที่ตั้งค่าแสงง่ายแต่ภาพสมจริงมากค่ะ"
+          },
+          {
+            "q": "License ของ D5 Render, Lumion และ Chaos ย้ายเครื่องได้ไหม?",
+            "a": "ย้ายเครื่องได้สะดวกค่ะ ทั้ง D5 Render, Lumion และ Chaos ใช้ระบบล็อกอินผ่านบัญชีผู้ใช้หรือ Floating/Named-user บนคลาวด์ เพียงออกจากระบบเครื่องเดิมแล้วล็อกอินเครื่องใหม่ก็ทำงานต่อได้ทันทีตามเงื่อนไขของแต่ละค่ายค่ะ"
           }
         ]
       },
@@ -5771,6 +5911,26 @@ window.CI3D_LIVE_CATALOG = {
           {
             "q": "Can clients view 360 panoramas or VR without installing?",
             "a": "Yes. Twinmotion Cloud, D5 Panorama, Lumion Cloud, and Chaos Cloud all publish browser-ready 360 panorama links and QR codes for instant mobile, tablet, or VR review."
+          },
+          {
+            "q": "How does Twinmotion Cloud share projects via browser link?",
+            "a": "Publish Presentations or Panorama Sets directly to Twinmotion Cloud and share a URL or QR code—clients can explore interactively in any browser without installing software or owning a high-end GPU."
+          },
+          {
+            "q": "How do D5 Render Community, Pro, and Teams plans differ?",
+            "a": "Community is free for learning; Pro unlocks the full asset library, advanced AI tools, and high-res outputs; Teams adds shared studio libraries, team collaboration, and centralized seat management."
+          },
+          {
+            "q": "Which CAD/BIM apps support Lumion LiveSync?",
+            "a": "Lumion LiveSync connects in real time with Archicad, Revit, SketchUp, Rhino, Vectorworks, AutoCAD, BricsCAD, and Allplan so geometry and material edits update instantly."
+          },
+          {
+            "q": "How do Chaos Enscape, V-Ray, and Corona differ?",
+            "a": "Enscape delivers fast real-time walkthroughs directly inside CAD/BIM; V-Ray provides studio-grade photorealistic ray tracing with deep control; Corona excels at effortless, physically accurate interior and architectural lighting."
+          },
+          {
+            "q": "Can D5 Render, Lumion, and Chaos licenses move between PCs?",
+            "a": "Yes. All three use cloud account sign-in or floating seat licensing—simply sign out or release the seat on one workstation to activate and continue working on another."
           }
         ]
       }
@@ -6427,12 +6587,8 @@ window.CI3D_LIVE_CATALOG = {
         },
         "faq": [
           {
-            "q": "Sitearound ต้องติดตั้งเซิร์ฟเวอร์ลงเครื่องคอมพิวเตอร์หรือไม่?",
-            "a": "ไม่ต้องติดตั้งเซิร์ฟเวอร์เองค่ะ Sitearound เป็นแพลตฟอร์ม Cloud SaaS เข้าใช้งานผ่านเว็บเบราว์เซอร์ (app.sitearound.com) และแอปมือถือ Sitearound CM ได้ทันทีค่ะ"
-          },
-          {
-            "q": "Sitearound แบ่งออกเป็นกี่โซลูชันหลัก?",
-            "a": "ประกอบด้วย 3 ส่วนหลัก ได้แก่ Sitearound CM (บริหารโครงการก่อสร้าง เอกสาร RFI/Submittal แผนงาน และตรวจรับงาน ITP), Sitearound FM (บริหารอาคารและงานซ่อมบำรุง CMMS) และระบบเชื่อมต่อ Construction IoT / AI Camera ค่ะ"
+            "q": "Sitearound ต้องติดตั้งเซิร์ฟเวอร์ไหม และมีกี่โซลูชันหลัก?",
+            "a": "ไม่ต้องติดตั้งเซิร์ฟเวอร์เองค่ะ เป็นแพลตฟอร์ม Cloud SaaS เข้าใช้งานผ่านเว็บ (app.sitearound.com) และแอปมือถือได้ทันที ครอบคลุม 3 โซลูชันหลัก ได้แก่ Sitearound CM (บริหารโครงการ RFI/Submittal/ITP), Sitearound FM (บริหารอาคาร CMMS) และ Construction IoT / AI Camera ค่ะ"
           },
           {
             "q": "แพ็กเกจ Free, Standard และ Premium แตกต่างกันอย่างไร?",
@@ -6623,12 +6779,8 @@ window.CI3D_LIVE_CATALOG = {
         },
         "faq": [
           {
-            "q": "Does Sitearound require local server installation?",
-            "a": "No. Sitearound is a Cloud SaaS platform accessible immediately via web browsers (app.sitearound.com) and mobile apps without on-premise servers."
-          },
-          {
-            "q": "What are the core modules of Sitearound?",
-            "a": "It consists of Sitearound CM (construction documentation, RFIs, submittals, schedules, inspections), Sitearound FM (facility and maintenance CMMS), and Construction IoT / AI Camera integrations."
+            "q": "Does Sitearound need a local server, and what modules are included?",
+            "a": "No on-premise server is needed—it runs as a Cloud SaaS via web (app.sitearound.com) and mobile apps, covering 3 core solutions: Sitearound CM (RFIs, submittals, schedules, ITP), Sitearound FM (facility CMMS), and Construction IoT / AI Cameras."
           },
           {
             "q": "How do Free, Standard, and Premium packages differ?",

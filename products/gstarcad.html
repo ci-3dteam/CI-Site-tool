@@ -8,7 +8,7 @@
     <title>GstarCAD | CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261210_v6">
-    <link rel="stylesheet" href="product-shell.css?v=20261211_v6">
+    <link rel="stylesheet" href="product-shell.css?v=20261211_v7">
 </head>
 <body data-custom-page="true">
     <div id="navbar-placeholder"></div>
@@ -749,7 +749,10 @@
                     { q: 'GstarCAD 2027 รองรับเครื่อง Mac (Apple Silicon M1-M4) และ Linux หรือไม่?', a: 'รองรับทั้ง 3 ระบบปฏิบัติการค่ะ ได้แก่ Windows 64-bit, macOS (รองรับชิป Apple M1 ขึ้นไปบน macOS 14-15) และ Linux 64-bit โดยดาวน์โหลดตัวติดตั้งแยกตามระบบได้จากแท็บดาวน์โหลดค่ะ' },
                     { q: 'ซื้อขาด (Perpetual) ต้องจ่ายรายปีไหม อัปเกรดอย่างไร?', a: 'แบบซื้อขาดสามารถใช้งานเวอร์ชันที่ซื้อได้ตลอดชีพโดยไม่บังคับต่อรายปีค่ะ หากในอนาคตต้องการอัปเกรดเป็นเวอร์ชันใหม่ (เช่น 2027) สามารถชำระเฉพาะค่าอัปเกรด (Upgrade Fee) ซึ่งประหยัดกว่าซื้อใหม่ทั้งชุดค่ะ' },
                     { q: 'GstarCAD Mechanical ต่างจากรุ่น Professional อย่างไร ใครควรใช้?', a: 'รุ่น Mechanical เพิ่มเครื่องมือเฉพาะทางงานผลิตและโรงงาน เช่น เปิดไฟล์ AutoCAD Mechanical (ACM) แบบสองทาง, คลังชิ้นส่วนมาตรฐานสากล (น็อต เฟือง แบริ่ง), ใส่ Balloon และสร้างตาราง Auto BOM อัตโนมัติค่ะ' },
-                    { q: 'เมื่อเปิดไฟล์งานขนาดใหญ่หรือ Xref ซับซ้อน GstarCAD ทำงานเร็วแค่ไหน?', a: 'GstarCAD 2027 ปรับปรุงเอ็นจินจัดการหน่วยความจำและการเร่งความเร็ว GPU ให้เปิดไฟล์ DWG ขนาดใหญ่ แพน ซูม และจัดการ Xref/PDF Underlay ได้ลื่นไหลกว่าเดิมมาก โดยใช้สเปกเครื่องประหยัดกว่า CAD ค่ายหลักค่ะ' }
+                    { q: 'เมื่อเปิดไฟล์งานขนาดใหญ่หรือ Xref ซับซ้อน GstarCAD ทำงานเร็วแค่ไหน?', a: 'GstarCAD 2027 ปรับปรุงเอ็นจินจัดการหน่วยความจำและการเร่งความเร็ว GPU ให้เปิดไฟล์ DWG ขนาดใหญ่ แพน ซูม และจัดการ Xref/PDF Underlay ได้ลื่นไหลกว่าเดิมมาก โดยใช้สเปกเครื่องประหยัดกว่า CAD ค่ายหลักค่ะ' },
+                    { q: 'เปิดแบบแล้วฟอนต์ไทย (SHX) เพี้ยนหรือสระลอย แก้ไขอย่างไร?', a: 'สามารถดาวน์โหลดชุดฟอนต์ไทยมาตรฐาน (Thai SHX Font Pack) จากแท็บดาวน์โหลดไปวางในโฟลเดอร์ Fonts ของ GstarCAD และตั้งค่า FONTALT ให้ตรงกับชุดฟอนต์ที่องค์กรใช้งาน จะแสดงผลภาษาไทยได้ถูกต้องไม่เพี้ยนค่ะ' },
+                    { q: 'USB Dongle กับ Softkey (Standalone / Network) ต่างกันอย่างไร?', a: 'USB Dongle เป็นคีย์ฮาร์ดแวร์เสียบย้ายเครื่องแบบออฟไลน์ได้ทันที เหมาะกับหน้างานที่ไม่มีเน็ต, Softkey Standalone ผูกสิทธิ์ด้วยรหัสกับเครื่องเดียว (ย้ายเครื่องผ่านระบบคืนสิทธิ์), ส่วน Network (GNLM) แชร์สิทธิ์ใช้ร่วมกันทั้งองค์กรผ่าน LAN/VPN ค่ะ' },
+                    { q: 'ย้ายจาก AutoCAD มาใช้ GstarCAD ต้องเรียนรู้ใหม่นานไหม?', a: 'ปรับตัวได้ภายในไม่กี่ชั่วโมงค่ะ เพราะหน้าตา Ribbon/Classic, คำสั่งย่อ (Command Alias), ไฟล์ตั้งค่าพิมพ์ .ctb/.stb, เทมเพลต .dwt และสคริปต์ AutoLISP/VLX ใช้รูปแบบเดียวกับ AutoCAD แทบทั้งหมดค่ะ' }
                 ]
             }
         },
@@ -1436,14 +1439,17 @@
                     { q: 'Does GstarCAD 2027 support Apple Silicon Macs (M1-M4) and Linux?', a: 'Yes. Dedicated native installers are available for Windows 64-bit, macOS (Apple M1+ on macOS 14-15), and Linux 64-bit in the Downloads tab.' },
                     { q: 'Do Perpetual licenses have annual fees or upgrade paths?', a: 'Perpetual licenses never expire and have no mandatory annual renewal. When you choose to move to a newer release such as 2027, you simply pay a lower upgrade fee instead of buying a new seat.' },
                     { q: 'How does GstarCAD Mechanical differ from Professional?', a: 'Mechanical is tailored for manufacturing and industrial engineering, adding bidirectional AutoCAD Mechanical (ACM) DWG support, standard parts libraries, intelligent balloons, Auto BOM, and shaft/gear calculators.' },
-                    { q: 'How does GstarCAD perform on large drawings with heavy Xrefs?', a: 'GstarCAD 2027 features an optimized memory engine and hardware acceleration for fast opening, panning, zooming, and PDF/Xref handling even on mid-range workstations.' }
+                    { q: 'How does GstarCAD perform on large drawings with heavy Xrefs?', a: 'GstarCAD 2027 features an optimized memory engine and hardware acceleration for fast opening, panning, zooming, and PDF/Xref handling even on mid-range workstations.' },
+                    { q: 'How do I fix broken Thai SHX fonts in DWG drawings?', a: 'Copy the standard Thai SHX font pack (available in the Download tab) into the GstarCAD Fonts folder and map FONTALT to your preferred fallback font so Thai characters and vowels render cleanly.' },
+                    { q: 'How do USB Dongle, Softkey, and Network licenses differ?', a: 'USB Dongle is a plug-and-play physical key ideal for offline PCs; Softkey Standalone activates via license code on one machine (transferable via return/activate); Network (GNLM) pools floating seats across LAN/VPN.' },
+                    { q: 'How fast can AutoCAD users transition to GstarCAD?', a: 'Most users adapt within hours—GstarCAD shares the familiar Ribbon/Classic workspace, command aliases, .ctb/.stb plot styles, .dwt templates, and AutoLISP/VLX workflows.' }
                 ]
             }
         }
     };
     </script>
     <script src="../cms-overrides.js?v=20261208"></script>
-    <script src="product-shell.js?v=20261211_v4"></script>
+    <script src="product-shell.js?v=20261211_v5"></script>
     <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

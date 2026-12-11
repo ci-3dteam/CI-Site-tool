@@ -8,7 +8,7 @@
     <title>Oracle Primavera P6 | CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261210_v6">
-    <link rel="stylesheet" href="product-shell.css?v=20261211_v6">
+    <link rel="stylesheet" href="product-shell.css?v=20261211_v7">
 </head>
 <body data-custom-page="true">
     <div id="navbar-placeholder"></div>
@@ -559,6 +559,14 @@ window.PRODUCT_CONFIG = {
                 {
                     "q": "ทำไมงานใหญ่และ EPC นิยมใช้ Primavera P6 แทน MS Project?",
                     "a": "เพราะ P6 รองรับกิจกรรมระดับหลายหมื่นถึงแสนรายการโดยไม่หน่วง, จัดการหลาย Baseline พร้อมกันได้ไม่จำกัด, ทำ Cross-Project CPM และ Enterprise Resource Pool ข้ามโครงการได้แม่นยำ และเป็นมาตรฐานไฟล์ .XER ที่เจ้าของโครงการและที่ปรึกษาส่วนใหญ่กำหนดไว้ในสัญญา TOR ค่ะ"
+                },
+                {
+                    "q": "ไฟล์ .xer ของ Primavera P6 เปิดข้ามเวอร์ชันได้หรือไม่?",
+                    "a": "เปิดข้ามเวอร์ชันได้ค่ะ โดยรุ่นใหม่สามารถเปิดไฟล์ .xer จากรุ่นเก่าได้ทันที และตอนส่งออก (Export) สามารถเลือกระบุเวอร์ชันเป้าหมายของไฟล์ .xer หรือใช้รูปแบบ .xml เพื่อให้ทีมที่ใช้ P6 เวอร์ชันเก่ากว่าเปิดต่อได้โดยไม่ติดปัญหาค่ะ"
+                },
+                {
+                    "q": "Primavera P6 รองรับการทำ Baseline และ Earned Value (EVM) ไหม?",
+                    "a": "รองรับเต็มรูปแบบค่ะ สามารถเก็บแผนตั้งต้น (Baseline) ได้หลายชุดเพื่อเทียบแผนเดิมกับแผนจริง วิเคราะห์ค่า SPI/CPI, สร้างกราฟ S-Curve และทำ Delay Analysis สำหรับรายงานความก้าวหน้าโครงการขนาดใหญ่และงาน EPC ค่ะ"
                 }
             ]
         }
@@ -1022,6 +1030,14 @@ window.PRODUCT_CONFIG = {
                 {
                     "q": "Why do large EPC tenders specify P6 over MS Project?",
                     "a": "P6 handles tens to hundreds of thousands of activities reliably, supports unlimited baselines, cross-project CPM, and enterprise resource pools, and produces contract-standard .XER files mandated by major project owners."
+                },
+                {
+                    "q": "Can Primavera P6 .xer files be shared across versions?",
+                    "a": "Yes. Newer P6 releases open older .xer schedules directly, and when exporting you can target an earlier .xer release version or use Primavera XML so partners on older versions open files cleanly."
+                },
+                {
+                    "q": "Does Primavera P6 support Baselines and Earned Value (EVM)?",
+                    "a": "Yes. P6 supports unlimited project baselines, SPI/CPI Earned Value tracking, S-Curve reporting, and delay/variance analysis required by EPC and infrastructure owners."
                 }
             ]
         }
@@ -1029,7 +1045,7 @@ window.PRODUCT_CONFIG = {
 };
     </script>
     <script src="../cms-overrides.js?v=20261208"></script>
-    <script src="product-shell.js?v=20261211_v4"></script>
+    <script src="product-shell.js?v=20261211_v5"></script>
     <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

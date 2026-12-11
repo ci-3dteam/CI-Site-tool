@@ -8,7 +8,7 @@
     <title>Bluebeam Revu 21 | CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261210_v6">
-    <link rel="stylesheet" href="product-shell.css?v=20261211_v6">
+    <link rel="stylesheet" href="product-shell.css?v=20261211_v7">
 </head>
 <body data-custom-page="true">
     <div id="navbar-placeholder"></div>
@@ -318,7 +318,9 @@
                     { q: 'ลูกค้าหรือผู้รับเหมาที่ไม่มีไลเซนส์ ใช้ Bluebeam Studio ได้ไหม?', a: 'เข้าร่วมได้ฟรีค่ะ เพียงสร้างบัญชี Bluebeam ID ฟรี เมื่อได้รับคำเชิญเข้า Studio Session แขกรับเชิญสามารถเปิดดูและใช้เครื่องมือ Markup คอมเมนต์บนแบบในห้องนั้นได้ทันทีโดยไม่ต้องซื้อ License ค่ะ' },
                     { q: 'แผน Bluebeam Max (AI) เพิ่มความสามารถอะไรจากแผน Complete บ้าง?', a: 'แผน Max เพิ่มชุดเครื่องมือ AI สำหรับงานก่อสร้าง ได้แก่ AI Drawing Review (ตรวจจับจุดผิดพลาดและแบบที่ขาด), AI Smart Overlay, AI Multi-View Stitching, Magic Markups, เชื่อม Studio เข้ากับ Revit โดยตรง และรองรับการเชื่อมต่อ AI ผ่าน MCP ค่ะ' },
                     { q: 'Quantity Link เชื่อมข้อมูลถอดปริมาณเข้า Excel ทำงานอย่างไร และอยู่ในแผนไหน?', a: 'Quantity Link (มีในแผน Complete และ Max) ช่วยผูกค่าการวัดความยาว พื้นที่ ปริมาตร และจำนวนนับบนไฟล์ PDF เข้ากับเซลล์ตาราง BOQ ใน Microsoft Excel โดยตรง เมื่อแก้ Markup บนแบบ ตัวเลขใน Excel จะอัปเดตตามอัตโนมัติค่ะ' },
-                    { q: 'ผู้ใช้งาน Revu 20 รุ่นซื้อขาด (Perpetual) เดิม ควรอัปเกรดเป็น Revu 21 หรือไม่?', a: 'Revu 20 ยุติการจำหน่ายและพัฒนาฟีเจอร์ใหม่แล้ว การเปลี่ยนมาใช้ Revu 21 Subscription จะได้ฟีเจอร์ล่าสุดอย่าง Bluebeam Web & Mobile, พื้นที่คลาวด์ไม่จำกัด, รองรับ Windows 11 ARM และอัปเดตความปลอดภัยต่อเนื่องค่ะ' }
+                    { q: 'ผู้ใช้งาน Revu 20 รุ่นซื้อขาด (Perpetual) เดิม ควรอัปเกรดเป็น Revu 21 หรือไม่?', a: 'Revu 20 ยุติการจำหน่ายและพัฒนาฟีเจอร์ใหม่แล้ว การเปลี่ยนมาใช้ Revu 21 Subscription จะได้ฟีเจอร์ล่าสุดอย่าง Bluebeam Web & Mobile, พื้นที่คลาวด์ไม่จำกัด, รองรับ Windows 11 ARM และอัปเดตความปลอดภัยต่อเนื่องค่ะ' },
+                    { q: 'Studio Projects กับ Studio Sessions ต่างกันอย่างไร?', a: 'Studio Projects ใช้เป็นคลังเก็บและจัดการไฟล์แบบก่อสร้างบนคลาวด์แบบ Check-in/Check-out เพื่อคุมเวอร์ชันเอกสาร ส่วน Studio Sessions ใช้เปิดแบบ PDF คอมเมนต์และมาร์กอัปร่วมกันแบบเรียลไทม์พร้อมกันหลายคนในไฟล์เดียวค่ะ' },
+                    { q: 'Overlay Pages และ Compare Documents ช่วยเทียบแบบแก้อย่างไร?', a: 'Overlay Pages ซ้อนแบบ 2 เวอร์ชันแยกสีให้เห็นจุดเปลี่ยนชัดเจนทันที ส่วน Compare Documents ตีกรอบเมฆ (Cloud Markup) ระบุทุกตำแหน่งที่แก้ไขพร้อมสรุปรายการ ช่วยลดโอกาสตกหล่นระหว่างตรวจแบบ Revision ใหม่ค่ะ' }
                 ]
             }
         },
@@ -578,14 +580,16 @@
                     { q: 'Can guests without a license join Bluebeam Studio?', a: 'Yes. Anyone invited to a Studio Session can sign in with a free Bluebeam ID and actively markup and comment inside that Session without holding a paid subscription.' },
                     { q: 'What AI and BIM capabilities are exclusive to the Bluebeam Max plan?', a: 'Bluebeam Max adds AI Drawing Review, AI Smart Overlay comparisons, AI Multi-View Stitching, Magic Markups, Connected Studio Sessions with Revit, and MCP integration to connect Revu with AI assistants.' },
                     { q: 'How does Quantity Link to Excel work, and which plan includes it?', a: 'Included in Complete and Max, Quantity Link binds PDF length, area, volume, and count measurements directly into live Microsoft Excel BOQ spreadsheets that update automatically whenever markups change.' },
-                    { q: 'Why should legacy Revu 20 Perpetual users upgrade to Revu 21?', a: 'Revu 20 is discontinued for new sales and feature updates. Moving to Revu 21 Subscription unlocks Bluebeam Web & Mobile, unlimited cloud storage, Windows 11 ARM support, and continuous feature and security updates.' }
+                    { q: 'Why should legacy Revu 20 Perpetual users upgrade to Revu 21?', a: 'Revu 20 is discontinued for new sales and feature updates. Moving to Revu 21 Subscription unlocks Bluebeam Web & Mobile, unlimited cloud storage, Windows 11 ARM support, and continuous feature and security updates.' },
+                    { q: 'What is the difference between Studio Projects and Sessions?', a: 'Studio Projects acts as a cloud document repository with check-in/check-out version control, while Studio Sessions lets multiple stakeholders mark up and review the same PDF drawings together in real time.' },
+                    { q: 'How do Overlay Pages and Compare Documents catch revisions?', a: 'Overlay Pages layers two drawing versions in distinct colors for instant visual comparison, while Compare Documents automatically clouds every detected difference into a reviewable revision summary.' }
                 ]
             }
         }
     };
     </script>
     <script src="../cms-overrides.js?v=20261208"></script>
-    <script src="product-shell.js?v=20261211_v4"></script>
+    <script src="product-shell.js?v=20261211_v5"></script>
     <script src="../cms-data.js?v=20261204"></script>
 </body>
 </html>

@@ -1595,7 +1595,7 @@
                             </div>
                             <div class="pub-key-cell">
                                 <span class="pub-key-label">ฐานข้อมูล AI พร้อมส่ง</span>
-                                <span class="pub-key-value" id="ghInfoTotals">10 สินค้า · 254 ลิงก์ · 100 คำถาม FAQ</span>
+                                <span class="pub-key-value" id="ghInfoTotals">10 สินค้า · 254 ลิงก์ · 119 คำถาม FAQ</span>
                             </div>
                             <div class="pub-key-cell">
                                 <span class="pub-key-label">Publish ล่าสุด</span>
@@ -1778,7 +1778,7 @@
 
     <div class="toast-wrap" id="toastWrap"></div>
 
-    <script src="cms-catalog.js?v=20261211_v6"></script>
+    <script src="cms-catalog.js?v=20261211_v7"></script>
     <script src="cms-data.js?v=20261208"></script>
     <script src="cms-overrides.js?v=20261208"></script>
     <script>
@@ -2071,12 +2071,67 @@
             switchView('product');
         }
 
+        function scrollAdminWindowInstant(y) {
+            const html = document.documentElement;
+            const prevBehavior = html.style.scrollBehavior;
+            html.style.scrollBehavior = 'auto';
+            window.scrollTo(0, Math.max(0, y));
+            html.style.scrollBehavior = prevBehavior;
+        }
+
+        function lockAdminScrollHeight(container, targetScrollY) {
+            if (!container || targetScrollY <= 0) return;
+            const neededDocH = Math.ceil(targetScrollY + window.innerHeight);
+            if (document.documentElement.scrollHeight >= neededDocH) return;
+
+            const curScrollY = window.scrollY || window.pageYOffset || 0;
+            const containerAbsTop = container.getBoundingClientRect().top + curScrollY;
+            let minH = Math.ceil(Math.max(container.offsetHeight, neededDocH - containerAbsTop));
+            container.style.minHeight = minH + 'px';
+            container.dataset.scrollLockMin = '1';
+
+            let curDocH = document.documentElement.scrollHeight;
+            if (curDocH > neededDocH) {
+                minH = Math.max(0, minH - (curDocH - neededDocH));
+                container.style.minHeight = minH + 'px';
+                curDocH = document.documentElement.scrollHeight;
+            }
+            if (curDocH < neededDocH) {
+                container.style.minHeight = Math.ceil(minH + (neededDocH - curDocH)) + 'px';
+            }
+        }
+
+        if (!window.__ci3dAdminScrollLockCleanupBound) {
+            window.__ci3dAdminScrollLockCleanupBound = true;
+            window.addEventListener('scroll', () => {
+                if ((window.scrollY || window.pageYOffset || 0) <= 12) {
+                    document.querySelectorAll('#panel-item-list, #view-product').forEach(el => {
+                        if (el.dataset && el.dataset.scrollLockMin === '1') {
+                            el.style.minHeight = '';
+                            delete el.dataset.scrollLockMin;
+                        }
+                    });
+                }
+            }, { passive: true });
+        }
+
         function switchProductTab(tabId) {
+            const prevScrollY = window.scrollY || window.pageYOffset || 0;
+            const viewEl = document.getElementById('view-product');
+            if (viewEl) { viewEl.style.minHeight = ''; delete viewEl.dataset.scrollLockMin; }
+            const listPanel = document.getElementById('panel-item-list');
+            if (listPanel) { listPanel.style.minHeight = ''; delete listPanel.dataset.scrollLockMin; }
+
             state.tab = tabId;
             state.activeSubCat = 'all';
             state.editLoc = null;
             state.editFaqIdx = null;
             renderProductWorkspace();
+
+            if (prevScrollY > 0) {
+                lockAdminScrollHeight(viewEl, prevScrollY);
+                scrollAdminWindowInstant(prevScrollY);
+            }
         }
 
         function switchAdminLang(l) {
@@ -2148,9 +2203,36 @@
         }
 
         function setAdminSubCat(cat) {
+            const wrap = document.getElementById('adminSubTabsWrap');
+            const oldBar = wrap ? wrap.querySelector('.dl-sub-tabs') : null;
+            const prevBarLeft = oldBar ? oldBar.scrollLeft : 0;
+            const beforeBarTop = oldBar ? oldBar.getBoundingClientRect().top : null;
+            const prevScrollY = window.scrollY || window.pageYOffset || 0;
+            const listPanel = document.getElementById('panel-item-list');
+
             state.activeSubCat = cat;
             renderSubTabsFilter();
+            if (listPanel) {
+                listPanel.style.minHeight = '';
+                delete listPanel.dataset.scrollLockMin;
+            }
             renderItemsList();
+
+            const newBar = wrap ? wrap.querySelector('.dl-sub-tabs') : null;
+            if (newBar) newBar.scrollLeft = prevBarLeft;
+
+            if (prevScrollY > 0) {
+                lockAdminScrollHeight(listPanel, prevScrollY);
+                scrollAdminWindowInstant(prevScrollY);
+                if (newBar && beforeBarTop !== null) {
+                    const diff = newBar.getBoundingClientRect().top - beforeBarTop;
+                    if (Math.abs(diff) > 0.5) {
+                        const adjustedY = Math.max(0, (window.scrollY || window.pageYOffset || 0) + diff);
+                        lockAdminScrollHeight(listPanel, adjustedY);
+                        scrollAdminWindowInstant(adjustedY);
+                    }
+                }
+            }
         }
 
         function populateGroupSelect() {

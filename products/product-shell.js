@@ -728,20 +728,103 @@
         btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
+    function scrollWindowInstant(y) {
+        const html = document.documentElement;
+        const prev = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        window.scrollTo(0, Math.max(0, y));
+        html.style.scrollBehavior = prev;
+    }
+
+    function clearScrollLockMinHeights() {
+        document.querySelectorAll('.dl-groups-container, .content-area').forEach(el => {
+            if (el.dataset && el.dataset.scrollLockMin === '1') {
+                el.style.minHeight = '';
+                delete el.dataset.scrollLockMin;
+            }
+        });
+    }
+
+    if (!window.__ci3dScrollLockCleanupBound) {
+        window.__ci3dScrollLockCleanupBound = true;
+        window.addEventListener('scroll', () => {
+            if ((window.scrollY || window.pageYOffset || 0) <= 12) {
+                clearScrollLockMinHeights();
+            }
+        }, { passive: true });
+    }
+
+    function lockScrollHeight(container, targetScrollY) {
+        if (!container || targetScrollY <= 0) return;
+        const neededDocH = Math.ceil(targetScrollY + window.innerHeight);
+        if (document.documentElement.scrollHeight >= neededDocH) return;
+
+        const curScrollY = window.scrollY || window.pageYOffset || 0;
+        const containerAbsTop = container.getBoundingClientRect().top + curScrollY;
+        let minH = Math.ceil(Math.max(container.offsetHeight, neededDocH - containerAbsTop));
+        container.style.minHeight = minH + 'px';
+        container.dataset.scrollLockMin = '1';
+
+        let curDocH = document.documentElement.scrollHeight;
+        if (curDocH > neededDocH) {
+            minH = Math.max(0, minH - (curDocH - neededDocH));
+            container.style.minHeight = minH + 'px';
+            curDocH = document.documentElement.scrollHeight;
+        }
+        if (curDocH < neededDocH) {
+            container.style.minHeight = Math.ceil(minH + (neededDocH - curDocH)) + 'px';
+        }
+    }
+
+    function nudgeHorizontalOnly(bar, btn) {
+        if (!bar || !btn || bar.scrollWidth <= bar.clientWidth + 1) return;
+        const btnLeft = btn.offsetLeft;
+        const btnRight = btnLeft + btn.offsetWidth;
+        const viewLeft = bar.scrollLeft;
+        const viewRight = viewLeft + bar.clientWidth;
+        if (btnLeft < viewLeft + 6 || btnRight > viewRight - 6) {
+            const targetLeft = Math.max(0, btnLeft - (bar.clientWidth - btn.offsetWidth) / 2);
+            bar.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
+    }
+
     function setGroupedTabCategory(tabKey, sectionId, cat) {
         if (!window.__activeGroupCats) window.__activeGroupCats = {};
         window.__activeGroupCats[tabKey] = cat || 'all';
         const sec = document.getElementById(sectionId);
+        const bar = sec ? sec.querySelector('.dl-sub-tabs') : null;
+        const container = sec ? sec.querySelector('.dl-groups-container') : null;
+        const prevScrollY = window.scrollY || window.pageYOffset || 0;
+        const beforeBarTop = bar ? bar.getBoundingClientRect().top : null;
+        let activeBtn = null;
+
         if (sec) {
             sec.querySelectorAll('.dl-sub-tab').forEach(btn => {
                 const isActive = btn.getAttribute('data-cat') === window.__activeGroupCats[tabKey];
                 btn.classList.toggle('active', isActive);
-                if (isActive && typeof btn.scrollIntoView === 'function') {
-                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                }
+                if (isActive) activeBtn = btn;
             });
         }
+        if (container) {
+            container.style.minHeight = '';
+            delete container.dataset.scrollLockMin;
+        }
+
         filterGroupedTab(tabKey, sectionId, true);
+
+        if (prevScrollY > 0) {
+            lockScrollHeight(container, prevScrollY);
+            scrollWindowInstant(prevScrollY);
+            if (bar && beforeBarTop !== null) {
+                const diff = bar.getBoundingClientRect().top - beforeBarTop;
+                if (Math.abs(diff) > 0.5) {
+                    const adjustedY = Math.max(0, (window.scrollY || window.pageYOffset || 0) + diff);
+                    lockScrollHeight(container, adjustedY);
+                    scrollWindowInstant(adjustedY);
+                }
+            }
+        }
+        nudgeHorizontalOnly(bar, activeBtn);
     }
 
     function filterGroupedTab(tabKey, sectionId, fromSubTabClick) {
@@ -1283,7 +1366,13 @@
         document.getElementById('selectedLinksCount').textContent = selectedPageLinkIds.size;
     }
 
-    function setLinkCategory(cat) { activeLinkCategory = cat; renderPageLinksSelector(); }
+    function setLinkCategory(cat) {
+        const body = document.querySelector('.email-modal-body');
+        const prevTop = body ? body.scrollTop : 0;
+        activeLinkCategory = cat;
+        renderPageLinksSelector();
+        if (body) body.scrollTop = prevTop;
+    }
     function togglePageLink(id) {
         if (selectedPageLinkIds.has(id)) selectedPageLinkIds.delete(id);
         else selectedPageLinkIds.add(id);
@@ -2261,12 +2350,30 @@
         const targetLink = document.querySelector(`.sidebar-menu a[data-tab="${tabId}"]`);
         const targetEl = document.getElementById(tabId);
         if (!targetLink || !targetEl) return false;
+
+        const prevScrollY = window.scrollY || window.pageYOffset || 0;
+        const contentArea = document.querySelector('.content-area');
+        const contentAbsTop = contentArea ? (contentArea.getBoundingClientRect().top + prevScrollY) : 0;
+        clearScrollLockMinHeights();
+
         menuLinks.forEach(item => item.classList.remove('active'));
         sections.forEach(sec => sec.classList.remove('active-section'));
         targetLink.classList.add('active');
         targetEl.classList.add('active-section');
-        if (updateUrl && window.history && window.history.replaceState) {
-            try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
+
+        if (updateUrl) {
+            if (window.history && window.history.replaceState) {
+                try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
+            }
+            if (prevScrollY > 0) {
+                const isMobile = window.innerWidth <= 900;
+                const stickyTop = Math.max(0, Math.round(contentAbsTop - 82));
+                const targetY = isMobile ? prevScrollY : Math.min(prevScrollY, stickyTop);
+                lockScrollHeight(contentArea, targetY);
+                scrollWindowInstant(targetY);
+            }
+            const sideMenu = targetLink.closest('.sidebar-menu');
+            nudgeHorizontalOnly(sideMenu, targetLink);
         }
         return true;
     }
