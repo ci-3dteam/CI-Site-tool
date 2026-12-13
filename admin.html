@@ -1728,7 +1728,7 @@
             <div class="gh-modal-body">
                 <div class="form-group" style="margin-bottom:12px;">
                     <label for="adminBuddyUrlInput">ลิงก์ห้องแชต Buddy Connect (สำหรับปุ่ม APP.AI ↗ หน้าแรก)</label>
-                    <input type="url" id="adminBuddyUrlInput" placeholder="https://app-ai.applicadthai.com/...">
+                    <input type="url" id="adminBuddyUrlInput" placeholder="https://ai.applicad.app/chat/agent/229">
                     <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">บันทึกแล้วกด Publish เพื่ออัปเดตลิงก์ให้ทีมทุกคนใช้เหมือนกัน</div>
                 </div>
 
@@ -3489,7 +3489,8 @@
         }
 
         const APPAI_CFG_KEY = 'ci3d_app_ai_config_v1';
-        const DEFAULT_BUDDY_PORTAL = 'https://app-ai.applicadthai.com/';
+        const DEFAULT_BUDDY_PORTAL = 'https://ai.applicad.app/chat/agent/229';
+        const LEGACY_BUDDY_PORTALS = ['https://app-ai.applicadthai.com/', 'https://app-ai.applicadthai.com', 'https://ai.applicad.app/', 'https://ai.applicad.app'];
 
         function openAppAiAdminModal() {
             let localCfg = {};
@@ -3498,7 +3499,8 @@
                 if (raw) localCfg = JSON.parse(raw) || {};
             } catch (e) {}
             const ovUrl = state.overrides && state.overrides.appAiConfig && state.overrides.appAiConfig.buddyUrl;
-            const buddyUrl = ovUrl || localCfg.buddyUrl || DEFAULT_BUDDY_PORTAL;
+            const rawBuddy = ovUrl || localCfg.buddyUrl || DEFAULT_BUDDY_PORTAL;
+            const buddyUrl = LEGACY_BUDDY_PORTALS.includes(String(rawBuddy).trim()) ? DEFAULT_BUDDY_PORTAL : rawBuddy;
 
             document.getElementById('adminBuddyUrlInput').value = buddyUrl;
             document.getElementById('adminAiProvider').value = localCfg.provider || 'none';

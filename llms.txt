@@ -4,6 +4,8 @@
 ## Machine-Readable Knowledge Endpoints
 - [Full Structured JSON API](https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json): Complete catalog of all 13 products, download links, trials, manuals, sales brochures, comparison summaries, and 143 FAQs.
 - [Full Markdown Knowledge Base](https://ci-3dteam.github.io/CI-Site-tool/api/ci3d-knowledge-base.md): RAG-ready document of all 13 products for AI assistants (Buddy Connect / APP.AI).
+- [Plain-Text Knowledge Base](https://ci-3dteam.github.io/CI-Site-tool/api/ci3d-knowledge-base.txt): Plain-text copy of the full knowledge base for AI Training file uploaders.
+- [APP.AI Buddy Chat (CI-3D Tools Helper)](https://ai.applicad.app/chat/agent/229): Direct AI assistant chat for CI-3D team.
 
 ## Product Pages
 - [Archicad (เวอร์ชันล่าสุด 30)](https://ci-3dteam.github.io/CI-Site-tool/products/archicad.html): ซอฟต์แวร์ BIM ออกแบบอาคาร 3D พร้อมข้อมูลขายและคู่มือ

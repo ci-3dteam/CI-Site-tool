@@ -1,14 +1,16 @@
 /* =====================================================================
    CI-3D TOOLS — APP.AI Smart Search & Assistant Engine (Homepage)
-   Indexes all 10 products (Downloads, Sub-Versions, Trials, Docs, Sales,
-   100 FAQs + live Admin overrides), connects directly to AppliCAD APP.AI
-   (https://ai.applicad.app/), and supports optional Live AI API mode
+   Indexes all 13 products (Downloads, Trials, Docs, Sales,
+   143 FAQs + live Admin overrides), connects directly to AppliCAD APP.AI
+   (https://ai.applicad.app/chat/agent/229), and supports optional Live AI API mode
    (APP.AI / OpenAI-compatible or Gemini API stored locally in browser).
    ===================================================================== */
 (function () {
     'use strict';
 
-    const DEFAULT_APPAI_URL = 'https://ai.applicad.app/';
+    const DEFAULT_APPAI_URL = 'https://ai.applicad.app/chat/agent/229';
+    const LEGACY_APPAI_URLS = ['https://ai.applicad.app/', 'https://ai.applicad.app', 'https://app-ai.applicadthai.com/', 'https://app-ai.applicadthai.com'];
+    function normalizeBuddyUrl(u) { const s = String(u || '').trim(); if (!s || !/^https?:\/\//i.test(s) || LEGACY_APPAI_URLS.includes(s)) return DEFAULT_APPAI_URL; return s; }
     const LIVE_KNOWLEDGE_API = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json';
     const API_CFG_KEY = 'ci3d_app_ai_config_v1';
     const ADMIN_OV_KEY = 'ci3d_admin_overrides_v3';
@@ -602,7 +604,7 @@
         try {
             const ov = loadAdminOverrides();
             const u = ov && ov.appAiConfig && ov.appAiConfig.buddyUrl;
-            if (u && /^https?:\/\//i.test(String(u).trim())) return String(u).trim();
+            if (u && /^https?:\/\//i.test(String(u).trim())) return normalizeBuddyUrl(u);
         } catch (e) {}
         return window.CI3D_BUDDY_CONNECT_URL || DEFAULT_APPAI_URL;
     }
@@ -614,7 +616,7 @@
             if (raw) {
                 const parsed = JSON.parse(raw);
                 const merged = Object.assign({ provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: pubUrl }, parsed);
-                if (!merged.buddyUrl || merged.buddyUrl === DEFAULT_APPAI_URL) merged.buddyUrl = pubUrl;
+                if (!merged.buddyUrl || LEGACY_APPAI_URLS.includes(String(merged.buddyUrl).trim()) || merged.buddyUrl === DEFAULT_APPAI_URL) merged.buddyUrl = pubUrl;
                 return merged;
             }
         } catch (e) {}
@@ -990,7 +992,7 @@
 
                     <div class="ai-field">
                         <label>ลิงก์ห้องแชต Buddy Connect ของฉัน (URL ปุ่ม APP.AI ↗)</label>
-                        <input type="url" id="aiCfgBuddyUrl" placeholder="https://ai.applicad.app/... (วางลิงก์ห้องแชต CI-3D Software Tools)">
+                        <input type="url" id="aiCfgBuddyUrl" placeholder="https://ai.applicad.app/chat/agent/229">
                     </div>
 
                     <div class="ai-field" style="background:var(--search-bg);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
