@@ -197,7 +197,7 @@
             text-shadow: 0 1px 8px rgba(2, 6, 23, 0.5);
         }
 
-        /* --- MINIMALIST APP.AI SEARCH BAR (HIGH-CONTRAST CAPSULE ON DARK HERO) --- */
+        /* --- MINIMALIST APP AI SEARCH BAR (HIGH-CONTRAST CAPSULE ON DARK HERO) --- */
         .ai-search-box-wrapper {
             max-width: 700px;
             width: 100%;
@@ -1290,7 +1290,7 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* --- APP.AI SETTINGS MODAL --- */
+        /* --- APP AI SETTINGS MODAL --- */
         .ai-modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1747,9 +1747,9 @@
             <span class="hero-aurora-sheen"></span>
         </div>
         <h1>TOOL PRODUCTS</h1>
-        <p>แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อการขาย</p>
+        <p id="homeHeroSub">แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อการขาย</p>
         
-        <!-- APP.AI SMART SEARCH BAR + VOICE + UPDATE BELL -->
+        <!-- APP AI SMART SEARCH BAR + VOICE + UPDATE BELL -->
         <div class="ai-search-box-wrapper" id="aiSearchWrapper">
             <div class="ai-search-bar" id="aiSearchBar">
                 <span class="ai-search-icon" aria-hidden="true">
@@ -1765,7 +1765,7 @@
                         <line x1="8.5" y1="21" x2="15.5" y2="21"></line>
                     </svg>
                 </button>
-                <button type="button" id="askAppAiBtn" class="ai-ask-btn" title="ค้นหาและสรุปข้อมูลด้วย APP.AI"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.75 4.4A7.2 7.2 0 1 0 17.6 12.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.7 16.7L20.1 21.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 3.3L17.45 6.25L20.4 7.2L17.45 8.15L16.5 11.1L15.55 8.15L12.6 7.2L15.55 6.25Z" fill="currentColor"/><path d="M20.6 1.8L21.1 3.15L22.45 3.65L21.1 4.15L20.6 5.5L20.1 4.15L18.75 3.65L20.1 3.15Z" fill="currentColor"/><path d="M20.8 8.2L21.25 9.35L22.4 9.8L21.25 10.25L20.8 11.4L20.35 10.25L19.2 9.8L20.35 9.35Z" fill="currentColor"/></svg><span>ค้นหา</span></button>
+                <button type="button" id="askAppAiBtn" class="ai-ask-btn" title="ค้นหาและสรุปข้อมูลด้วย APP AI"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.75 4.4A7.2 7.2 0 1 0 17.6 12.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.7 16.7L20.1 21.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 3.3L17.45 6.25L20.4 7.2L17.45 8.15L16.5 11.1L15.55 8.15L12.6 7.2L15.55 6.25Z" fill="currentColor"/><path d="M20.6 1.8L21.1 3.15L22.45 3.65L21.1 4.15L20.6 5.5L20.1 4.15L18.75 3.65L20.1 3.15Z" fill="currentColor"/><path d="M20.8 8.2L21.25 9.35L22.4 9.8L21.25 10.25L20.8 11.4L20.35 10.25L19.2 9.8L20.35 9.35Z" fill="currentColor"/></svg><span>ค้นหา</span></button>
                 <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิดแชต APP AI (ล็อกอินได้ทันที)">APP AI ↗</button>
                 <div class="upd-bell-wrap" id="updBellWrap">
                     <button type="button" id="updBellBtn" class="upd-bell-btn" onclick="toggleUpdatesPopover(event)" aria-label="การแจ้งเตือนอัปเดตสินค้าล่าสุด" aria-expanded="false" title="อัปเดตล่าสุด">
@@ -1809,7 +1809,7 @@
     <script src="navbar.js?v=20261214_v2"></script>
     <script src="cms-data.js?v=20261213_v3"></script>
     <script src="cms-catalog.js?v=20261213_v8"></script>
-    <script src="cms-overrides.js?v=20261208"></script>
+    <script src="cms-overrides.js?v=20261214_v1"></script>
     <script src="app-ai-search.js?v=20261214_v2"></script>
     <script>
         // Render Navbar with relative path
@@ -2139,8 +2139,73 @@
             if (e.key === 'Escape') closeUpdatesPopover();
         });
 
+        const HOME_DESC_EN = {
+            'archicad': 'BIM software for architectural 3D design & documentation',
+            'solibri': 'BIM model quality checking & clash detection',
+            'prota': 'All-in-one structural BIM analysis & design suite',
+            'primavera-p6': 'Enterprise construction project planning & scheduling',
+            'render': 'Real-time 3D visualization & rendering suite',
+            'gstarcad': 'Fast, DWG-compatible 2D/3D CAD software',
+            'idea-statica': 'Steel & concrete connection structural design',
+            'site-around': 'Construction project & site management platform',
+            'bluebeam': 'PDF markup, takeoff & collaboration for AEC',
+            'foxit-tools': 'Fast, lightweight PDF editor & eSign solution',
+            'sketchup': 'Intuitive 3D modeling for architecture & interiors',
+            'matterport': '3D laser scanning & Digital Twin platform',
+            'utilities': 'Essential support utilities (TeamViewer, Camtasia, PicPick)'
+        };
+
+        function getHomeLang() {
+            try {
+                return (localStorage.getItem('ci3d_lang') || localStorage.getItem('ci3d_archicad_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
+            } catch (e) { return 'th'; }
+        }
+
+        function applyHomeLanguage(lang) {
+            const isEn = String(lang || getHomeLang()).toLowerCase() === 'en';
+            document.documentElement.lang = isEn ? 'en' : 'th';
+            const sub = document.getElementById('homeHeroSub');
+            if (sub) {
+                sub.innerHTML = isEn
+                    ? 'Construction & BIM software resource hub for Sales and Support teams<br>Access installers, user guides, trial links, and sales materials'
+                    : 'แหล่งรวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง สำหรับฝ่ายขายและฝ่ายสนับสนุน<br>เข้าถึงเอกสารคู่มือการติดตั้ง และสื่อการขาย';
+            }
+            const inp = document.getElementById('aiSearchInput');
+            if (inp) {
+                inp.placeholder = isEn
+                    ? 'Search software, guides, brochures, or ask APP AI...'
+                    : 'ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP AI';
+            }
+            const askBtnSpan = document.querySelector('#askAppAiBtn span');
+            if (askBtnSpan) askBtnSpan.textContent = isEn ? 'Search' : 'ค้นหา';
+            const updTitle = document.querySelector('#updPopover .upd-pop-title span');
+            if (updTitle) updTitle.textContent = isEn ? 'Latest Updates' : 'อัปเดตล่าสุด';
+            if (Array.isArray(productDB) && productDB.length) renderProducts();
+        }
+        window.setLanguage = applyHomeLanguage;
+        window.addEventListener('ci3d:langchange', (e) => {
+            if (e && e.detail && e.detail.lang) applyHomeLanguage(e.detail.lang);
+        });
+
+        function loadPublishedHomeCards() {
+            try {
+                const raw = localStorage.getItem('ci3d_admin_overrides_v3');
+                if (raw) {
+                    const ov = JSON.parse(raw);
+                    if (ov && Array.isArray(ov.homeCards) && ov.homeCards.length) return ov.homeCards;
+                }
+            } catch (e) {}
+            if (window.CI3D_ADMIN_OVERRIDES && Array.isArray(window.CI3D_ADMIN_OVERRIDES.homeCards) && window.CI3D_ADMIN_OVERRIDES.homeCards.length) {
+                return window.CI3D_ADMIN_OVERRIDES.homeCards;
+            }
+            return null;
+        }
+
         window.onload = function () {
-            if (window.CI3D_CMS) {
+            const pubCards = loadPublishedHomeCards();
+            if (pubCards) {
+                productDB = pubCards.filter(p => !isAdminProductCard(p));
+            } else if (window.CI3D_CMS) {
                 productDB = window.CI3D_CMS.getHomeProducts().filter(p => !isAdminProductCard(p));
             } else {
                 const saved = localStorage.getItem('ci3d_products_v10');
@@ -2156,7 +2221,7 @@
                 localStorage.setItem('ci3d_products_v10', JSON.stringify(productDB));
             }
             renderUpdateNotifications();
-            renderProducts();
+            applyHomeLanguage(getHomeLang());
             setupAiSearch();
         };
 
@@ -2194,13 +2259,13 @@
                         ${iconContent}
                     </div>
                     <h3>${product.title}</h3>
-                    <p>${product.desc}</p>
+                    <p>${getHomeLang() === 'en' && HOME_DESC_EN[product.slug] ? HOME_DESC_EN[product.slug] : product.desc}</p>
                 </a>
                 `;
             });
         }
 
-        // APP.AI SEARCH ENGINE + VOICE MICROPHONE HOOK
+        // APP AI SEARCH ENGINE + VOICE MICROPHONE HOOK
         function setupAiSearch() {
             const aiWrapper = document.getElementById('aiSearchWrapper');
             const aiBar = document.getElementById('aiSearchBar');

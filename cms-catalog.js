@@ -519,7 +519,7 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Add-On เสริมเหล็ก Rebar 3D (Archicad 23–28 ล่าสุด 2025)",
                   "btnLabel": "Windows",
                   "btnPrimary": true,
-                  "url": "https://www.eptar.hu/cad_content/download_manager.php?eid=895"
+                  "url": "https://shop.eptar.hu/en"
                 },
                 {
                   "img": "../images/Logo BIM/Eptar.jpg",
@@ -1592,7 +1592,7 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "3D concrete Rebar Add-On (Archicad 23–28 Latest 2025)",
                   "btnLabel": "Windows",
                   "btnPrimary": true,
-                  "url": "https://www.eptar.hu/cad_content/download_manager.php?eid=895"
+                  "url": "https://shop.eptar.hu/en"
                 },
                 {
                   "img": "../images/Logo BIM/Eptar.jpg",
@@ -4526,7 +4526,7 @@ window.CI3D_LIVE_CATALOG = {
                   "img": "../images/Product logo/PROTA.png",
                   "title": "สมัครทดลองใช้ ProtaStructure",
                   "desc": "สร้างบัญชี Official Account เพื่อรับสิทธิ์ Trial",
-                  "url": "https://account.protasoftware.com/register",
+                  "url": "https://protasoftware.com/products/protastructure/",
                   "btnLabel": "ลงทะเบียน",
                   "btnPrimary": true
                 }
@@ -4741,13 +4741,6 @@ window.CI3D_LIVE_CATALOG = {
                   "url": "https://app-service.synology.me:8080/sharing/7tlmaV4Il",
                   "logoType": "excel",
                   "btnLabel": "ดาวน์โหลด"
-                },
-                {
-                  "logoType": "pdf",
-                  "title": "Prota Compare 2025 (PDF)",
-                  "desc": "เอกสาร Compare ฟีเจอร์รุ่น 2025",
-                  "btnLabel": "เปิด PDF",
-                  "url": "https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true"
                 },
                 {
                   "title": "ProtaStructure Suite 2026 What's New",
@@ -4968,7 +4961,7 @@ window.CI3D_LIVE_CATALOG = {
                   "img": "../images/Product logo/PROTA.png",
                   "title": "Register ProtaStructure Trial",
                   "desc": "Create an official Prota account to request trial",
-                  "url": "https://account.protasoftware.com/register",
+                  "url": "https://protasoftware.com/products/protastructure/",
                   "btnLabel": "Register",
                   "btnPrimary": true
                 }
@@ -5189,7 +5182,7 @@ window.CI3D_LIVE_CATALOG = {
                   "title": "Prota 2025 Compare (PDF)",
                   "desc": "2025 edition comparison document",
                   "btnLabel": "Open PDF",
-                  "url": "https://support.protasoftware.com/portal/api/kbArticles/306520000097213466/locale/en/attachments/lc5q6b55830b4df024d6682dfc302238a3886/content?portalId=edbsneff51a3817fa93c6f82be8e7ba2af11e17e042278976e04371f7d6dc28158321&inline=true"
+                  "url": "https://protasoftware.com/products/product-comparison-table/"
                 },
                 {
                   "title": "ProtaStructure Suite 2026 What's New",
@@ -6587,7 +6580,7 @@ window.CI3D_LIVE_CATALOG = {
                   "title": "ดาวน์โหลด Artlantis (Official)",
                   "desc": "หน้าดาวน์โหลดตัวติดตั้ง Artlantis ฉบับเต็ม",
                   "btnLabel": "ดาวน์โหลด",
-                  "url": "https://artlantis.com/en/download-artlantis/"
+                  "url": "https://artlantis.com/"
                 },
                 {
                   "logoType": "web",
@@ -6807,7 +6800,7 @@ window.CI3D_LIVE_CATALOG = {
                 {
                   "title": "Enscape อาจารย์แชมป์ Ndwork (ภาษาไทย)",
                   "desc": "วิดีโอสอน Enscape ภาษาไทย",
-                  "url": "https://www.youtube.com/@enscapendwork/videos",
+                  "url": "https://www.youtube.com/@ajchampndwork",
                   "logoType": "video",
                   "btnLabel": "เปิดคู่มือ"
                 },
@@ -7125,7 +7118,7 @@ window.CI3D_LIVE_CATALOG = {
                   "logoType": "web",
                   "title": "เว็บไซต์ทางการ Artlantis",
                   "desc": "หน้าเว็บไซต์ทางการและตัวอย่างผลงาน Artlantis",
-                  "url": "https://artlantis.com/en/homepage/",
+                  "url": "https://artlantis.com/",
                   "btnLabel": "Official Site"
                 }
               ]
@@ -7518,7 +7511,7 @@ window.CI3D_LIVE_CATALOG = {
                   "title": "Artlantis Official Download",
                   "desc": "Official Artlantis installer download page",
                   "btnLabel": "Download",
-                  "url": "https://artlantis.com/en/download-artlantis/"
+                  "url": "https://artlantis.com/"
                 },
                 {
                   "logoType": "web",
@@ -7738,7 +7731,7 @@ window.CI3D_LIVE_CATALOG = {
                 {
                   "title": "Enscape Aj. Champ Ndwork (Thai)",
                   "desc": "Thai YouTube tutorials",
-                  "url": "https://www.youtube.com/@enscapendwork/videos",
+                  "url": "https://www.youtube.com/@ajchampndwork",
                   "logoType": "video",
                   "btnLabel": "Docs"
                 },
@@ -8056,7 +8049,7 @@ window.CI3D_LIVE_CATALOG = {
                   "logoType": "web",
                   "title": "Artlantis Official Website",
                   "desc": "Official product homepage and showcase",
-                  "url": "https://artlantis.com/en/homepage/",
+                  "url": "https://artlantis.com/",
                   "btnLabel": "Official Site"
                 }
               ]
@@ -9391,7 +9384,7 @@ window.CI3D_LIVE_CATALOG = {
                   "title": "SketchUp Admin Guide",
                   "desc": "คู่มือจัดการสิทธิ์และ License ออนไลน์สำหรับแอดมิน",
                   "btnLabel": "เปิดคู่มือ",
-                  "url": "https://help.sketchup.com/en/sketchup-licenses-and-subscriptions/sketchup-licenses-and-subscriptions"
+                  "url": "https://help.sketchup.com/en"
                 },
                 {
                   "logoType": "web",
@@ -9713,7 +9706,7 @@ window.CI3D_LIVE_CATALOG = {
                   "title": "SketchUp Admin Guide",
                   "desc": "Online license and seat administration manual",
                   "btnLabel": "Open Guide",
-                  "url": "https://help.sketchup.com/en/sketchup-licenses-and-subscriptions/sketchup-licenses-and-subscriptions"
+                  "url": "https://help.sketchup.com/en"
                 },
                 {
                   "logoType": "web",

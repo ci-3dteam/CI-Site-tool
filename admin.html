@@ -8,13 +8,26 @@
     <title>Admin Studio | CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <style>
         :root {
             --bg-body: #f8fafc;
-            --bg-sidebar: #ffffff;
+            --bg-sidebar: rgba(255, 255, 255, 0.92);
             --bg-card: #ffffff;
             --bg-input: #ffffff;
             --bg-subtle: #f1f5f9;
+            --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.78) 100%);
+            --glass-border: rgba(226, 232, 240, 0.92);
+            --glass-shadow: 0 18px 44px -16px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            --nav-bg: rgba(255, 255, 255, 0.85);
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-light: #e2e8f0;
@@ -26,16 +39,21 @@
             --success: #10b981;
             --warning: #f59e0b;
             --purple: #8b5cf6;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-            --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 12px 28px -10px rgba(15, 23, 42, 0.14);
         }
 
+        [data-theme="dark"],
         .dark {
             --bg-body: #0f172a;
-            --bg-sidebar: #1e293b;
+            --bg-sidebar: rgba(15, 23, 42, 0.92);
             --bg-card: #1e293b;
             --bg-input: #0f172a;
             --bg-subtle: #0f172a;
+            --glass-bg: linear-gradient(150deg, rgba(30, 41, 59, 0.86) 0%, rgba(15, 23, 42, 0.82) 100%);
+            --glass-border: rgba(148, 163, 184, 0.22);
+            --glass-shadow: 0 22px 52px -16px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            --nav-bg: rgba(15, 23, 42, 0.85);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border-light: #334155;
@@ -43,9 +61,12 @@
             --accent: #3b82f6;
             --accent-hover: #60a5fa;
             --accent-soft: rgba(59, 130, 246, 0.16);
+            --shadow-sm: 0 2px 10px rgba(2, 6, 23, 0.24);
+            --shadow-md: 0 14px 32px -10px rgba(2, 6, 23, 0.48);
         }
 
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; -webkit-tap-highlight-color: transparent; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+        html { width: 100%; max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
         a:focus:not(:focus-visible), button:focus:not(:focus-visible), [role="button"]:focus:not(:focus-visible) { outline: none; }
         @media (hover: none), (pointer: coarse) {
             a:focus, a:focus-visible, button:focus, button:focus-visible, [role="button"]:focus, [role="button"]:focus-visible { outline: none !important; }
@@ -54,8 +75,11 @@
             background: var(--bg-body);
             color: var(--text-main);
             display: flex;
+            width: 100%;
+            max-width: 100%;
             height: 100vh;
             overflow: hidden;
+            -webkit-font-smoothing: antialiased;
             transition: background-color 0.2s, color 0.2s;
         }
 
@@ -167,8 +191,10 @@
         }
 
         .top-header {
-            height: 64px;
-            background: var(--bg-card);
+            min-height: 64px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border-light);
             display: flex;
             align-items: center;
@@ -176,7 +202,80 @@
             padding: 0 22px;
             gap: 12px;
             flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 30;
         }
+        .mobile-topbar-left {
+            display: none;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+            flex: 1;
+        }
+        .mobile-menu-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .mobile-brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 14.5px;
+        }
+        .mobile-brand-wrap span:first-child {
+            color: var(--accent);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .sidebar-close-btn {
+            display: none;
+        }
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: rgba(15, 23, 42, 0.52);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+        .sidebar-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .mobile-only-btn { display: none; }
+        .pub-label-short { display: none; }
+        .mobile-tabs-bar {
+            display: none;
+            background: var(--nav-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 8px 12px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .mobile-tabs-bar::-webkit-scrollbar { display: none; }
+        .mobile-tabs-bar .top-nav-tabs { width: max-content; }
 
         .top-nav-tabs {
             display: flex;
@@ -350,8 +449,15 @@
         .col-3 { grid-column: span 3; }
         @media (max-width: 960px) { .col-8, .col-6, .col-4, .col-3 { grid-column: span 12; } }
 
-        .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-        .field label { font-size: 12px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; max-width: 100%; }
+        .field label { font-size: 12px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
+        .btn-input-pair { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; }
+        .btn-input-pair input[type="text"] { flex: 1 1 150px; min-width: 0; }
+        .btn-input-pair label { white-space: nowrap; font-size: 11.5px; cursor: pointer; gap: 5px; flex-shrink: 0; }
+        .collapsible-panel-head { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .panel-card.editor-open .collapsible-panel-head { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
+        .editor-collapse-body { display: none; }
+        .panel-card.editor-open .editor-collapse-body { display: block; }
         input[type="text"], input[type="url"], input[type="password"], select, textarea {
             padding: 8px 12px;
             border-radius: 9px;
@@ -406,8 +512,10 @@
             border-radius: 12px;
             padding: 12px 14px;
             margin-bottom: 14px;
+            max-width: 100%;
+            overflow: hidden;
         }
-        .preview-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+        .preview-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
         .user-row-card {
             background: var(--bg-card);
             border: 1px solid var(--border-light);
@@ -416,14 +524,16 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px 14px;
             flex-wrap: wrap;
+            max-width: 100%;
         }
-        .user-row-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
-        .user-row-info { min-width: 0; flex: 1; }
-        .user-row-info h4 { font-size: 14px; font-weight: 600; color: var(--text-main); line-height: 1.35; }
-        .user-row-info p { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin-top: 1px; }
-        .user-row-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+        .user-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 260px; max-width: 100%; }
+        .user-row-info { min-width: 0; flex: 1 1 0; }
+        .user-row-info h4 { font-size: 14px; font-weight: 600; color: var(--text-main); line-height: 1.4; word-break: break-word; overflow-wrap: anywhere; }
+        .user-row-info p { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; margin-top: 2px; word-break: break-word; overflow-wrap: anywhere; }
+        .user-row-info code { word-break: break-all; font-size: 11.5px; background: var(--bg-subtle); padding: 1px 5px; border-radius: 5px; }
+        .user-row-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex-shrink: 0; }
         .pill-btn-preview {
             border: 1.5px solid var(--accent);
             color: var(--accent);
@@ -508,8 +618,11 @@
             display: grid;
             grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
             gap: 20px;
+            width: 100%;
+            max-width: 100%;
         }
-        @media (max-width: 980px) { .studio-grid { grid-template-columns: 1fr; } }
+        .studio-grid > * { min-width: 0; max-width: 100%; }
+        @media (max-width: 980px) { .studio-grid { grid-template-columns: minmax(0, 1fr); } }
 
         .studio-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
         .studio-tab {
@@ -521,24 +634,81 @@
             font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
+            transition: all 0.15s ease;
         }
         .studio-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+        .studio-file-drop {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            padding: 9px 12px;
+            border: 1.5px dashed var(--accent);
+            border-radius: 11px;
+            background: var(--accent-soft);
+            cursor: pointer;
+            transition: border-color 0.16s, background 0.16s;
+        }
+        .studio-file-drop:hover { border-color: var(--accent-hover); }
+        .studio-file-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: 7px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .studio-file-name {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            min-width: 0;
+            flex: 1 1 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .sr-only-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
 
         .studio-canvas-stage {
             background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
             border: 1px solid var(--border-light);
             border-radius: 14px;
-            padding: 20px;
+            padding: 18px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 16px;
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
         }
-        .dark .studio-canvas-stage { background: linear-gradient(135deg, #0f172a, #1e293b); }
+        .dark .studio-canvas-stage,
+        [data-theme="dark"] .studio-canvas-stage { background: linear-gradient(135deg, #0b1120, #1e293b); }
 
         #logoStudioCanvas {
-            width: 176px;
-            height: 176px;
+            width: min(176px, 52vw);
+            height: min(176px, 52vw);
+            max-width: 176px;
+            max-height: 176px;
             border-radius: 28px;
             box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.25);
         }
@@ -546,15 +716,16 @@
         .studio-size-row {
             display: flex;
             align-items: flex-end;
-            gap: 18px;
+            gap: 14px;
             flex-wrap: wrap;
             justify-content: center;
+            width: 100%;
         }
         .size-box { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: var(--text-muted); }
         .size-dark-wrap { background: #1e293b; padding: 8px; border-radius: 12px; display: inline-flex; }
         .size-light-wrap { background: #f8fafc; padding: 8px; border-radius: 12px; border: 1px solid #e2e8f0; display: inline-flex; }
 
-        .swatch-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+        .swatch-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; max-width: 100%; }
         .swatch {
             width: 28px;
             height: 28px;
@@ -562,13 +733,14 @@
             border: 2px solid transparent;
             cursor: pointer;
             transition: transform 0.14s;
+            flex-shrink: 0;
         }
         .swatch:hover { transform: scale(1.08); }
         .swatch.active { border-color: var(--text-main); box-shadow: 0 0 0 2px var(--accent-soft); }
 
-        .slider-row { display: flex; align-items: center; gap: 10px; }
-        .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
-        .slider-val { font-size: 12px; font-weight: 600; min-width: 40px; text-align: right; color: var(--accent); }
+        .slider-row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 100%; min-width: 0; }
+        .slider-row input[type="range"] { flex: 1 1 0; min-width: 0; width: 100%; accent-color: var(--accent); }
+        .slider-val { font-size: 12px; font-weight: 600; min-width: 40px; flex-shrink: 0; text-align: right; color: var(--accent); }
 
         /* Sub-versions editor rows */
         .subver-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
@@ -584,26 +756,34 @@
         }
         @media (max-width: 780px) { .subver-row { grid-template-columns: 1fr; } }
 
-        /* Auth Gate */
+        /* Auth Gate — Liquid Glass Block */
         .admin-auth-gate {
             position: fixed;
             inset: 0;
             z-index: 99999;
-            background: rgba(15, 23, 42, 0.82);
-            backdrop-filter: blur(14px);
+            background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.22), transparent 55%),
+                        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.18), transparent 55%),
+                        rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
         }
         .admin-auth-gate.unlocked { display: none; }
+        body.admin-locked .admin-sidebar,
+        body.admin-locked .main-wrapper,
+        body.admin-locked .sidebar-backdrop { display: none !important; }
         .admin-auth-card {
             width: 100%;
-            max-width: 390px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: 16px;
-            box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.55);
+            max-width: 400px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(1.3);
+            -webkit-backdrop-filter: blur(20px) saturate(1.3);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
             padding: 24px;
         }
         .gate-err { color: var(--danger); font-size: 12.5px; margin-top: 6px; display: none; }
@@ -1010,23 +1190,26 @@
             position: fixed;
             inset: 0;
             z-index: 9998;
-            background: rgba(15, 23, 42, 0.5);
-            backdrop-filter: blur(6px);
+            background: rgba(15, 23, 42, 0.54);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 14px;
         }
         .gh-modal-backdrop.open { display: flex; }
         .gh-modal-card {
             width: 100%;
-            max-width: 490px;
+            max-width: 500px;
             max-height: 90vh;
             overflow-y: auto;
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: 18px;
-            box-shadow: 0 24px 56px -16px rgba(15, 23, 42, 0.35);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(1.25);
+            -webkit-backdrop-filter: blur(20px) saturate(1.25);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
         }
         .gh-modal-head {
             padding: 16px 20px;
@@ -1098,15 +1281,256 @@
         }
         .gh-guide a { color: var(--accent); font-weight: 500; }
 
-        @media (max-width: 820px) {
-            body { flex-direction: column; height: auto; overflow: auto; }
-            .admin-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-light); }
-            .sidebar-scroll { max-height: 220px; }
-            .admin-content { padding: 16px; }
+        /* Panel card safe box-sizing */
+        .panel-card, .product-hero-bar, .main-wrapper, .admin-content, .pub-shell, .pub-hero-card, .pub-key-card, .pub-table-card {
+            max-width: 100%;
+            min-width: 0;
+        }
+        .search-input-inline { width: 240px; max-width: 100%; }
+        .panel-head-meta { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+        .pub-inline-row { display: flex; gap: 8px; width: 100%; min-width: 0; }
+        .pub-inline-row input { flex: 1 1 0; min-width: 0; }
+
+        @media (max-width: 960px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            .main-wrapper {
+                width: 100%;
+                overflow: visible;
+            }
+            .admin-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: min(300px, 86vw);
+                z-index: 950;
+                background: var(--glass-bg);
+                backdrop-filter: blur(22px) saturate(1.3);
+                -webkit-backdrop-filter: blur(22px) saturate(1.3);
+                border-right: 1px solid var(--glass-border);
+                box-shadow: var(--glass-shadow);
+                transform: translateX(-104%);
+                transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .admin-sidebar.drawer-open {
+                transform: translateX(0);
+            }
+            .sidebar-close-btn {
+                display: inline-flex;
+            }
+            .sidebar-scroll {
+                max-height: none;
+                padding-bottom: 32px;
+            }
+            .top-header {
+                min-height: 58px;
+                padding: 0 12px;
+                gap: 8px;
+            }
+            .top-header > .top-nav-tabs {
+                display: none;
+            }
+            .mobile-topbar-left {
+                display: flex;
+            }
+            .mobile-only-btn {
+                display: inline-flex;
+            }
+            .desktop-only-btn {
+                display: none !important;
+            }
+            .mobile-tabs-bar.has-tabs {
+                display: block;
+            }
+            .header-actions {
+                gap: 6px;
+            }
+            .header-actions .btn-publish {
+                padding: 6px 11px;
+                font-size: 12px;
+            }
+            .pub-label-full { display: none; }
+            .pub-label-short { display: inline; }
+            .admin-content {
+                padding: 14px 12px 44px;
+                overflow: visible;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .product-hero-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px 15px;
+                gap: 12px;
+                border-radius: 14px;
+            }
+            .hero-left {
+                align-items: flex-start;
+                gap: 11px;
+            }
+            .hero-logo {
+                width: 44px;
+                height: 44px;
+            }
+            .hero-title {
+                font-size: 17px;
+            }
+            .hero-desc {
+                font-size: 12px;
+                line-height: 1.45;
+            }
+            #adminLangSwitch {
+                width: 100% !important;
+            }
+            .dl-sub-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 5px;
+                gap: 5px;
+            }
+            .dl-sub-tabs::-webkit-scrollbar { display: none; }
+            .dl-sub-tab {
+                flex-shrink: 0;
+                white-space: nowrap;
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+            .panel-card {
+                padding: 14px;
+                border-radius: 14px;
+                margin-bottom: 14px;
+            }
+            .panel-head {
+                gap: 10px;
+                padding-bottom: 10px;
+                margin-bottom: 12px;
+            }
+            .search-input-inline {
+                width: 100%;
+                max-width: 100%;
+            }
+            .preview-stage {
+                padding: 10px;
+            }
+            /* Match main product page (.row-card) stacked mobile layout — ZERO overlap */
+            .user-row-card,
+            .admin-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 13px 13px;
+            }
+            .user-row-left {
+                width: 100%;
+                flex: none;
+                align-items: flex-start;
+                gap: 11px;
+            }
+            .drag-grip {
+                display: none;
+            }
+            .user-row-actions,
+            .admin-row-actions {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 6px;
+                padding-top: 9px;
+                border-top: 1px solid var(--border-light);
+            }
+            .pill-btn-preview,
+            .copy-pill-preview {
+                font-size: 11.5px;
+                padding: 5px 11px;
+            }
+            .studio-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+            .studio-tabs::-webkit-scrollbar { display: none; }
+            .studio-tab {
+                flex-shrink: 0;
+                white-space: nowrap;
+                padding: 7px 11px;
+                font-size: 12px;
+            }
+            .studio-canvas-stage {
+                padding: 15px 12px;
+            }
+            .pub-hero-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+                gap: 12px;
+            }
+            .pub-hero-title { font-size: 18px; }
+            .pub-sec-head {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .pub-sec-actions {
+                width: 100%;
+            }
+            .pub-sec-actions .btn,
+            .pub-sec-actions .btn-pill-soft,
+            .pub-sec-actions .btn-pill-accent {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            .pub-key-head,
+            .pub-table-head,
+            .pub-table-foot {
+                padding: 12px 14px;
+            }
+            .pub-key-cell {
+                padding: 12px 14px;
+            }
+            .pub-table th,
+            .pub-table td {
+                padding: 10px 12px;
+                font-size: 12.5px;
+            }
+            .pub-table td:first-child {
+                white-space: normal;
+            }
+            .gh-modal-head,
+            .gh-modal-body,
+            .gh-modal-foot {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            .gh-modal-foot {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .toast-wrap {
+                left: 12px;
+                right: 12px;
+                bottom: 14px;
+                align-items: stretch;
+            }
+            .toast {
+                white-space: normal;
+                justify-content: center;
+                text-align: center;
+                font-size: 12.5px;
+            }
         }
     </style>
 </head>
-<body>
+<body class="admin-locked">
     <!-- AUTH GATE -->
     <div id="adminAuthGate" class="admin-auth-gate">
         <div class="admin-auth-card">
@@ -1138,20 +1562,27 @@
         </div>
     </div>
 
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileDrawer()"></div>
+
     <!-- SIDEBAR -->
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-brand">
             <a href="index.html" class="brand-link">
-                <span>CI3D TOOLS</span>
+                <span style="color:var(--accent);letter-spacing:0.3px;">CI-3D TOOLS</span>
                 <span class="brand-pill">ADMIN</span>
             </a>
-            <button type="button" class="icon-btn" id="darkModeToggle" title="สลับโหมดสว่าง/มืด">
-                <i data-lucide="moon" id="themeIcon" style="width:16px;height:16px;"></i>
-            </button>
+            <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="icon-btn" id="darkModeToggle" title="สลับโหมดสว่าง/มืด">
+                    <i data-lucide="moon" id="themeIcon" style="width:16px;height:16px;"></i>
+                </button>
+                <button type="button" class="icon-btn sidebar-close-btn" onclick="closeMobileDrawer()" aria-label="ปิดเมนู">
+                    <i data-lucide="x" style="width:16px;height:16px;"></i>
+                </button>
+            </div>
         </div>
         <div class="sidebar-scroll">
             <button type="button" class="menu-label-toggle" id="sidebarProductsToggle" onclick="toggleSidebarProducts()" aria-expanded="true">
-                <span>จัดการสินค้า (Products)</span>
+                <span>จัดการสินค้า (13 Products)</span>
                 <i data-lucide="chevron-down" class="chev"></i>
             </button>
             <ul class="admin-menu" id="sidebarProducts"></ul>
@@ -1166,7 +1597,7 @@
                 <li>
                     <a id="navLogoStudio" onclick="switchView('logo-studio')">
                         <span class="menu-left"><i data-lucide="sparkles"></i><span>สร้าง Logo กรอบขาว</span></span>
-                        <span class="sidebar-cnt" style="background:var(--accent-soft);color:var(--accent);">NEW</span>
+                        <span class="sidebar-cnt" style="background:var(--accent-soft);color:var(--accent);">STUDIO</span>
                     </a>
                 </li>
                 <li>
@@ -1192,17 +1623,32 @@
     <!-- MAIN -->
     <div class="main-wrapper">
         <header class="top-header">
+            <div class="mobile-topbar-left">
+                <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()" aria-label="เปิดเมนูสินค้าและเครื่องมือ">
+                    <i data-lucide="menu" style="width:18px;height:18px;"></i>
+                </button>
+                <a href="index.html" class="mobile-brand-wrap">
+                    <span>CI-3D TOOLS</span>
+                    <span class="brand-pill">ADMIN</span>
+                </a>
+            </div>
             <div class="top-nav-tabs" id="productTopTabs"></div>
             <div class="header-actions">
-                <button type="button" class="btn btn-outline btn-sm" onclick="switchView('logo-studio')">
+                <button type="button" class="icon-btn mobile-only-btn" id="mobileThemeToggle" onclick="toggleAdminTheme()" title="สลับโหมดสว่าง/มืด">
+                    <i data-lucide="moon" id="mobileThemeIcon" style="width:16px;height:16px;"></i>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm desktop-only-btn" onclick="switchView('logo-studio')">
                     <i data-lucide="sparkles"></i><span>Logo Studio</span>
                 </button>
-                <button type="button" id="btnHeaderPublish" class="btn btn-publish btn-sm" onclick="switchView('backup')" title="Publish ข้อมูลขึ้นเว็บออนไลน์และอัปเดต Buddy Connect AI">
+                <button type="button" id="btnHeaderPublish" class="btn btn-publish btn-sm" onclick="switchView('backup')" title="Publish ข้อมูลขึ้นเว็บออนไลน์และอัปเดต APP AI">
                     <span class="pub-dot" id="headerPublishDot"></span>
-                    <i data-lucide="cloud-upload"></i><span id="headerPublishText">Publish ขึ้นเว็บ + AI</span>
+                    <i data-lucide="cloud-upload"></i><span id="headerPublishText">Publish</span>
                 </button>
             </div>
         </header>
+        <div class="mobile-tabs-bar has-tabs" id="mobileProductTabsBar">
+            <div class="top-nav-tabs" id="mobileProductTopTabs"></div>
+        </div>
 
         <main class="admin-content">
             <!-- VIEW 1: PRODUCT MANAGER (100% Aligned with User Page Tabs) -->
@@ -1219,8 +1665,8 @@
                         </div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <select id="adminLangSwitch" onchange="switchAdminLang(this.value)" style="width:auto;padding:6px 10px;font-size:12.5px;font-weight:600;">
-                            <option value="th">ภาษาไทย (TH)</option>
+                        <select id="adminLangSwitch" onchange="switchAdminLang(this.value)" title="ฐานความรู้ APP AI ซิงก์จากข้อมูลภาษาไทย (TH)" style="width:auto;padding:6px 10px;font-size:12.5px;font-weight:600;">
+                            <option value="th">ภาษาไทย (TH · ซิงก์ AI)</option>
                             <option value="en">English (EN)</option>
                         </select>
                     </div>
@@ -1231,11 +1677,17 @@
 
                 <!-- Add / Edit Item Panel (For Install / Trial / Docs / Sales) -->
                 <div id="panel-item-editor" class="panel-card">
-                    <div class="panel-head">
-                        <h2 class="panel-title" id="itemFormHeading"><i data-lucide="plus-circle"></i> เพิ่มรายการใหม่ในหมวดนี้</h2>
-                        <span style="font-size:12px;color:var(--text-muted);">บันทึกแล้วซิงก์เข้าหน้าผู้ใช้ทันที (มาตรฐานโลโก้กรอบขาวเหมือนกันทุกหน้า)</span>
+                    <div class="panel-head collapsible-panel-head">
+                        <div style="min-width:0;">
+                            <h2 class="panel-title" id="itemFormHeading"><i data-lucide="plus-circle"></i> เพิ่มรายการใหม่ในหมวดนี้</h2>
+                            <div class="panel-head-meta">บันทึกแล้วซิงก์เข้าหน้าผู้ใช้ทันที (มาตรฐานโลโก้กรอบขาวเหมือนกันทุกหน้า)</div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnToggleItemEditor" onclick="toggleItemEditor()">
+                            <i data-lucide="plus"></i><span>เพิ่มรายการใหม่</span>
+                        </button>
                     </div>
 
+                    <div class="editor-collapse-body" id="itemEditorBody">
                     <!-- Live User Card Preview -->
                     <div class="preview-stage">
                         <div class="preview-label">
@@ -1278,9 +1730,9 @@
                         </div>
                         <div class="field col-4">
                             <label>ข้อความปุ่มที่ 1</label>
-                            <div style="display:flex;gap:8px;align-items:center;">
+                            <div class="btn-input-pair">
                                 <input type="text" id="fBtn1" placeholder="ดาวน์โหลด / macOS / เปิดเอกสาร" oninput="updateLivePreview()">
-                                <label style="white-space:nowrap;font-size:11.5px;cursor:pointer;gap:4px;">
+                                <label>
                                     <input type="checkbox" id="fBtn1Primary" onchange="updateLivePreview()"> ปุ่มสีน้ำเงิน
                                 </label>
                             </div>
@@ -1292,9 +1744,9 @@
                         </div>
                         <div class="field col-4">
                             <label>ข้อความปุ่มที่ 2</label>
-                            <div style="display:flex;gap:8px;align-items:center;">
+                            <div class="btn-input-pair">
                                 <input type="text" id="fBtn2" placeholder="Windows / v6.0 / Subscription" oninput="updateLivePreview()">
-                                <label style="white-space:nowrap;font-size:11.5px;cursor:pointer;gap:4px;">
+                                <label>
                                     <input type="checkbox" id="fBtn2Primary" onchange="updateLivePreview()"> ปุ่มสีน้ำเงิน
                                 </label>
                             </div>
@@ -1313,10 +1765,10 @@
                             <input type="hidden" id="fLogoVal" value="pdf">
                         </div>
 
-                        <!-- Optional Expandable Sub-Versions Drawer -->
-                        <div class="field col-12">
+                        <!-- Legacy Sub-Versions (hidden unless editing a legacy drawer item) -->
+                        <div class="field col-12" id="subVerFieldWrap" style="display:none;">
                             <label>
-                                <span>รายการเวอร์ชันย่อยในลิ้นชัก (ไม่บังคับ — สำหรับรวมหลายเวอร์ชันในการ์ดเดียว เช่น Template / Eptar)</span>
+                                <span>รายการเวอร์ชันย่อย (โครงสร้างเดิม)</span>
                                 <button type="button" class="btn btn-outline btn-xs" onclick="addSubVerDraftRow()">+ เพิ่มเวอร์ชันย่อย</button>
                             </label>
                             <div id="subVerDraftList" class="subver-list"></div>
@@ -1325,46 +1777,56 @@
 
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
                         <button type="button" class="btn btn-primary" onclick="saveItem()"><i data-lucide="save"></i> บันทึกรายการ</button>
-                        <button type="button" class="btn btn-outline" id="btnCancelEdit" onclick="resetItemForm()" style="display:none;"><i data-lucide="x"></i> ยกเลิกการแก้ไข</button>
+                        <button type="button" class="btn btn-outline" id="btnCancelEdit" onclick="cancelItemEditor()" style="display:none;"><i data-lucide="x"></i> ยกเลิกการแก้ไข</button>
+                    </div>
                     </div>
                 </div>
 
                 <!-- Items List (Grouped Just Like User Page!) -->
                 <div id="panel-item-list" class="panel-card">
                     <div class="panel-head">
-                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
                             <h2 class="panel-title"><i data-lucide="list"></i> รายการทั้งหมดในแท็บนี้</h2>
-                            <span style="font-size:11.5px;color:var(--text-muted);">คลิกซ้ายค้างลากวางเพื่อสลับลำดับ · ปุ่ม ⤒ ⤓ เลื่อนบนสุด/ล่างสุด</span>
+                            <span class="panel-head-meta">ลากสลับลำดับบนเดสก์ท็อป · หรือกดปุ่ม ⤒ ⤓ เพื่อเลื่อนบนสุด/ล่างสุด</span>
                         </div>
-                        <input type="text" id="adminSearchInput" placeholder="ค้นหารายการ..." oninput="renderItemsList()" style="width:220px;">
+                        <input type="text" id="adminSearchInput" class="search-input-inline" placeholder="ค้นหารายการ..." oninput="renderItemsList()">
                     </div>
                     <div id="adminGroupsList"></div>
                 </div>
 
                 <!-- FAQ Editor & List -->
                 <div id="panel-faq-manager" style="display:none;">
-                    <div class="panel-card">
-                        <div class="panel-head">
-                            <h2 class="panel-title" id="faqFormHeading"><i data-lucide="help-circle"></i> เพิ่มคำถามที่พบบ่อย (FAQ)</h2>
-                        </div>
-                        <div class="form-grid">
-                            <div class="field col-12">
-                                <label>คำถาม (Question) *</label>
-                                <input type="text" id="fFaqQ" placeholder="เช่น Archicad 30 รองรับ Mac ชิป M4 หรือไม่?">
+                    <div class="panel-card" id="panel-faq-editor">
+                        <div class="panel-head collapsible-panel-head">
+                            <div style="min-width:0;">
+                                <h2 class="panel-title" id="faqFormHeading"><i data-lucide="help-circle"></i> เพิ่มคำถามที่พบบ่อย (FAQ)</h2>
+                                <div class="panel-head-meta">คำถามที่บันทึกจะซิงก์เข้าหน้าสินค้าและฐานความรู้ APP AI ทันที</div>
                             </div>
-                            <div class="field col-12">
-                                <label>คำตอบ (Answer) *</label>
-                                <textarea id="fFaqA" placeholder="พิมพ์คำตอบที่กระชับและชัดเจน..."></textarea>
-                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="btnToggleFaqEditor" onclick="toggleFaqEditor()">
+                                <i data-lucide="plus"></i><span>เพิ่มคำถาม FAQ</span>
+                            </button>
                         </div>
-                        <div style="display:flex;gap:10px;">
-                            <button type="button" class="btn btn-primary" onclick="saveFaq()"><i data-lucide="save"></i> บันทึกคำถาม</button>
-                            <button type="button" class="btn btn-outline" id="btnCancelFaq" onclick="resetFaqForm()" style="display:none;">ยกเลิก</button>
+                        <div class="editor-collapse-body" id="faqEditorBody">
+                            <div class="form-grid">
+                                <div class="field col-12">
+                                    <label>คำถาม (Question) *</label>
+                                    <input type="text" id="fFaqQ" placeholder="เช่น Archicad 29 รองรับ Mac ชิป M4 หรือไม่?">
+                                </div>
+                                <div class="field col-12">
+                                    <label>คำตอบ (Answer) *</label>
+                                    <textarea id="fFaqA" placeholder="พิมพ์คำตอบที่กระชับและชัดเจน..."></textarea>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                <button type="button" class="btn btn-primary" onclick="saveFaq()"><i data-lucide="save"></i> บันทึกคำถาม</button>
+                                <button type="button" class="btn btn-outline" id="btnCancelFaq" onclick="cancelFaqEditor()" style="display:none;">ยกเลิก</button>
+                            </div>
                         </div>
                     </div>
                     <div class="panel-card">
                         <div class="panel-head">
-                            <h2 class="panel-title"><i data-lucide="messages-square"></i> รายการคำถามที่พบบ่อย</h2>
+                            <h2 class="panel-title"><i data-lucide="messages-square"></i> รายการคำถามที่พบบ่อย <span id="faqListCountPill" class="g-pill">0</span></h2>
+                            <input type="text" id="adminFaqSearchInput" class="search-input-inline" placeholder="ค้นหาคำถาม FAQ..." oninput="renderFaqList()">
                         </div>
                         <div id="adminFaqList" class="admin-list"></div>
                     </div>
@@ -1401,7 +1863,11 @@
                             <div id="studio-pane-upload">
                                 <div class="field" style="margin-bottom:12px;">
                                     <label>เลือกรูปโลโก้จากเครื่อง (PNG / JPG / SVG)</label>
-                                    <input type="file" id="studioFileInput" accept="image/*" onchange="handleStudioImageUpload(event)" style="padding:8px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);cursor:pointer;">
+                                    <label class="studio-file-drop" for="studioFileInput">
+                                        <span class="studio-file-btn"><i data-lucide="upload" style="width:13px;height:13px;"></i> เลือกไฟล์</span>
+                                        <span class="studio-file-name" id="studioFileName">ยังไม่ได้เลือกไฟล์รูปภาพ</span>
+                                        <input type="file" id="studioFileInput" class="sr-only-input" accept="image/*" onchange="handleStudioImageUpload(event)">
+                                    </label>
                                 </div>
                                 <div class="field" style="margin-bottom:12px;">
                                     <label>สีพื้นหลังด้านในโลโก้ (กรณีโลโก้พื้นใส)</label>
@@ -1511,19 +1977,27 @@
                     </div>
                     <a href="index.html" target="_blank" class="btn btn-outline btn-sm"><i data-lucide="external-link"></i> เปิดหน้าแรก</a>
                 </div>
-                <div class="panel-card">
-                    <div class="panel-head">
-                        <h2 class="panel-title" id="homeFormHeading"><i data-lucide="plus-circle"></i> เพิ่ม / แก้ไขการ์ดหน้าแรก</h2>
+                <div class="panel-card" id="panel-home-editor">
+                    <div class="panel-head collapsible-panel-head">
+                        <div style="min-width:0;">
+                            <h2 class="panel-title" id="homeFormHeading"><i data-lucide="plus-circle"></i> เพิ่ม / แก้ไขการ์ดหน้าแรก</h2>
+                            <div class="panel-head-meta">บันทึกแล้วเข้าคิว Publish ขึ้นหน้าแรกออนไลน์ (<code>index.html</code>) พร้อมปุ่มจัดลำดับ ↑ ↓</div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnToggleHomeEditor" onclick="toggleHomeEditor()">
+                            <i data-lucide="plus"></i><span>เพิ่มการ์ดหน้าแรก</span>
+                        </button>
                     </div>
-                    <div class="form-grid">
-                        <div class="field col-4"><label>ชื่อสินค้า *</label><input type="text" id="hTitle" placeholder="เช่น ARCHICAD"></div>
-                        <div class="field col-4"><label>ลิงก์ปลายทาง *</label><input type="text" id="hLink" placeholder="products/archicad.html"></div>
-                        <div class="field col-4"><label>พาธรูปโลโก้ / Data URL</label><input type="text" id="hImg" placeholder="images/Product logo/..."></div>
-                        <div class="field col-12"><label>คำอธิบายสั้น *</label><input type="text" id="hDesc" placeholder="คำอธิบาย 1–2 บรรทัดบนการ์ดหน้าแรก"></div>
-                    </div>
-                    <div style="display:flex;gap:10px;">
-                        <button type="button" class="btn btn-primary" onclick="saveHomeCard()"><i data-lucide="save"></i> บันทึกการ์ดหน้าแรก</button>
-                        <button type="button" class="btn btn-outline" id="btnCancelHome" onclick="resetHomeForm()" style="display:none;">ยกเลิก</button>
+                    <div class="editor-collapse-body" id="homeEditorBody">
+                        <div class="form-grid">
+                            <div class="field col-4"><label>ชื่อสินค้า *</label><input type="text" id="hTitle" placeholder="เช่น ARCHICAD"></div>
+                            <div class="field col-4"><label>ลิงก์ปลายทาง *</label><input type="text" id="hLink" placeholder="products/archicad.html"></div>
+                            <div class="field col-4"><label>พาธรูปโลโก้ / Data URL</label><input type="text" id="hImg" placeholder="images/Product logo/..."></div>
+                            <div class="field col-12"><label>คำอธิบายสั้น *</label><input type="text" id="hDesc" placeholder="คำอธิบาย 1–2 บรรทัดบนการ์ดหน้าแรก"></div>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-primary" onclick="saveHomeCard()"><i data-lucide="save"></i> บันทึกการ์ดหน้าแรก</button>
+                            <button type="button" class="btn btn-outline" id="btnCancelHome" onclick="cancelHomeEditor()" style="display:none;">ยกเลิก</button>
+                        </div>
                     </div>
                 </div>
                 <div class="panel-card">
@@ -1545,7 +2019,7 @@
                                 <h1 class="pub-hero-title">Publish ออนไลน์ &amp; AI</h1>
                                 <span class="gh-status-pill" id="ghConnPill">ยังไม่เชื่อมต่อ</span>
                             </div>
-                            <p class="pub-hero-sub">อัปเดตหน้าเว็บ CI-3D TOOLS และฐานข้อมูล Buddy Connect พร้อมกันในคลิกเดียว</p>
+                            <p class="pub-hero-sub">อัปเดตหน้าเว็บ CI-3D TOOLS และฐานข้อมูล APP AI (CI-3D Tools Helper) พร้อมกันในคลิกเดียว</p>
                         </div>
                     </div>
 
@@ -1554,7 +2028,7 @@
                         <h2 class="pub-sec-title">รายละเอียดการเผยแพร่</h2>
                         <div class="pub-sec-actions">
                             <button type="button" class="btn-pill-soft" onclick="openAppAiAdminModal()">
-                                <i data-lucide="settings" style="width:14px;height:14px;"></i><span>ตั้งค่า APP.AI</span>
+                                <i data-lucide="settings" style="width:14px;height:14px;"></i><span>ตั้งค่า APP AI</span>
                             </button>
                             <button type="button" class="btn-pill-soft" onclick="openGhConfigModal()">
                                 <i data-lucide="git-branch" style="width:14px;height:14px;"></i><span>ตั้งค่า GitHub</span>
@@ -1595,7 +2069,7 @@
                             </div>
                             <div class="pub-key-cell">
                                 <span class="pub-key-label">ฐานข้อมูล AI พร้อมส่ง</span>
-                                <span class="pub-key-value" id="ghInfoTotals">10 สินค้า · 254 ลิงก์ · 119 คำถาม FAQ</span>
+                                <span class="pub-key-value" id="ghInfoTotals">13 สินค้า · 447 ลิงก์ · 143 คำถาม FAQ</span>
                             </div>
                             <div class="pub-key-cell">
                                 <span class="pub-key-label">Publish ล่าสุด</span>
@@ -1621,22 +2095,24 @@
                                 <tbody>
                                     <tr>
                                         <td>หน้าเว็บ CI-3D TOOLS</td>
-                                        <td>อัปเดตลิงก์ คู่มือ และ FAQ ทุกหน้าสินค้า + ค้นหาหน้าแรก (<code>cms-overrides.js</code>)</td>
+                                        <td>อัปเดตลิงก์ คู่มือ และ FAQ ทุกหน้าสินค้า + ค้นหาหน้าแรก (<code>cms-overrides.js?v=20261214_v1</code>)</td>
                                         <td class="center"><span class="pub-check">✓</span></td>
                                     </tr>
                                     <tr>
-                                        <td>Buddy Connect AI</td>
-                                        <td>บอท CI-3D Software Tools อ่านข้อมูลใหม่อัตโนมัติภายใน ~1 นาที (<code>api/knowledge.json</code>)</td>
+                                        <td>APP AI (CI-3D Tools Helper)</td>
+                                        <td>ซิงก์ฐานความรู้จากแท็บภาษาไทย (TH) ครบทั้ง <code>api/knowledge.json</code>, <code>api/ci3d-knowledge-base.md</code> และ <code>.txt</code> ภายใน ~1 นาที</td>
                                         <td class="center"><span class="pub-check">✓</span></td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                         <div class="pub-table-foot">
-                            <span>สำรองข้อมูลแบบออฟไลน์</span>
+                            <span>สำรองข้อมูล &amp; AI Training ออฟไลน์</span>
                             <div class="pub-foot-links">
-                                <button type="button" class="pub-link-btn" onclick="downloadOverridesJs()"><i data-lucide="download" style="width:13px;height:13px;"></i> cms-overrides.js</button>
+                                <button type="button" class="pub-link-btn" onclick="downloadOverridesJs()"><i data-lucide="download" style="width:13px;height:13px;"></i> cms-overrides.js?v=20261214_v1</button>
                                 <button type="button" class="pub-link-btn" onclick="downloadKnowledgeJson()"><i data-lucide="database" style="width:13px;height:13px;"></i> knowledge.json</button>
+                                <button type="button" class="pub-link-btn" onclick="downloadKnowledgeMarkdown('md')"><i data-lucide="file-text" style="width:13px;height:13px;"></i> knowledge.md</button>
+                                <button type="button" class="pub-link-btn" onclick="downloadKnowledgeMarkdown('txt')"><i data-lucide="file-text" style="width:13px;height:13px;"></i> knowledge.txt</button>
                                 <button type="button" class="pub-link-btn" onclick="exportBackupJson()"><i data-lucide="file-json" style="width:13px;height:13px;"></i> สำรอง JSON</button>
                                 <label class="pub-link-btn" style="cursor:pointer;">
                                     <i data-lucide="upload" style="width:13px;height:13px;"></i> นำเข้า JSON
@@ -1716,25 +2192,25 @@
         </div>
     </div>
 
-    <!-- APP.AI / BUDDY CONNECT SETTINGS MODAL (MOVED FROM USER HOMEPAGE) -->
+    <!-- APP AI / BUDDY CONNECT SETTINGS MODAL (MOVED FROM USER HOMEPAGE) -->
     <div class="gh-modal-backdrop" id="appAiAdminModal" onclick="if(event.target===this) closeAppAiAdminModal()">
         <div class="gh-modal-card" role="dialog" aria-modal="true" aria-labelledby="appAiModalTitle">
             <div class="gh-modal-head">
-                <h3 id="appAiModalTitle">ตั้งค่า APP.AI &amp; Buddy Connect</h3>
+                <h3 id="appAiModalTitle">ตั้งค่า APP AI &amp; CI-3D Tools Helper</h3>
                 <button type="button" class="icon-btn" onclick="closeAppAiAdminModal()" aria-label="ปิด">
                     <i data-lucide="x" style="width:16px;height:16px;"></i>
                 </button>
             </div>
             <div class="gh-modal-body">
                 <div class="form-group" style="margin-bottom:12px;">
-                    <label for="adminBuddyUrlInput">ลิงก์ห้องแชต Buddy Connect (สำหรับปุ่ม APP.AI ↗ หน้าแรก)</label>
+                    <label for="adminBuddyUrlInput">ลิงก์ห้องแชต APP AI (สำหรับปุ่มลอย APP AI และปุ่ม APP AI ↗ หน้าแรก)</label>
                     <input type="url" id="adminBuddyUrlInput" placeholder="https://ai.applicad.app/chat/agent/229">
                     <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">บันทึกแล้วกด Publish เพื่ออัปเดตลิงก์ให้ทีมทุกคนใช้เหมือนกัน</div>
                 </div>
 
                 <div class="form-group" style="margin-bottom:12px;">
-                    <label for="adminKnowledgeUrlReadonly">Knowledge API Endpoint (สำหรับใส่ใน Buddy Connect)</label>
-                    <div style="display:flex;gap:8px;">
+                    <label for="adminKnowledgeUrlReadonly">Knowledge API Endpoint (สำหรับเชื่อมต่อใน APP AI)</label>
+                    <div class="pub-inline-row">
                         <input type="text" id="adminKnowledgeUrlReadonly" readonly value="https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json" style="font-size:12px;background:var(--bg-subtle);">
                         <button type="button" class="btn-pill-soft" onclick="copyAdminKnowledgeApiUrl()">คัดลอก</button>
                     </div>
@@ -1746,8 +2222,8 @@
                         <div class="form-group" style="margin-bottom:0;">
                             <label for="adminAiProvider">โหมดการทำงาน</label>
                             <select id="adminAiProvider">
-                                <option value="none">ค้นหาในเว็บ + เปิดห้อง Buddy Connect (แนะนำ)</option>
-                                <option value="openai">OpenAI-Compatible API (APP.AI / Gateway)</option>
+                                <option value="none">ค้นหาในเว็บ + เปิดห้องแชต APP AI (แนะนำ)</option>
+                                <option value="openai">OpenAI-Compatible API (APP AI / Gateway)</option>
                                 <option value="gemini">Google Gemini API</option>
                             </select>
                         </div>
@@ -1780,7 +2256,7 @@
 
     <script src="cms-catalog.js?v=20261213_v8"></script>
     <script src="cms-data.js?v=20261213_v3"></script>
-    <script src="cms-overrides.js?v=20261208"></script>
+    <script src="cms-overrides.js?v=20261214_v1"></script>
     <script>
         const OVERRIDES_KEY = 'ci3d_admin_overrides_v3';
 
@@ -1812,8 +2288,15 @@
             { label: 'IDEA', path: '../images/Product logo/IDEA STATICA.jpg' },
             { label: 'P6', path: '../images/Product logo/PRIMAVARA P6.png' },
             { label: 'Render', path: '../images/Product logo/RENDER.jpg' },
+            { label: 'Twinmotion', path: '../images/Logo BIM/EP2/Twinmotion.jpg' },
+            { label: 'D5 Render', path: '../images/Logo BIM/D5.png' },
+            { label: 'Lumion', path: '../images/Logo BIM/Lumion.png' },
+            { label: 'Enscape', path: '../images/Logo BIM/EP2/Enscape.jpg' },
             { label: 'Foxit', path: '../images/Product logo/Foxit Tools.png' },
-            { label: 'Sitearound', path: '../images/Product logo/SITE AROUND.jpg' }
+            { label: 'Sitearound', path: '../images/Product logo/SITE AROUND.jpg' },
+            { label: 'SketchUp', path: '../images/Logo BIM/SKP.png' },
+            { label: 'Matterport', path: '../images/Product logo/MATTERPORT.svg' },
+            { label: 'Utilities', path: '../images/Product logo/UTILITIES.svg' }
         ];
 
         const TABS_META = [
@@ -1862,20 +2345,46 @@
             setTimeout(() => el.remove(), 2600);
         }
 
-        // Theme sync
-        const themeBtn = document.getElementById('darkModeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        if (localStorage.getItem('theme') === 'dark') {
-            document.body.classList.add('dark');
-            themeIcon.setAttribute('data-lucide', 'sun');
+        // Theme sync (100% synced with index.html & product pages via [data-theme] + .dark)
+        function applyAdminTheme(isDark) {
+            document.body.classList.toggle('dark', isDark);
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            ['themeIcon', 'mobileThemeIcon'].forEach(id => {
+                const ic = document.getElementById(id);
+                if (ic) ic.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            });
+            if (window.lucide) lucide.createIcons();
         }
-        themeBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark');
-            const isDark = document.body.classList.contains('dark');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-            lucide.createIcons();
-        });
+        function toggleAdminTheme() {
+            const nextDark = !document.body.classList.contains('dark');
+            try { localStorage.setItem('theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+            applyAdminTheme(nextDark);
+        }
+        applyAdminTheme(localStorage.getItem('theme') === 'dark');
+        document.getElementById('darkModeToggle')?.addEventListener('click', toggleAdminTheme);
+
+        // Mobile Slide-Over Drawer
+        function openMobileDrawer() {
+            document.getElementById('adminSidebar')?.classList.add('drawer-open');
+            document.getElementById('sidebarBackdrop')?.classList.add('open');
+        }
+        function closeMobileDrawer() {
+            document.getElementById('adminSidebar')?.classList.remove('drawer-open');
+            document.getElementById('sidebarBackdrop')?.classList.remove('open');
+        }
+        function toggleMobileDrawer() {
+            const sb = document.getElementById('adminSidebar');
+            if (sb && sb.classList.contains('drawer-open')) closeMobileDrawer();
+            else openMobileDrawer();
+        }
+
+        // FAQ Helper (handles both catalog { items: [...] } and override [...] seamlessly)
+        function getProductFaqItems(prod, lang) {
+            const raw = prod && prod[lang] && prod[lang].faq;
+            if (Array.isArray(raw)) return raw;
+            if (raw && Array.isArray(raw.items)) return raw.items;
+            return [];
+        }
 
         // Overrides load/save
         function loadOverrides() {
@@ -1910,6 +2419,8 @@
                         }
                     });
                     if (Array.isArray(ov[l].faq)) {
+                        base[l].faq = { items: deepClone(ov[l].faq) };
+                    } else if (ov[l].faq && Array.isArray(ov[l].faq.items)) {
                         base[l].faq = deepClone(ov[l].faq);
                     }
                 });
@@ -2050,13 +2561,17 @@
 
         function switchView(v, opts = {}) {
             state.view = v;
+            closeMobileDrawer();
             ['view-product', 'view-logo-studio', 'view-home-cards', 'view-backup'].forEach(id => {
                 document.getElementById(id).style.display = (id === 'view-' + v) ? 'block' : 'none';
             });
             document.getElementById('productTopTabs').style.visibility = v === 'product' ? 'visible' : 'hidden';
+            const mobBar = document.getElementById('mobileProductTabsBar');
+            if (mobBar) mobBar.classList.toggle('has-tabs', v === 'product');
             document.getElementById('btnBackToItemForm').style.display = (v === 'logo-studio' && state.studioReturnToItem) ? 'inline-flex' : 'none';
             renderSidebar();
             if (v === 'product' && !opts.preserveForm) renderProductWorkspace();
+            if (v === 'product' && opts.preserveForm) setItemEditorOpen(true);
             if (v === 'logo-studio') initStudioUi();
             if (v === 'home-cards') renderHomeCardsList();
             if (v === 'backup') renderPublishPanel();
@@ -2151,10 +2666,10 @@
             document.getElementById('heroProductVer').textContent = p.versionPill;
             document.getElementById('heroProductDesc').textContent = p.heroDesc;
 
-            // Top tabs matching user sidebar
-            document.getElementById('productTopTabs').innerHTML = TABS_META.map(t => {
+            // Top tabs matching user sidebar (desktop + mobile strip)
+            const tabsHtml = TABS_META.map(t => {
                 const cnt = t.id === 'faq'
-                    ? (d.faq || []).length
+                    ? getProductFaqItems(p, state.lang).length
                     : (d[t.id].groups || []).reduce((s, g) => s + (g.items || []).length, 0);
                 return `
                     <button type="button" class="tab-btn ${state.tab === t.id ? 'active' : ''}" onclick="switchProductTab('${t.id}')">
@@ -2164,6 +2679,9 @@
                     </button>
                 `;
             }).join('');
+            document.getElementById('productTopTabs').innerHTML = tabsHtml;
+            const mobTabs = document.getElementById('mobileProductTopTabs');
+            if (mobTabs) mobTabs.innerHTML = tabsHtml;
 
             const isFaq = state.tab === 'faq';
             document.getElementById('adminSubTabsWrap').style.display = isFaq ? 'none' : 'block';
@@ -2173,12 +2691,14 @@
 
             if (isFaq) {
                 resetFaqForm();
+                setFaqEditorOpen(false);
                 renderFaqList();
             } else {
                 renderSubTabsFilter();
                 populateGroupSelect();
                 renderLogoPresetStrip();
                 resetItemForm();
+                setItemEditorOpen(false);
                 renderItemsList();
             }
             lucide.createIcons();
@@ -2348,8 +2868,55 @@
             `;
         }
 
+        function setItemEditorOpen(open) {
+            const panel = document.getElementById('panel-item-editor');
+            const btn = document.getElementById('btnToggleItemEditor');
+            if (panel) panel.classList.toggle('editor-open', !!open);
+            if (btn) {
+                btn.className = open ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm';
+                btn.innerHTML = open
+                    ? '<i data-lucide="chevron-up"></i><span>ซ่อนฟอร์ม</span>'
+                    : '<i data-lucide="plus"></i><span>เพิ่มรายการใหม่</span>';
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+        function toggleItemEditor() {
+            const panel = document.getElementById('panel-item-editor');
+            const willOpen = !(panel && panel.classList.contains('editor-open'));
+            if (willOpen && !state.editLoc) resetItemForm();
+            setItemEditorOpen(willOpen);
+        }
+        function cancelItemEditor() {
+            resetItemForm();
+            setItemEditorOpen(false);
+        }
+        function setFaqEditorOpen(open) {
+            const panel = document.getElementById('panel-faq-editor');
+            const btn = document.getElementById('btnToggleFaqEditor');
+            if (panel) panel.classList.toggle('editor-open', !!open);
+            if (btn) {
+                btn.className = open ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm';
+                btn.innerHTML = open
+                    ? '<i data-lucide="chevron-up"></i><span>ซ่อนฟอร์ม</span>'
+                    : '<i data-lucide="plus"></i><span>เพิ่มคำถาม FAQ</span>';
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+        function toggleFaqEditor() {
+            const panel = document.getElementById('panel-faq-editor');
+            const willOpen = !(panel && panel.classList.contains('editor-open'));
+            if (willOpen && state.editFaqIdx === null) resetFaqForm();
+            setFaqEditorOpen(willOpen);
+        }
+        function cancelFaqEditor() {
+            resetFaqForm();
+            setFaqEditorOpen(false);
+        }
+
         function renderSubVerDrafts() {
+            const wrap = document.getElementById('subVerFieldWrap');
             const box = document.getElementById('subVerDraftList');
+            if (wrap) wrap.style.display = state.subVerDrafts.length ? 'flex' : 'none';
             box.innerHTML = state.subVerDrafts.map((sv, idx) => `
                 <div class="subver-row">
                     <input type="text" value="${esc(sv.title)}" placeholder="ชื่อเวอร์ชัน เช่น Template v28" oninput="state.subVerDrafts[${idx}].title=this.value">
@@ -2513,6 +3080,7 @@
             renderLogoPresetStrip();
             renderSubVerDrafts();
             updateLivePreview();
+            setItemEditorOpen(true);
             document.getElementById('panel-item-editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
             lucide.createIcons();
         }
@@ -2686,7 +3254,7 @@
             const a = document.getElementById('fFaqA').value.trim();
             if (!q || !a) { showToast('กรุณากรอกคำถามและคำตอบค่ะ', 'error'); return; }
             const p = getLiveProduct(state.slug);
-            const arr = deepClone(p[state.lang].faq || []);
+            const arr = deepClone(getProductFaqItems(p, state.lang));
             if (state.editFaqIdx !== null) arr[state.editFaqIdx] = { q, a };
             else arr.unshift({ q, a });
             const wasFaqEdit = state.editFaqIdx !== null;
@@ -2700,19 +3268,23 @@
 
         function editFaq(idx) {
             const p = getLiveProduct(state.slug);
-            const f = p[state.lang].faq[idx];
+            const arr = getProductFaqItems(p, state.lang);
+            const f = arr[idx];
+            if (!f) return;
             state.editFaqIdx = idx;
             document.getElementById('faqFormHeading').innerHTML = '<i data-lucide="pencil"></i> แก้ไขคำถาม FAQ';
             document.getElementById('btnCancelFaq').style.display = 'inline-flex';
-            document.getElementById('fFaqQ').value = f.q;
-            document.getElementById('fFaqA').value = f.a;
+            document.getElementById('fFaqQ').value = f.q || '';
+            document.getElementById('fFaqA').value = f.a || '';
+            setFaqEditorOpen(true);
+            document.getElementById('panel-faq-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             lucide.createIcons();
         }
 
         function deleteFaq(idx) {
             if (!confirm('ลบคำถามนี้ใช่ไหมคะ?')) return;
             const p = getLiveProduct(state.slug);
-            const arr = deepClone(p[state.lang].faq || []);
+            const arr = deepClone(getProductFaqItems(p, state.lang));
             arr.splice(idx, 1);
             writeProductFaq(state.slug, state.lang, arr);
             renderProductWorkspace();
@@ -2723,7 +3295,7 @@
 
         function moveFaqToEdge(idx, edge) {
             const p = getLiveProduct(state.slug);
-            const arr = deepClone(p[state.lang].faq || []);
+            const arr = deepClone(getProductFaqItems(p, state.lang));
             if (arr.length <= 1) return;
             if (edge === 'top' && idx <= 0) return;
             if (edge === 'bottom' && idx >= arr.length - 1) return;
@@ -2765,7 +3337,7 @@
             if (fromIdx === targetIdx) return;
 
             const p = getLiveProduct(state.slug);
-            const arr = deepClone(p[state.lang].faq || []);
+            const arr = deepClone(getProductFaqItems(p, state.lang));
             const [moved] = arr.splice(fromIdx, 1);
             let insertIdx = insertBefore ? targetIdx : targetIdx + 1;
             if (fromIdx < insertIdx) insertIdx -= 1;
@@ -2777,8 +3349,16 @@
 
         function renderFaqList() {
             const p = getLiveProduct(state.slug);
-            const arr = p[state.lang].faq || [];
-            document.getElementById('adminFaqList').innerHTML = arr.map((f, i) => `
+            const arr = getProductFaqItems(p, state.lang);
+            const q = (document.getElementById('adminFaqSearchInput')?.value || '').toLowerCase().trim();
+            const filtered = arr.map((f, i) => ({ f, i })).filter(({ f }) => {
+                if (!q) return true;
+                return ((f.q || '') + ' ' + (f.a || '')).toLowerCase().includes(q);
+            });
+            const pill = document.getElementById('faqListCountPill');
+            if (pill) pill.textContent = `${filtered.length} ข้อ`;
+            const container = document.getElementById('adminFaqList');
+            container.innerHTML = filtered.length ? filtered.map(({ f, i }) => `
                 <div class="admin-row" draggable="true"
                     ondragstart="onFaqDragStart(event,${i})"
                     ondragover="onFaqDragOver(event)"
@@ -2799,7 +3379,7 @@
                         <button type="button" class="btn btn-danger btn-xs" onclick="deleteFaq(${i})">ลบ</button>
                     </div>
                 </div>
-            `).join('');
+            `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:24px;">ไม่พบคำถาม FAQ ที่ค้นหา</p>';
             lucide.createIcons();
         }
 
@@ -2863,6 +3443,8 @@
         function handleStudioImageUpload(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
+            const nameEl = document.getElementById('studioFileName');
+            if (nameEl) nameEl.textContent = file.name;
             const reader = new FileReader();
             reader.onload = ev => {
                 const img = new Image();
@@ -3091,9 +3673,57 @@
         // ============================================================
         // HOME CARDS (index.html via window.CI3D_CMS)
         // ============================================================
+        function getLiveHomeCards() {
+            if (Array.isArray(state.overrides.homeCards) && state.overrides.homeCards.length) {
+                return deepClone(state.overrides.homeCards);
+            }
+            return window.CI3D_CMS ? deepClone(window.CI3D_CMS.getHomeProducts()) : [];
+        }
+
+        function persistHomeCards(list) {
+            if (window.CI3D_CMS) window.CI3D_CMS.saveHomeProducts(list);
+            state.overrides.homeCards = deepClone(list);
+            persistOverrides();
+        }
+
+        function setHomeEditorOpen(open) {
+            const panel = document.getElementById('panel-home-editor');
+            const btn = document.getElementById('btnToggleHomeEditor');
+            if (panel) panel.classList.toggle('editor-open', !!open);
+            if (btn) {
+                btn.className = open ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm';
+                btn.innerHTML = open
+                    ? '<i data-lucide="chevron-up"></i><span>ซ่อนฟอร์ม</span>'
+                    : '<i data-lucide="plus"></i><span>เพิ่มการ์ดหน้าแรก</span>';
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleHomeEditor() {
+            const panel = document.getElementById('panel-home-editor');
+            const willOpen = !(panel && panel.classList.contains('editor-open'));
+            if (willOpen && state.editHomeIdx === null) resetHomeForm();
+            setHomeEditorOpen(willOpen);
+        }
+
+        function cancelHomeEditor() {
+            resetHomeForm();
+            setHomeEditorOpen(false);
+        }
+
+        function moveHomeCard(idx, delta) {
+            const list = getLiveHomeCards();
+            const target = idx + delta;
+            if (target < 0 || target >= list.length) return;
+            const [moved] = list.splice(idx, 1);
+            list.splice(target, 0, moved);
+            persistHomeCards(list);
+            renderHomeCardsList();
+            showToast('จัดลำดับการ์ดหน้าแรกแล้ว (กด Publish เพื่อเผยแพร่ออนไลน์)');
+        }
+
         function renderHomeCardsList() {
-            if (!window.CI3D_CMS) return;
-            const list = window.CI3D_CMS.getHomeProducts();
+            const list = getLiveHomeCards();
             document.getElementById('homeCardsList').innerHTML = list.map((c, i) => `
                 <div class="admin-row">
                     <div class="user-row-left">
@@ -3104,6 +3734,8 @@
                         </div>
                     </div>
                     <div class="admin-row-actions">
+                        <button type="button" class="btn btn-outline btn-xs btn-edge" onclick="moveHomeCard(${i},-1)" title="เลื่อนขึ้น" ${i === 0 ? 'disabled' : ''}>↑</button>
+                        <button type="button" class="btn btn-outline btn-xs btn-edge" onclick="moveHomeCard(${i},1)" title="เลื่อนลง" ${i === list.length - 1 ? 'disabled' : ''}>↓</button>
                         <button type="button" class="btn btn-outline btn-xs" onclick="editHomeCard(${i})">แก้ไข</button>
                         <button type="button" class="btn btn-danger btn-xs" onclick="deleteHomeCard(${i})">ลบ</button>
                     </div>
@@ -3113,21 +3745,27 @@
 
         function resetHomeForm() {
             state.editHomeIdx = null;
+            document.getElementById('homeFormHeading').innerHTML = '<i data-lucide="plus-circle"></i> เพิ่ม / แก้ไขการ์ดหน้าแรก';
             document.getElementById('hTitle').value = '';
             document.getElementById('hLink').value = '';
             document.getElementById('hImg').value = '';
             document.getElementById('hDesc').value = '';
             document.getElementById('btnCancelHome').style.display = 'none';
+            if (window.lucide) lucide.createIcons();
         }
 
         function editHomeCard(i) {
-            const c = window.CI3D_CMS.getHomeProducts()[i];
+            const c = getLiveHomeCards()[i];
+            if (!c) return;
             state.editHomeIdx = i;
+            document.getElementById('homeFormHeading').innerHTML = '<i data-lucide="pencil"></i> แก้ไขการ์ดหน้าแรก';
             document.getElementById('hTitle').value = c.title || '';
             document.getElementById('hLink').value = c.link || '';
             document.getElementById('hImg').value = c.img || '';
             document.getElementById('hDesc').value = c.desc || '';
             document.getElementById('btnCancelHome').style.display = 'inline-flex';
+            setHomeEditorOpen(true);
+            document.getElementById('panel-home-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function saveHomeCard() {
@@ -3136,12 +3774,12 @@
             const img = document.getElementById('hImg').value.trim();
             const desc = document.getElementById('hDesc').value.trim();
             if (!title || !link) { showToast('กรุณากรอกชื่อและลิงก์ค่ะ', 'error'); return; }
-            const list = window.CI3D_CMS.getHomeProducts();
+            const list = getLiveHomeCards();
             const entry = { id: 'home_' + Date.now(), slug: title.toLowerCase().replace(/\s+/g, '-'), title, link, img, desc, isCustomIcon: false };
             const wasHomeEdit = state.editHomeIdx !== null;
             if (wasHomeEdit) list[state.editHomeIdx] = Object.assign({}, list[state.editHomeIdx], entry);
             else list.push(entry);
-            window.CI3D_CMS.saveHomeProducts(list);
+            persistHomeCards(list);
             recordRecentUpdate('home', 'home', title, wasHomeEdit ? 'อัปเดต' : 'เพิ่มใหม่', {
                 productName: 'Home Page',
                 desc: desc,
@@ -3149,17 +3787,18 @@
                 link: link || 'index.html'
             });
             resetHomeForm();
+            setHomeEditorOpen(false);
             renderHomeCardsList();
-            showToast('บันทึกการ์ดหน้าแรกแล้ว');
+            showToast('บันทึกการ์ดหน้าแรกแล้ว (กด Publish เพื่อเผยแพร่ออนไลน์)');
         }
 
         function deleteHomeCard(i) {
             if (!confirm('ลบการ์ดหน้าแรกนี้ใช่ไหมคะ?')) return;
-            const list = window.CI3D_CMS.getHomeProducts();
+            const list = getLiveHomeCards();
             list.splice(i, 1);
-            window.CI3D_CMS.saveHomeProducts(list);
+            persistHomeCards(list);
             renderHomeCardsList();
-            showToast('ลบการ์ดแล้ว');
+            showToast('ลบการ์ดแล้ว (กด Publish เพื่อเผยแพร่ออนไลน์)');
         }
 
         // ============================================================
@@ -3170,9 +3809,9 @@
             const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'cms-overrides.js';
+            a.download = 'cms-overrides.js?v=20261214_v1';
             a.click();
-            showToast('ดาวน์โหลด cms-overrides.js แล้ว');
+            showToast('ดาวน์โหลด cms-overrides.js?v=20261214_v1 แล้ว');
         }
 
         function exportBackupJson() {
@@ -3219,7 +3858,7 @@
         }
 
         // ============================================================
-        // GITHUB ONE-CLICK PUBLISH (cms-overrides.js + api/knowledge.json)
+        // GITHUB ONE-CLICK PUBLISH (cms-overrides.js?v=20261214_v1 + api/knowledge.json)
         // ============================================================
         const GH_CFG_KEY = 'ci3d_gh_publish_cfg_v1';
         const LIVE_KNOWLEDGE_API_URL = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json';
@@ -3257,10 +3896,14 @@
 
         function getEditedSlugs() {
             const prods = (state.overrides && state.overrides.products) || {};
-            return Object.keys(prods).filter(slug => {
+            const slugs = Object.keys(prods).filter(slug => {
                 const ov = prods[slug];
                 return ov && ((ov.th && Object.keys(ov.th).length) || (ov.en && Object.keys(ov.en).length));
             });
+            if (Array.isArray(state.overrides && state.overrides.homeCards) && state.overrides.homeCards.length) {
+                slugs.push('home');
+            }
+            return slugs;
         }
 
         function formatBangkokTimestamp(dateObj) {
@@ -3316,7 +3959,7 @@
                 ['install', 'trial', 'docs', 'sales'].forEach(tk => {
                     totalLinks += flattenGroupsForKnowledge((live.th[tk] && live.th[tk].groups) || []).length;
                 });
-                totalFaqs += (Array.isArray(live.th.faq) ? live.th.faq : []).filter(f => f && String(f.q || '').trim()).length;
+                totalFaqs += getProductFaqItems(live, 'th').filter(f => f && String(f.q || '').trim()).length;
             });
             return { totalLinks, totalFaqs };
         }
@@ -3407,7 +4050,7 @@
                     docs: flattenGroupsForKnowledge((th.docs && th.docs.groups) || []),
                     sales: flattenGroupsForKnowledge((th.sales && th.sales.groups) || [])
                 };
-                const faq = (Array.isArray(th.faq) ? th.faq : [])
+                const faq = getProductFaqItems(live, 'th')
                     .filter(f => f && String(f.q || '').trim())
                     .map(f => ({
                         question: String(f.q || '').trim(),
@@ -3443,6 +4086,8 @@
                 liveUrl: (baseKnowledge && baseKnowledge.liveUrl) || 'https://ci-3dteam.github.io/CI-Site-tool/',
                 updatedAt: formatBangkokTimestamp(new Date()),
                 productCount: products.length,
+                linkCount: totalLinks,
+                faqCount: totalFaqs,
                 totals: {
                     linksAndResources: totalLinks,
                     faqs: totalFaqs
@@ -3469,7 +4114,8 @@
                 dot.className = 'pub-dot ' + (hasPending ? 'pending' : (cfg.token ? 'connected' : ''));
             }
             if (text) {
-                text.textContent = hasPending ? `Publish ขึ้นเว็บ + AI (${editedSlugs.length})` : 'Publish ขึ้นเว็บ + AI';
+                const suffix = hasPending ? ` (${editedSlugs.length})` : '';
+                text.innerHTML = `<span class="pub-label-full">Publish ขึ้นเว็บ + AI${suffix}</span><span class="pub-label-short">Publish${suffix}</span>`;
             }
             if (badge) {
                 if (hasPending) {
@@ -3538,7 +4184,7 @@
             persistOverrides();
             renderPublishPanel();
             closeAppAiAdminModal();
-            showToast('บันทึกการตั้งค่า APP.AI เรียบร้อยแล้วค่ะ');
+            showToast('บันทึกการตั้งค่า APP AI เรียบร้อยแล้วค่ะ');
         }
 
         function resetAppAiAdminSettings() {
@@ -3547,7 +4193,7 @@
             persistOverrides();
             renderPublishPanel();
             closeAppAiAdminModal();
-            showToast('คืนค่าเริ่มต้น APP.AI แล้วค่ะ');
+            showToast('คืนค่าเริ่มต้น APP AI แล้วค่ะ');
         }
 
         function openGhConfigModal() {
@@ -3600,7 +4246,7 @@
             const repoInfoEl = document.getElementById('ghInfoRepo');
             if (repoInfoEl) repoInfoEl.textContent = `${cfg.owner || 'ci-3dteam'} / ${cfg.repo || 'CI-Site-tool'} (${cfg.branch || 'main'})`;
 
-            const names = editedSlugs.map(s => (catalog[s] && catalog[s].name) || s);
+            const names = editedSlugs.map(s => s === 'home' ? 'การ์ดหน้าแรก (Home)' : ((catalog[s] && catalog[s].name) || s));
             const editedEl = document.getElementById('ghInfoEdited');
             if (editedEl) {
                 editedEl.textContent = names.length
@@ -3715,10 +4361,11 @@
             const pushLog = (msg, mode = '') => { log.push(msg); setPublishLog(log, mode); };
 
             try {
-                pushLog('⏳ <strong>ขั้นที่ 1/5:</strong> กำลังรวมข้อมูล Admin + สร้างไฟล์ <code>cms-overrides.js</code> และ <code>api/knowledge.json</code>...');
+                pushLog('⏳ <strong>ขั้นที่ 1/5:</strong> กำลังรวมข้อมูล Admin + สร้างไฟล์ <code>cms-overrides.js?v=20261214_v1</code>, <code>api/knowledge.json</code> และฐานความรู้ <code>.md/.txt</code>...');
                 const baseKnowledge = await fetchBaseKnowledgeJson(cfg);
                 const knowledgePayload = buildLiveKnowledgePayload(baseKnowledge);
                 const knowledgeJsonStr = JSON.stringify(knowledgePayload, null, 2) + '\n';
+                const knowledgeMdStr = buildKnowledgeMarkdown(knowledgePayload);
                 const overridesJsStr = buildOverridesJsContent();
                 pushLog(`✓ เตรียมข้อมูลครบแล้ว: <strong>${knowledgePayload.productCount} สินค้า · ${knowledgePayload.totals.linksAndResources} ลิงก์ · ${knowledgePayload.totals.faqs} FAQ</strong>`);
 
@@ -3728,8 +4375,8 @@
                 const commitData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/commits/${baseCommitSha}`);
                 const baseTreeSha = commitData.tree.sha;
 
-                pushLog('⏳ <strong>ขั้นที่ 3/5:</strong> อัปโหลดไฟล์ <code>cms-overrides.js</code> และ <code>api/knowledge.json</code>...');
-                const [blobOverrides, blobKnowledge] = await Promise.all([
+                pushLog('⏳ <strong>ขั้นที่ 3/5:</strong> อัปโหลดไฟล์ <code>cms-overrides.js?v=20261214_v1</code>, <code>api/knowledge.json</code> และ <code>ci3d-knowledge-base.md/.txt</code>...');
+                const [blobOverrides, blobKnowledge, blobMd] = await Promise.all([
                     ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
                         method: 'POST',
                         body: JSON.stringify({ content: overridesJsStr, encoding: 'utf-8' })
@@ -3737,17 +4384,23 @@
                     ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
                         method: 'POST',
                         body: JSON.stringify({ content: knowledgeJsonStr, encoding: 'utf-8' })
+                    }),
+                    ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
+                        method: 'POST',
+                        body: JSON.stringify({ content: knowledgeMdStr, encoding: 'utf-8' })
                     })
                 ]);
 
-                pushLog('⏳ <strong>ขั้นที่ 4/5:</strong> สร้าง Commit รวมทั้ง 2 ไฟล์ในครั้งเดียว...');
+                pushLog('⏳ <strong>ขั้นที่ 4/5:</strong> สร้าง Commit รวมทั้ง 4 ไฟล์ในครั้งเดียว...');
                 const treeData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/trees`, {
                     method: 'POST',
                     body: JSON.stringify({
                         base_tree: baseTreeSha,
                         tree: [
-                            { path: 'cms-overrides.js', mode: '100644', type: 'blob', sha: blobOverrides.sha },
-                            { path: 'api/knowledge.json', mode: '100644', type: 'blob', sha: blobKnowledge.sha }
+                            { path: 'cms-overrides.js?v=20261214_v1', mode: '100644', type: 'blob', sha: blobOverrides.sha },
+                            { path: 'api/knowledge.json', mode: '100644', type: 'blob', sha: blobKnowledge.sha },
+                            { path: 'api/ci3d-knowledge-base.md', mode: '100644', type: 'blob', sha: blobMd.sha },
+                            { path: 'api/ci3d-knowledge-base.txt', mode: '100644', type: 'blob', sha: blobMd.sha }
                         ]
                     })
                 });
@@ -3780,7 +4433,7 @@
 
                 const commitUrl = `https://github.com/${cfg.owner}/${cfg.repo}/commit/${newCommit.sha}`;
                 pushLog(`✅ <strong>Publish สำเร็จเรียบร้อยแล้วค่ะ!</strong> Commit: <a href="${commitUrl}" target="_blank" rel="noopener">${newCommit.sha.slice(0, 7)} ↗</a>`, 'ok');
-                pushLog(`🌐 GitHub Pages จะอัปเดตหน้าเว็บและลิงก์ Buddy Connect API (<code>api/knowledge.json</code>) ภายในประมาณ <strong>30–60 วินาที</strong> (กดปุ่ม "ตรวจสอบ Live API" เพื่อเช็กเวลาอัปเดตได้ทันทีค่ะ)`, 'ok');
+                pushLog(`🌐 GitHub Pages จะอัปเดตหน้าเว็บและฐานความรู้ APP AI (<code>api/knowledge.json</code> + <code>.md/.txt</code>) ภายในประมาณ <strong>30–60 วินาที</strong> (กดปุ่ม "ตรวจสอบ Live API" เพื่อเช็กเวลาอัปเดตได้ทันทีค่ะ)`, 'ok');
                 showToast('Publish ขึ้นเว็บ + อัปเดต AI สำเร็จแล้วค่ะ!');
             } catch (err) {
                 pushLog(`❌ <strong>Publish ไม่สำเร็จ:</strong> ${esc(err.message || String(err))}`, 'err');
@@ -3799,9 +4452,9 @@
             }
             const btn = document.getElementById('btnSyncFromGh');
             if (btn) btn.disabled = true;
-            setPublishLog(['⏳ กำลังดึงไฟล์ <code>cms-overrides.js</code> ล่าสุดจาก GitHub...']);
+            setPublishLog(['⏳ กำลังดึงไฟล์ <code>cms-overrides.js?v=20261214_v1</code> ล่าสุดจาก GitHub...']);
             try {
-                const f = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/cms-overrides.js?ref=${encodeURIComponent(cfg.branch)}`);
+                const f = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/cms-overrides.js?v=20261214_v1?ref=${encodeURIComponent(cfg.branch)}`);
                 const txt = decodeBase64Utf8(f.content || '');
                 const m = txt.match(/window\.CI3D_ADMIN_OVERRIDES\s*=\s*(\{[\s\S]*\})\s*;?/);
                 if (m && m[1]) {
@@ -3836,10 +4489,24 @@
                 const ms = Math.round(performance.now() - t0);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
+                const prodArr = Array.isArray(data.products) ? data.products : [];
+                const prodCount = data.productCount || prodArr.length;
+                const linkCount = (data.totals && data.totals.linksAndResources)
+                    || data.linkCount
+                    || prodArr.reduce((sum, p) => {
+                        const r = p && p.resources;
+                        if (r && typeof r === 'object') {
+                            return sum + ['install', 'trial', 'docs', 'sales'].reduce((s2, k) => s2 + (Array.isArray(r[k]) ? r[k].length : 0), 0);
+                        }
+                        return sum + (Array.isArray(p && p.links) ? p.links.length : 0);
+                    }, 0);
+                const faqCount = (data.totals && data.totals.faqs)
+                    || data.faqCount
+                    || prodArr.reduce((sum, p) => sum + (Array.isArray(p && p.faq) ? p.faq.length : 0), 0);
                 setPublishLog([
                     `✅ <strong>Live API ทำงานปกติ (HTTP 200 OK · ${ms}ms)</strong>`,
                     `📅 อัปเดตล่าสุดบนออนไลน์: <strong>${esc(data.updatedAt || '-')}</strong>`,
-                    `📦 ข้อมูลที่ Buddy Connect อ่านได้ตอนนี้: <strong>${data.productCount || 0} สินค้า · ${(data.totals && data.totals.linksAndResources) || 0} ลิงก์ · ${(data.totals && data.totals.faqs) || 0} FAQ</strong>`
+                    `📦 ข้อมูลที่ APP AI อ่านได้ตอนนี้: <strong>${prodCount} สินค้า · ${linkCount} ลิงก์ · ${faqCount} FAQ</strong>`
                 ], 'ok');
                 showToast('Live API 200 OK พร้อมใช้งานค่ะ');
             } catch (err) {
@@ -3848,6 +4515,46 @@
             } finally {
                 if (btn) btn.disabled = false;
             }
+        }
+
+        function buildKnowledgeMarkdown(payload) {
+            const lines = [];
+            lines.push(`# ${payload.site || 'CI-3D TOOLS'} — Knowledge Base`);
+            lines.push(`Organization: ${payload.organization || 'AppliCAD Public Company Limited (CI-3D Support)'}`);
+            lines.push(`Live URL: ${payload.liveUrl || 'https://ci-3dteam.github.io/CI-Site-tool/'}`);
+            lines.push(`Updated: ${payload.updatedAt || ''}`);
+            lines.push(`Totals: ${payload.productCount} Products · ${payload.totals.linksAndResources} Links & Resources · ${payload.totals.faqs} FAQs`);
+            lines.push('');
+            const tabTitles = { install: 'Install / Download', trial: 'Trial', docs: 'Documents & Guides', sales: 'Sales Documents' };
+            (payload.products || []).forEach((p, idx) => {
+                lines.push(`---`);
+                lines.push(`## ${idx + 1}. ${p.name}${p.latestVersion ? ` (${p.latestVersion})` : ''}`);
+                if (p.pageUrl) lines.push(`- Page: ${p.pageUrl}`);
+                if (p.summary) lines.push(`- Summary: ${p.summary}`);
+                if (p.support) lines.push(`- Support: ${p.support.team || ''} | Tel: ${p.support.phone || ''} | Email: ${p.support.email || ''}`);
+                lines.push('');
+                ['install', 'trial', 'docs', 'sales'].forEach(tk => {
+                    const arr = (p.resources && p.resources[tk]) || [];
+                    if (!arr.length) return;
+                    lines.push(`### ${tabTitles[tk]}`);
+                    arr.forEach(item => {
+                        const grp = item.group ? `[${item.group}] ` : '';
+                        const desc = item.description ? ` — ${item.description}` : '';
+                        const url = item.url ? ` (${item.url})` : '';
+                        lines.push(`- ${grp}${item.title}${desc}${url}`);
+                    });
+                    lines.push('');
+                });
+                if (Array.isArray(p.faq) && p.faq.length) {
+                    lines.push(`### FAQ (${p.faq.length})`);
+                    p.faq.forEach((f, fi) => {
+                        lines.push(`${fi + 1}. **Q:** ${f.question}`);
+                        lines.push(`   **A:** ${f.answer}`);
+                    });
+                    lines.push('');
+                }
+            });
+            return lines.join('\n') + '\n';
         }
 
         async function downloadKnowledgeJson() {
@@ -3860,6 +4567,20 @@
             a.download = 'knowledge.json';
             a.click();
             showToast(`ดาวน์โหลด knowledge.json แล้ว (${payload.totals.linksAndResources} ลิงก์ · ${payload.totals.faqs} FAQ)`);
+        }
+
+        async function downloadKnowledgeMarkdown(ext = 'md') {
+            const cfg = loadGhCfg();
+            const baseKnowledge = await fetchBaseKnowledgeJson(cfg);
+            const payload = buildLiveKnowledgePayload(baseKnowledge);
+            const md = buildKnowledgeMarkdown(payload);
+            const mime = ext === 'txt' ? 'text/plain;charset=utf-8' : 'text/markdown;charset=utf-8';
+            const blob = new Blob([md], { type: mime });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `ci3d-knowledge-base.${ext}`;
+            a.click();
+            showToast(`ดาวน์โหลด ci3d-knowledge-base.${ext} แล้ว (${payload.productCount} สินค้า · ${payload.totals.faqs} FAQ)`);
         }
 
         // ============================================================
@@ -3884,6 +4605,23 @@
             return h.toString(16).padStart(8, '0') === ADMIN_FNV;
         }
 
+        let __adminBooted = false;
+        function bootAdminWorkspace() {
+            if (__adminBooted) return;
+            __adminBooted = true;
+            document.body.classList.remove('admin-locked');
+            loadOverrides();
+            const params = new URLSearchParams(window.location.search);
+            const reqProd = (params.get('product') || '').toLowerCase();
+            const reqTab = (params.get('tab') || '').toLowerCase();
+            if (reqProd && getBaseProduct(reqProd)) state.slug = reqProd;
+            if (['install', 'trial', 'docs', 'sales', 'faq'].includes(reqTab)) state.tab = reqTab;
+            renderSidebar();
+            renderProductWorkspace();
+            updatePublishIndicators();
+            lucide.createIcons();
+        }
+
         function initAdminAuthGate() {
             const gate = document.getElementById('adminAuthGate');
             const form = document.getElementById('adminGateForm');
@@ -3892,6 +4630,7 @@
             const eyeBtn = document.getElementById('adminGateEyeBtn');
             if (sessionStorage.getItem(ADMIN_AUTH_KEY) === ADMIN_SHA256) {
                 gate.classList.add('unlocked');
+                bootAdminWorkspace();
                 return;
             }
             if (eyeBtn && input) {
@@ -3907,12 +4646,14 @@
                         sessionStorage.setItem(ADMIN_AUTH_KEY, ADMIN_SHA256);
                         err.classList.remove('show');
                         gate.classList.add('unlocked');
+                        bootAdminWorkspace();
                     } else {
                         err.classList.add('show');
                         input.select();
                     }
                 });
             }
+            lucide.createIcons();
         }
 
         function adminLogout() {
@@ -3922,16 +4663,6 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             initAdminAuthGate();
-            loadOverrides();
-            const params = new URLSearchParams(window.location.search);
-            const reqProd = (params.get('product') || '').toLowerCase();
-            const reqTab = (params.get('tab') || '').toLowerCase();
-            if (reqProd && getBaseProduct(reqProd)) state.slug = reqProd;
-            if (['install', 'trial', 'docs', 'sales', 'faq'].includes(reqTab)) state.tab = reqTab;
-            renderSidebar();
-            renderProductWorkspace();
-            updatePublishIndicators();
-            lucide.createIcons();
         });
     </script>
 </body>

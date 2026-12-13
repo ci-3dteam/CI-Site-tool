@@ -203,7 +203,7 @@
                 <span class="section-badge">YouTube & Tutorials</span>
             </div>
             <div class="cards-grid">
-                <a href="https://www.youtube.com/@BIMkarnchang" target="_blank" rel="noopener" class="info-card">
+                <a href="https://www.youtube.com/@BIMinfo" target="_blank" rel="noopener" class="info-card">
                     <span class="card-tag">YouTube Channel</span>
                     <h3>ช่อง YouTube BIM การช่าง</h3>
                     <p>รวมคลิปสอนการขึ้นโมเดล Archicad เทคนิคงานเขียนแบบก่อสร้าง เทคนิคงานโครงสร้าง และการถอดปริมาณ BOQ ฉบับคนทำงานจริง</p>
@@ -248,6 +248,43 @@
     <script src="navbar.js?v=20261214_v2"></script>
     <script>
         renderNavbar('./');
+    </script>
+
+    <script>
+        (function() {
+            const MAP = {
+                en: {
+                    h1: 'Learn & Training Center',
+                    sub: 'Official AppliCAD AEC training, BIM Kanchang video tutorials, and online certification courses.',
+                    s1: 'AppliCAD AEC Training & Seminars',
+                    s2: 'Video Tutorials & Tips from BIM Kanchang',
+                    s3: 'Online Courses & Professional Standards'
+                },
+                th: {
+                    h1: 'ศูนย์การเรียนรู้ & อบรม (Learn & Training)',
+                    sub: null,
+                    s1: 'ศูนย์อบรมและสัมมนา AppliCAD AEC',
+                    s2: 'วิดีโอสอนและเคล็ดลับจาก BIM การช่าง',
+                    s3: 'คอร์สเรียนออนไลน์ & มาตรฐานวิชาชีพ'
+                }
+            };
+            const subEl = document.querySelector('.hero-section p');
+            if (subEl) MAP.th.sub = subEl.textContent;
+            function applyLearnLang(lang) {
+                const l = String(lang || localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
+                document.documentElement.lang = l;
+                const h1 = document.querySelector('.hero-section h1');
+                if (h1) h1.textContent = MAP[l].h1;
+                if (subEl && MAP[l].sub) subEl.textContent = MAP[l].sub;
+                const h2s = document.querySelectorAll('h2');
+                if (h2s[0]) h2s[0].textContent = MAP[l].s1;
+                if (h2s[1]) h2s[1].textContent = MAP[l].s2;
+                if (h2s[2]) h2s[2].textContent = MAP[l].s3;
+            }
+            window.setLanguage = applyLearnLang;
+            window.addEventListener('ci3d:langchange', e => applyLearnLang(e && e.detail && e.detail.lang));
+            applyLearnLang();
+        })();
     </script>
 </body>
 </html>

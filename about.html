@@ -493,7 +493,7 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="cms-overrides.js?v=20261211_v3"></script>
+    <script src="cms-overrides.js?v=20261214_v1"></script>
     <script src="navbar.js?v=20261214_v2"></script>
     <script>
         renderNavbar('./');
@@ -503,6 +503,14 @@
 
         // Core System Releases (Numeric version without "v", short English summary, date at back, full detail on "ดูเพิ่มเติม")
         const CORE_RELEASES = [
+            {
+                id: 'rel-2-31',
+                version: '2.31',
+                phase: '2',
+                summary: 'Admin Studio mobile & Glass Block overhaul, FAQ/Live API fixes & broken link cleanup',
+                date: '14 Dec 2026',
+                detail: 'ปรับปรุงหน้า Admin Studio เต็มรูปแบบ: แก้จุดตกขอบและข้อความทับกันบนมือถือครบทุกหน้า (Logo Studio, Live Preview, การ์ดรายการ, Drawer เมนูธีม Glass Block), พับฟอร์มเพิ่มรายการ/FAQ/การ์ดหน้าแรก, แก้แท็บ FAQ ครบ 143 ข้อ + เพิ่มโลโก้ 23 ชุด, ล็อกการเรนเดอร์ข้อมูลก่อนล็อกอิน, แก้ตัวเลข Live API + ซิงก์การ์ดหน้าแรกและไฟล์ฐานความรู้ครบ 4 ไฟล์, แก้ลิงก์ภายนอกเสีย 7 จุด (Artlantis, SketchUp, Prota, Eptar, BIM การช่าง, Enscape), รองรับสลับภาษา TH/EN บนหน้าหลัก/Learn/Community/About และปรับชื่อเป็น APP AI เป็นมาตรฐานเดียวทั้งเว็บ'
+            },
             {
                 id: 'rel-2-30',
                 version: '2.30',
@@ -523,9 +531,9 @@
                 id: 'rel-2-28',
                 version: '2.28',
                 phase: '2',
-                summary: 'Connect new APP.AI Buddy link (agent/229) & sync GitHub knowledge files',
+                summary: 'Connect new APP AI Buddy link (agent/229) & sync GitHub knowledge files',
                 date: '14 Dec 2026',
-                detail: 'เปลี่ยนลิงก์ปุ่ม APP.AI หน้าแรกและค่าเริ่มต้นในหน้า Admin เป็นห้องแชต Buddy ใหม่ (https://ai.applicad.app/chat/agent/229) พร้อมอัปเดตไฟล์ฐานความรู้บน GitHub ครบทั้ง JSON, Markdown (.md), Plain Text (.txt) และ llms.txt สำหรับ 13 สินค้า / 143 FAQ'
+                detail: 'เปลี่ยนลิงก์ปุ่ม APP AI หน้าแรกและค่าเริ่มต้นในหน้า Admin เป็นห้องแชต Buddy ใหม่ (https://ai.applicad.app/chat/agent/229) พร้อมอัปเดตไฟล์ฐานความรู้บน GitHub ครบทั้ง JSON, Markdown (.md), Plain Text (.txt) และ llms.txt สำหรับ 13 สินค้า / 143 FAQ'
             },
             {
                 id: 'rel-2-27',
@@ -619,9 +627,9 @@
                 id: 'rel-2-16',
                 version: '2.16',
                 phase: '2',
-                summary: 'APP.AI Buddy Connect integration & 354-item knowledge API',
+                summary: 'APP AI Buddy Connect integration & 354-item knowledge API',
                 date: '8 Dec 2026',
-                detail: 'เชื่อมต่อ APP.AI กับ Buddy Connect พร้อมระบบทดสอบ Knowledge API และดัชนี FAQ 354 หัวข้อ'
+                detail: 'เชื่อมต่อ APP AI กับ Buddy Connect พร้อมระบบทดสอบ Knowledge API และดัชนี FAQ 354 หัวข้อ'
             },
             {
                 id: 'rel-2-15',
@@ -629,7 +637,7 @@
                 phase: '2',
                 summary: 'Home semantic AI search & JSON knowledge feed launch',
                 date: '8 Dec 2026',
-                detail: 'เปิดตัวระบบค้นหา APP.AI หน้าแรก, JSON API สำหรับ Buddy Connect และแยกรายการไฟล์ที่ซ้อนกัน'
+                detail: 'เปิดตัวระบบค้นหา APP AI หน้าแรก, JSON API สำหรับ Buddy Connect และแยกรายการไฟล์ที่ซ้อนกัน'
             },
             {
                 id: 'rel-2-14',
@@ -1022,6 +1030,22 @@
         });
 
         renderReleaseList();
+    </script>
+
+    <script>
+        (function() {
+            function applyAboutLang(lang) {
+                const l = String(lang || localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
+                document.documentElement.lang = l;
+                const contactH = document.querySelector('#contact h2, .section-head h2');
+                if (contactH && /ติดต่อฝ่ายบริการ|Contact Support/.test(contactH.textContent)) {
+                    contactH.textContent = l === 'en' ? 'Contact Support' : 'ติดต่อฝ่ายบริการและสนับสนุนลูกค้า';
+                }
+            }
+            window.setLanguage = applyAboutLang;
+            window.addEventListener('ci3d:langchange', e => applyAboutLang(e && e.detail && e.detail.lang));
+            applyAboutLang();
+        })();
     </script>
 </body>
 </html>

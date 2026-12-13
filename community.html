@@ -226,5 +226,39 @@
     <script>
         renderNavbar('./');
     </script>
+
+    <script>
+        (function() {
+            const MAP = {
+                en: {
+                    h1: 'AEC & BIM Community',
+                    sub: 'Connect with Thai architects, engineers, and BIM professionals through BIM Kanchang and AppliCAD AEC.',
+                    s1: 'BIM Kanchang Community',
+                    s2: 'AppliCAD AEC Community'
+                },
+                th: {
+                    h1: 'คอมมูนิตี้ & ชุมชนงานก่อสร้าง (Community)',
+                    sub: null,
+                    s1: 'ชุมชน BIM การช่าง (BIM Karnchang)',
+                    s2: 'AppliCAD AEC Community'
+                }
+            };
+            const subEl = document.querySelector('.hero-section p');
+            if (subEl) MAP.th.sub = subEl.textContent;
+            function applyCommLang(lang) {
+                const l = String(lang || localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
+                document.documentElement.lang = l;
+                const h1 = document.querySelector('.hero-section h1');
+                if (h1) h1.textContent = MAP[l].h1;
+                if (subEl && MAP[l].sub) subEl.textContent = MAP[l].sub;
+                const h2s = document.querySelectorAll('h2');
+                if (h2s[0]) h2s[0].textContent = MAP[l].s1;
+                if (h2s[1]) h2s[1].textContent = MAP[l].s2;
+            }
+            window.setLanguage = applyCommLang;
+            window.addEventListener('ci3d:langchange', e => applyCommLang(e && e.detail && e.detail.lang));
+            applyCommLang();
+        })();
+    </script>
 </body>
 </html>

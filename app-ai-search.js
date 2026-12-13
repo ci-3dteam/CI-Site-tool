@@ -1,9 +1,9 @@
 /* =====================================================================
-   CI-3D TOOLS — APP.AI Smart Search & Assistant Engine (Homepage)
+   CI-3D TOOLS — APP AI Smart Search & Assistant Engine (Homepage)
    Indexes all 13 products (Downloads, Trials, Docs, Sales,
-   143 FAQs + live Admin overrides), connects directly to AppliCAD APP.AI
+   143 FAQs + live Admin overrides), connects directly to AppliCAD APP AI
    (https://ai.applicad.app/chat/agent/229), and supports optional Live AI API mode
-   (APP.AI / OpenAI-compatible or Gemini API stored locally in browser).
+   (APP AI / OpenAI-compatible or Gemini API stored locally in browser).
    ===================================================================== */
 (function () {
     'use strict';
@@ -987,15 +987,15 @@
             modal.id = 'appAiSettingsModal';
             modal.className = 'ai-modal-backdrop';
             modal.innerHTML = `
-                <div class="ai-modal-card" role="dialog" aria-modal="true" aria-label="ตั้งค่าเชื่อมต่อ APP.AI / Buddy Connect">
+                <div class="ai-modal-card" role="dialog" aria-modal="true" aria-label="ตั้งค่าเชื่อมต่อ APP AI / Buddy Connect">
                     <div class="ai-modal-head">
-                        <h3>ตั้งค่าเชื่อมต่อ APP.AI &amp; Buddy Connect</h3>
+                        <h3>ตั้งค่าเชื่อมต่อ APP AI &amp; Buddy Connect</h3>
                         <button type="button" class="ai-top-icon-btn" onclick="window.closeAppAiSettings()">&times;</button>
                     </div>
-                    <p class="ai-modal-desc">ผูกปุ่ม <strong>APP.AI ↗</strong> บนหน้าแรกเข้ากับห้องแชต <strong>Buddy Connect (CI-3D Software Tools)</strong> ของคุณโดยตรง พร้อมคัดลอก URL API ให้ Buddy Connect อ่านข้อมูลจากเว็บนี้แบบเรียลไทม์ค่ะ</p>
+                    <p class="ai-modal-desc">ผูกปุ่ม <strong>APP AI ↗</strong> บนหน้าแรกเข้ากับห้องแชต <strong>Buddy Connect (CI-3D Software Tools)</strong> ของคุณโดยตรง พร้อมคัดลอก URL API ให้ Buddy Connect อ่านข้อมูลจากเว็บนี้แบบเรียลไทม์ค่ะ</p>
 
                     <div class="ai-field">
-                        <label>ลิงก์ห้องแชต Buddy Connect ของฉัน (URL ปุ่ม APP.AI ↗)</label>
+                        <label>ลิงก์ห้องแชต Buddy Connect ของฉัน (URL ปุ่ม APP AI ↗)</label>
                         <input type="url" id="aiCfgBuddyUrl" placeholder="https://ai.applicad.app/chat/agent/229">
                     </div>
 
@@ -1012,8 +1012,8 @@
                     <div class="ai-field">
                         <label>โหมดสรุปคำตอบอัตโนมัติบนหน้าแรก</label>
                         <select id="aiCfgProvider" onchange="window.toggleAiCfgFields()">
-                            <option value="none">APP.AI Smart Search (ค้นลึก 354 รายการ — ไม่ต้องใช้ Key)</option>
-                            <option value="openai">APP.AI / OpenAI-Compatible API</option>
+                            <option value="none">APP AI Smart Search (ค้นลึก 354 รายการ — ไม่ต้องใช้ Key)</option>
+                            <option value="openai">APP AI / OpenAI-Compatible API</option>
                             <option value="gemini">Google Gemini API</option>
                         </select>
                     </div>
@@ -1077,7 +1077,7 @@
         const model = document.getElementById('aiCfgModel').value.trim();
         saveApiConfig({ buddyUrl, provider, endpoint, apiKey, model });
         window.closeAppAiSettings();
-        showToast('บันทึกการตั้งค่า APP.AI / Buddy Connect แล้วค่ะ');
+        showToast('บันทึกการตั้งค่า APP AI / Buddy Connect แล้วค่ะ');
         if (lastQuery) {
             renderPanel(lastQuery, lastResults, true);
         }
