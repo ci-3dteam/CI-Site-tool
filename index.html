@@ -1755,7 +1755,7 @@
                 <span class="ai-search-icon" aria-hidden="true">
                     <span class="ai-sparkle-rainbow"></span>
                 </span>
-                <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP.AI">
+                <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP AI">
                 <button type="button" id="clearAiBtn" class="ai-clear-btn" title="ล้างการค้นหา">&times;</button>
                 <button type="button" id="voiceSearchBtn" class="ai-voice-btn" title="ค้นหาด้วยเสียง (ไมโครโฟน)" aria-label="ค้นหาด้วยเสียง" aria-pressed="false">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1766,7 +1766,7 @@
                     </svg>
                 </button>
                 <button type="button" id="askAppAiBtn" class="ai-ask-btn" title="ค้นหาและสรุปข้อมูลด้วย APP.AI"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.75 4.4A7.2 7.2 0 1 0 17.6 12.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.7 16.7L20.1 21.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 3.3L17.45 6.25L20.4 7.2L17.45 8.15L16.5 11.1L15.55 8.15L12.6 7.2L15.55 6.25Z" fill="currentColor"/><path d="M20.6 1.8L21.1 3.15L22.45 3.65L21.1 4.15L20.6 5.5L20.1 4.15L18.75 3.65L20.1 3.15Z" fill="currentColor"/><path d="M20.8 8.2L21.25 9.35L22.4 9.8L21.25 10.25L20.8 11.4L20.35 10.25L19.2 9.8L20.35 9.35Z" fill="currentColor"/></svg><span>ค้นหา</span></button>
-                <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิด Buddy Connect / APP.AI">APP.AI ↗</button>
+                <button type="button" id="openAppAiBtn" class="ai-portal-btn" onclick="window.openAppAiPortal(true)" title="เปิดแชต APP AI (ล็อกอินได้ทันที)">APP AI ↗</button>
                 <div class="upd-bell-wrap" id="updBellWrap">
                     <button type="button" id="updBellBtn" class="upd-bell-btn" onclick="toggleUpdatesPopover(event)" aria-label="การแจ้งเตือนอัปเดตสินค้าล่าสุด" aria-expanded="false" title="อัปเดตล่าสุด">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1806,11 +1806,11 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261214_v1"></script>
+    <script src="navbar.js?v=20261214_v2"></script>
     <script src="cms-data.js?v=20261213_v3"></script>
     <script src="cms-catalog.js?v=20261213_v8"></script>
     <script src="cms-overrides.js?v=20261208"></script>
-    <script src="app-ai-search.js?v=20261214_v5"></script>
+    <script src="app-ai-search.js?v=20261214_v2"></script>
     <script>
         // Render Navbar with relative path
         renderNavbar('./');
@@ -2260,7 +2260,7 @@
                     if (aiWrapper && aiWrapper.classList.contains('is-listening')) return;
                     aiInput.placeholder = window.innerWidth <= 520
                         ? 'ค้นหาซอฟต์แวร์ หรือพูดถาม AI'
-                        : 'ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP.AI';
+                        : 'ค้นหาซอฟต์แวร์ คู่มือ โบรชัวร์ หรือถาม APP AI';
                 };
                 syncSearchPlaceholder();
                 window.addEventListener('resize', syncSearchPlaceholder);

@@ -957,7 +957,11 @@
                 : q;
             window.appAiCopy(null, payload, 'คัดลอกคำถามแล้ว วางถามต่อใน Buddy Connect ได้เลยค่ะ');
         }
-        window.open(getBuddyConnectUrl(), '_blank', 'noopener');
+        if (typeof window.openAppAiPopup === 'function') {
+            window.openAppAiPopup();
+        } else {
+            window.open(getBuddyConnectUrl(), '_blank', 'noopener');
+        }
     };
 
     window.testKnowledgeApi = async function () {

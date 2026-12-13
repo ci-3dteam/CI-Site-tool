@@ -1,7 +1,8 @@
 /* =====================================================================
-   CI-3D TOOLS — Floating App AI Glass Block Chat Drawer
-   Embeds AppliCAD App AI Buddy (https://ai.applicad.app/chat/agent/229)
-   with Liquid Glass block styling, App AI logo, and compact mobile bar.
+   CI-3D TOOLS — Floating APP AI Glass Button & Login-Ready Popup Window
+   Opens AppliCAD APP AI (https://ai.applicad.app/chat/agent/229) in a
+   top-level docked popup window so ZOHO OAuth & Email login work 100%,
+   with a Liquid Glass Block fallback modal if a browser blocks popups.
    ===================================================================== */
 (function () {
     'use strict';
@@ -17,6 +18,10 @@
     ];
     const API_CFG_KEY = 'ci3d_app_ai_config_v1';
     const ADMIN_OV_KEY = 'ci3d_admin_overrides_v3';
+    const POPUP_NAME = 'ci3dAppAiPopupWindow';
+
+    let activePopup = null;
+    let watchTimer = null;
 
     function getChatUrl() {
         const normalize = (u) => {
@@ -83,26 +88,26 @@
         const style = document.createElement('style');
         style.id = 'ci3d-ai-chat-widget-css';
         style.textContent = `
-            .ci3d-ai-fab, .ci3d-ai-drawer, .ci3d-ai-drawer button, .ci3d-ai-drawer a {
+            .ci3d-ai-fab, .ci3d-ai-modal, .ci3d-ai-modal button, .ci3d-ai-modal a {
                 -webkit-tap-highlight-color: transparent;
                 font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
                 box-sizing: border-box;
             }
-            .ci3d-ai-fab, .ci3d-ai-drawer {
+            .ci3d-ai-fab, .ci3d-ai-modal {
                 --ci3d-ai-g1: #9333ea;
                 --ci3d-ai-g2: #4f46e5;
                 --ci3d-ai-g3: #1d149b;
             }
             [data-theme="dark"] .ci3d-ai-fab,
             body.dark-mode .ci3d-ai-fab,
-            [data-theme="dark"] .ci3d-ai-drawer,
-            body.dark-mode .ci3d-ai-drawer {
+            [data-theme="dark"] .ci3d-ai-modal,
+            body.dark-mode .ci3d-ai-modal {
                 --ci3d-ai-g1: #c084fc;
                 --ci3d-ai-g2: #818cf8;
                 --ci3d-ai-g3: #60a5fa;
             }
 
-            /* --- FLOATING GLASS FAB --- */
+            /* --- FLOATING LIQUID GLASS FAB --- */
             .ci3d-ai-fab {
                 position: fixed;
                 right: 22px;
@@ -121,7 +126,7 @@
                 gap: 8px;
                 font-size: 13.5px;
                 font-weight: 600;
-                letter-spacing: 0.01em;
+                letter-spacing: 0.02em;
                 cursor: pointer;
                 box-shadow:
                     0 12px 30px -8px rgba(79, 70, 229, 0.28),
@@ -142,20 +147,17 @@
                 transition: opacity 0.25s ease;
                 pointer-events: none;
             }
-            .ci3d-ai-fab:hover {
+            .ci3d-ai-fab:hover,
+            .ci3d-ai-fab.is-active {
                 transform: translateY(-2px);
                 box-shadow:
-                    0 16px 36px -8px rgba(79, 70, 229, 0.36),
+                    0 16px 36px -8px rgba(79, 70, 229, 0.38),
                     0 3px 10px rgba(15, 23, 42, 0.1),
                     inset 0 1.5px 1px rgba(255, 255, 255, 1);
             }
-            .ci3d-ai-fab:hover::before {
-                opacity: 0.8;
-            }
-            .ci3d-ai-fab.is-hidden {
-                opacity: 0;
-                pointer-events: none;
-                transform: translateY(10px) scale(0.95);
+            .ci3d-ai-fab:hover::before,
+            .ci3d-ai-fab.is-active::before {
+                opacity: 0.82;
             }
             [data-theme="dark"] .ci3d-ai-fab,
             body.dark-mode .ci3d-ai-fab {
@@ -181,90 +183,66 @@
                 background: #22c55e;
                 box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
                 flex-shrink: 0;
+                transition: box-shadow 0.25s ease;
+            }
+            .ci3d-ai-fab.is-active .ci3d-ai-fab-dot {
+                box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.32);
             }
 
-            /* --- LIQUID GLASS BACKDROP --- */
+            /* --- LIQUID GLASS FALLBACK MODAL (ONLY IF POPUP BLOCKER TRIGGERS) --- */
             .ci3d-ai-backdrop {
                 position: fixed;
                 inset: 0;
                 z-index: 10990;
-                background: radial-gradient(circle at 75% 45%, rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0.36));
+                background: radial-gradient(circle at 52% 46%, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0.38));
                 backdrop-filter: blur(5px);
                 -webkit-backdrop-filter: blur(5px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
                 opacity: 0;
                 pointer-events: none;
-                transition: opacity 0.22s ease;
+                transition: opacity 0.2s ease;
             }
             [data-theme="dark"] .ci3d-ai-backdrop,
             body.dark-mode .ci3d-ai-backdrop {
-                background: radial-gradient(circle at 75% 45%, rgba(2, 6, 23, 0.44), rgba(2, 6, 23, 0.7));
+                background: radial-gradient(circle at 52% 46%, rgba(2, 6, 23, 0.46), rgba(2, 6, 23, 0.72));
             }
             .ci3d-ai-backdrop.open {
                 opacity: 1;
                 pointer-events: auto;
             }
-
-            /* --- LIQUID GLASS BLOCK POP-UP DRAWER --- */
-            .ci3d-ai-drawer {
-                position: fixed;
-                top: 14px;
-                right: 14px;
-                bottom: 14px;
-                width: 468px;
-                max-width: calc(100vw - 28px);
-                z-index: 11000;
-                padding: 10px;
-                gap: 8px;
+            .ci3d-ai-modal {
+                position: relative;
+                width: 100%;
+                max-width: 390px;
+                padding: 14px;
                 border-radius: 26px;
-                background: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.62) 58%, rgba(241, 245, 249, 0.70) 100%);
+                background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.66) 58%, rgba(241, 245, 249, 0.74) 100%);
                 backdrop-filter: blur(34px) saturate(190%);
                 -webkit-backdrop-filter: blur(34px) saturate(190%);
-                border: 1.5px solid rgba(255, 255, 255, 0.88);
+                border: 1.5px solid rgba(255, 255, 255, 0.9);
                 box-shadow:
                     0 32px 80px -20px rgba(15, 23, 42, 0.32),
-                    0 2px 6px rgba(15, 23, 42, 0.08),
-                    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-                    inset 0 -1px 2px rgba(15, 23, 42, 0.06);
+                    inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
                 color: #0f172a;
                 display: flex;
                 flex-direction: column;
-                overflow: hidden;
-                transform: translateX(calc(100% + 28px));
-                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s ease;
+                gap: 10px;
+                transform: translateY(10px) scale(0.97);
+                transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
             }
-            .ci3d-ai-drawer::before {
-                content: '';
-                position: absolute;
-                top: -42px;
-                left: -30px;
-                right: -30px;
-                height: 150px;
-                background: radial-gradient(circle at 22% 30%, rgba(56, 189, 248, 0.24), rgba(139, 92, 246, 0.18) 52%, rgba(251, 146, 60, 0.10) 84%, transparent);
-                filter: blur(28px);
-                pointer-events: none;
-                z-index: 0;
+            .ci3d-ai-backdrop.open .ci3d-ai-modal {
+                transform: translateY(0) scale(1);
             }
-            .ci3d-ai-drawer > * {
-                position: relative;
-                z-index: 1;
-            }
-            .ci3d-ai-drawer.open {
-                transform: translateX(0);
-            }
-            .ci3d-ai-drawer.is-wide {
-                width: 680px;
-            }
-            [data-theme="dark"] .ci3d-ai-drawer,
-            body.dark-mode .ci3d-ai-drawer {
-                background: linear-gradient(155deg, rgba(30, 41, 59, 0.86) 0%, rgba(15, 23, 42, 0.80) 100%);
+            [data-theme="dark"] .ci3d-ai-modal,
+            body.dark-mode .ci3d-ai-modal {
+                background: linear-gradient(155deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.82) 100%);
                 border-color: rgba(255, 255, 255, 0.16);
-                box-shadow:
-                    0 34px 80px -18px rgba(0, 0, 0, 0.72),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+                box-shadow: 0 34px 80px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
                 color: #f8fafc;
             }
-
-            /* --- GLASS HEADER BLOCK --- */
             .ci3d-ai-head {
                 display: flex;
                 align-items: center;
@@ -272,20 +250,13 @@
                 gap: 8px;
                 padding: 10px 12px;
                 border-radius: 17px;
-                background: rgba(255, 255, 255, 0.64);
-                border: 1px solid rgba(255, 255, 255, 0.88);
-                box-shadow:
-                    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-                    0 6px 16px -10px rgba(15, 23, 42, 0.14);
-                color: #0f172a;
-                flex-shrink: 0;
+                background: rgba(255, 255, 255, 0.66);
+                border: 1px solid rgba(255, 255, 255, 0.9);
             }
             [data-theme="dark"] .ci3d-ai-head,
             body.dark-mode .ci3d-ai-head {
-                background: rgba(15, 23, 42, 0.52);
+                background: rgba(15, 23, 42, 0.54);
                 border-color: rgba(255, 255, 255, 0.13);
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-                color: #f8fafc;
             }
             .ci3d-ai-brand {
                 display: flex;
@@ -297,11 +268,8 @@
                 width: 34px;
                 height: 34px;
                 border-radius: 11px;
-                background: rgba(255, 255, 255, 0.86);
-                border: 1px solid rgba(139, 92, 246, 0.22);
-                box-shadow:
-                    0 4px 12px -4px rgba(79, 70, 229, 0.2),
-                    inset 0 1px 0 #ffffff;
+                background: rgba(255, 255, 255, 0.88);
+                border: 1px solid rgba(139, 92, 246, 0.24);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -310,192 +278,83 @@
             [data-theme="dark"] .ci3d-ai-avatar,
             body.dark-mode .ci3d-ai-avatar {
                 background: rgba(255, 255, 255, 0.08);
-                border-color: rgba(167, 139, 250, 0.3);
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            }
-            .ci3d-ai-title-wrap {
-                min-width: 0;
+                border-color: rgba(167, 139, 250, 0.32);
             }
             .ci3d-ai-title {
-                font-size: 13.5px;
-                font-weight: 600;
-                line-height: 1.25;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                font-size: 14px;
+                font-weight: 700;
+                line-height: 1.2;
+                letter-spacing: 0.02em;
             }
             .ci3d-ai-sub {
                 font-size: 11px;
                 color: #475569;
-                line-height: 1.2;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                line-height: 1.25;
             }
             [data-theme="dark"] .ci3d-ai-sub,
             body.dark-mode .ci3d-ai-sub {
                 color: #94a3b8;
             }
-            .ci3d-ai-actions {
-                display: flex;
-                align-items: center;
-                gap: 5px;
-                flex-shrink: 0;
-            }
-            .ci3d-ai-icon-btn {
+            .ci3d-ai-close {
+                width: 30px;
                 height: 30px;
-                min-width: 30px;
-                padding: 0 8px;
                 border-radius: 10px;
                 border: 1px solid rgba(255, 255, 255, 0.9);
-                background: rgba(255, 255, 255, 0.68);
+                background: rgba(255, 255, 255, 0.72);
                 color: #334155;
-                font-size: 12px;
-                font-weight: 500;
+                font-size: 13px;
+                cursor: pointer;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                gap: 4px;
-                cursor: pointer;
-                text-decoration: none;
-                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-                transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-                outline: none;
             }
-            .ci3d-ai-icon-btn:hover {
-                background: rgba(255, 255, 255, 0.96);
-                color: #0f172a;
-            }
-            [data-theme="dark"] .ci3d-ai-icon-btn,
-            body.dark-mode .ci3d-ai-icon-btn {
+            [data-theme="dark"] .ci3d-ai-close,
+            body.dark-mode .ci3d-ai-close {
                 background: rgba(255, 255, 255, 0.08);
                 border-color: rgba(255, 255, 255, 0.16);
                 color: #cbd5e1;
-                box-shadow: none;
             }
-            [data-theme="dark"] .ci3d-ai-icon-btn:hover,
-            body.dark-mode .ci3d-ai-icon-btn:hover {
-                background: rgba(255, 255, 255, 0.18);
-                color: #ffffff;
-            }
-
-            /* --- COMPACT 1-LINE GLASS TIP BAR --- */
-            .ci3d-ai-tip {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-                padding: 6px 11px;
-                border-radius: 12px;
-                background: rgba(255, 255, 255, 0.56);
-                border: 1px solid rgba(255, 255, 255, 0.84);
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-                color: #475569;
-                font-size: 11.5px;
-                line-height: 1.3;
-                flex-shrink: 0;
-            }
-            [data-theme="dark"] .ci3d-ai-tip,
-            body.dark-mode .ci3d-ai-tip {
-                background: rgba(15, 23, 42, 0.46);
-                border-color: rgba(255, 255, 255, 0.12);
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-                color: #cbd5e1;
-            }
-            .ci3d-ai-tip-text {
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                min-width: 0;
-            }
-            .ci3d-ai-tip a {
-                color: #4f46e5;
-                font-weight: 600;
-                text-decoration: none;
-                white-space: nowrap;
-            }
-            .ci3d-ai-tip a:hover {
-                text-decoration: underline;
-            }
-            [data-theme="dark"] .ci3d-ai-tip a,
-            body.dark-mode .ci3d-ai-tip a {
-                color: #93c5fd;
-            }
-            .ci3d-ai-tip-close {
-                background: none;
-                border: none;
-                color: inherit;
-                opacity: 0.65;
-                cursor: pointer;
-                font-size: 14px;
-                line-height: 1;
-                padding: 1px 4px;
-                flex-shrink: 0;
-            }
-            .ci3d-ai-tip-close:hover { opacity: 1; }
-
-            /* --- INNER GLASS CHAT PANE --- */
-            .ci3d-ai-body {
-                position: relative;
-                flex: 1;
-                min-height: 0;
-                border-radius: 17px;
-                overflow: hidden;
-                background: rgba(255, 255, 255, 0.88);
+            .ci3d-ai-card-body {
+                padding: 12px 14px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.62);
                 border: 1px solid rgba(255, 255, 255, 0.86);
-                box-shadow:
-                    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-                    0 8px 20px -14px rgba(15, 23, 42, 0.14);
-            }
-            [data-theme="dark"] .ci3d-ai-body,
-            body.dark-mode .ci3d-ai-body {
-                background: rgba(15, 23, 42, 0.72);
-                border-color: rgba(255, 255, 255, 0.12);
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            }
-            .ci3d-ai-loading {
-                position: absolute;
-                inset: 0;
                 display: flex;
                 flex-direction: column;
+                gap: 10px;
+                font-size: 12.5px;
+                color: #334155;
+                line-height: 1.5;
+            }
+            [data-theme="dark"] .ci3d-ai-card-body,
+            body.dark-mode .ci3d-ai-card-body {
+                background: rgba(15, 23, 42, 0.5);
+                border-color: rgba(255, 255, 255, 0.12);
+                color: #cbd5e1;
+            }
+            .ci3d-ai-launch-btn {
+                display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                gap: 10px;
-                color: #475569;
-                font-size: 12.5px;
-                background: rgba(248, 250, 252, 0.85);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                z-index: 2;
-                transition: opacity 0.2s ease;
-            }
-            [data-theme="dark"] .ci3d-ai-loading,
-            body.dark-mode .ci3d-ai-loading {
-                color: #cbd5e1;
-                background: rgba(15, 23, 42, 0.85);
-            }
-            .ci3d-ai-loading.hidden {
-                opacity: 0;
-                pointer-events: none;
-            }
-            .ci3d-ai-spinner {
-                width: 24px;
-                height: 24px;
-                border-radius: 50%;
-                border: 2.5px solid rgba(148, 163, 184, 0.35);
-                border-top-color: #4f46e5;
-                animation: ci3dAiSpin 0.75s linear infinite;
-            }
-            @keyframes ci3dAiSpin { to { transform: rotate(360deg); } }
-            .ci3d-ai-iframe {
+                gap: 8px;
                 width: 100%;
-                height: 100%;
-                border: 0;
-                display: block;
-                background: #ffffff;
+                padding: 11px 16px;
+                border-radius: 13px;
+                border: none;
+                background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #1d4ed8 100%);
+                color: #ffffff;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                cursor: pointer;
+                box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.55);
+                transition: transform 0.15s ease, filter 0.15s ease;
+            }
+            .ci3d-ai-launch-btn:hover {
+                transform: translateY(-1px);
+                filter: brightness(1.06);
             }
 
-            /* --- MOBILE RESPONSIVE (GLASS BLOCK + SINGLE-LINE TIP) --- */
             @media (max-width: 640px) {
                 .ci3d-ai-fab {
                     right: 14px;
@@ -505,50 +364,6 @@
                     font-size: 12.5px;
                     gap: 6px;
                 }
-                .ci3d-ai-drawer,
-                .ci3d-ai-drawer.is-wide {
-                    top: 8px;
-                    right: 8px;
-                    bottom: 8px;
-                    left: 8px;
-                    width: auto;
-                    max-width: none;
-                    border-radius: 22px;
-                    padding: 8px;
-                    gap: 6px;
-                }
-                .ci3d-ai-head {
-                    padding: 8px 10px;
-                    border-radius: 15px;
-                }
-                .ci3d-ai-avatar {
-                    width: 32px;
-                    height: 32px;
-                    border-radius: 10px;
-                }
-                .ci3d-ai-title {
-                    font-size: 13px;
-                }
-                .ci3d-ai-sub {
-                    font-size: 10.5px;
-                }
-                .ci3d-ai-icon-btn {
-                    height: 28px;
-                    min-width: 28px;
-                    padding: 0 6px;
-                    border-radius: 9px;
-                }
-                .ci3d-ai-tip {
-                    padding: 5px 10px;
-                    font-size: 11px;
-                    border-radius: 11px;
-                    gap: 6px;
-                }
-                .ci3d-ai-body {
-                    border-radius: 14px;
-                }
-                .ci3d-ai-expand-btn { display: none !important; }
-                .ci3d-ai-ext-label { display: none; }
             }
         `;
         document.head.appendChild(style);
@@ -558,113 +373,121 @@
         if (document.getElementById('ci3dAiFab')) return;
         injectStyles();
 
-        const chatUrl = getChatUrl();
         const fabLogo = createAppAiLogoSvg('ci3dAppAiGradFab', 22);
-        const headLogo = createAppAiLogoSvg('ci3dAppAiGradHead', 23);
+        const modalLogo = createAppAiLogoSvg('ci3dAppAiGradModal', 23);
 
         const fab = document.createElement('button');
         fab.id = 'ci3dAiFab';
         fab.type = 'button';
         fab.className = 'ci3d-ai-fab';
-        fab.setAttribute('aria-label', 'เปิดแชต App AI (CI-3D Tools Helper)');
-        fab.title = 'คุยกับ App AI (CI-3D Tools Helper)';
-        fab.innerHTML = `<span class="ci3d-ai-fab-icon">${fabLogo}</span><span>App AI</span><span class="ci3d-ai-fab-dot" aria-hidden="true"></span>`;
+        fab.setAttribute('aria-label', 'เปิดแชต APP AI');
+        fab.title = 'เปิดหน้าต่างแชต APP AI (ล็อกอิน ZOHO / Email ได้ทันที)';
+        fab.innerHTML = `<span class="ci3d-ai-fab-icon">${fabLogo}</span><span>APP AI</span><span class="ci3d-ai-fab-dot" aria-hidden="true"></span>`;
 
         const backdrop = document.createElement('div');
-        backdrop.id = 'ci3dAiBackdrop';
+        backdrop.id = 'ci3dAiFallbackBackdrop';
         backdrop.className = 'ci3d-ai-backdrop';
-
-        const drawer = document.createElement('aside');
-        drawer.id = 'ci3dAiDrawer';
-        drawer.className = 'ci3d-ai-drawer';
-        drawer.setAttribute('aria-label', 'CI-3D Tools Helper Chat');
-        drawer.innerHTML = `
-            <div class="ci3d-ai-head">
-                <div class="ci3d-ai-brand">
-                    <div class="ci3d-ai-avatar">${headLogo}</div>
-                    <div class="ci3d-ai-title-wrap">
-                        <div class="ci3d-ai-title">CI-3D Tools Helper</div>
-                        <div class="ci3d-ai-sub">App AI · Buddy</div>
+        backdrop.innerHTML = `
+            <div class="ci3d-ai-modal" role="dialog" aria-modal="true" aria-label="APP AI">
+                <div class="ci3d-ai-head">
+                    <div class="ci3d-ai-brand">
+                        <div class="ci3d-ai-avatar">${modalLogo}</div>
+                        <div>
+                            <div class="ci3d-ai-title">APP AI</div>
+                            <div class="ci3d-ai-sub">CI-3D Tools Helper</div>
+                        </div>
                     </div>
+                    <button type="button" id="ci3dAiModalClose" class="ci3d-ai-close" aria-label="ปิด">✕</button>
                 </div>
-                <div class="ci3d-ai-actions">
-                    <button type="button" id="ci3dAiExpandBtn" class="ci3d-ai-icon-btn ci3d-ai-expand-btn" title="ขยาย/ย่อความกว้าง">↔</button>
-                    <button type="button" id="ci3dAiReloadBtn" class="ci3d-ai-icon-btn" title="รีโหลดหน้าต่างแชต">↻</button>
-                    <a id="ci3dAiExternalLink" class="ci3d-ai-icon-btn" href="${chatUrl}" target="_blank" rel="noopener" title="เปิดเต็มจอในแท็บใหม่"><span class="ci3d-ai-ext-label">เปิดเต็มจอ</span> ↗</a>
-                    <button type="button" id="ci3dAiCloseBtn" class="ci3d-ai-icon-btn" title="ปิด (Esc)">✕</button>
+                <div class="ci3d-ai-card-body">
+                    <div>กดปุ่มด้านล่างเพื่อเปิดหน้าต่างแชต <strong>APP AI</strong> โดยตรง (ล็อกอิน ZOHO หรือ Email ได้ทันที)</div>
+                    <a id="ci3dAiFallbackLink" class="ci3d-ai-launch-btn" href="${getChatUrl()}" target="_blank" rel="noopener">เปิดแชต APP AI ↗</a>
                 </div>
-            </div>
-            <div class="ci3d-ai-tip" id="ci3dAiTip">
-                <span class="ci3d-ai-tip-text">ติดล็อกอิน ZOHO? กด <a href="${chatUrl}" target="_blank" rel="noopener">เปิดเต็มจอ ↗</a> แล้วกด ↻</span>
-                <button type="button" class="ci3d-ai-tip-close" id="ci3dAiTipClose" aria-label="ซ่อนข้อความ">×</button>
-            </div>
-            <div class="ci3d-ai-body">
-                <div class="ci3d-ai-loading" id="ci3dAiLoading">
-                    <div class="ci3d-ai-spinner"></div>
-                    <span>กำลังเชื่อมต่อ App AI...</span>
-                </div>
-                <iframe id="ci3dAiIframe" class="ci3d-ai-iframe" title="CI-3D Tools Helper" allow="clipboard-read; clipboard-write; microphone"></iframe>
             </div>
         `;
 
         document.body.appendChild(fab);
         document.body.appendChild(backdrop);
-        document.body.appendChild(drawer);
 
-        const iframe = document.getElementById('ci3dAiIframe');
-        const loading = document.getElementById('ci3dAiLoading');
-        const extLink = document.getElementById('ci3dAiExternalLink');
-        let loaded = false;
+        const fallbackLink = document.getElementById('ci3dAiFallbackLink');
 
-        iframe.addEventListener('load', () => {
-            if (loaded) loading.classList.add('hidden');
-        });
-
-        function openDrawer() {
-            const url = getChatUrl();
-            extLink.href = url;
-            const tipLink = drawer.querySelector('.ci3d-ai-tip a');
-            if (tipLink) tipLink.href = url;
-            if (!loaded) {
-                loaded = true;
-                loading.classList.remove('hidden');
-                iframe.src = url;
-                setTimeout(() => loading.classList.add('hidden'), 6000);
-            }
-            drawer.classList.add('open');
-            backdrop.classList.add('open');
-            fab.classList.add('is-hidden');
-        }
-
-        function closeDrawer() {
-            drawer.classList.remove('open');
+        function closeFallback() {
             backdrop.classList.remove('open');
-            fab.classList.remove('is-hidden');
         }
 
-        fab.addEventListener('click', openDrawer);
-        backdrop.addEventListener('click', closeDrawer);
-        document.getElementById('ci3dAiCloseBtn').addEventListener('click', closeDrawer);
-        document.getElementById('ci3dAiExpandBtn').addEventListener('click', () => {
-            drawer.classList.toggle('is-wide');
-        });
-        document.getElementById('ci3dAiReloadBtn').addEventListener('click', () => {
+        function startWatchPopup() {
+            if (watchTimer) clearInterval(watchTimer);
+            fab.classList.add('is-active');
+            watchTimer = setInterval(() => {
+                if (!activePopup || activePopup.closed) {
+                    activePopup = null;
+                    fab.classList.remove('is-active');
+                    clearInterval(watchTimer);
+                    watchTimer = null;
+                }
+            }, 900);
+        }
+
+        function openPopup() {
             const url = getChatUrl();
-            loaded = true;
-            loading.classList.remove('hidden');
-            iframe.src = url;
-            setTimeout(() => loading.classList.add('hidden'), 6000);
+            fallbackLink.href = url;
+
+            // Reuse existing popup window if already open
+            try {
+                if (activePopup && !activePopup.closed) {
+                    activePopup.focus();
+                    return activePopup;
+                }
+            } catch (e) {}
+
+            const isMobile = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+            let win = null;
+
+            if (isMobile) {
+                win = window.open(url, POPUP_NAME);
+            } else {
+                const availW = (window.screen && window.screen.availWidth) ? window.screen.availWidth : window.innerWidth;
+                const availH = (window.screen && window.screen.availHeight) ? window.screen.availHeight : window.innerHeight;
+                const w = Math.min(460, Math.max(390, Math.round(availW * 0.33)));
+                const h = Math.min(760, Math.max(580, availH - 84));
+                const baseLeft = typeof window.screenX === 'number' ? window.screenX : (window.screenLeft || 0);
+                const baseTop = typeof window.screenY === 'number' ? window.screenY : (window.screenTop || 0);
+                const outerW = window.outerWidth || window.innerWidth || availW;
+                const outerH = window.outerHeight || window.innerHeight || availH;
+                const left = Math.max(0, Math.round(baseLeft + outerW - w - 18));
+                const top = Math.max(0, Math.round(baseTop + Math.max(36, (outerH - h) / 2)));
+                const features = `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`;
+                win = window.open(url, POPUP_NAME, features);
+            }
+
+            if (win) {
+                activePopup = win;
+                try { win.focus(); } catch (e) {}
+                startWatchPopup();
+                closeFallback();
+                return win;
+            }
+
+            // Browser popup blocker prevented window.open -> show Liquid Glass direct launcher
+            backdrop.classList.add('open');
+            return null;
+        }
+
+        fab.addEventListener('click', openPopup);
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeFallback();
         });
-        document.getElementById('ci3dAiTipClose').addEventListener('click', () => {
-            const tip = document.getElementById('ci3dAiTip');
-            if (tip) tip.style.display = 'none';
+        document.getElementById('ci3dAiModalClose').addEventListener('click', closeFallback);
+        fallbackLink.addEventListener('click', () => {
+            setTimeout(closeFallback, 150);
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+            if (e.key === 'Escape' && backdrop.classList.contains('open')) closeFallback();
         });
 
-        window.openAppAiDrawer = openDrawer;
-        window.closeAppAiDrawer = closeDrawer;
+        window.openAppAiPopup = openPopup;
+        window.openAppAiDrawer = openPopup;
+        window.closeAppAiDrawer = closeFallback;
     }
 
     if (document.readyState === 'loading') {

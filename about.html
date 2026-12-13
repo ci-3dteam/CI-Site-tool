@@ -494,7 +494,7 @@
     </footer>
 
     <script src="cms-overrides.js?v=20261211_v3"></script>
-    <script src="navbar.js?v=20261214_v1"></script>
+    <script src="navbar.js?v=20261214_v2"></script>
     <script>
         renderNavbar('./');
 
@@ -503,6 +503,14 @@
 
         // Core System Releases (Numeric version without "v", short English summary, date at back, full detail on "ดูเพิ่มเติม")
         const CORE_RELEASES = [
+            {
+                id: 'rel-2-30',
+                version: '2.30',
+                phase: '2',
+                summary: 'APP AI floating popup window with full ZOHO & Email login support',
+                date: '14 Dec 2026',
+                detail: 'ปรับปุ่มลอย APP AI (ธีม Liquid Glass) ให้เปิดหน้าต่าง Popup จริงของเบราว์เซอร์มุมขวาล่าง ทำให้ล็อกอินผ่าน ZOHO และ Email รวมถึงจำเซสชันเดิมได้ทันที 100% โดยไม่ติดข้อจำกัดคุกกี้ข้ามโดเมนของ iframe พร้อมเปลี่ยนชื่อเป็น APP AI ครบทุกจุดและมีหน้าต่าง Glass Block สำรองเมื่อเบราว์เซอร์บล็อกป๊อปอัป'
+            },
             {
                 id: 'rel-2-29',
                 version: '2.29',
