@@ -14,7 +14,7 @@
     <div id="navbar-placeholder"></div>
     <div id="productAppRoot"></div>
 
-    <script src="../navbar.js?v=20261211_v5"></script>
+    <script src="../navbar.js?v=20261213_v6"></script>
     <script>renderNavbar('../');</script>
     <script>
 window.PRODUCT_CONFIG = {
@@ -327,195 +327,202 @@ window.PRODUCT_CONFIG = {
             "allTabLabel": "ทั้งหมด",
             "unitLabel": "รายการ",
             "groups": [
+                {
+                    "id": "request",
+                    "color": "blue",
+                    "tabLabel": "Request Install",
+                    "title": "เอกสาร Request Install P6",
+                    "items": [
                         {
-                                    "id": "request",
-                                    "color": "blue",
-                                    "tabLabel": "Request Install",
-                                    "title": "เอกสาร Request Install P6",
-                                    "items": [
-                                                {
-                                                            "logoType": "word",
-                                                            "title": "ฟอร์ม Request Install P6",
-                                                            "desc": "เอกสารให้ลูกค้าลงนามรับทราบก่อนดำเนินการติดตั้งโปรแกรม",
-                                                            "btnLabel": "ดาวน์โหลดฟอร์ม",
-                                                            "btnPrimary": true,
-                                                            "url": "https://app-service.synology.me:8080/sharing/SGrt431NM"
-                                                },
-                                                {
-                                                            "img": "../images/Product logo/PRIMAVARA P6.png",
-                                                            "title": "ขอไฟล์ผ่าน Support CI-3D",
-                                                            "desc": "ส่งเอกสาร Request ที่ลงนามแล้วเพื่อรับลิงก์ตัวติดตั้ง",
-                                                            "btnLabel": "อีเมลทีม Support",
-                                                            "url": "mailto:support.ci3d@applicadthai.com?subject=Request%20Install%20Primavera%20P6"
-                                                }
-                                    ]
+                            "logoType": "word",
+                            "title": "ฟอร์ม Request Install P6",
+                            "desc": "เอกสารให้ลูกค้าลงนามรับทราบก่อนดำเนินการติดตั้งโปรแกรม",
+                            "btnLabel": "ดาวน์โหลดฟอร์ม",
+                            "btnPrimary": true,
+                            "url": "https://app-service.synology.me:8080/sharing/SGrt431NM"
                         },
                         {
-                                    "id": "oracle",
-                                    "color": "amber",
-                                    "tabLabel": "Oracle Portal",
-                                    "title": "Oracle eDelivery Portal",
-                                    "items": [
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "Oracle eDelivery Portal",
-                                                            "desc": "ดาวน์โหลด P6 Professional R25.12 ผ่านบัญชี Oracle",
-                                                            "btnLabel": "เปิด eDelivery",
-                                                            "url": "https://edelivery.oracle.com/"
-                                                }
-                                    ]
+                            "img": "../images/Product logo/PRIMAVARA P6.png",
+                            "title": "ขอไฟล์ผ่าน Support CI-3D",
+                            "desc": "ส่งเอกสาร Request ที่ลงนามแล้วเพื่อรับลิงก์ตัวติดตั้ง",
+                            "btnLabel": "อีเมลทีม Support",
+                            "url": "mailto:support.ci3d@applicadthai.com?subject=Request%20Install%20Primavera%20P6"
                         }
+                    ]
+                },
+                {
+                    "id": "oracle",
+                    "color": "amber",
+                    "tabLabel": "Oracle Portal",
+                    "title": "Oracle eDelivery Portal",
+                    "items": [
+                        {
+                            "logoType": "web",
+                            "title": "Oracle eDelivery Portal",
+                            "desc": "ดาวน์โหลด P6 Professional R25.12 ผ่านบัญชี Oracle",
+                            "btnLabel": "เปิด eDelivery",
+                            "url": "https://edelivery.oracle.com/"
+                        }
+                    ]
+                }
             ]
-},
+        },
         "trial": {
             "heading": "การขอประเมินผลและสาธิต (Demo)",
             "filterPlaceholder": "ค้นหา...",
             "allTabLabel": "ทั้งหมด",
             "unitLabel": "รายการ",
             "groups": [
+                {
+                    "id": "eval",
+                    "color": "blue",
+                    "tabLabel": "Eval & Demo",
+                    "title": "Evaluation & Demo",
+                    "items": [
                         {
-                                    "id": "eval",
-                                    "color": "blue",
-                                    "tabLabel": "Eval & Demo",
-                                    "title": "Evaluation & Demo",
-                                    "items": [
-                                                {
-                                                            "img": "../images/Product logo/PRIMAVARA P6.png",
-                                                            "title": "Oracle eDelivery (Evaluation)",
-                                                            "desc": "ดาวน์โหลดชุดทดสอบตามเงื่อนไข Oracle Account",
-                                                            "url": "https://edelivery.oracle.com/",
-                                                            "btnLabel": "เปิด eDelivery",
-                                                            "btnPrimary": true
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "ข้อมูล Oracle Primavera P6",
-                                                            "desc": "ภาพรวมและรายละเอียดซอฟต์แวร์บนเว็บ Oracle",
-                                                            "btnLabel": "เปิดเว็บ Oracle",
-                                                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
-                                                },
-                                                {
-                                                            "logoType": "word",
-                                                            "title": "ติดต่อนัด Demo กับ CI-3D",
-                                                            "desc": "ส่งอีเมลนัดหมายทีมวิศวกรสาธิตการใช้งาน",
-                                                            "btnLabel": "ติดต่อทีมงาน",
-                                                            "url": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6"
-                                                }
-                                    ]
+                            "img": "../images/Product logo/PRIMAVARA P6.png",
+                            "title": "Oracle eDelivery (Evaluation)",
+                            "desc": "ดาวน์โหลดชุดทดสอบตามเงื่อนไข Oracle Account",
+                            "url": "https://edelivery.oracle.com/",
+                            "btnLabel": "เปิด eDelivery",
+                            "btnPrimary": true
+                        },
+                        {
+                            "logoType": "web",
+                            "title": "ข้อมูล Oracle Primavera P6",
+                            "desc": "ภาพรวมและรายละเอียดซอฟต์แวร์บนเว็บ Oracle",
+                            "btnLabel": "เปิดเว็บ Oracle",
+                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
+                        },
+                        {
+                            "logoType": "word",
+                            "title": "ติดต่อนัด Demo กับ CI-3D",
+                            "desc": "ส่งอีเมลนัดหมายทีมวิศวกรสาธิตการใช้งาน",
+                            "btnLabel": "ติดต่อทีมงาน",
+                            "url": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6"
                         }
+                    ]
+                }
             ]
-},
+        },
         "docs": {
             "heading": "คู่มือและวิธีการติดตั้ง",
             "filterPlaceholder": "ค้นหาคู่มือ...",
             "allTabLabel": "ทั้งหมด",
             "unitLabel": "รายการ",
             "groups": [
+                {
+                    "id": "spec",
+                    "color": "blue",
+                    "tabLabel": "Spec & Guide",
+                    "title": "System Spec & คู่มือใช้งาน",
+                    "items": [
                         {
-                                    "id": "spec",
-                                    "color": "blue",
-                                    "tabLabel": "Spec & Guide",
-                                    "title": "System Spec & คู่มือใช้งาน",
-                                    "items": [
-                                                {
-                                                            "logoType": "pdf",
-                                                            "title": "System Spec Primavera P6",
-                                                            "desc": "System Spec ที่แนะนำก่อนติดตั้งใช้งาน",
-                                                            "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
-                                                            "btnLabel": "ดาวน์โหลด"
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "คู่มือ Oracle P6 Pro",
-                                                            "desc": "คู่มือติดตั้งและใช้งานจาก Oracle Official",
-                                                            "url": "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-professional/",
-                                                            "btnLabel": "เปิดคู่มือ"
-                                                }
-                                    ]
+                            "logoType": "pdf",
+                            "title": "System Spec Primavera P6",
+                            "desc": "System Spec ที่แนะนำก่อนติดตั้งใช้งาน",
+                            "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
+                            "btnLabel": "ดาวน์โหลด"
                         },
                         {
-                                    "id": "other",
-                                    "color": "slate",
-                                    "tabLabel": "อื่นๆ",
-                                    "title": "อื่นๆ (วิดีโอสอน)",
-                                    "items": [
-                                                {
-                                                            "logoType": "video",
-                                                            "title": "Primavera P6 Video Playlist",
-                                                            "desc": "YouTube Playlist สอนวางแผนงานโครงการ",
-                                                            "btnLabel": "เปิดวิดีโอ",
-                                                            "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo"
-                                                },
-                                                {
-                                                            "logoType": "video",
-                                                            "title": "วิดีโอสอน Primavera P6 (2024)",
-                                                            "desc": "วิดีโอแนะนำการใช้งานและ Workflow 2024",
-                                                            "btnLabel": "เปิดวิดีโอ",
-                                                            "url": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7"
-                                                }
-                                    ]
+                            "logoType": "web",
+                            "title": "คู่มือ Oracle P6 Pro",
+                            "desc": "คู่มือติดตั้งและใช้งานจาก Oracle Official",
+                            "url": "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-professional/",
+                            "btnLabel": "เปิดคู่มือ"
+                        },
+                        {
+                            "logoType": "folder",
+                            "title": "เอกสารประกอบการเรียน Primavera P6",
+                            "desc": "ชุดไฟล์เอกสารและแบบฝึกหัดประกอบการเรียน (.zip)",
+                            "url": "https://app-service.synology.me:8080/sharing/nfdDOn5JT",
+                            "btnLabel": "ดาวน์โหลด"
                         }
+                    ]
+                },
+                {
+                    "id": "other",
+                    "color": "slate",
+                    "tabLabel": "อื่นๆ",
+                    "title": "อื่นๆ (วิดีโอสอน)",
+                    "items": [
+                        {
+                            "logoType": "video",
+                            "title": "Primavera P6 Video Playlist",
+                            "desc": "YouTube Playlist สอนวางแผนงานโครงการ",
+                            "btnLabel": "เปิดวิดีโอ",
+                            "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo"
+                        },
+                        {
+                            "logoType": "video",
+                            "title": "วิดีโอสอน Primavera P6 (2024)",
+                            "desc": "วิดีโอแนะนำการใช้งานและ Workflow 2024",
+                            "btnLabel": "เปิดวิดีโอ",
+                            "url": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7"
+                        }
+                    ]
+                }
             ]
-},
+        },
         "sales": {
             "heading": "เอกสารฝ่ายขาย",
             "filterPlaceholder": "ค้นหาเอกสาร...",
             "allTabLabel": "ทั้งหมด",
             "unitLabel": "รายการ",
             "groups": [
+                {
+                    "id": "brochure",
+                    "color": "blue",
+                    "tabLabel": "Brochure",
+                    "title": "Brochure & Slide P6",
+                    "items": [
                         {
-                                    "id": "brochure",
-                                    "color": "blue",
-                                    "tabLabel": "Brochure",
-                                    "title": "Brochure & Slide P6",
-                                    "items": [
-                                                {
-                                                            "logoType": "pdf",
-                                                            "title": "Primavera P6 Brochure 1",
-                                                            "desc": "Brochure แนะนำโซลูชัน Primavera P6 ชุดที่ 1",
-                                                            "btnLabel": "เปิด PDF",
-                                                            "url": "https://app-service.synology.me:8080/sharing/91QUMriQO"
-                                                },
-                                                {
-                                                            "logoType": "pdf",
-                                                            "title": "Primavera P6 Brochure 2",
-                                                            "desc": "Brochure รายละเอียดเพิ่มเติมชุดที่ 2",
-                                                            "btnLabel": "เปิด PDF",
-                                                            "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
-                                                }
-                                    ]
+                            "logoType": "pdf",
+                            "title": "Primavera P6 Brochure 1",
+                            "desc": "Brochure แนะนำโซลูชัน Primavera P6 ชุดที่ 1",
+                            "btnLabel": "เปิด PDF",
+                            "url": "https://app-service.synology.me:8080/sharing/91QUMriQO"
                         },
                         {
-                                    "id": "official",
-                                    "color": "green",
-                                    "tabLabel": "Training & Official",
-                                    "title": "Training & Oracle Official",
-                                    "items": [
-                                                {
-                                                            "logoType": "word",
-                                                            "title": "Primavera P6 Training",
-                                                            "desc": "Course Outline สำหรับแนบใบเสนอราคา",
-                                                            "url": "https://app-service.synology.me:8080/sharing/85a1PNERl",
-                                                            "btnLabel": "ดาวน์โหลด"
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "Oracle Primavera P6",
-                                                            "desc": "หน้าผลิตภัณฑ์ P6 Professional / EPPM ทางการ",
-                                                            "btnLabel": "Official Site",
-                                                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "Oracle Primavera Cloud (OPC)",
-                                                            "desc": "โซลูชันบริหารโครงการบนคลาวด์เต็มรูปแบบ",
-                                                            "btnLabel": "Official Site",
-                                                            "url": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/"
-                                                }
-                                    ]
+                            "logoType": "pdf",
+                            "title": "Primavera P6 Brochure 2",
+                            "desc": "Brochure รายละเอียดเพิ่มเติมชุดที่ 2",
+                            "btnLabel": "เปิด PDF",
+                            "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
                         }
+                    ]
+                },
+                {
+                    "id": "official",
+                    "color": "green",
+                    "tabLabel": "Training & Official",
+                    "title": "Training & Oracle Official",
+                    "items": [
+                        {
+                            "logoType": "word",
+                            "title": "Primavera P6 Training",
+                            "desc": "Course Outline สำหรับแนบใบเสนอราคา",
+                            "url": "https://app-service.synology.me:8080/sharing/85a1PNERl",
+                            "btnLabel": "ดาวน์โหลด"
+                        },
+                        {
+                            "logoType": "web",
+                            "title": "Oracle Primavera P6",
+                            "desc": "หน้าผลิตภัณฑ์ P6 Professional / EPPM ทางการ",
+                            "btnLabel": "Official Site",
+                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
+                        },
+                        {
+                            "logoType": "web",
+                            "title": "Oracle Primavera Cloud (OPC)",
+                            "desc": "โซลูชันบริหารโครงการบนคลาวด์เต็มรูปแบบ",
+                            "btnLabel": "Official Site",
+                            "url": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/"
+                        }
+                    ]
+                }
             ]
-},
+        },
         "faq": {
             "heading": "คำถามที่พบบ่อย",
             "filterPlaceholder": "ค้นหาคำถามหรือคำตอบ...",
@@ -798,195 +805,202 @@ window.PRODUCT_CONFIG = {
             "allTabLabel": "All",
             "unitLabel": "items",
             "groups": [
+                {
+                    "id": "request",
+                    "color": "blue",
+                    "tabLabel": "Install Request",
+                    "title": "Mandatory Pre-Install Form",
+                    "items": [
                         {
-                                    "id": "request",
-                                    "color": "blue",
-                                    "tabLabel": "Install Request",
-                                    "title": "Mandatory Pre-Install Form",
-                                    "items": [
-                                                {
-                                                            "logoType": "word",
-                                                            "title": "Request Install P6 Form",
-                                                            "desc": "Required client acknowledgement form prior to installation",
-                                                            "btnLabel": "Download Form",
-                                                            "btnPrimary": true,
-                                                            "url": "https://app-service.synology.me:8080/sharing/SGrt431NM"
-                                                },
-                                                {
-                                                            "img": "../images/Product logo/PRIMAVARA P6.png",
-                                                            "title": "Request Installer via CI-3D Support",
-                                                            "desc": "Send signed Request Form to receive installer package",
-                                                            "btnLabel": "Email Support",
-                                                            "url": "mailto:support.ci3d@applicadthai.com?subject=Request%20Install%20Primavera%20P6"
-                                                }
-                                    ]
+                            "logoType": "word",
+                            "title": "Request Install P6 Form",
+                            "desc": "Required client acknowledgement form prior to installation",
+                            "btnLabel": "Download Form",
+                            "btnPrimary": true,
+                            "url": "https://app-service.synology.me:8080/sharing/SGrt431NM"
                         },
                         {
-                                    "id": "oracle",
-                                    "color": "amber",
-                                    "tabLabel": "Oracle Portal",
-                                    "title": "Official Oracle Delivery Portal",
-                                    "items": [
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "Oracle eDelivery Portal",
-                                                            "desc": "Download P6 Professional R25.12 via Oracle account",
-                                                            "btnLabel": "Open eDelivery",
-                                                            "url": "https://edelivery.oracle.com/"
-                                                }
-                                    ]
+                            "img": "../images/Product logo/PRIMAVARA P6.png",
+                            "title": "Request Installer via CI-3D Support",
+                            "desc": "Send signed Request Form to receive installer package",
+                            "btnLabel": "Email Support",
+                            "url": "mailto:support.ci3d@applicadthai.com?subject=Request%20Install%20Primavera%20P6"
                         }
+                    ]
+                },
+                {
+                    "id": "oracle",
+                    "color": "amber",
+                    "tabLabel": "Oracle Portal",
+                    "title": "Official Oracle Delivery Portal",
+                    "items": [
+                        {
+                            "logoType": "web",
+                            "title": "Oracle eDelivery Portal",
+                            "desc": "Download P6 Professional R25.12 via Oracle account",
+                            "btnLabel": "Open eDelivery",
+                            "url": "https://edelivery.oracle.com/"
+                        }
+                    ]
+                }
             ]
-},
+        },
         "trial": {
             "heading": "Evaluation & Demo",
             "filterPlaceholder": "Search...",
             "allTabLabel": "All",
             "unitLabel": "items",
             "groups": [
+                {
+                    "id": "eval",
+                    "color": "blue",
+                    "tabLabel": "Evaluation & Demo",
+                    "title": "Evaluation & Demo Channels",
+                    "items": [
                         {
-                                    "id": "eval",
-                                    "color": "blue",
-                                    "tabLabel": "Evaluation & Demo",
-                                    "title": "Evaluation & Demo Channels",
-                                    "items": [
-                                                {
-                                                            "img": "../images/Product logo/PRIMAVARA P6.png",
-                                                            "title": "Oracle Software Delivery Cloud",
-                                                            "desc": "Download evaluation builds via Oracle account",
-                                                            "url": "https://edelivery.oracle.com/",
-                                                            "btnLabel": "Open eDelivery",
-                                                            "btnPrimary": true
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "Oracle Primavera P6 Info",
-                                                            "desc": "Official product overview on Oracle.com",
-                                                            "btnLabel": "Open Oracle",
-                                                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
-                                                },
-                                                {
-                                                            "logoType": "word",
-                                                            "title": "Book Demo with CI-3D",
-                                                            "desc": "Email our engineering team for a live demo",
-                                                            "btnLabel": "Contact CI-3D",
-                                                            "url": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6"
-                                                }
-                                    ]
+                            "img": "../images/Product logo/PRIMAVARA P6.png",
+                            "title": "Oracle Software Delivery Cloud",
+                            "desc": "Download evaluation builds via Oracle account",
+                            "url": "https://edelivery.oracle.com/",
+                            "btnLabel": "Open eDelivery",
+                            "btnPrimary": true
+                        },
+                        {
+                            "logoType": "web",
+                            "title": "Oracle Primavera P6 Info",
+                            "desc": "Official product overview on Oracle.com",
+                            "btnLabel": "Open Oracle",
+                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
+                        },
+                        {
+                            "logoType": "word",
+                            "title": "Book Demo with CI-3D",
+                            "desc": "Email our engineering team for a live demo",
+                            "btnLabel": "Contact CI-3D",
+                            "url": "mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6"
                         }
+                    ]
+                }
             ]
-},
+        },
         "docs": {
             "heading": "Manuals & Setup",
             "filterPlaceholder": "Search manuals...",
             "allTabLabel": "All",
             "unitLabel": "items",
             "groups": [
+                {
+                    "id": "spec",
+                    "color": "blue",
+                    "tabLabel": "Specs & Docs",
+                    "title": "System Specs & Manuals",
+                    "items": [
                         {
-                                    "id": "spec",
-                                    "color": "blue",
-                                    "tabLabel": "Specs & Docs",
-                                    "title": "System Specs & Manuals",
-                                    "items": [
-                                                {
-                                                            "logoType": "pdf",
-                                                            "title": "Primavera P6 System Requirements",
-                                                            "desc": "Recommended hardware specs for P6 workstations",
-                                                            "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
-                                                            "btnLabel": "Download"
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "Oracle Help Center : P6 Pro",
-                                                            "desc": "Official installation and user documentation",
-                                                            "url": "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-professional/",
-                                                            "btnLabel": "Open Docs"
-                                                }
-                                    ]
+                            "logoType": "pdf",
+                            "title": "Primavera P6 System Requirements",
+                            "desc": "Recommended hardware specs for P6 workstations",
+                            "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
+                            "btnLabel": "Download"
                         },
                         {
-                                    "id": "other",
-                                    "color": "slate",
-                                    "tabLabel": "Other",
-                                    "title": "Other (Videos)",
-                                    "items": [
-                                                {
-                                                            "logoType": "video",
-                                                            "title": "Primavera P6 Video Playlist",
-                                                            "desc": "Project scheduling YouTube playlist",
-                                                            "btnLabel": "Watch",
-                                                            "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo"
-                                                },
-                                                {
-                                                            "logoType": "video",
-                                                            "title": "Primavera P6 Tutorial (2024)",
-                                                            "desc": "2024 workflow overview video",
-                                                            "btnLabel": "Watch",
-                                                            "url": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7"
-                                                }
-                                    ]
+                            "logoType": "web",
+                            "title": "Oracle Help Center : P6 Pro",
+                            "desc": "Official installation and user documentation",
+                            "url": "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-professional/",
+                            "btnLabel": "Open Docs"
+                        },
+                        {
+                            "logoType": "folder",
+                            "title": "Primavera P6 Training Materials (.zip)",
+                            "desc": "Downloadable training files and exercises (Synology)",
+                            "url": "https://app-service.synology.me:8080/sharing/nfdDOn5JT",
+                            "btnLabel": "Download"
                         }
+                    ]
+                },
+                {
+                    "id": "other",
+                    "color": "slate",
+                    "tabLabel": "Other",
+                    "title": "Other (Videos)",
+                    "items": [
+                        {
+                            "logoType": "video",
+                            "title": "Primavera P6 Video Playlist",
+                            "desc": "Project scheduling YouTube playlist",
+                            "btnLabel": "Watch",
+                            "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo"
+                        },
+                        {
+                            "logoType": "video",
+                            "title": "Primavera P6 Tutorial (2024)",
+                            "desc": "2024 workflow overview video",
+                            "btnLabel": "Watch",
+                            "url": "https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7"
+                        }
+                    ]
+                }
             ]
-},
+        },
         "sales": {
             "heading": "Sales Materials",
             "filterPlaceholder": "Search documents...",
             "allTabLabel": "All",
             "unitLabel": "items",
             "groups": [
+                {
+                    "id": "brochure",
+                    "color": "blue",
+                    "tabLabel": "Brochures",
+                    "title": "Primavera P6 Brochures",
+                    "items": [
                         {
-                                    "id": "brochure",
-                                    "color": "blue",
-                                    "tabLabel": "Brochures",
-                                    "title": "Primavera P6 Brochures",
-                                    "items": [
-                                                {
-                                                            "logoType": "pdf",
-                                                            "title": "Primavera P6 Brochure 1",
-                                                            "desc": "Primavera P6 overview brochure (Set 1)",
-                                                            "btnLabel": "Open PDF",
-                                                            "url": "https://app-service.synology.me:8080/sharing/91QUMriQO"
-                                                },
-                                                {
-                                                            "logoType": "pdf",
-                                                            "title": "Primavera P6 Brochure 2",
-                                                            "desc": "Extended Primavera P6 brochure (Set 2)",
-                                                            "btnLabel": "Open PDF",
-                                                            "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
-                                                }
-                                    ]
+                            "logoType": "pdf",
+                            "title": "Primavera P6 Brochure 1",
+                            "desc": "Primavera P6 overview brochure (Set 1)",
+                            "btnLabel": "Open PDF",
+                            "url": "https://app-service.synology.me:8080/sharing/91QUMriQO"
                         },
                         {
-                                    "id": "official",
-                                    "color": "green",
-                                    "tabLabel": "Training & Official",
-                                    "title": "Training & Oracle Official",
-                                    "items": [
-                                                {
-                                                            "logoType": "word",
-                                                            "title": "Primavera P6 Training Outline",
-                                                            "desc": "Course curriculum ready for client proposals",
-                                                            "url": "https://app-service.synology.me:8080/sharing/85a1PNERl",
-                                                            "btnLabel": "Download"
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "Oracle Primavera P6",
-                                                            "desc": "Official P6 Professional & EPPM page",
-                                                            "btnLabel": "Official Site",
-                                                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
-                                                },
-                                                {
-                                                            "logoType": "web",
-                                                            "title": "Oracle Primavera Cloud (OPC)",
-                                                            "desc": "Cloud-native project management suite",
-                                                            "btnLabel": "Official Site",
-                                                            "url": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/"
-                                                }
-                                    ]
+                            "logoType": "pdf",
+                            "title": "Primavera P6 Brochure 2",
+                            "desc": "Extended Primavera P6 brochure (Set 2)",
+                            "btnLabel": "Open PDF",
+                            "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
                         }
+                    ]
+                },
+                {
+                    "id": "official",
+                    "color": "green",
+                    "tabLabel": "Training & Official",
+                    "title": "Training & Oracle Official",
+                    "items": [
+                        {
+                            "logoType": "word",
+                            "title": "Primavera P6 Training Outline",
+                            "desc": "Course curriculum ready for client proposals",
+                            "url": "https://app-service.synology.me:8080/sharing/85a1PNERl",
+                            "btnLabel": "Download"
+                        },
+                        {
+                            "logoType": "web",
+                            "title": "Oracle Primavera P6",
+                            "desc": "Official P6 Professional & EPPM page",
+                            "btnLabel": "Official Site",
+                            "url": "https://www.oracle.com/construction-engineering/primavera-p6/"
+                        },
+                        {
+                            "logoType": "web",
+                            "title": "Oracle Primavera Cloud (OPC)",
+                            "desc": "Cloud-native project management suite",
+                            "btnLabel": "Official Site",
+                            "url": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/"
+                        }
+                    ]
+                }
             ]
-},
+        },
         "faq": {
             "heading": "Frequently Asked Questions",
             "filterPlaceholder": "Search questions or answers...",
@@ -1046,6 +1060,6 @@ window.PRODUCT_CONFIG = {
     </script>
     <script src="../cms-overrides.js?v=20261208"></script>
     <script src="product-shell.js?v=20261211_v5"></script>
-    <script src="../cms-data.js?v=20261204"></script>
+    <script src="../cms-data.js?v=20261213_v3"></script>
 </body>
 </html>

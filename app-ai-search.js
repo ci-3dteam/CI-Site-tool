@@ -27,16 +27,19 @@
     };
 
     const SYNONYMS = {
-        'archicad': ['bim', 'สถาปัตย์', 'สถาปัตยกรรม', 'ออกแบบ', 'อาคาร', 'ifc', 'แปลน', 'graphisoft', 'bimcloud', 'bimx', 'template', 'thaibim', 'eptar', 'rebar', 'เสริมเหล็ก', 'mep', 'lmt', 'codemeter', 'solo', 'studio', 'collaborate', 'max'],
+        'archicad': ['bim', 'สถาปัตย์', 'สถาปัตยกรรม', 'ออกแบบ', 'อาคาร', 'ifc', 'แปลน', 'graphisoft', 'bimcloud', 'bimx', 'template', 'thaibim', 'eptar', 'rebar', 'เสริมเหล็ก', 'mep', 'ddscad', 'archi-rc', 'goodies', 'grasshopper', 'emergency', 'lmt', 'codemeter', 'solo', 'studio', 'collaborate', 'max'],
         'gstarcad': ['cad', 'dwg', '2d', '3d', 'เขียนแบบ', 'ดราฟต์', 'autocad', 'gstar', 'gstaradc', 'gstarbim', 'cadprofi', 'mechanical', 'gnlm', 'network', 'perpetual', 'app.ai', 'appai', 'ซื้อขาด'],
         'bluebeam': ['bluebeam', 'revu', 'ถอดแบบ', 'takeoff', 'markup', 'มาร์กอัป', 'ตรวจแบบ pdf', 'วัดพื้นที่', 'boq', 'bbid', 'basics', 'core', 'complete'],
-        'solibri': ['solibri', 'ตรวจแบบ', 'clash', 'ชนกัน', 'ตรวจโมเดล', 'model checker', 'ruleset', 'bcf', 'qa', 'audit', 'superrun', 'office', 'starter', 'essential', 'advanced'],
+        'solibri': ['solibri', 'ตรวจแบบ', 'clash', 'ชนกัน', 'ตรวจโมเดล', 'model checker', 'ruleset', 'bcf', 'qa', 'audit', 'superrun', 'office', 'anywhere', 'starter', 'essential', 'advanced'],
         'prota': ['prota', 'protastructure', 'protadetails', 'protasteel', 'protabim', 'โครงสร้าง', 'คอนกรีต', 'คสล', 'เสา', 'คาน', 'ฐานราก', 'แผ่นดินไหว', 'seismic', 'วิศวกรรม', 'steel viewer', 'seminar'],
         'idea-statica': ['idea', 'statica', 'ideastatica', 'จุดต่อ', 'connection', 'รอยต่อ', 'โบลท์', 'bolt', 'เชื่อม', 'weld', 'cbfem', 'csfm', 'anchor', 'โครงสร้างเหล็ก', 'steel', 'concrete'],
         'primavera-p6': ['primavera', 'p6', 'oracle', 'วางแผน', 'แผนงาน', 'ตารางงาน', 'cpm', 'gantt', 'eppm', 'opc', 'schedule', 'บริหารโครงการ', 'edelivery', 'request install'],
-        'render': ['render', 'เรนเดอร์', 'ภาพเสมือน', 'ทัศนียภาพ', 'twinmotion', 'd5', 'lumion', 'enscape', 'v-ray', 'vray', 'corona', 'datasmith', 'epicinstaller', 'vr', 'animation', 'แสงเงา'],
+        'render': ['render', 'เรนเดอร์', 'ภาพเสมือน', 'ทัศนียภาพ', 'twinmotion', 'd5', 'lumion', 'enscape', 'v-ray', 'vray', 'corona', 'artlantis', 'datasmith', 'epicinstaller', 'vr', 'animation', 'แสงเงา'],
         'foxit-tools': ['foxit', 'pdf', 'แก้ไข pdf', 'แปลงไฟล์', 'esign', 'ลายเซ็น', 'ocr', 'รวมไฟล์', 'deactivate', '8baht', 'perpetual', 'subscription'],
-        'site-around': ['site', 'sitearound', 'หน้างาน', 'คุมงาน', 'ไซต์งาน', 'defect', 'ตรวจรับงาน', 'daily report', 'qc', 'cm', 'fm', 'iot', 'คลาวด์ก่อสร้าง']
+        'site-around': ['site', 'sitearound', 'หน้างาน', 'คุมงาน', 'ไซต์งาน', 'defect', 'ตรวจรับงาน', 'daily report', 'qc', 'cm', 'fm', 'iot', 'คลาวด์ก่อสร้าง'],
+        'sketchup': ['sketchup', 'skp', 'สเก็ตช์อัป', 'trimble', '3d warehouse', 'extension warehouse', 'layout', 'studio', 'ขึ้นโมเดล', 'อินทีเรีย'],
+        'matterport': ['matterport', 'digital twin', 'capture service', 'สแกน 3 มิติ', 'lidar', 'pro3', 'point cloud', 'e57', 'matterpak', 'as-built', 'virtual tour'],
+        'utilities': ['camtasia', 'teamviewer', 'picpick', 'รีโมต', 'อัดหน้าจอ', 'แคปจอ', 'โปรแกรมช่วยงาน', 'อื่นๆ', 'utility']
     };
 
     const INTENT_KEYWORDS = {
@@ -68,6 +71,9 @@
         { url: 'products/render.html', slug: 'render', productName: 'RENDER', logo: 'images/Product logo/RENDER.jpg' },
         { url: 'products/foxit-tools.html', slug: 'foxit-tools', productName: 'Foxit Tools', logo: 'images/Product logo/Foxit Tools.png' },
         { url: 'products/site-around.html', slug: 'site-around', productName: 'SITE AROUND', logo: 'images/Product logo/SITE AROUND.jpg' },
+        { url: 'products/sketchup.html', slug: 'sketchup', productName: 'SKETCHUP', logo: 'images/Logo BIM/SKP.png' },
+        { url: 'products/matterport.html', slug: 'matterport', productName: 'MATTERPORT', logo: 'images/Product logo/MATTERPORT.svg' },
+        { url: 'products/utilities.html', slug: 'utilities', productName: 'UTILITY TOOLS', logo: 'images/Product logo/UTILITIES.svg' },
         { url: 'learn.html', slug: 'learn', productName: 'Learn & Training', logo: '' },
         { url: 'community.html', slug: 'community', productName: 'Community', logo: '' },
         { url: 'about.html', slug: 'about', productName: 'About Us', logo: '' }
@@ -82,9 +88,12 @@
         'prota': { label: 'Prota / AppliCAD', domains: ['protasoftware.com', 'applicadthai.com'] },
         'idea-statica': { label: 'IDEA StatiCa / AppliCAD', domains: ['ideastatica.com', 'applicadthai.com'] },
         'primavera-p6': { label: 'Oracle Primavera / AppliCAD', domains: ['oracle.com', 'applicadthai.com'] },
-        'render': { label: 'Render / AppliCAD', domains: ['twinmotion.com', 'd5render.com', 'lumion.com', 'applicadthai.com'] },
+        'render': { label: 'Render / AppliCAD', domains: ['twinmotion.com', 'd5render.com', 'lumion.com', 'chaos.com', 'artlantis.com', 'applicadthai.com'] },
         'foxit-tools': { label: 'Foxit / AppliCAD', domains: ['foxit.com', 'applicadthai.com'] },
-        'site-around': { label: 'Site Around / AppliCAD', domains: ['applicadthai.com'] }
+        'site-around': { label: 'Site Around / AppliCAD', domains: ['applicadthai.com'] },
+        'sketchup': { label: 'SketchUp / AppliCAD', domains: ['sketchup.com', 'trimble.com', 'applicadthai.com'] },
+        'matterport': { label: 'Matterport / AppliCAD', domains: ['matterport.com', 'applicadthai.com'] },
+        'utilities': { label: 'TeamViewer / PicPick / AppliCAD', domains: ['teamviewer.com', 'picpick.app', 'applicadthai.com'] }
     };
 
     // Broad AEC / BIM / CAD / CI-3D domain relevance terms (prevents answering unrelated queries)
@@ -283,16 +292,19 @@
         const lower = q.toLowerCase();
         const prods = [];
         const nameChecks = {
-            'archicad': ['archicad', 'อาร์คิแคด', 'thaibim', 'eptar', 'bimcloud', 'bimx', 'graphisoft'],
+            'archicad': ['archicad', 'อาร์คิแคด', 'thaibim', 'eptar', 'bimcloud', 'bimx', 'ddscad', 'archi-rc', 'graphisoft'],
             'gstarcad': ['gstarcad', 'gstar', 'cadprofi', 'gstaradc', 'gstarbim', 'gnlm', 'autocad'],
             'bluebeam': ['bluebeam', 'revu', 'bbid'],
             'solibri': ['solibri', 'โซลิบริ', 'ruleset'],
             'prota': ['prota', 'protastructure', 'protasteel', 'protadetails', 'protabim'],
             'idea-statica': ['idea', 'statica', 'cbfem', 'csfm'],
             'primavera-p6': ['primavera', 'p6', 'oracle', 'edelivery'],
-            'render': ['render', 'twinmotion', 'd5', 'lumion', 'enscape', 'v-ray', 'vray', 'corona', 'datasmith'],
+            'render': ['render', 'twinmotion', 'd5', 'lumion', 'enscape', 'v-ray', 'vray', 'corona', 'artlantis', 'datasmith'],
             'foxit-tools': ['foxit', '8baht'],
-            'site-around': ['sitearound', 'site around', 'site-around']
+            'site-around': ['sitearound', 'site around', 'site-around'],
+            'sketchup': ['sketchup', 'skp', 'สเก็ตช์อัป', '3d warehouse'],
+            'matterport': ['matterport', 'capture service', 'digital twin', 'pro3'],
+            'utilities': ['camtasia', 'teamviewer', 'picpick', 'utility', 'โปรแกรมช่วยงาน']
         };
         Object.keys(nameChecks).forEach(slug => {
             if (nameChecks[slug].some(k => lower.includes(k))) prods.push(slug);

@@ -94,6 +94,33 @@ window.CI3D_DEFAULT_DATA = {
       "link": "products/foxit-tools.html",
       "desc": "โปรแกรมจัดการและแก้ไขเอกสาร PDF สำหรับองค์กร",
       "isCustomIcon": false
+    },
+    {
+      "id": "home_sketchup",
+      "slug": "sketchup",
+      "title": "SKETCHUP",
+      "img": "images/Logo BIM/SKP.png",
+      "link": "products/sketchup.html",
+      "desc": "ซอฟต์แวร์ขึ้นโมเดล 3 มิติสำหรับงานสถาปัตยกรรมและออกแบบภายใน",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_matterport",
+      "slug": "matterport",
+      "title": "MATTERPORT",
+      "img": "images/Product logo/MATTERPORT.svg",
+      "link": "products/matterport.html",
+      "desc": "โซลูชันสแกนพื้นที่ 3 มิติ Digital Twin & AppliCAD Capture Service",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_utilities",
+      "slug": "utilities",
+      "title": "UTILITY TOOLS",
+      "img": "images/Product logo/UTILITIES.svg",
+      "link": "products/utilities.html",
+      "desc": "โปรแกรมช่วยงานทั่วไป (Camtasia 2019, TeamViewer, PicPick)",
+      "isCustomIcon": false
     }
   ],
   "products": {
@@ -3947,7 +3974,19 @@ window.CI3D_CMS = (function() {
             }
             const parsed = JSON.parse(raw);
             const cleaned = stripAdmin(parsed);
-            if (Array.isArray(parsed) && cleaned.length !== parsed.length) {
+            // Auto-append any newly added default products (e.g., SketchUp, Matterport, Utility Tools)
+            const existingSlugs = new Set(cleaned.map(p => (p.slug || p.id || '').toLowerCase()));
+            const trashedIds = new Set(getTrash().map(t => (t && t.item && (t.item.slug || t.item.id || '')).toLowerCase()));
+            let appended = false;
+            stripAdmin(defaults).forEach(defItem => {
+                const key = (defItem.slug || defItem.id || '').toLowerCase();
+                if (key && !existingSlugs.has(key) && !trashedIds.has(key)) {
+                    cleaned.push(defItem);
+                    existingSlugs.add(key);
+                    appended = true;
+                }
+            });
+            if ((Array.isArray(parsed) && cleaned.length !== parsed.length) || appended) {
                 localStorage.setItem(HOME_KEY, JSON.stringify(cleaned));
             }
             return cleaned;

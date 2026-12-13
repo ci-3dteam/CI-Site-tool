@@ -494,7 +494,7 @@
     </footer>
 
     <script src="cms-overrides.js?v=20261211_v3"></script>
-    <script src="navbar.js?v=20261211_v5"></script>
+    <script src="navbar.js?v=20261213_v6"></script>
     <script>
         renderNavbar('./');
 
@@ -503,6 +503,14 @@
 
         // Core System Releases (Numeric version without "v", short English summary, date at back, full detail on "ดูเพิ่มเติม")
         const CORE_RELEASES = [
+            {
+                id: 'rel-2-27',
+                version: '2.27',
+                phase: '2',
+                summary: 'Sheet resource sync, flat card layout & 3 new pages (SketchUp, Matterport, Utilities)',
+                date: '14 Dec 2026',
+                detail: 'นำเข้าข้อมูลและลิงก์ตัวติดตั้ง คู่มือ วิดีโอ และเอกสารขายที่ใช้งานได้จริงจาก Google Sheet ครบทุกสินค้า พร้อมเพิ่มหมวด Artlantis ใน RENDER Suite, แยกการ์ดแบบย่อยทั้งหมดออกเป็นการ์ดปกติและตัดลิงก์สำรองที่ซ้ำซ้อนออกครบทุกหน้า, เพิ่ม 3 หน้าใหม่ ได้แก่ SKETCHUP, MATTERPORT และ UTILITY TOOLS (TeamViewer, Camtasia, PicPick) รองรับ 2 ภาษา TH/EN และซิงก์เข้าหน้าแรก เมนู ระบบค้นหา AI และ AI Knowledge Base ครบ 13 สินค้า / 143 FAQ'
+            },
             {
                 id: 'rel-2-26',
                 version: '2.26',

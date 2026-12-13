@@ -491,6 +491,7 @@ html {
         .dl-group-dot.purple { background: #8b5cf6; }
         .dl-group-dot.amber { background: #f59e0b; }
         .dl-group-dot.slate { background: #64748b; }
+        .dl-group-dot.rose { background: #e11d48; }
 
         .dl-group-pill {
             font-size: 11px;
@@ -504,12 +505,14 @@ html {
         .dl-group-pill.purple { background: rgba(139, 92, 246, 0.1); color: #6d28d9; }
         .dl-group-pill.amber { background: rgba(245, 158, 11, 0.12); color: #b45309; }
         .dl-group-pill.slate { background: rgba(100, 116, 139, 0.12); color: #475569; }
+        .dl-group-pill.rose { background: rgba(225, 29, 72, 0.1); color: #be123c; }
 
         [data-theme="dark"] .dl-group-pill.blue { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
         [data-theme="dark"] .dl-group-pill.green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
         [data-theme="dark"] .dl-group-pill.purple { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
         [data-theme="dark"] .dl-group-pill.amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
         [data-theme="dark"] .dl-group-pill.slate { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+        [data-theme="dark"] .dl-group-pill.rose { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
 
         .btn-pill.btn-os-primary {
             background: var(--accent-color);

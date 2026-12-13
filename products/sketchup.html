@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+    <title>SKETCHUP | CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261210_v6">
+    <link rel="stylesheet" href="product-shell.css?v=20261211_v7">
+</head>
+<body data-custom-page="true">
+    <div id="navbar-placeholder"></div>
+    <div id="productAppRoot"></div>
+
+    <script src="../navbar.js?v=20261213_v6"></script>
+    <script>renderNavbar('../');</script>
+    <script>
+    window.PRODUCT_CONFIG = {
+        id: 'sketchup',
+        brandName: 'SketchUp',
+        logoSrc: '../images/Logo BIM/SKP.png',
+        logoAlt: 'SketchUp 3D Modeling Software',
+        officialUrl: 'https://www.sketchup.com/',
+        support: {
+            phoneTh: '090-198-6308',
+            phoneEn: '+66 90 198 6308',
+            email: 'support.ci3d@applicadthai.com'
+        },
+        summaryBanner: {
+            subtitle: 'Trimble SketchUp : Fast 3D Modeling, 3D Warehouse & Studio Visualization',
+            tiers: [
+                {
+                    name: 'SketchUp Go',
+                    tag: 'Web & iPad',
+                    pts: ['SketchUp for Web & iPad', 'Trimble Connect Cloud', '3D Warehouse Unlimited', 'Live Components'],
+                    hl: false
+                },
+                {
+                    name: 'SketchUp Pro',
+                    tag: 'Recommended',
+                    pts: ['Desktop App (Win / macOS)', 'LayOut 2D & Style Builder', 'Extension Warehouse', 'PreDesign & Trimble Connect'],
+                    hl: true
+                },
+                {
+                    name: 'SketchUp Studio',
+                    tag: 'BIM & Render',
+                    pts: ['Everything in Pro', 'V-Ray for SketchUp', 'Scan Essentials (Point Cloud)', 'Revit Importer'],
+                    hl: false
+                }
+            ]
+        },
+        presetLinks: {
+            overview: ['sales_0', 'sales_1', 'trial_0'],
+            demo: ['sales_0', 'trial_0'],
+            install: ['install_0_0', 'install_0_1', 'docs_0'],
+            compare: ['sales_0', 'sales_2']
+        },
+        th: {
+            docTitle: 'SKETCHUP | CI-3D TOOLS',
+            versionPill: 'Pro / Studio',
+            heroDesc: 'ซอฟต์แวร์ขึ้นโมเดล 3D สำหรับสถาปัตยกรรม อินทีเรีย และก่อสร้าง ใช้งานง่ายพร้อมคลังโมเดล 3D Warehouse และปลั๊กอิน',
+            details: {
+                summaryItems: [
+                    { label: 'ผู้พัฒนา', value: 'Trimble Inc. (สหรัฐอเมริกา)' },
+                    { label: 'รุ่นหลัก', value: 'SketchUp Go / Pro / Studio (Win & macOS)' },
+                    { label: 'ระบบเสริม', value: '3D Warehouse, Extension Warehouse & LayOut' },
+                    { label: 'สิทธิ์ใช้งาน', value: 'Subscription ผ่าน Trimble ID (รายปี)' }
+                ],
+                summaryCopyText: [
+                    'สรุปข้อมูลสำคัญ SketchUp (Trimble) :',
+                    '• ผู้พัฒนา : Trimble Inc. โปรแกรมขึ้นโมเดล 3 มิติยอดนิยมสำหรับงานสถาปัตย์ อินทีเรีย และออกแบบทั่วไป',
+                    '• รุ่นหลัก : SketchUp Go (Web/iPad), SketchUp Pro (Desktop + LayOut + Extensions) และ SketchUp Studio (+ V-Ray, Scan Essentials, Revit Importer)',
+                    '• จุดเด่น : เรียนรู้ง่าย ขึ้นงานไว มีคลังโมเดล 3D Warehouse และปลั๊กอิน Extension Warehouse ครบครัน',
+                    '• ระบบลิขสิทธิ์ : Subscription รายปี บริหารจัดการสิทธิ์ออนไลน์ผ่าน myaccount.trimble.com',
+                    'สนใจทดลองใช้งานหรือขอใบเสนอราคารุ่น Pro / Studio แจ้งได้เลยนะคะ'
+                ].join('\n'),
+                compareTitle: 'Compare รุ่น SketchUp (Go / Pro / Studio)',
+                compareFeatureCol: 'รายการเปรียบเทียบ',
+                compareCols: [
+                    { label: 'Go', tag: 'Web & iPad' },
+                    { label: 'Pro', tag: 'แนะนำ', featured: true },
+                    { label: 'Studio', tag: 'BIM & V-Ray' }
+                ],
+                compareRows: [
+                    { feature: 'ใช้งานบน Web & iPad + Trimble Connect', values: [true, true, true] },
+                    { feature: 'SketchUp Desktop (Windows / macOS)', values: [false, true, true] },
+                    { feature: 'LayOut ทำแบบ 2D และ Style Builder', values: [false, true, true] },
+                    { feature: 'ติดตั้งปลั๊กอิน Extension Warehouse', values: [false, true, true] },
+                    { feature: 'วิเคราะห์สภาพอากาศ PreDesign', values: [false, true, true] },
+                    { feature: 'V-Ray for SketchUp เรนเดอร์ Photorealistic', values: [false, false, true] },
+                    { feature: 'Scan Essentials นำเข้า Point Cloud', values: [false, false, true] },
+                    { feature: 'Revit Importer นำเข้าไฟล์ .RVT โดยตรง', values: [false, false, true] }
+                ],
+                compareRefLabel: 'อ้างอิงจาก SketchUp Official',
+                compareRefUrl: 'https://www.sketchup.com/plans-and-pricing',
+                compareRefLinkText: 'ดู Official Plans',
+                compareCopyText: [
+                    'สรุปเปรียบเทียบรุ่น SketchUp เพื่อประกอบการเลือกค่ะ :',
+                    '• SketchUp Go : ใช้งานบนเบราว์เซอร์และ iPad เหมาะกับงานสเก็ตช์เร็วและพรีเซนต์นอกสถานที่',
+                    '• SketchUp Pro (แนะนำ) : ครบทั้ง Desktop (Win/macOS), LayOut ทำแบบ 2D, 3D Warehouse และติดตั้งปลั๊กอิน Extension Warehouse ได้เต็มรูปแบบ',
+                    '• SketchUp Studio : ครบทุกฟีเจอร์ใน Pro พร้อม V-Ray เรนเดอร์ภาพเสมือนจริง, Scan Essentials (Point Cloud) และ Revit Importer (Windows)',
+                    'หากต้องการเทียบสเปกหรือขอใบเสนอราคา แจ้งจำนวนสิทธิ์ที่ใช้งานได้เลยนะคะ'
+                ].join('\n')
+            },
+            glass: {
+                storyLabel: 'แนวทางเล่าเรื่องและปิดการขาย',
+                salesStoryHtml: 'ลูกค้าส่วนใหญ่เลือก <strong>SketchUp</strong> เพราะ <strong>ขึ้นโมเดลแนวคิดได้เร็วที่สุดในวงการออกแบบ</strong> และมีคลังโมเดล <strong>3D Warehouse</strong> กับปลั๊กอินให้ต่อยอดไม่จำกัด สำหรับองค์กรแนะนำ <strong>SketchUp Pro</strong> เป็นมาตรฐาน หรืออัปเกรดเป็น <strong>SketchUp Studio</strong> หากต้องการเรนเดอร์ <strong>V-Ray</strong> และนำเข้าไฟล์ Point Cloud / Revit ในชุดเดียวค่ะ',
+                pillars: [
+                    { title: 'ขึ้นโมเดล 3D เร็วและเรียนรู้ง่าย', desc: 'เครื่องมือ Push/Pull และระบบจัดกลุ่มที่เข้าใจง่าย ช่วยปั้นแนวคิดและแก้งานต่อหน้าลูกค้าได้ทันที' },
+                    { title: 'คลัง 3D Warehouse & Extension ครบครัน', desc: 'ดาวน์โหลดเฟอร์นิเจอร์ โมเดล 3D และปลั๊กอินเสริมการทำงานได้นับพันรายการในไม่กี่คลิก' },
+                    { title: 'ต่อยอดงานเรนเดอร์และ Point Cloud ใน Studio', desc: 'รุ่น Studio รวม V-Ray, Scan Essentials และ Revit Importer ไว้ครบสำหรับทีมออกแบบและก่อสร้าง' }
+                ],
+                salesCopyText: [
+                    'แนะนำ SketchUp ซอฟต์แวร์ขึ้นโมเดล 3D ที่ใช้งานง่ายและรวดเร็วที่สุดสำหรับงานออกแบบค่ะ :',
+                    '• ขึ้นงานไว : สร้างแนวคิดและปรับแก้โมเดล 3 มิติพร้อมทำแบบ 2D ด้วย LayOut ในชุดเดียว',
+                    '• คลังโมเดลและปลั๊กอินขนาดใหญ่ : เข้าถึง 3D Warehouse และ Extension Warehouse ได้ทันที',
+                    '• ยืดหยุ่นตามทีม : เลือกได้ตั้งแต่ SketchUp Pro ไปจนถึง Studio ที่รวม V-Ray และ Scan Essentials',
+                    'สนใจทดลองใช้งานฟรีหรือขอใบเสนอราคา แจ้งได้เลยนะคะ'
+                ].join('\n')
+            },
+            email: {
+                subjects: {
+                    overview: 'แจ้งข้อมูลซอฟต์แวร์ขึ้นโมเดล 3 มิติ SketchUp (Pro / Studio) : AppliCAD',
+                    demo: 'นัดหมายสาธิตการใช้งาน SketchUp Pro & Studio : บมจ. แอพพลิแคด',
+                    install: 'ส่งลิงก์ดาวน์โหลดและคู่มือติดตั้ง SketchUp : CI-3D Support',
+                    compare: 'สรุปตารางเปรียบเทียบรุ่น SketchUp (Go / Pro / Studio) : บมจ. แอพพลิแคด'
+                },
+                overviewHeadline: 'SketchUp : ซอฟต์แวร์ขึ้นโมเดล 3 มิติที่รวดเร็วและยืดหยุ่นสำหรับงานออกแบบ',
+                overviewIntro: 'SketchUp จาก Trimble เป็นซอฟต์แวร์ขึ้นโมเดล 3 มิติยอดนิยมสำหรับสถาปนิก อินทีเรีย และทีมก่อสร้าง มาพร้อม LayOut สำหรับทำแบบ 2D คลังโมเดล 3D Warehouse และปลั๊กอินเสริมมากมายค่ะ',
+                overviewHighlights: [
+                    { title: 'ขึ้นโมเดล 3D รวดเร็วและทำแบบ 2D ด้วย LayOut', desc: 'สร้างรูปทรง 3 มิติ ปรับแก้งานไว และจัดหน้ากระดาษแบบก่อสร้างพร้อมอัปเดตเชื่อมโยงอัตโนมัติ' },
+                    { title: '3D Warehouse & Extension Warehouse', desc: 'เข้าถึงคลังโมเดล 3 มิติและปลั๊กอินเสริมความสามารถระดับมืออาชีพได้ทันที' },
+                    { title: 'SketchUp Studio ครบทั้ง V-Ray และ Point Cloud', desc: 'รองรับการเรนเดอร์ Photorealistic ด้วย V-Ray, นำเข้า Point Cloud (Scan Essentials) และไฟล์ Revit' }
+                ],
+                overviewCards: [
+                    { title: 'SketchUp Go', desc: 'ใช้งานบน Web & iPad + Trimble Connect' },
+                    { title: 'SketchUp Pro', desc: 'Desktop (Win/Mac) + LayOut + Extensions' },
+                    { title: 'SketchUp Studio', desc: 'ครบ Pro + V-Ray + Point Cloud + Revit' }
+                ],
+                overviewFeaturesTitle: 'ความสามารถเด่นของ SketchUp มีดังนี้ :',
+                overviewFeatures: [
+                    'ขึ้นโมเดล 3 มิติได้รวดเร็วด้วยเครื่องมือที่ใช้งานง่าย เหมาะทั้งงานสถาปัตย์และอินทีเรีย',
+                    'สร้างแบบนำเสนอและแบบก่อสร้าง 2D ด้วย LayOut ที่ซิงก์กับโมเดล 3D ตลอดเวลา',
+                    'เชื่อมต่อคลังโมเดล 3D Warehouse และติดตั้งปลั๊กอินจาก Extension Warehouse',
+                    'บริหารจัดการสิทธิ์และผู้ใช้งานออนไลน์สะดวกผ่าน Trimble Account Portal',
+                    'รุ่น Studio รวม V-Ray for SketchUp, Scan Essentials และ Revit Importer ครบในแพ็กเกจเดียว'
+                ],
+                demoSummary: 'AppliCAD พร้อมทีมผู้เชี่ยวชาญดูแลการสาธิตการใช้งานและวางแนวทางลิขสิทธิ์ SketchUp Pro / Studio ให้เหมาะกับขนาดทีมงานค่ะ',
+                installTitle: 'ลิงก์ดาวน์โหลดตัวติดตั้ง SketchUp และคู่มือจัดการสิทธิ์',
+                installIntro: 'ขอส่งลิงก์ดาวน์โหลดตัวติดตั้ง SketchUp พร้อมคู่มือการใช้งานและหน้าจัดการสิทธิ์ Trimble Account ตามรายละเอียดด้านล่างค่ะ',
+                installStepsHeading: 'ขั้นตอนการติดตั้งและเปิดใช้งาน :',
+                installFooter: 'หากติดปัญหาการติดตั้งหรือจัดการสิทธิ์ Trimble ID สามารถติดต่อทีม CI-3D Support ได้ตลอดค่ะ',
+                installSteps: [
+                    { title: 'ดาวน์โหลดตัวติดตั้งให้ตรงระบบปฏิบัติการ', desc: 'เลือกไฟล์ติดตั้งสำหรับ Windows (.exe) หรือ macOS (.dmg) ตามเวอร์ชันที่ใช้งาน' },
+                    { title: 'ติดตั้งโปรแกรมและลงชื่อเข้าใช้ Trimble ID', desc: 'ติดตั้งตามขั้นตอนแล้ว Sign in ด้วยบัญชีอีเมลที่ได้รับมอบหมายสิทธิ์' },
+                    { title: 'จัดการสิทธิ์และดาวน์โหลดปลั๊กอินเสริม', desc: 'จัดการสิทธิ์ผู้ใช้งานที่ myaccount.trimble.com และติดตั้งปลั๊กอินเพิ่มเติมผ่าน Extension Warehouse' }
+                ],
+                compareIntro: 'ขอส่งตารางเปรียบเทียบรุ่น SketchUp (Go, Pro และ Studio) เพื่อประกอบการพิจารณาค่ะ :'
+            },
+            install: {
+                heading: 'ดาวน์โหลด',
+                filterPlaceholder: 'ค้นหาไฟล์...',
+                allTabLabel: 'ทั้งหมด',
+                unitLabel: 'รายการ',
+                groups: [
+                    {
+                        id: 'core',
+                        color: 'blue',
+                        tabLabel: 'โปรแกรมหลัก',
+                        title: 'SketchUp (2024–2023 & Official)',
+                        items: [
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2024 (Windows)',
+                                desc: 'ตัวติดตั้งหลัก Windows Build 24.0.484 (.exe)',
+                                btnLabel: 'Windows',
+                                btnPrimary: true,
+                                url: 'https://download.sketchup.com/SketchUp-2024-0-484-191.exe'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2024 (macOS)',
+                                desc: 'ตัวติดตั้งหลัก macOS Build 24.0.483 (.dmg)',
+                                btnLabel: 'macOS',
+                                btnPrimary: true,
+                                url: 'https://download.sketchup.com/SketchUp-2024-0-483-191.dmg'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2023',
+                                desc: 'ตัวติดตั้งรุ่น 2023 (Synology ไม่ต้องล็อกอิน)',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/hA9HmRgJY'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Studio 2023',
+                                desc: 'ตัวติดตั้งรุ่น Studio 2023 (Synology)',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/rTkc8syK7'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'ดาวน์โหลด SketchUp (Official)',
+                                desc: 'หน้าดาวน์โหลดตัวติดตั้งเวอร์ชันล่าสุดจากผู้พัฒนา',
+                                btnLabel: 'Official Site',
+                                url: 'https://www.sketchup.com/download/all'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'legacy',
+                        color: 'slate',
+                        tabLabel: 'รุ่นเดิม (2015–2022)',
+                        title: 'SketchUp รุ่นเดิม (2015–2022)',
+                        items: [
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2022',
+                                desc: 'ตัวติดตั้งรุ่น 2022 (ไม่ต้องล็อกอิน)',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/yAsJ4UTDV'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2021',
+                                desc: 'ตัวติดตั้งรุ่น 2021',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/qmooiLMPY'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2020',
+                                desc: 'ตัวติดตั้งรุ่น 2020',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/LeswfbBIN'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2019',
+                                desc: 'ตัวติดตั้งรุ่น 2019',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/yUZxaWn4c'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2018',
+                                desc: 'ตัวติดตั้งรุ่น 2018',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/oGN2CoZuG'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2017',
+                                desc: 'ตัวติดตั้งรุ่น 2017',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/zYLQsun7T'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2016',
+                                desc: 'ตัวติดตั้งรุ่น 2016',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/swcciMARD'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2015',
+                                desc: 'ตัวติดตั้งรุ่น 2015',
+                                btnLabel: 'ดาวน์โหลด',
+                                url: 'https://app-service.synology.me:8080/sharing/ua1MNKcNh'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'addons',
+                        color: 'purple',
+                        tabLabel: 'Warehouse & License',
+                        title: 'คลังโมเดล, ปลั๊กอิน & จัดการสิทธิ์',
+                        items: [
+                            {
+                                logoType: 'web',
+                                title: '3D Warehouse (โหลดโมเดล)',
+                                desc: 'คลังดาวน์โหลดโมเดล 3 มิติอย่างเป็นทางการ',
+                                btnLabel: 'เปิดเว็บ',
+                                url: 'https://3dwarehouse.sketchup.com/'
+                            },
+                            {
+                                img: '../images/Add-On.png',
+                                title: 'Extension Warehouse (โหลดปลั๊กอิน)',
+                                desc: 'คลังปลั๊กอินเสริมความสามารถสำหรับ SketchUp',
+                                btnLabel: 'เปิดเว็บ',
+                                url: 'https://extensions.sketchup.com/'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'Trimble Account (จัดการ License)',
+                                desc: 'หน้าจัดการสิทธิ์เช่าใช้ Subscription ออนไลน์ (ต้องล็อกอิน)',
+                                btnLabel: 'เปิดพอร์ทัล',
+                                url: 'http://myaccount.trimble.com/'
+                            }
+                        ]
+                    }
+                ]
+            },
+            trial: {
+                heading: 'ทดลองใช้งานฟรี (Free Trial)',
+                filterPlaceholder: 'ค้นหา...',
+                allTabLabel: 'ทั้งหมด',
+                unitLabel: 'รายการ',
+                groups: [
+                    {
+                        id: 'trial',
+                        color: 'blue',
+                        tabLabel: 'Trial',
+                        title: 'ตัวทดลองใช้และลงทะเบียน Trial',
+                        items: [
+                            {
+                                logoType: 'web',
+                                title: 'ลงทะเบียนทดลองใช้ฟรี 7 วัน (Official)',
+                                desc: 'สมัครบัญชี Trimble ID เพื่อทดลองใช้ SketchUp ฟรี 7 วัน',
+                                btnLabel: 'สมัครทดลองใช้',
+                                btnPrimary: true,
+                                url: 'https://www.sketchup.com/try-sketchup'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro / Studio Trial 30 วัน (Windows)',
+                                desc: 'ไฟล์ตัวทดลองใช้ 30 วันสำหรับ Windows',
+                                btnLabel: 'Windows',
+                                url: 'https://app-service.synology.me:8080/sharing/CS03q111t'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro Trial (macOS)',
+                                desc: 'ไฟล์ตัวทดลองใช้สำหรับ macOS',
+                                btnLabel: 'macOS',
+                                url: 'https://app-service.synology.me:8080/sharing/zhCfjXMDS'
+                            }
+                        ]
+                    }
+                ]
+            },
+            docs: {
+                heading: 'คู่มือและวิธีการติดตั้ง',
+                filterPlaceholder: 'ค้นหาคู่มือ...',
+                allTabLabel: 'ทั้งหมด',
+                unitLabel: 'รายการ',
+                groups: [
+                    {
+                        id: 'manual',
+                        color: 'blue',
+                        tabLabel: 'คู่มือ & Spec',
+                        title: 'คู่มือใช้งานและ System Requirements',
+                        items: [
+                            {
+                                logoType: 'web',
+                                title: 'คู่มือการใช้งาน SketchUp (Help Center)',
+                                desc: 'ศูนย์คู่มือการใช้งานและวิธีแก้ปัญหาอย่างเป็นทางการ',
+                                btnLabel: 'เปิดคู่มือ',
+                                btnPrimary: true,
+                                url: 'https://help.sketchup.com/en'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'SketchUp Admin Guide',
+                                desc: 'คู่มือจัดการสิทธิ์และ License ออนไลน์สำหรับแอดมิน',
+                                btnLabel: 'เปิดคู่มือ',
+                                url: 'https://help.sketchup.com/en/sketchup-licenses-and-subscriptions/sketchup-licenses-and-subscriptions'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'System Requirements (Official)',
+                                desc: 'สเปกเครื่องที่แนะนำสำหรับ SketchUp จากผู้พัฒนา',
+                                btnLabel: 'ดู Spec',
+                                url: 'https://help.sketchup.com/en/sketchup/system-requirements'
+                            },
+                            {
+                                logoType: 'pdf',
+                                title: 'System Requirements PDF (SketchUp Pro)',
+                                desc: 'ไฟล์เอกสารสรุปสเปกเครื่องสำหรับ SketchUp Pro',
+                                btnLabel: 'เปิด PDF',
+                                url: 'https://app-service.synology.me:8080/sharing/Qo0RpeT8G'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'Customer Support Center (แจ้งเคส)',
+                                desc: 'แบบฟอร์มแจ้งเคสและติดต่อฝ่ายสนับสนุน Trimble SketchUp',
+                                btnLabel: 'แจ้งเคส',
+                                url: 'https://help.sketchup.com/en/contact-support/billing-question/form'
+                            }
+                        ]
+                    }
+                ]
+            },
+            sales: {
+                heading: 'เอกสารฝ่ายขาย',
+                filterPlaceholder: 'ค้นหาเอกสาร...',
+                allTabLabel: 'ทั้งหมด',
+                unitLabel: 'รายการ',
+                groups: [
+                    {
+                        id: 'saletools',
+                        color: 'blue',
+                        tabLabel: 'Sale Tools',
+                        title: 'เอกสารประกอบการขาย SketchUp',
+                        items: [
+                            {
+                                logoType: 'pdf',
+                                title: 'SketchUp Compare',
+                                desc: 'ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่นสำหรับส่งลูกค้า',
+                                btnLabel: 'เปิด PDF',
+                                btnPrimary: true,
+                                url: 'https://app-service.synology.me:8080/sharing/PpgUxAg3Y'
+                            },
+                            {
+                                logoType: 'pdf',
+                                title: 'SketchUp Product Sheet',
+                                desc: 'เอกสารแนะนำผลิตภัณฑ์และจุดเด่น SketchUp',
+                                btnLabel: 'เปิด PDF',
+                                url: 'https://app-service.synology.me:8080/sharing/1Hfz8UlE3'
+                            },
+                            {
+                                logoType: 'pdf',
+                                title: 'Quick Reference Cards',
+                                desc: 'การ์ดสรุปคีย์ลัดและคำสั่งสำคัญสำหรับผู้ใช้งาน',
+                                btnLabel: 'เปิด PDF',
+                                url: 'https://app-service.synology.me:8080/sharing/VLxBUtKev'
+                            }
+                        ]
+                    }
+                ]
+            },
+            faq: {
+                heading: 'คำถามที่พบบ่อย (FAQ)',
+                filterPlaceholder: 'ค้นหาคำถาม...',
+                items: [
+                    { q: 'SketchUp Pro กับ SketchUp Studio ต่างกันอย่างไร?', a: 'SketchUp Pro ครบทุกฟีเจอร์หลัก (Desktop Win/macOS, LayOut 2D, Extensions, PreDesign) ส่วน SketchUp Studio เพิ่ม V-Ray for SketchUp, Scan Essentials (Point Cloud) และ Revit Importer สำหรับงาน Windows' },
+                    { q: 'SketchUp ยังมีแบบซื้อขาด (Perpetual) ไหม?', a: 'ปัจจุบัน Trimble จำหน่ายเฉพาะรูปแบบเช่าใช้รายปี (Subscription) ผ่าน Trimble ID เพื่อให้ได้อัปเดตเวอร์ชันใหม่ คลังคลาวด์ Trimble Connect และฟีเจอร์เสริมตลอดอายุสิทธิ์' },
+                    { q: 'จัดการหรือย้ายสิทธิ์ License SketchUp ทำอย่างไร?', a: 'ผู้ดูแลระบบสามารถล็อกอินที่ myaccount.trimble.com เพื่อ Assign หรือถอนสิทธิ์ให้สมาชิกในองค์กรได้ทันที และผู้ใช้ 1 บัญชีสามารถ Sign in สลับเครื่องใช้งานได้' },
+                    { q: 'SketchUp รองรับทั้ง Windows และ macOS ไหม?', a: 'รองรับทั้ง Windows และ macOS สำหรับรุ่น Pro ส่วนเครื่องมือเสริมในรุ่น Studio อย่าง Scan Essentials และ Revit Importer ปัจจุบันรองรับเฉพาะ Windows' },
+                    { q: 'ต้องการโมเดลเฟอร์นิเจอร์หรือปลั๊กอินเพิ่มหาได้จากที่ไหน?', a: 'สามารถดาวน์โหลดโมเดลฟรีได้จาก 3D Warehouse (3dwarehouse.sketchup.com) และติดตั้งปลั๊กอินเสริมจาก Extension Warehouse (extensions.sketchup.com)' },
+                    { q: 'สามารถทดลองใช้ SketchUp ฟรีกี่วัน?', a: 'สามารถลงทะเบียนทดลองใช้ฟรี 7 วันผ่านหน้าเว็บไซต์ SketchUp Official หรือใช้ชุดไฟล์ทดลองใช้ที่ทีมจัดเตรียมไว้ในแท็บทดลองใช้' },
+                    { q: 'SketchUp ส่งไฟล์ไปเรนเดอร์ต่อในโปรแกรมอื่นได้ไหม?', a: 'ได้ค่ะ รองรับ LiveSync / Direct Link กับทั้ง V-Ray (รวมใน Studio), Enscape, Twinmotion, D5 Render และ Lumion รวมถึง Export เป็น DWG, IFC, FBX และ OBJ' },
+                    { q: 'ไฟล์ SketchUp เวอร์ชันเก่าเปิดในเวอร์ชันใหม่ได้ไหม?', a: 'เปิดได้ปกติค่ะ และตั้งแต่ SketchUp 2021 เป็นต้นมาใช้โครงสร้างไฟล์แบบ Versionless ทำให้เปิดข้ามเวอร์ชันได้สะดวกขึ้นมาก' },
+                    { q: 'LayOut ที่แถมมากับ SketchUp Pro ใช้ทำอะไร?', a: 'ใช้จัดหน้ากระดาษแบบก่อสร้าง 2D ใส่ระยะ สัญลักษณ์ และตารางรายการ โดยเชื่อมโยงกับโมเดล 3D เมื่อแก้โมเดล แบบ 2D จะอัปเดตตามอัตโนมัติ' },
+                    { q: 'หากพบปัญหาการติดตั้งหรือสิทธิ์ใช้งานติดต่อที่ไหน?', a: 'ติดต่อทีม CI-3D Support โทร 090-198-6308 หรือแจ้งเคสผ่าน Customer Support Center ของ SketchUp ได้โดยตรงค่ะ' }
+                ]
+            }
+        },
+        en: {
+            docTitle: 'SKETCHUP | CI-3D TOOLS',
+            versionPill: 'Pro / Studio',
+            heroDesc: 'Intuitive 3D modeling software for architecture, interior design, and construction with 3D Warehouse and Extensions.',
+            details: {
+                summaryItems: [
+                    { label: 'Developer', value: 'Trimble Inc. (USA)' },
+                    { label: 'Editions', value: 'SketchUp Go / Pro / Studio (Win & macOS)' },
+                    { label: 'Ecosystem', value: '3D Warehouse, Extension Warehouse & LayOut' },
+                    { label: 'Licensing', value: 'Annual Subscription via Trimble ID' }
+                ],
+                summaryCopyText: [
+                    'SketchUp (Trimble) Key Summary:',
+                    '• Developer: Trimble Inc. — fast, intuitive 3D modeling software for architecture and interior design.',
+                    '• Editions: SketchUp Go (Web/iPad), SketchUp Pro (Desktop + LayOut + Extensions), and SketchUp Studio (+ V-Ray, Scan Essentials, Revit Importer).',
+                    '• Licensing: Annual subscription managed online via myaccount.trimble.com.',
+                    'Contact us for a free trial or Pro / Studio quotation.'
+                ].join('\n'),
+                compareTitle: 'Compare SketchUp Editions (Go / Pro / Studio)',
+                compareFeatureCol: 'Feature Comparison',
+                compareCols: [
+                    { label: 'Go', tag: 'Web & iPad' },
+                    { label: 'Pro', tag: 'Recommended', featured: true },
+                    { label: 'Studio', tag: 'BIM & V-Ray' }
+                ],
+                compareRows: [
+                    { feature: 'SketchUp for Web & iPad + Trimble Connect', values: [true, true, true] },
+                    { feature: 'SketchUp Desktop (Windows / macOS)', values: [false, true, true] },
+                    { feature: 'LayOut 2D Documentation & Style Builder', values: [false, true, true] },
+                    { feature: 'Extension Warehouse Plugins', values: [false, true, true] },
+                    { feature: 'PreDesign Climate Analysis', values: [false, true, true] },
+                    { feature: 'V-Ray for SketchUp Photorealistic Render', values: [false, false, true] },
+                    { feature: 'Scan Essentials (Point Cloud Import)', values: [false, false, true] },
+                    { feature: 'Revit Importer (.RVT Direct Import)', values: [false, false, true] }
+                ],
+                compareRefLabel: 'Source: SketchUp Official',
+                compareRefUrl: 'https://www.sketchup.com/plans-and-pricing',
+                compareRefLinkText: 'View Official Plans',
+                compareCopyText: [
+                    'SketchUp Edition Comparison:',
+                    '• Go: Web & iPad modeling with Trimble Connect.',
+                    '• Pro (Recommended): Full Desktop (Win/macOS), LayOut 2D, and Extension Warehouse.',
+                    '• Studio: Everything in Pro plus V-Ray, Scan Essentials (Point Cloud), and Revit Importer.'
+                ].join('\n')
+            },
+            glass: {
+                storyLabel: 'Sales Narrative & Positioning',
+                salesStoryHtml: 'Design teams choose <strong>SketchUp</strong> for the <strong>fastest conceptual 3D modeling workflow</strong> backed by <strong>3D Warehouse</strong> and thousands of extensions. Position <strong>SketchUp Pro</strong> as the studio standard and <strong>SketchUp Studio</strong> when clients need <strong>V-Ray</strong>, Point Cloud, or Revit import in one bundle.',
+                pillars: [
+                    { title: 'Fastest Conceptual 3D Modeling', desc: 'Intuitive Push/Pull tools let architects iterate live during client meetings.' },
+                    { title: 'Massive 3D & Extension Ecosystem', desc: 'Instant access to millions of 3D Warehouse assets and specialized plugins.' },
+                    { title: 'Studio Bundle with V-Ray & Point Cloud', desc: 'Adds photorealistic V-Ray rendering, Scan Essentials, and Revit Importer.' }
+                ],
+                salesCopyText: [
+                    'SketchUp — Fast, intuitive 3D modeling for AEC & interior design:',
+                    '• Rapid 3D modeling paired with LayOut 2D documentation.',
+                    '• Full access to 3D Warehouse and Extension Warehouse.',
+                    '• Scale from SketchUp Pro to Studio with V-Ray and Scan Essentials.'
+                ].join('\n')
+            },
+            email: {
+                subjects: {
+                    overview: 'SketchUp (Pro / Studio) 3D Modeling Overview : AppliCAD',
+                    demo: 'SketchUp Pro & Studio Demo Session : AppliCAD',
+                    install: 'SketchUp Installers & License Setup Guide : CI-3D Support',
+                    compare: 'SketchUp Edition Comparison (Go / Pro / Studio) : AppliCAD'
+                },
+                overviewHeadline: 'SketchUp : Fast & Flexible 3D Modeling for Design Teams',
+                overviewIntro: 'Trimble SketchUp combines fast 3D modeling with LayOut 2D documentation, 3D Warehouse, and Extension Warehouse.',
+                overviewHighlights: [
+                    { title: 'Fast 3D Modeling & LayOut 2D', desc: 'Model rapidly in 3D and produce synced 2D drawing sets in LayOut.' },
+                    { title: '3D Warehouse & Extensions', desc: 'Tap into millions of ready-made 3D assets and workflow plugins.' },
+                    { title: 'Studio with V-Ray & Scan Essentials', desc: 'Includes V-Ray rendering, Point Cloud import, and Revit Importer.' }
+                ],
+                overviewCards: [
+                    { title: 'SketchUp Go', desc: 'Web & iPad + Trimble Connect' },
+                    { title: 'SketchUp Pro', desc: 'Desktop + LayOut + Extensions' },
+                    { title: 'SketchUp Studio', desc: 'Pro + V-Ray + Point Cloud + Revit' }
+                ],
+                overviewFeaturesTitle: 'Key SketchUp Highlights:',
+                overviewFeatures: [
+                    'Fast conceptual 3D modeling with an easy learning curve.',
+                    'Synced 2D drawing sets using LayOut.',
+                    'Access to 3D Warehouse models and Extension Warehouse plugins.',
+                    'Centralized subscription licensing via Trimble Account Portal.',
+                    'Studio edition bundles V-Ray, Scan Essentials, and Revit Importer.'
+                ],
+                demoSummary: 'AppliCAD provides live demonstrations and licensing consultation for SketchUp Pro and Studio teams.',
+                installTitle: 'SketchUp Installers & Setup Guide',
+                installIntro: 'Please find the SketchUp installers and Trimble Account setup links below.',
+                installStepsHeading: 'Installation Steps:',
+                installFooter: 'Contact CI-3D Support if you need help with installation or Trimble ID assignment.',
+                installSteps: [
+                    { title: 'Download the installer for your OS', desc: 'Choose Windows (.exe) or macOS (.dmg).' },
+                    { title: 'Install and sign in with Trimble ID', desc: 'Sign in using your assigned subscription email.' },
+                    { title: 'Manage licenses & install extensions', desc: 'Manage seats at myaccount.trimble.com and add plugins via Extension Warehouse.' }
+                ],
+                compareIntro: 'Please find the SketchUp Go, Pro, and Studio comparison below:'
+            },
+            install: {
+                heading: 'Downloads',
+                filterPlaceholder: 'Search files...',
+                allTabLabel: 'All',
+                unitLabel: 'items',
+                groups: [
+                    {
+                        id: 'core',
+                        color: 'blue',
+                        tabLabel: 'Installers',
+                        title: 'SketchUp (2024–2023 & Official)',
+                        items: [
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2024 (Windows)',
+                                desc: 'Windows installer Build 24.0.484 (.exe)',
+                                btnLabel: 'Windows',
+                                btnPrimary: true,
+                                url: 'https://download.sketchup.com/SketchUp-2024-0-484-191.exe'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2024 (macOS)',
+                                desc: 'macOS installer Build 24.0.483 (.dmg)',
+                                btnLabel: 'macOS',
+                                btnPrimary: true,
+                                url: 'https://download.sketchup.com/SketchUp-2024-0-483-191.dmg'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2023',
+                                desc: '2023 installer (Synology direct download)',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/hA9HmRgJY'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Studio 2023',
+                                desc: 'Studio 2023 installer (Synology)',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/rTkc8syK7'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'SketchUp Official Downloads',
+                                desc: 'Official download page for latest releases',
+                                btnLabel: 'Official Site',
+                                url: 'https://www.sketchup.com/download/all'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'legacy',
+                        color: 'slate',
+                        tabLabel: 'Legacy (2015–2022)',
+                        title: 'Legacy SketchUp (2015–2022)',
+                        items: [
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2022',
+                                desc: 'Legacy 2022 installer (no login required)',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/yAsJ4UTDV'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2021',
+                                desc: 'Legacy 2021 installer',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/qmooiLMPY'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2020',
+                                desc: 'Legacy 2020 installer',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/LeswfbBIN'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2019',
+                                desc: 'Legacy 2019 installer',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/yUZxaWn4c'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2018',
+                                desc: 'Legacy 2018 installer',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/oGN2CoZuG'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2017',
+                                desc: 'Legacy 2017 installer',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/zYLQsun7T'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2016',
+                                desc: 'Legacy 2016 installer',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/swcciMARD'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro 2015',
+                                desc: 'Legacy 2015 installer',
+                                btnLabel: 'Download',
+                                url: 'https://app-service.synology.me:8080/sharing/ua1MNKcNh'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'addons',
+                        color: 'purple',
+                        tabLabel: 'Warehouse & License',
+                        title: 'Warehouses & License Portal',
+                        items: [
+                            {
+                                logoType: 'web',
+                                title: '3D Warehouse',
+                                desc: 'Official 3D model library for SketchUp',
+                                btnLabel: 'Open Site',
+                                url: 'https://3dwarehouse.sketchup.com/'
+                            },
+                            {
+                                img: '../images/Add-On.png',
+                                title: 'Extension Warehouse',
+                                desc: 'Official plugin marketplace for SketchUp',
+                                btnLabel: 'Open Site',
+                                url: 'https://extensions.sketchup.com/'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'Trimble Account Portal',
+                                desc: 'Manage online subscriptions and user seats',
+                                btnLabel: 'Open Portal',
+                                url: 'http://myaccount.trimble.com/'
+                            }
+                        ]
+                    }
+                ]
+            },
+            trial: {
+                heading: 'Free Trial',
+                filterPlaceholder: 'Search...',
+                allTabLabel: 'All',
+                unitLabel: 'items',
+                groups: [
+                    {
+                        id: 'trial',
+                        color: 'blue',
+                        tabLabel: 'Trial',
+                        title: 'Trial Registration & Installers',
+                        items: [
+                            {
+                                logoType: 'web',
+                                title: 'Register 7-Day Free Trial (Official)',
+                                desc: 'Sign up with Trimble ID for a 7-day SketchUp trial',
+                                btnLabel: 'Start Trial',
+                                btnPrimary: true,
+                                url: 'https://www.sketchup.com/try-sketchup'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro / Studio 30-Day Trial (Windows)',
+                                desc: '30-day Windows evaluation installer',
+                                btnLabel: 'Windows',
+                                url: 'https://app-service.synology.me:8080/sharing/CS03q111t'
+                            },
+                            {
+                                img: '../images/Logo BIM/SKP.png',
+                                title: 'SketchUp Pro Trial (macOS)',
+                                desc: 'macOS evaluation installer',
+                                btnLabel: 'macOS',
+                                url: 'https://app-service.synology.me:8080/sharing/zhCfjXMDS'
+                            }
+                        ]
+                    }
+                ]
+            },
+            docs: {
+                heading: 'Guides & Setup',
+                filterPlaceholder: 'Search guides...',
+                allTabLabel: 'All',
+                unitLabel: 'items',
+                groups: [
+                    {
+                        id: 'manual',
+                        color: 'blue',
+                        tabLabel: 'Guides & Specs',
+                        title: 'User Guides & System Requirements',
+                        items: [
+                            {
+                                logoType: 'web',
+                                title: 'SketchUp Help Center',
+                                desc: 'Official user guides and troubleshooting docs',
+                                btnLabel: 'Open Guide',
+                                btnPrimary: true,
+                                url: 'https://help.sketchup.com/en'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'SketchUp Admin Guide',
+                                desc: 'Online license and seat administration manual',
+                                btnLabel: 'Open Guide',
+                                url: 'https://help.sketchup.com/en/sketchup-licenses-and-subscriptions/sketchup-licenses-and-subscriptions'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'System Requirements (Official)',
+                                desc: 'Recommended hardware and OS specs from Trimble',
+                                btnLabel: 'View Specs',
+                                url: 'https://help.sketchup.com/en/sketchup/system-requirements'
+                            },
+                            {
+                                logoType: 'pdf',
+                                title: 'System Requirements PDF (SketchUp Pro)',
+                                desc: 'Downloadable PDF hardware spec sheet',
+                                btnLabel: 'Open PDF',
+                                url: 'https://app-service.synology.me:8080/sharing/Qo0RpeT8G'
+                            },
+                            {
+                                logoType: 'web',
+                                title: 'Customer Support Center',
+                                desc: 'Submit billing or technical support tickets',
+                                btnLabel: 'Open Support',
+                                url: 'https://help.sketchup.com/en/contact-support/billing-question/form'
+                            }
+                        ]
+                    }
+                ]
+            },
+            sales: {
+                heading: 'Sales Materials',
+                filterPlaceholder: 'Search documents...',
+                allTabLabel: 'All',
+                unitLabel: 'items',
+                groups: [
+                    {
+                        id: 'saletools',
+                        color: 'blue',
+                        tabLabel: 'Sale Tools',
+                        title: 'SketchUp Sales Documents',
+                        items: [
+                            {
+                                logoType: 'pdf',
+                                title: 'SketchUp Compare',
+                                desc: 'Edition comparison sheet for client proposals',
+                                btnLabel: 'Open PDF',
+                                btnPrimary: true,
+                                url: 'https://app-service.synology.me:8080/sharing/PpgUxAg3Y'
+                            },
+                            {
+                                logoType: 'pdf',
+                                title: 'SketchUp Product Sheet',
+                                desc: 'Product overview brochure for SketchUp',
+                                btnLabel: 'Open PDF',
+                                url: 'https://app-service.synology.me:8080/sharing/1Hfz8UlE3'
+                            },
+                            {
+                                logoType: 'pdf',
+                                title: 'Quick Reference Cards',
+                                desc: 'Keyboard shortcuts and core tool cheat sheets',
+                                btnLabel: 'Open PDF',
+                                url: 'https://app-service.synology.me:8080/sharing/VLxBUtKev'
+                            }
+                        ]
+                    }
+                ]
+            },
+            faq: {
+                heading: 'Frequently Asked Questions',
+                filterPlaceholder: 'Search questions...',
+                items: [
+                    { q: 'What is the difference between SketchUp Pro and Studio?', a: 'SketchUp Pro includes Desktop (Win/macOS), LayOut 2D, Extensions, and PreDesign, while Studio adds V-Ray for SketchUp, Scan Essentials (Point Cloud), and Revit Importer on Windows.' },
+                    { q: 'Is SketchUp still available as a perpetual license?', a: 'Trimble now offers SketchUp exclusively via annual subscription managed through Trimble ID, including ongoing version updates and Trimble Connect.' },
+                    { q: 'How are SketchUp licenses assigned or transferred?', a: 'Admins can assign or reassign seats anytime at myaccount.trimble.com, and users can sign in across devices with their Trimble ID.' },
+                    { q: 'Does SketchUp run on both Windows and macOS?', a: 'Yes, SketchUp Pro runs on Windows and macOS. Studio extras such as Scan Essentials and Revit Importer currently support Windows.' },
+                    { q: 'Where can users get extra 3D models and plugins?', a: 'Download models from 3D Warehouse (3dwarehouse.sketchup.com) and install plugins from Extension Warehouse (extensions.sketchup.com).' },
+                    { q: 'How long is the official SketchUp free trial?', a: 'You can register for an official 7-day free trial via sketchup.com/try-sketchup or use the evaluation installers listed in the Trial tab.' },
+                    { q: 'Can SketchUp connect to real-time render engines?', a: 'Yes. SketchUp works seamlessly with V-Ray, Enscape, Twinmotion, D5 Render, and Lumion via direct LiveSync plugins.' },
+                    { q: 'Are older SketchUp files compatible with newer releases?', a: 'Yes. Newer versions open legacy .SKP files cleanly, and SketchUp 2021+ uses a versionless file format for smoother sharing.' },
+                    { q: 'What is LayOut used for in SketchUp Pro?', a: 'LayOut turns 3D SketchUp models into scaled 2D construction drawings and presentations that update automatically when the model changes.' },
+                    { q: 'How do I get technical support for SketchUp?', a: 'Reach CI-3D Support at +66 90 198 6308 or submit a case directly through the SketchUp Customer Support Center.' }
+                ]
+            }
+        }
+    };
+    </script>
+    <script src="../cms-overrides.js?v=20261208"></script>
+    <script src="product-shell.js?v=20261211_v5"></script>
+    <script src="../cms-data.js?v=20261213_v3"></script>
+</body>
+</html>

@@ -28,7 +28,9 @@ function renderNavbar(basePath) {
                     items: [
                         { label: 'ARCHICAD', href: `${basePath}products/archicad.html`, badge: 'BIM' },
                         { label: 'SOLIBRI', href: `${basePath}products/solibri.html`, badge: 'Checking' },
-                        { label: 'RENDER', href: `${basePath}products/render.html`, badge: '3D & VR' }
+                        { label: 'SKETCHUP', href: `${basePath}products/sketchup.html`, badge: '3D' },
+                        { label: 'RENDER', href: `${basePath}products/render.html`, badge: '3D & VR' },
+                        { label: 'MATTERPORT', href: `${basePath}products/matterport.html`, badge: '3D Scan' }
                     ]
                 },
                 {
@@ -41,11 +43,12 @@ function renderNavbar(basePath) {
                     ]
                 },
                 {
-                    header: 'CAD & เอกสารตรวจแบบ',
+                    header: 'CAD, เอกสาร & เครื่องมือเสริม',
                     items: [
                         { label: 'GSTARCAD', href: `${basePath}products/gstarcad.html`, badge: '2D/3D' },
                         { label: 'BLUEBEAM', href: `${basePath}products/bluebeam.html` },
-                        { label: 'FOXIT TOOLS', href: `${basePath}products/foxit-tools.html` }
+                        { label: 'FOXIT TOOLS', href: `${basePath}products/foxit-tools.html` },
+                        { label: 'UTILITY TOOLS', href: `${basePath}products/utilities.html`, badge: 'อื่นๆ' }
                     ]
                 }
             ]
