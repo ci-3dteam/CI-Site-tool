@@ -1,8 +1,8 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-14 15:14+07:00
-Totals: 13 Products · 403 Links & Resources · 143 FAQs
+Updated: 2026-12-14 15:18+07:00
+Totals: 13 Products · 402 Links & Resources · 143 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
@@ -95,7 +95,6 @@ https://www.graphisoft.com/en-th/pricing/
 - [Add-On เสริม] Graphisoft Add-Ons — คลัง Add-On & Library ทางการ (https://www.graphisoft.com/en-th/downloads/?section=add-on)
 - [เครื่องมือ License & Driver] License Manager Tool (LMT) — Upload / Download Softkey (https://www.graphisoft.com/en-th/downloads/licensing/#pc)
 - [เครื่องมือ License & Driver] CodeMeter Driver — Driver สำหรับ Key รุ่นเดิม (https://www.graphisoft.com/en-th/downloads/protection_key/)
-- [ทดสอบ] ทดสอบ — ก (กกดกหดกหด)
 
 ### Trial
 - [ลงทะเบียน Trial] ลงทะเบียน Trial 30 วัน — สมัคร Free Trial ผ่านบัญชี Graphisoft ID (https://www.graphisoft.com/en-th/trial/archicad/)

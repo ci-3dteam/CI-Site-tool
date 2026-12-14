@@ -2,12 +2,12 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-14 15:14+07:00",
+  "updatedAt": "2026-12-14 15:18+07:00",
   "productCount": 13,
-  "linkCount": 403,
+  "linkCount": 402,
   "faqCount": 143,
   "totals": {
-    "linksAndResources": 403,
+    "linksAndResources": 402,
     "faqs": 143
   },
   "products": [
@@ -516,13 +516,6 @@
             "description": "Driver สำหรับ Key รุ่นเดิม",
             "label": "",
             "url": "https://www.graphisoft.com/en-th/downloads/protection_key/"
-          },
-          {
-            "group": "ทดสอบ",
-            "title": "ทดสอบ",
-            "description": "ก",
-            "label": "ดาวน์โหลด",
-            "url": "กกดกหดกหด"
           }
         ],
         "trial": [
