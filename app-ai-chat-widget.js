@@ -71,6 +71,9 @@
     let isSending = false;
     let noticeTimer = null;
     let messages = [];
+    const ZOHO_POPUP_NAME = 'ci3dAppAiZohoWindow';
+    let activeZohoPopup = null;
+    let zohoWatchTimer = null;
 
     function getLang() {
         try {
@@ -790,10 +793,115 @@
         </svg>`;
     }
 
-    function openExternalBuddyPopup() {
+    function getAppAiPortalUrl() {
         const ov = getAdminOverrides();
-        const url = (ov && ov.appAiConfig && ov.appAiConfig.buddyUrl) || DEFAULT_BUDDY_URL;
-        window.open(url, '_blank', 'noopener');
+        const raw = (ov && ov.appAiConfig && ov.appAiConfig.buddyUrl) || DEFAULT_BUDDY_URL;
+        const clean = String(raw || '').trim();
+        if (!clean || clean === 'https://ai.applicad.app/' || clean === 'https://ai.applicad.app' ||
+            clean === 'https://app-ai.applicadthai.com/' || clean === 'https://app-ai.applicadthai.com') {
+            return DEFAULT_BUDDY_URL;
+        }
+        return clean;
+    }
+
+    function getAppAiZohoLoginUrl() {
+        const portal = getAppAiPortalUrl();
+        try {
+            const u = new URL(portal);
+            const cb = encodeURIComponent(u.pathname + u.search);
+            return `${u.origin}/account/login?callbackUrl=${cb}`;
+        } catch (e) {
+            return 'https://ai.applicad.app/account/login?callbackUrl=%2Fchat%2Fagent%2F229';
+        }
+    }
+
+    function copyTextSilently(text) {
+        const str = String(text || '').trim();
+        if (!str) return false;
+        let ok = false;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(str).catch(() => {});
+                ok = true;
+            }
+        } catch (e) {}
+        if (!ok) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = str;
+                ta.setAttribute('readonly', '');
+                ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0;';
+                document.body.appendChild(ta);
+                ta.select();
+                ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+        }
+        return ok;
+    }
+
+    function openAppAiZohoWindow(mode) {
+        const url = mode === 'login' ? getAppAiZohoLoginUrl() : getAppAiPortalUrl();
+
+        // Reuse existing docked popup if still open
+        try {
+            if (activeZohoPopup && !activeZohoPopup.closed) {
+                if (mode === 'login') {
+                    try { activeZohoPopup.location.href = url; } catch (e) {}
+                }
+                activeZohoPopup.focus();
+                return { opened: true, reused: true, blocked: false, url };
+            }
+        } catch (e) {}
+
+        const isMobile = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        let win = null;
+
+        try {
+            if (isMobile) {
+                win = window.open(url, ZOHO_POPUP_NAME);
+            } else {
+                const availW = (window.screen && window.screen.availWidth) ? window.screen.availWidth : window.innerWidth;
+                const availH = (window.screen && window.screen.availHeight) ? window.screen.availHeight : window.innerHeight;
+                const w = Math.min(460, Math.max(400, Math.round(availW * 0.32)));
+                const h = Math.min(760, Math.max(600, availH - 80));
+                const baseLeft = typeof window.screenX === 'number' ? window.screenX : (window.screenLeft || 0);
+                const baseTop = typeof window.screenY === 'number' ? window.screenY : (window.screenTop || 0);
+                const outerW = window.outerWidth || window.innerWidth || availW;
+                const outerH = window.outerHeight || window.innerHeight || availH;
+                const left = Math.max(0, Math.round(baseLeft + outerW - w - 16));
+                const top = Math.max(0, Math.round(baseTop + Math.max(32, (outerH - h) / 2)));
+                const features = `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`;
+                win = window.open(url, ZOHO_POPUP_NAME, features);
+            }
+        } catch (e) {
+            win = null;
+        }
+
+        if (win) {
+            activeZohoPopup = win;
+            try { win.focus(); } catch (e) {}
+            if (zohoWatchTimer) clearInterval(zohoWatchTimer);
+            zohoWatchTimer = setInterval(() => {
+                try {
+                    if (!activeZohoPopup || activeZohoPopup.closed) {
+                        activeZohoPopup = null;
+                        clearInterval(zohoWatchTimer);
+                        zohoWatchTimer = null;
+                    }
+                } catch (e) {
+                    activeZohoPopup = null;
+                    clearInterval(zohoWatchTimer);
+                    zohoWatchTimer = null;
+                }
+            }, 1200);
+            return { opened: true, reused: false, blocked: false, url };
+        }
+        return { opened: false, reused: false, blocked: true, url };
+    }
+
+    function openExternalBuddyPopup(mode) {
+        return openAppAiZohoWindow(mode || 'chat');
     }
 
     function injectStyles() {
@@ -1391,8 +1499,176 @@
                 color: #fbbf24;
             }
 
+            /* === APP AI (Zoho Login) Compact Glass Card & Handoff Banner === */
+            .ci3d-ai-zoho-card {
+                margin-bottom: 10px;
+                padding: 12px 13px;
+                border-radius: 16px;
+                border: 1px solid rgba(99, 102, 241, 0.22);
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(238, 242, 255, 0.72));
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                box-shadow: 0 8px 24px -12px rgba(79, 70, 229, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            [data-theme="dark"] .ci3d-ai-zoho-card {
+                border-color: rgba(129, 140, 248, 0.28);
+                background: linear-gradient(145deg, rgba(49, 46, 129, 0.28), rgba(30, 41, 59, 0.62));
+                box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            }
+            .ci3d-ai-zoho-head {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 0;
+            }
+            .ci3d-ai-zoho-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 11px;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(139, 92, 246, 0.24);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+            [data-theme="dark"] .ci3d-ai-zoho-icon {
+                background: rgba(255, 255, 255, 0.09);
+                border-color: rgba(167, 139, 250, 0.3);
+            }
+            .ci3d-ai-zoho-copy {
+                min-width: 0;
+                flex: 1;
+            }
+            .ci3d-ai-zoho-title {
+                font-size: 13px;
+                font-weight: 500;
+                color: #0f172a;
+                line-height: 1.25;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            [data-theme="dark"] .ci3d-ai-zoho-title { color: #f8fafc; }
+            .ci3d-ai-zoho-sub {
+                font-size: 11px;
+                color: #475569;
+                line-height: 1.35;
+                margin-top: 2px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            [data-theme="dark"] .ci3d-ai-zoho-sub { color: #cbd5e1; }
+            .ci3d-ai-zoho-actions {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+            }
+            .ci3d-ai-zoho-primary {
+                flex: 1;
+                min-width: 0;
+                height: 34px;
+                padding: 0 12px;
+                border-radius: 11px;
+                border: none;
+                background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #1d4ed8 100%);
+                color: #ffffff;
+                font-family: 'Prompt', sans-serif;
+                font-size: 12px;
+                font-weight: 500;
+                white-space: nowrap;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.55);
+                transition: transform 0.14s ease, filter 0.14s ease;
+            }
+            .ci3d-ai-zoho-primary:hover {
+                transform: translateY(-1px);
+                filter: brightness(1.06);
+            }
+            .ci3d-ai-zoho-secondary {
+                flex-shrink: 0;
+                height: 34px;
+                padding: 0 11px;
+                border-radius: 11px;
+                border: 1px solid rgba(99, 102, 241, 0.28);
+                background: rgba(255, 255, 255, 0.8);
+                color: #3730a3;
+                font-family: 'Prompt', sans-serif;
+                font-size: 11.5px;
+                font-weight: 500;
+                white-space: nowrap;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.14s ease, border-color 0.14s ease;
+            }
+            .ci3d-ai-zoho-secondary:hover {
+                background: rgba(255, 255, 255, 0.98);
+                border-color: rgba(79, 70, 229, 0.45);
+            }
+            [data-theme="dark"] .ci3d-ai-zoho-secondary {
+                background: rgba(255, 255, 255, 0.08);
+                border-color: rgba(165, 180, 252, 0.28);
+                color: #c7d2fe;
+            }
+            [data-theme="dark"] .ci3d-ai-zoho-secondary:hover {
+                background: rgba(255, 255, 255, 0.14);
+            }
+
+            .ci3d-ai-zoho-banner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 7px 10px;
+                margin-bottom: 8px;
+                border-radius: 11px;
+                background: rgba(79, 70, 229, 0.09);
+                border: 1px solid rgba(99, 102, 241, 0.2);
+                font-size: 11px;
+                line-height: 1.4;
+                color: #312e81;
+            }
+            [data-theme="dark"] .ci3d-ai-zoho-banner {
+                background: rgba(99, 102, 241, 0.18);
+                border-color: rgba(165, 180, 252, 0.26);
+                color: #e0e7ff;
+            }
+            .ci3d-ai-zoho-banner-link {
+                flex-shrink: 0;
+                padding: 4px 8px;
+                border-radius: 8px;
+                border: none;
+                background: #4f46e5;
+                color: #ffffff !important;
+                font-family: 'Prompt', sans-serif;
+                font-size: 10.5px;
+                font-weight: 500;
+                text-decoration: none !important;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+            .ci3d-ai-zoho-banner-link:hover {
+                background: #4338ca;
+            }
+            .ci3d-ai-zoho-top-btn.is-hidden {
+                display: none;
+            }
+
             /* === Mobile Responsive === */
             @media (max-width: 640px) {
+                .ci3d-ai-zoho-card { padding: 10px 11px; gap: 8px; }
+                .ci3d-ai-zoho-primary { font-size: 11.5px; padding: 0 10px; height: 32px; }
+                .ci3d-ai-zoho-secondary { font-size: 11px; padding: 0 9px; height: 32px; }
                 .ci3d-ai-fab {
                     right: 14px;
                     bottom: 14px;
@@ -1477,6 +1753,7 @@
         drawer.setAttribute('aria-label', 'APP AI');
         drawer.innerHTML = `
             <div class="ci3d-ai-top-controls">
+                <button type="button" id="ci3dAiZohoTopBtn" class="ci3d-ai-icon-btn ci3d-ai-zoho-top-btn" title="เปิดหน้าต่าง APP AI (Zoho)">↗</button>
                 <button type="button" id="ci3dAiClearBtn" class="ci3d-ai-icon-btn" title="ล้างแชต">↺</button>
                 <button type="button" id="ci3dAiExpandBtn" class="ci3d-ai-icon-btn" title="ขยาย/ย่อหน้าต่าง">↔</button>
                 <button type="button" id="ci3dAiCloseBtn" class="ci3d-ai-icon-btn" title="ปิด">✕</button>
@@ -1517,6 +1794,13 @@
         const footHintEl = document.getElementById('ci3dAiFootHint');
         const inputEl = document.getElementById('ci3dAiInput');
         const sendBtn = document.getElementById('ci3dAiSendBtn');
+        const zohoTopBtn = document.getElementById('ci3dAiZohoTopBtn');
+
+        function isAppAiZohoMode() {
+            const cfg = loadChatConfig();
+            const m = getActiveModel();
+            return m.provider === 'app-ai' && !cfg.appAiEndpoint;
+        }
 
         function flashTextOnlyNotice() {
             if (!footHintEl) return;
@@ -1534,21 +1818,31 @@
 
         function updateModelHeader() {
             const m = getActiveModel();
+            const zohoMode = isAppAiZohoMode();
             modelLabel.textContent = m.name;
             inputEl.placeholder = t('พิมพ์คำถาม...', 'Ask anything...');
+            if (zohoTopBtn) {
+                zohoTopBtn.classList.toggle('is-hidden', m.provider !== 'app-ai');
+                zohoTopBtn.title = t('เปิดหน้าต่าง APP AI (ล็อกอิน Zoho)', 'Open APP AI window (Zoho login)');
+            }
         }
 
         function renderModelPicker() {
             const isEn = getLang() === 'en';
             const active = getActiveModel();
+            const cfg = loadChatConfig();
 
             pickerEl.innerHTML = `<div class="ci3d-ai-picker-list">${MODELS.map(m => {
                 const isSel = m.id === active.id;
+                let desc = isEn ? m.descEn : m.descTh;
+                if (m.provider === 'app-ai' && !cfg.appAiEndpoint) {
+                    desc = isEn ? 'APP AI chat via Zoho login' : 'ใช้งานแชต APP AI ผ่านล็อกอิน Zoho';
+                }
                 return `
                     <button type="button" class="ci3d-ai-picker-item ${isSel ? 'selected' : ''}" data-model-id="${esc(m.id)}" role="option" aria-selected="${isSel ? 'true' : 'false'}">
                         <div>
                             <div class="ci3d-ai-pi-name">${esc(m.name)}</div>
-                            <div class="ci3d-ai-pi-desc">${esc(isEn ? m.descEn : m.descTh)}</div>
+                            <div class="ci3d-ai-pi-desc">${esc(desc)}</div>
                         </div>
                         <span class="ci3d-ai-pi-check" aria-hidden="true">✓</span>
                     </button>
@@ -1561,6 +1855,7 @@
                     saveSelectedModel(id);
                     closePicker();
                     updateModelHeader();
+                    renderMessages();
                 });
             });
         }
@@ -1582,11 +1877,29 @@
             const curModel = getActiveModel();
             const isEn = getLang() === 'en';
             const prompts = getQuickPrompts();
+            const zohoMode = isAppAiZohoMode();
 
             let html = '';
             if (!messages.length) {
+                const zohoCardHtml = zohoMode ? `
+                    <div class="ci3d-ai-zoho-card">
+                        <div class="ci3d-ai-zoho-head">
+                            <div class="ci3d-ai-zoho-icon">${createAppAiLogoSvg('ci3dAppAiGradZohoCard', 20)}</div>
+                            <div class="ci3d-ai-zoho-copy">
+                                <div class="ci3d-ai-zoho-title">APP AI · Zoho</div>
+                                <div class="ci3d-ai-zoho-sub">${isEn ? 'Sign in with Zoho for APP AI chat' : 'ล็อกอิน Zoho เพื่อใช้แชต APP AI'}</div>
+                            </div>
+                        </div>
+                        <div class="ci3d-ai-zoho-actions">
+                            <button type="button" class="ci3d-ai-zoho-primary" data-zoho-open="chat">${isEn ? 'Open APP AI (Zoho) ↗' : 'เปิดแชต APP AI (Zoho) ↗'}</button>
+                            <button type="button" class="ci3d-ai-zoho-secondary" data-zoho-open="login">${isEn ? 'Zoho Login' : 'ล็อกอิน Zoho'}</button>
+                        </div>
+                    </div>
+                ` : '';
+
                 html += `
                     <div class="ci3d-ai-prompts-dock">
+                        ${zohoCardHtml}
                         <div class="ci3d-ai-chips">
                             ${prompts.map(p => `<button type="button" class="ci3d-ai-chip" data-prompt="${esc(p)}">${esc(p)}</button>`).join('')}
                         </div>
@@ -1602,16 +1915,37 @@
                         </div>
                     `;
                 } else {
+                    let zohoBannerHtml = '';
+                    if (!m.loading && m.zohoHandoff) {
+                        const zh = m.zohoHandoff;
+                        if (zh.blocked) {
+                            zohoBannerHtml = `
+                                <div class="ci3d-ai-zoho-banner">
+                                    <span>${isEn ? 'Question copied — open APP AI (Zoho) to paste' : 'คัดลอกคำถามแล้ว กดเปิดหน้าต่าง APP AI (Zoho) เพื่อวาง'}</span>
+                                    <a class="ci3d-ai-zoho-banner-link" href="${esc(zh.url)}" target="_blank" rel="noopener">${isEn ? 'Open ↗' : 'เปิด ↗'}</a>
+                                </div>
+                            `;
+                        } else {
+                            zohoBannerHtml = `
+                                <div class="ci3d-ai-zoho-banner">
+                                    <span>${isEn ? 'Opened APP AI (Zoho) & copied question — paste (Ctrl+V)' : 'เปิด APP AI (Zoho) และคัดลอกคำถามแล้ว · กดวาง (Ctrl+V)'}</span>
+                                    <button type="button" class="ci3d-ai-zoho-banner-link" data-zoho-open="chat">${isEn ? 'Focus ↗' : 'สลับจอ ↗'}</button>
+                                </div>
+                            `;
+                        }
+                    }
+
                     html += `
                         <div class="ci3d-ai-msg assistant">
                             <div class="ci3d-ai-bubble">
-                                ${m.loading ? '<div class="ci3d-ai-typing"><span></span><span></span><span></span></div>' : formatRichText(m.text)}
+                                ${m.loading ? '<div class="ci3d-ai-typing"><span></span><span></span><span></span></div>' : (zohoBannerHtml + formatRichText(m.text))}
                             </div>
                             ${m.loading ? '' : `
                                 <div class="ci3d-ai-meta">
                                     <span>${esc(m.modelName || curModel.name)}</span>
+                                    ${m.zohoHandoff ? `<button type="button" class="ci3d-ai-copy-btn" data-copy-q-idx="${idx}">${isEn ? 'Copy prompt' : 'คัดลอกคำถาม'}</button>` : ''}
                                     <button type="button" class="ci3d-ai-copy-btn" data-copy-idx="${idx}">${isEn ? 'Copy' : 'คัดลอก'}</button>
-                                    ${m.provider === 'app-ai' ? `<button type="button" class="ci3d-ai-copy-btn" data-open-portal="1">${isEn ? 'Open APP AI ↗' : 'เปิด APP AI ↗'}</button>` : ''}
+                                    ${m.provider === 'app-ai' ? `<button type="button" class="ci3d-ai-copy-btn" data-zoho-open="chat">${isEn ? 'APP AI (Zoho) ↗' : 'เปิด APP AI (Zoho) ↗'}</button>` : ''}
                                 </div>
                             `}
                         </div>
@@ -1625,8 +1959,19 @@
             bodyEl.querySelectorAll('[data-prompt]').forEach(btn => {
                 btn.addEventListener('click', () => sendQuery(btn.getAttribute('data-prompt')));
             });
-            bodyEl.querySelectorAll('[data-open-portal]').forEach(btn => {
-                btn.addEventListener('click', () => openExternalBuddyPopup());
+            bodyEl.querySelectorAll('[data-zoho-open]').forEach(btn => {
+                btn.addEventListener('click', () => openAppAiZohoWindow(btn.getAttribute('data-zoho-open') || 'chat'));
+            });
+            bodyEl.querySelectorAll('[data-copy-q-idx]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-copy-q-idx'), 10);
+                    const msg = messages[idx];
+                    if (!msg || !msg.zohoHandoff) return;
+                    copyTextSilently(msg.zohoHandoff.query);
+                    const prev = btn.textContent;
+                    btn.textContent = getLang() === 'en' ? 'Copied ✓' : 'คัดลอกแล้ว ✓';
+                    setTimeout(() => { btn.textContent = prev; }, 1400);
+                });
             });
             bodyEl.querySelectorAll('[data-copy-idx]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -1634,14 +1979,10 @@
                     const msg = messages[idx];
                     if (!msg) return;
                     const plain = (msg.text || '').replace(/\*\*/g, '');
-                    const done = () => {
-                        const prev = btn.textContent;
-                        btn.textContent = getLang() === 'en' ? 'Copied ✓' : 'คัดลอกแล้ว ✓';
-                        setTimeout(() => { btn.textContent = prev; }, 1400);
-                    };
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(plain).then(done).catch(() => {});
-                    }
+                    copyTextSilently(plain);
+                    const prev = btn.textContent;
+                    btn.textContent = getLang() === 'en' ? 'Copied ✓' : 'คัดลอกแล้ว ✓';
+                    setTimeout(() => { btn.textContent = prev; }, 1400);
                 });
             });
         }
@@ -1653,6 +1994,20 @@
 
             const cfg = loadChatConfig();
             const model = getActiveModel();
+            const zohoHandoffMode = (model.provider === 'app-ai' && !cfg.appAiEndpoint);
+            let zohoHandoff = null;
+
+            // Open docked Zoho APP AI window synchronously inside user gesture so popups are never blocked
+            if (zohoHandoffMode) {
+                const copied = copyTextSilently(query);
+                const popupRes = openAppAiZohoWindow('chat');
+                zohoHandoff = {
+                    query,
+                    copied,
+                    blocked: Boolean(popupRes && popupRes.blocked),
+                    url: (popupRes && popupRes.url) || getAppAiPortalUrl()
+                };
+            }
 
             messages.push({ role: 'user', text: query });
             const pendingIdx = messages.length;
@@ -1685,7 +2040,8 @@
                         role: 'assistant',
                         text: replyText,
                         modelName: model.name,
-                        provider: 'app-ai'
+                        provider: 'app-ai',
+                        zohoHandoff: zohoHandoff
                     };
                 } else if (!isModelReady(cfg, model)) {
                     messages[pendingIdx] = {
@@ -1792,6 +2148,9 @@
         // Events
         fab.addEventListener('click', () => openDrawer());
         backdrop.addEventListener('click', closeDrawer);
+        if (zohoTopBtn) {
+            zohoTopBtn.addEventListener('click', () => openAppAiZohoWindow('chat'));
+        }
         document.getElementById('ci3dAiCloseBtn').addEventListener('click', closeDrawer);
         document.getElementById('ci3dAiExpandBtn').addEventListener('click', () => {
             isExpanded = !isExpanded;
