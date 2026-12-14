@@ -1,13 +1,50 @@
-# CI-3D TOOLS — Knowledge Base (v2.31)
+# CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-14
+Updated: 2026-12-14 14:25+07:00
 Totals: 13 Products · 447 Links & Resources · 143 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/archicad.html
 - Summary: ซอฟต์แวร์ BIM ออกแบบอาคาร 3D พร้อมข้อมูลขายและคู่มือ
+- ผู้พัฒนา · Graphisoft ประเทศฮังการี
+- เวอร์ชัน · Archicad 30 (Windows / macOS)
+- มาตรฐานไฟล์ · Open BIM (IFC4x3), DWG, BIMx
+- สิทธิ์ใช้งาน · Cloud License ผ่าน Graphisoft ID
+
+สรุปเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด (Subscription รายปี) ค่ะ
+
+1. Archicad Studio : เหมาะกับผู้ใช้เดี่ยวหรือทีมเล็กในออฟฟิศเดียว
+• ได้โปรแกรม Archicad 30 เต็มรูปแบบ + BIMx Pro + AI มาตรฐาน + BIMcloud Basic
+
+2. Archicad Collaborate (รุ่นแนะนำ) : เหมาะกับทีมหลายสาขาหรือมีงานระบบ
+• ครบทุกอย่างใน Studio + BIMcloud SaaS + MEP Designer + ProKit + AI ขั้นสูง
+
+3. Archicad Max : เหมาะกับองค์กรขนาดใหญ่และงานซับซ้อนสูง
+• ครบทุกอย่างใน Collaborate + โควตา AI สูงสุด + Archicad MCP + ครบทุกภาษา
+
+อ้างอิงจากเว็บไซต์ทางการ Graphisoft : https://www.graphisoft.com/en-th/pricing/
+แจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยค่ะ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ค่ะ
+
+Latest v30
+3D BIM architectural software with sales tools & guides.
+- Developer · Graphisoft, Hungary
+- Version · Archicad 30 (Windows / macOS)
+- Standards · Open BIM (IFC4x3), DWG, BIMx
+- License · Cloud License via Graphisoft ID
+Latest Plan Comparison
+Capability | Archicad Studio | Archicad Collaborate (Popular) | Archicad Max
+Best For | Solo / Small teams | Multi-office / MEP teams | Enterprise practices
+Full Archicad 30 Core | ✓ | ✓ | ✓
+Teamwork Platform | BIMcloud Basic | BIMcloud SaaS | BIMcloud SaaS
+MEP Designer Included | — | ✓ | ✓
+BIMx Pro Presentation | ✓ | ✓ | ✓
+ProKit & Forma Add-ons | — | ✓ | ✓
+AI & MCP Workflows | Standard AI | Advanced AI & Spaces | Max Credits & MCP
+Language Versions | Local only | Local + INT | All languages
+https://www.graphisoft.com/en-th/pricing/
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -178,7 +215,38 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ---
 ## 2. GstarCAD (2027)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/gstarcad.html
-- Summary: ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP.AI+
+- Summary: ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP AI+
+- ผู้พัฒนา · Gstarsoft ประเทศจีน
+- เวอร์ชันล่าสุด · GstarCAD 2027 (Win / macOS / Linux)
+- มาตรฐานไฟล์ · DWG / DXF / IFC / STEP / IGES / PDF
+- สิทธิ์ใช้งาน · Perpetual ซื้อขาด และ Subscription (Standalone / Network)
+
+สรุปการเปรียบเทียบรุ่น GstarCAD 2027 เพื่อประกอบการพิจารณาค่ะ :
+• GstarCAD Standard : เหมาะกับงานเขียนแบบ 2D ทั่วไป รองรับ DWG/DXF แท้, Dynamic Block และ LISP
+• GstarCAD Professional (แนะนำ) : ครบทั้ง 2D/3D ACIS Solid, นำเข้า STEP/IGES, รองรับ API (.NET/GRX) และปลั๊กอินเสริมเต็มรูปแบบ
+• GstarCAD Mechanical : เฉพาะทางงานเครื่องกลและโรงงาน รองรับไฟล์ ACM, คลังชิ้นส่วนมาตรฐาน, Auto BOM และคำนวณเพลา/เฟือง
+• GstarADC 2027 : แพ็กเกจรวม GstarCAD (STD หรือ PRO) + GstarBIM LT ลงทะเบียนด้วย Serial Number เดียวกัน
+ทุกรุ่นเลือกได้ทั้งซื้อขาด (Perpetual) และเช่าใช้ (Subscription) ทั้งแบบเครื่องเดี่ยวและ Network Floating ค่ะ
+
+2027
+High-performance 2D/3D native DWG CAD software with flexible Perpetual & Subscription licensing, GstarADC, and APP AI+.
+- Developer · Gstarsoft (China)
+- Latest Version · GstarCAD 2027 (Win / macOS / Linux)
+- File Standards · DWG / DXF / IFC / STEP / IGES / PDF
+- Licensing · Perpetual & Subscription (Standalone / Network)
+GstarCAD Latest Edition Comparison
+Capability | Standard (2D CAD) | Professional (Recommended) | Mechanical (Manufacturing) | GstarADC (CAD + BIM LT)
+Native 2D DWG / DXF Drafting & LISP | ✓ | ✓ | ✓ | ✓
+Dynamic Block Editor, Xref & PDF Underlay | ✓ | ✓ | ✓ | ✓
+3D ACIS Solid Modeling & Rendering | — | ✓ | ✓ | PRO Tier
+STEP / IGES Import & Full API (.NET / GRX) | — | ✓ | ✓ | PRO Tier
+IFC Exchange & BIM Modeling (GstarBIM LT) | Import/Export | Import/Export | — | Includes GstarBIM LT
+Mechanical Standard Parts, Auto BOM & Balloons | — | — | ✓ | —
+Bidirectional AutoCAD Mechanical (ACM) DWG | — | — | ✓ | —
+APP AI+ & CADprofi MEP/Mechanical Plug-ins | ✓ | ✓ | ✓ | ✓
+Perpetual, Subscription & Network Floating Options | ✓ | ✓ | ✓ | ✓
+https://www.gstarcad.net/cad/compare/
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -213,7 +281,7 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 - [CADprofi & Plugins] CADprofi 2022 — SP : 2022.11 (https://app-service.synology.me:8080/sharing/ZqVVd9zDD)
 - [CADprofi & Plugins] CADprofi 2021 — SP : 2021.09 (https://app-service.synology.me:8080/sharing/V396A2m1h)
 - [CADprofi & Plugins] CADprofi 2020 — SP : 2020.15 (https://app-service.synology.me:8080/sharing/Repq6kG5v)
-- [CADprofi & Plugins] APP.AI+ GstarCAD (v1.7.4.0) — ปลั๊กอิน AI ช่วยงานออกแบบและเรนเดอร์บน GstarCAD (https://drive.google.com/file/d/19yIJtFBClvRDzi3Z32e6T9hi-EHa2zLj/view?usp=sharing)
+- [CADprofi & Plugins] APP AI+ GstarCAD (v1.7.4.0) — ปลั๊กอิน AI ช่วยงานออกแบบและเรนเดอร์บน GstarCAD (https://drive.google.com/file/d/19yIJtFBClvRDzi3Z32e6T9hi-EHa2zLj/view?usp=sharing)
 
 ### Trial
 - [ทดลองใช้ GstarCAD] GstarCAD 2027 Free Trial 30 วัน — ติดตั้งและใช้งานเต็มความสามารถได้ทันที 30 วัน (https://load.applicadglobal.com/sharing/h2CXwawX5)
@@ -230,9 +298,9 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 - [User Guide & Hands-on] GstarCAD 2026 User Guide — คู่มือการใช้งานคำสั่งพื้นฐานถึงขั้นสูง (https://app-service.synology.me:8080/sharing/Xx0rIK1kD)
 - [User Guide & Hands-on] Hands-on GstarCAD 2D — แบบฝึกหัดเขียนแบบ 2D ปฏิบัติจริง (https://app-service.synology.me:8080/sharing/qyuUR98IJ)
 - [User Guide & Hands-on] Hands-on GstarCAD 3D — แบบฝึกหัดขึ้นรูปโมเดล 3D ปฏิบัติจริง (https://app-service.synology.me:8080/sharing/7GmCgkfeS)
-- [คู่มือ CADprofi & APP.AI+] คู่มือติดตั้ง CADprofi — ขั้นตอนติดตั้งปลั๊กอิน CADprofi (https://drive.google.com/file/d/14JV4Zk-hQyZK0YsLp7MtgQDL7VZUgHdp/view?usp=drive_link)
-- [คู่มือ CADprofi & APP.AI+] คู่มือใช้งาน CADprofi — คู่มือใช้งานคำสั่งงานระบบและสถาปัตย์ (https://drive.google.com/file/d/1Qc_1UnpsSlKA6O9R14rmxbiJDAy521lm/view?usp=drive_link)
-- [คู่มือ CADprofi & APP.AI+] คู่มือติดตั้ง APP.AI+ — ขั้นตอนติดตั้งและเริ่มใช้งาน AI ช่วยออกแบบ (https://drive.google.com/file/d/1ggvaHISAuSmbBNUoioPky1EidIpEEXYL/view?usp=sharing)
+- [คู่มือ CADprofi & APP AI+] คู่มือติดตั้ง CADprofi — ขั้นตอนติดตั้งปลั๊กอิน CADprofi (https://drive.google.com/file/d/14JV4Zk-hQyZK0YsLp7MtgQDL7VZUgHdp/view?usp=drive_link)
+- [คู่มือ CADprofi & APP AI+] คู่มือใช้งาน CADprofi — คู่มือใช้งานคำสั่งงานระบบและสถาปัตย์ (https://drive.google.com/file/d/1Qc_1UnpsSlKA6O9R14rmxbiJDAy521lm/view?usp=drive_link)
+- [คู่มือ CADprofi & APP AI+] คู่มือติดตั้ง APP AI+ — ขั้นตอนติดตั้งและเริ่มใช้งาน AI ช่วยออกแบบ (https://drive.google.com/file/d/1ggvaHISAuSmbBNUoioPky1EidIpEEXYL/view?usp=sharing)
 - [อื่นๆ (E-Learning & เครื่องมือ)] E-Learning GstarCAD — บทเรียนออนไลน์ GstarCAD & CADprofi (https://www.applicadthai.com/online-training/e-learning/?course=GstarCAD-/-CADprofi-CAD-Mastery&ref=Applicad)
 - [อื่นๆ (E-Learning & เครื่องมือ)] ตรวจสอบ License CADprofi — ตรวจสอบเวอร์ชันที่รองรับสำหรับ License (https://www.cadprofi.com/main/th/support/download/arch)
 
@@ -242,21 +310,21 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 - [Slide & Brochure GstarCAD] Brochure GstarCAD 2027 — Brochure แนะนำผลิตภัณฑ์ GstarCAD 2027 (https://drive.google.com/file/d/1rIPTEMctqwY_frDmvshWz9fC0J4_pSZj/view?usp=sharing)
 - [Slide & Brochure GstarCAD] What's New GstarCAD 2027 — สรุปฟีเจอร์ใหม่ในรุ่น 2027 (https://drive.google.com/file/d/1S8v5ginqZOUmAA-n1CY7o85hOSS7FhZl/view?usp=sharing)
 - [Slide & Brochure GstarCAD] Brochure CADprofi — Brochure Plugin งานระบบ CADprofi (https://drive.google.com/file/d/18C8Z4nxoAFJEF4ekJcbrJ-gbPl2EMPpr/view?usp=drive_link)
-- [Slide & Brochure GstarCAD] Brochure APP.AI+ — Brochure Plugin ผู้ช่วย AI สำหรับ GstarCAD (https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing)
+- [Slide & Brochure GstarCAD] Brochure APP AI+ — Brochure Plugin ผู้ช่วย AI สำหรับ GstarCAD (https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing)
 - [Compare รุ่น & AutoCAD] Compare รุ่น GstarCAD 2027 — เทียบความสามารถ Standard / Pro / Premium (https://drive.google.com/file/d/1tCHOC4G_WOQd2FpgDgKA-Ye72rR_gaaQ/view?usp=drive_link)
 - [Compare รุ่น & AutoCAD] Compare GstarCAD vs AutoCAD — ตาราง Compare คำสั่งและความคุ้มค่า (https://drive.google.com/file/d/1VEoTheLyfWUfK90ezNGeDTUPPN9V4b3A/view?usp=sharing)
 - [Compare รุ่น & AutoCAD] Compare GstarCAD 2026 vs 2027 — สรุปความต่างระหว่างรุ่น 2026 และ 2027 (https://drive.google.com/file/d/1LUYzAtjxMAsjDe-7v1ddouheZKU-4BGu/view?usp=sharing)
 - [Compare รุ่น & AutoCAD] Compare GstarCAD 2015–2027 — ตารางความเปลี่ยนแปลงย้อนหลังทุกเวอร์ชัน (https://drive.google.com/file/d/1lbv86aTVH3XHm88G_jzcKx_xEufrxrl0/view?usp=sharing)
 - [Compare รุ่น & AutoCAD] Gstarsoft Official Compare — ตาราง Compare ฟีเจอร์บน Official Site (https://www.gstarcad.net/cad/compare/)
-- [อื่นๆ (Sales Script)] 5 คำถามลดข้อโต้แย้ง APP.AI+ — สคริปต์ตอบคำถามลูกค้าสำหรับทีมขาย (https://drive.google.com/file/d/15Na24UxzeCIKQ8yzY4JGpT1sJ4NjoJg9/view?usp=sharing)
+- [อื่นๆ (Sales Script)] 5 คำถามลดข้อโต้แย้ง APP AI+ — สคริปต์ตอบคำถามลูกค้าสำหรับทีมขาย (https://drive.google.com/file/d/15Na24UxzeCIKQ8yzY4JGpT1sJ4NjoJg9/view?usp=sharing)
 
 ### FAQ (13)
 1. **Q:** GstarCAD Standard, Professional และ GstarBIM แตกต่างกันอย่างไร?
    **A:** GstarCAD Standard เหมาะสำหรับงานเขียนแบบ 2D มาตรฐาน ส่วน GstarCAD Professional เพิ่มเครื่องมือขึ้นรูป 3D ACIS, การนำเข้า STEP/IGES และรองรับ API (.NET/GRX) สำหรับปลั๊กอินเสริม ส่วน GstarBIM เป็นซอฟต์แวร์ BIM สำหรับสร้างโมเดลอาคาร ถอดแบบ และทำตาราง BOQ จากโมเดลเดียวค่ะ
 2. **Q:** GstarADC (GstarAEC Design Collection) คืออะไร และลงทะเบียนอย่างไร?
    **A:** GstarADC คือแพ็กเกจรวม GstarCAD + GstarBIM LT ในตัวติดตั้งเดียว มี 2 รุ่นคือ GstarADC Standard และ GstarADC Professional โดยสามารถ Activate ด้วย Serial Number เดียวร่วมกันได้ทั้ง 2 โปรแกรมค่ะ
-3. **Q:** ปลั๊กอิน APP.AI+ GstarCAD รองรับเวอร์ชันไหน และปลอดภัยอย่างไร?
-   **A:** APP.AI+ รองรับ GstarCAD 2026, GstarCAD 2027 และ GstarADC 2027 เป็น AI เฉพาะทางที่เข้าใจโครงสร้าง Drawing และทำงานร่วมกับ GstarCAD โดยตรง พร้อมควบคุมไม่ให้ข้อมูลแบบก่อสร้างรั่วไหลออกนอกองค์กรค่ะ
+3. **Q:** ปลั๊กอิน APP AI+ GstarCAD รองรับเวอร์ชันไหน และปลอดภัยอย่างไร?
+   **A:** APP AI+ รองรับ GstarCAD 2026, GstarCAD 2027 และ GstarADC 2027 เป็น AI เฉพาะทางที่เข้าใจโครงสร้าง Drawing และทำงานร่วมกับ GstarCAD โดยตรง พร้อมควบคุมไม่ให้ข้อมูลแบบก่อสร้างรั่วไหลออกนอกองค์กรค่ะ
 4. **Q:** GstarCAD มีรูปแบบ License แบบไหนบ้าง และติดต่อซัพพอร์ตได้ที่ช่องทางใด?
    **A:** เลือกได้ทั้งแบบซื้อขาด (Perpetual) และเช่าใช้ (Subscription) ทั้งเครื่องเดี่ยว (Standalone) และแชร์ในเครือข่าย (Network Floating ผ่าน GNLM) ติดต่อฝ่ายสนับสนุนได้ที่ Line Official : @gstarcadhotline, โทร. 02-744-9669 หรือ supportgstarcad@applicadthai.com ค่ะ
 5. **Q:** เปิดไฟล์ DWG, ฟอนต์ไทย, CTB และ LISP จาก AutoCAD ได้ไหม?
@@ -282,6 +350,38 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 3. Bluebeam Revu (2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/bluebeam.html
 - Summary: ซอฟต์แวร์ PDF สำหรับงานก่อสร้าง ตรวจแบบ Markup เทียบแบบ Overlay ถอดปริมาณ Takeoff และประสานงานผ่าน Bluebeam Studio
+- ผู้พัฒนา · Bluebeam, Inc. (สหรัฐอเมริกา)
+- เวอร์ชันล่าสุด · Bluebeam Revu 21 (Windows + Web & Mobile)
+- มาตรฐานไฟล์ · PDF / 3D PDF / CAD Plug-ins / Excel Quantity Link
+- สิทธิ์ใช้งาน · Annual Subscription (Named User ผ่าน Bluebeam ID)
+
+สรุปการเปรียบเทียบแผน Bluebeam Revu 21 เพื่อประกอบการพิจารณาค่ะ :
+• Basics : เหมาะกับผู้ตรวจดูแบบทั่วไป ทำ Markup พื้นฐาน วัดความยาว/พื้นที่ และเข้าร่วม Studio Session ได้
+• Core : เพิ่มเครื่องมือวัดครบ (ปริมาตร, นับจำนวน), เทียบแบบ Overlay/Compare, ปลั๊กอิน CAD และสร้าง/ดูแลห้อง Studio เองได้
+• Complete (แนะนำ) : เพิ่ม Dynamic Fill, Quantity Link เชื่อมค่าถอดปริมาณเข้า Excel อัตโนมัติ, Batch Link และ Batch Slip Sheet
+• Max : แผนระดับองค์กรที่เพิ่ม AI Drawing Review, การเชื่อมต่อ MCP, Magic Markups และเชื่อมต่อ Studio กับ Revit
+ทุกแผนใช้ไฟล์ติดตั้ง Revu 21 ตัวเดียวกันและสามารถเลือกผสมแผนตามตำแหน่งงานในองค์กรได้ค่ะ
+
+2026
+AEC-focused PDF markup, drawing comparison, quantity takeoff, and real-time Studio collaboration across desktop, web, and mobile.
+- Developer · Bluebeam, Inc. (USA)
+- Latest Version · Bluebeam Revu 21 (Windows + Web & Mobile)
+- File Standards · PDF / 3D PDF / CAD Plug-ins / Excel Quantity Link
+- Licensing · Annual Subscription (Named User via BBID)
+Bluebeam Revu 21 Plan Comparison
+Capability | Basics (Essential) | Core (Review) | Complete (Recommended) | Max (AI & BIM)
+PDF Creation, Editing, Markup & Tool Chest | ✓ | ✓ | ✓ | ✓
+Bluebeam Web & Mobile + Unlimited Cloud Storage | ✓ | ✓ | ✓ | ✓
+Length & Area Measurements | ✓ | ✓ | ✓ | ✓
+Perimeter, Count, Angle & Volume Takeoff | — | ✓ | ✓ | ✓
+Drawing Overlay & Batch Compare | — | ✓ | ✓ | ✓
+Bluebeam Studio Sessions & Projects | Join Only | Host & Manage | Host & Manage | Host & Manage
+CAD / BIM Plug-ins (Revit, AutoCAD, Navisworks) | — | ✓ | ✓ | ✓
+Dynamic Fill & Real-Time Quantity Link to Excel | — | — | ✓ | ✓
+Batch Link, Batch Slip Sheet & Custom Scripting | — | — | ✓ | ✓
+AI Drawing Review, MCP, Magic Markups & Revit Studio | — | — | — | ✓
+https://www.bluebeam.com/pricing/
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -330,6 +430,37 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 4. Solibri (v26.9)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/solibri.html
 - Summary: ซอฟต์แวร์ตรวจสอบคุณภาพโมเดล BIM (Rule-based Checking, Clash Detection และ ITO) มาตรฐาน OpenBIM พร้อมระบบอัตโนมัติ Superrun
+- ผู้พัฒนา · Solibri, Inc. (ฟินแลนด์)
+- เวอร์ชันล่าสุด · Solibri 26.9 (Windows 64-bit / macOS)
+- มาตรฐานไฟล์ · IFC / BCF / IDS / RVT / COBie / Point Cloud
+- สิทธิ์ใช้งาน · Subscription (Named User / Floating ผ่าน Solibri Center)
+
+สรุปการเปรียบเทียบแผน Solibri ล่าสุด (2026) เพื่อประกอบการพิจารณาค่ะ :
+• Solibri Starter : สำหรับผู้ตรวจดูโมเดล เปิดรวมไฟล์ IFC ตรวจคุณสมบัติ และอ่านคอมเมนต์ BCF (แทนกลุ่มเปิดดูโมเดลเดิม)
+• Solibri Essential : สำหรับทีมประสานงาน BIM รองรับ IFC และ Revit ตรวจ Clash Detection ด้วยกฎสำเร็จรูป พร้อมซิงค์ BCF และ CDE
+• Solibri Advanced (แนะนำ) : เทียบเท่า Solibri Office เดิม รองรับการสร้าง Rulesets เอง, มาตรฐาน IDS, ถอดปริมาณ ITO/QTO และ Autorun
+• Solibri Premium : สำหรับองค์กรขนาดใหญ่ เพิ่ม Superrun สร้างเวิร์กโฟลว์ตรวจอัตโนมัติ, ตรวจเทียบ Point Cloud, AI และส่วนขยายเฉพาะองค์กร
+นอกจากนี้ยังมีรุ่น Security+ สำหรับหน่วยงานภาครัฐ/โครงสร้างพื้นฐานที่ต้องการใช้งานแบบออฟไลน์เต็มรูปแบบค่ะ
+
+v26.9
+OpenBIM model checking, rule-based QA/QC, clash detection, Information Takeoff (ITO), and Superrun visual workflow automation.
+- Developer · Solibri, Inc. (Finland)
+- Latest Version · Solibri 26.9 (Windows 64-bit / macOS)
+- File Standards · IFC / BCF / IDS / RVT / COBie / Point Cloud
+- Licensing · Subscription (Named User / Floating via Solibri Center)
+Solibri 2026 Offerings Comparison
+Capability | Starter (Review) | Essential (Coordination) | Advanced (Recommended) | Premium (Enterprise AI)
+IFC Model Federation, Visual Inspection & Properties | ✓ | ✓ | ✓ | ✓
+BCF Issue Review & Collaboration Workflows | View/Comment | Full BCF | Full BCF | Full BCF
+Native Revit Model Federation alongside IFC | — | ✓ | ✓ | ✓
+Predefined Rule-Based Checking & Clash Detection | — | ✓ | ✓ | ✓
+CDE Integrations (BIMcollab, ACC, BIM Track) & Archicad | — | ✓ | ✓ | ✓
+Custom Ruleset Authoring & IDS / COBie Validation | — | — | ✓ | ✓
+Information Takeoff (ITO / QTO) to Excel | — | — | ✓ | ✓
+Automated Checking (Autorun & Superrun Visual Flows) | — | — | Autorun | Autorun + Superrun
+Point Cloud Checking, Custom Extensions & AI Workflows | — | — | — | ✓
+https://www.solibri.com/our-offerings
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -389,6 +520,34 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 5. ProtaStructure (2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/prota.html
 - Summary: ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์ ออกแบบ คสล. และเหล็ก พร้อมแบบขยายและถอดปริมาณ BOQ อัตโนมัติ
+- ผู้พัฒนา · Prota Software (ประเทศตุรกี)
+- เวอร์ชันล่าสุด · ProtaStructure 2026 (v9.0)
+- มาตรฐานและไฟล์หลัก · ACI / Eurocode / มยผ., IFC4, Revit, Tekla
+- รูปแบบสิทธิ์ · Standalone / Network (Standard, Pro, Enterprise)
+
+สรุปความแตกต่างของ ProtaStructure 2026 ทั้ง 3 รุ่นค่ะ
+• Standard : เหมาะกับอาคาร คสล. ขนาดเล็กถึงกลาง (สูงสุด 6 ชั้น / 50 เสาและผนังต่อชั้น) รวม ProtaDetails และ ProtaBIM
+• Professional : ไม่จำกัดจำนวนชั้นและชิ้นส่วน รองรับวิเคราะห์ขั้นสูง เช่น Pushover, Time History, Nonlinear และ P-Delta เหมาะกับอาคารสูงและโครงการขนาดใหญ่
+• Enterprise (แนะนำ) : ครบทุกความสามารถของรุ่น Professional พร้อม ProtaSteel สำหรับออกแบบจุดต่อโครงสร้างเหล็กและสร้าง Steel Shop Drawing อัตโนมัติค่ะ
+• ตรวจสอบตารางฉบับทางการ : https://protasoftware.com/products/product-comparison-table/
+
+2026
+All-in-one structural BIM platform for 3D modeling, finite element analysis, RC and steel design, automated detailing, and quantity takeoff.
+- Developer · Prota Software (Turkey)
+- Latest Version · ProtaStructure 2026 (v9.0)
+- Codes & BIM Formats · ACI / Eurocode / BS, IFC4, Revit, Tekla
+- Licensing · Standalone / Network (Standard, Pro, Enterprise)
+ProtaStructure 2026 Edition Comparison
+Capability | Standard (Small RC Projects) | Professional (High-Rise & Seismic) | Enterprise (Recommended)
+Maximum Storeys | Up to 6 Storeys | Unlimited | Unlimited
+Max Columns & Walls per Storey | Up to 50 | Unlimited | Unlimited
+3D FE Analysis & RC/Steel Design | ✓ | ✓ | ✓
+Advanced Seismic (Pushover / Nonlinear / P-Delta) | — | ✓ | ✓
+ProtaDetails (RC Detailing & Auto BOQ) | ✓ | ✓ | ✓
+ProtaSteel (Steel Connections & Shop Drawings) | — | — | ✓
+ProtaBIM (Revit / Tekla / IFC4 / IDEA StatiCa) | ✓ | ✓ | ✓
+https://protasoftware.com/products/product-comparison-table/
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -465,6 +624,35 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 6. IDEA StatiCa (v26.1)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/idea-statica.html
 - Summary: ซอฟต์แวร์ออกแบบจุดต่อโครงสร้างเหล็ก (CBFEM) และคอนกรีตเสริมเหล็ก 2D/3D (CSFM) เชื่อมต่อ BIM Links กว่า 20 โปรแกรม
+- ผู้พัฒนา · IDEA StatiCa (สาธารณรัฐเช็ก)
+- เวอร์ชันล่าสุด · IDEA StatiCa 26.1 (อัปเดต 2026)
+- มาตรฐานและ BIM Links · AISC v16 / ACI 318-25 / Eurocode, Checkbot
+- รูปแบบสิทธิ์ · Cloud Floating (Subscription / Perpetual)
+
+สรุปความแตกต่างของแพ็กเกจ IDEA StatiCa 26.1 ค่ะ
+• IDEA StatiCa Steel : สำหรับงานจุดต่อโครงสร้างเหล็กทุกรูปทรง (Connection CBFEM), Base Plate และ Member/Stability
+• IDEA StatiCa Concrete : สำหรับงานคอนกรีต 2D/3D บริเวณจุดต่อเนื่อง (Detail CSFM), ยึดสมอ 3 มิติ พร้อมส่งออก BOM/DXF, RCS และ Beam อัดแรง
+• IDEA StatiCa Complete (แนะนำ) : รวมทั้ง Steel และ Concrete ครบในชุดเดียว เหมาะกับบริษัทที่ปรึกษาและผู้รับเหมาที่ทำทั้งโครงสร้างเหล็กและคอนกรีตค่ะ
+• หมายเหตุ : ทุกแพ็กเกจสามารถเลือกระดับ Expert หรือ Enhanced และแชร์ใช้งานผ่าน Cloud Floating License ค่ะ
+• ดูข้อมูลแพ็กเกจทางการ : https://www.ideastatica.com/th/pricing
+
+v26.1
+Structural engineering software for steel connections (CBFEM), concrete discontinuities and 3D anchoring (CSFM), integrated with 20+ BIM and FEA tools.
+- Developer · IDEA StatiCa (Czech Republic)
+- Latest Version · IDEA StatiCa 26.1 (2026)
+- Codes & BIM Links · AISC v16 / ACI 318-25 / Eurocode, Checkbot
+- Licensing · Cloud Floating (Subscription / Perpetual)
+IDEA StatiCa 26.1 Package Comparison
+Capability | Steel (Steel Connections) | Concrete (Concrete 2D/3D) | Complete (Recommended)
+Connection (CBFEM Any Steel Joint) | ✓ | — | ✓
+Member & Stability App (Steel Buckling) | ✓ | — | ✓
+Concrete Detail 2D/3D (CSFM, Anchoring & BOM) | — | ✓ | ✓
+RCS & Beam (RC Sections & Prestressing) | — | ✓ | ✓
+Checkbot & Model Coordinator (20+ BIM/FEA) | ✓ | ✓ | ✓
+Primary Design Codes | AISC v16 / Eurocode | ACI 318-25 / Eurocode | Full Code Coverage
+Tiers & Cloud Floating License | Expert / Enhanced | Expert / Enhanced | Full Cloud Suite
+https://www.ideastatica.com/th/pricing
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -513,6 +701,37 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 7. Primavera P6 (R25.12)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/primavera-p6.html
 - Summary: ซอฟต์แวร์วางแผนและควบคุมตารางเวลาโครงการระดับองค์กร (PPM, EPPM, P6 Cloud & OPC) มาตรฐานสากลสำหรับงานก่อสร้างและ EPC
+- ผู้พัฒนา · Oracle Corporation (สหรัฐอเมริกา)
+- เวอร์ชันล่าสุด · Primavera P6 R25.12 & Primavera Cloud (OPC)
+- มาตรฐานและไฟล์หลัก · CPM, WBS, EVM, ไฟล์ .XER / .XML / MS Project
+- รูปแบบสิทธิ์ · Perpetual / Cloud SaaS (เซ็น Request Install)
+
+สรุปการเปรียบเทียบโซลูชัน Oracle Primavera 4 รูปแบบ (อ้างอิงเอกสาร CI-3D) ค่ะ
+• P6 Professional (PPM : แนะนำสำหรับ Planner) : โปรแกรม Windows Desktop ทำงานแบบ Standalone (SQLite) หรือแชร์ DB ได้ ซื้อขาด เหมาะกับโครงการเล็ก-กลางที่เน้นคุมแผน CPM, Resource และ S-Curve
+• P6 EPPM (On-Premise) : เข้าผ่าน Web/Client คุมหลายโครงการด้วย EPS, กำหนดสิทธิ์รายตำแหน่ง (Site Engineer/Planner/ผู้บริหาร), Portfolio What-If และเชื่อมต่อ ERP ผ่าน Primavera Gateway
+• P6 Cloud (P6 SaaS) : ยกระบบ P6 คลาสสิกขึ้นคลาวด์ OCI แข็งแกร่งด้านตารางงานระดับหมื่น-แสนกิจกรรมและ Enterprise ERP API ใช้คู่กับ OPC ได้
+• Oracle Primavera Cloud (OPC) : แพลตฟอร์ม Cloud-native 100% รวม Scheduling, Lean/Last Planner, Mobile App ออฟไลน์, Built-in Risk (PMI 6 ขั้นตอน + Monte Carlo) และแถม OIC ฟรี 2 ล้านข้อความ/เดือน รองรับไฟล์ .XER จาก P6 ค่ะ
+• ข้อมูลทางการ : https://www.oracle.com/construction-engineering/primavera-p6/
+
+R25.12
+Enterprise CPM project planning and portfolio solutions (PPM, EPPM, P6 Cloud & OPC) trusted across construction and EPC projects.
+- Developer · Oracle Corporation (USA)
+- Latest Version · Primavera P6 R25.12 & Primavera Cloud (OPC)
+- Core Formats · CPM, WBS, EVM, .XER / .XML / MS Project
+- Licensing · Perpetual (PPM/EPPM) & Cloud SaaS (Request Install Required)
+Primavera Solutions Comparison
+Capability | P6 Pro (PPM) (Recommended) | P6 EPPM (Web On-Prem) | P6 Cloud (P6 SaaS) | Primavera Cloud (Modern OPC)
+Architecture & Deployment | Windows (SQLite / DB) | Web + Client + Server | Classic P6 on OCI Cloud | 100% Cloud-Native SaaS
+CPM Scheduling, WBS & Multi-Baseline | ✓ | ✓ | 100K+ Activity Mega-Schedules | Contract Schedule + CPM
+Resource Management Scope | Project / Shared DB | Enterprise Global Pool | Global Pool & Curves | Flexible Workspace/Project
+Portfolio, What-If & Executive Dashboards | — | ✓ | ✓ | ✓
+Quantitative Risk & Monte Carlo | — | Requires PRA | Requires PRA | Built-in (6-Step PMI)
+Field Lean / Last Planner & Mobile App | — | Team Member | Team Member | Built-in Online/Offline
+ERP Integration & API Platform | XER / XML / Excel | Primavera Gateway / API | Enterprise API (SAP/EBS) | OCI + Free OIC (2M Msg/mo)
+Cross-Platform Interoperability (.XER) | ✓ | ✓ | Pairs Seamlessly with OPC | Imports P6 .XER & MS Project
+Best Suited For | Planners / Small-Mid Projects | On-Premise Enterprise PMO | Complex Mega-Project Controls | Agile Digital-First Teams
+https://www.oracle.com/construction-engineering/primavera-p6/
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -569,6 +788,35 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 8. RENDER Suite (2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/render.html
 - Summary: ชุดซอฟต์แวร์เรนเดอร์ Real-time, ภาพนิ่ง, แอนิเมชัน และ VR ครบทั้ง Twinmotion, D5, Lumion, Chaos และ Artlantis
+- ผู้พัฒนา · Epic Games / D5 / Lumion / Chaos
+- เวอร์ชันล่าสุด · Twinmotion / D5 / Lumion / Enscape (2026)
+- มาตรฐานไฟล์ · LiveSync, Datasmith, FBX, SKP, IFC, VR & 4K Video
+- สิทธิ์ใช้งาน · Account / Cloud Subscription (Windows & macOS*)
+
+สรุป Compare โปรแกรมในชุด RENDER เพื่อช่วยเลือกรุ่นที่เหมาะกับทีมค่ะ :
+• Twinmotion 2026 : เหมาะกับผู้ใช้ Archicad/Revit ที่ต้องการงานไว รองรับทั้ง Windows/macOS และย้ายเครื่องสะดวกด้วย Epic Account
+• D5 Render 3.0 (แนะนำ) : เหมาะกับทีมที่ต้องการภาพสมจริงระดับ Path Tracing, คลัง Asset กว่า 16,000 ชิ้น และเครื่องมือ AI ช่วยจัดแสง/ฉาก
+• Lumion 2026 Pro : เหมาะกับงานผังโครงการขนาดใหญ่ งานภูมิสถาปัตย์ และงานวิดีโอพรีเซนต์ลูกค้าที่ต้องการจบงานเร็ว
+• Chaos Enscape 4 : เหมาะกับทีมออกแบบที่อยากเห็นภาพเรนเดอร์สดทันทีในหน้าต่าง Archicad/Revit/SketchUp และต่อยอดสู่ V-Ray 7
+แจ้งโปรแกรมออกแบบหลักและ Spec การ์ดจอของทีมได้เลยนะคะ เดี๋ยวช่วยแนะนำตัวที่คุ้มค่าที่สุดให้ค่ะ
+
+2026
+Real-time 3D rendering, animation, and VR suite featuring Twinmotion, D5 Render, Lumion, Chaos, and Artlantis.
+- Developers · Epic Games / D5 / Lumion / Chaos
+- Latest Versions · Twinmotion / D5 / Lumion / Enscape (2026)
+- Workflows · LiveSync, Datasmith, FBX, SKP, IFC, VR & 4K Video
+- Licensing · Account / Cloud Subscription (Windows & macOS*)
+RENDER Suite Software Comparison
+Capability | Twinmotion 2026 (UE5) | D5 Render 3.0 (Recommended) | Lumion 2026 Pro (Landscape) | Chaos Enscape 4 (In-CAD)
+Primary Workflow | Standalone + Direct Link | Standalone + LiveSync | Standalone + LiveSync | In-BIM / In-CAD Plugin
+Rendering Engine | UE5 Path Tracer / Nanite | AI Real-time Path Tracing | Ray Tracing + Raster | Real-time Ray Tracing
+Archicad / Revit / SketchUp Sync | ✓ | ✓ | ✓ | ✓
+Supported OS | Windows / macOS | Windows (RTX GPU) | Windows (RTX GPU) | Windows / macOS
+Assets & AI Highlights | Quixel & Photo Match | 16,000+ Assets & AI | Extensive Nature Library | Chaos Cosmos & Veras AI
+VR / Panorama / Cloud | VR / Twinmotion Cloud | VR / 16K / 4K 120FPS | VR / Lumion Cloud | VR / Chaos Cloud
+Official Licensing | Free (<$1M) / $445/yr | Community / Pro / Teams | Standard / Pro Annual | Solo / Premium / ArchDesign
+https://www.twinmotion.com/license
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -710,6 +958,37 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 9. Foxit Tools (v2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/foxit-tools.html
 - Summary: โปรแกรมจัดการ แก้ไข แปลงไฟล์ OCR และลงนามเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร มีทั้งแบบซื้อขาดและเช่าใช้รายปี
+- ผู้พัฒนา · Foxit Software Inc. (สหรัฐอเมริกา)
+- เวอร์ชันล่าสุด · Subscription v2026.2 / Perpetual v14
+- มาตรฐานไฟล์ · PDF / PDF-A / MS Office / OCR / eSign
+- สิทธิ์ใช้งาน · Perpetual (ซื้อขาด) และ Subscription (รายปี)
+
+สรุปการเปรียบเทียบแผน Foxit PDF Editor เพื่อประกอบการพิจารณาค่ะ :
+• PDF Editor (Perpetual v14) : ซื้อขาดจ่ายครั้งเดียว ใช้งานบน Desktop ด้วย License Key เหมาะกับองค์กรที่เน้นตัดงบรายปีและใช้ฟังก์ชันหลักครบ
+• PDF Editor (Subscription v2026) : เช่าใช้รายปี ใช้งานได้ทั้ง Windows, macOS และ Web พร้อมรับอัปเดตเวอร์ชันใหม่และ AI Assistant
+• PDF Editor+ (Subscription v2026 แนะนำ) : ครบทุกแพลตฟอร์ม (Desktop, Web, iOS/Android) เพิ่ม Foxit eSign, AI Smart Redact และ Cloud สูงสุด 150 GB
+แจ้งจำนวนผู้ใช้งานและรูปแบบที่สนใจ (ซื้อขาดหรือรายปี) ได้เลยนะคะ เดี๋ยวจัดทำใบเสนอราคาให้ค่ะ
+
+v2026
+Fast, lightweight enterprise PDF editing, OCR, eSign, and AI workspace available in Perpetual and Subscription plans.
+- Developer · Foxit Software Inc. (USA)
+- Latest Version · Subscription v2026.2 / Perpetual v14
+- Standards · PDF / PDF-A / MS Office / OCR / eSign
+- Licensing · Perpetual (One-Time) & Annual Subscription
+Latest Foxit PDF Editor Plan Comparison
+Capability | PDF Editor (Perpetual) (v14 One-Time) | PDF Editor (Sub) (v2026 Annual) | PDF Editor+ (Sub) (Recommended)
+License Model | One-Time (Desktop) | Annual Subscription | Annual Subscription
+Supported Platforms | Windows or macOS | Windows / macOS / Web | Desktop + Web + Mobile
+Edit Text/Images, Organize & Convert Office | ✓ | ✓ | ✓
+OCR Recognition, Forms & Document Compare | ✓ | ✓ | ✓
+Encryption, Permissions & Digital Signatures | ✓ | ✓ | ✓
+Continuous Major Feature Updates | — | ✓ | ✓
+Foxit AI Assistant & AI Workspace | Desktop Baseline | Monthly AI Credits | Full AI + Smart Redact
+Built-in Foxit eSign Workflows | — | — | ✓
+AI Smart Redact for PII Data | — | — | ✓
+Foxit Cloud / DMS Storage | No Expanded Cloud | 20 GB Cloud | Up to 150 GB Cloud
+https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -766,6 +1045,37 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 10. Site Around (Cloud SaaS)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/site-around.html
 - Summary: แพลตฟอร์มบริหารและควบคุมงานก่อสร้างบนคลาวด์ครบวงจร ครอบคลุม CM, FM, ระบบตรวจรับงาน และ Construction IoT
+- ผู้พัฒนา · Swift Dynamics Co., Ltd. (ประเทศไทย)
+- เวอร์ชันล่าสุด · Cloud SaaS Platform (Web & Mobile App)
+- มาตรฐาน/โมดูล · Sitearound CM / FM / IoT & AI Camera
+- สิทธิ์ใช้งาน · Cloud Subscription (Free / Standard / Premium)
+
+สรุปการเปรียบเทียบแพ็กเกจ Sitearound เพื่อประกอบการพิจารณาค่ะ :
+• Free Package : เริ่มต้นใช้งานได้ฟรี (1 โครงการ, 5 ผู้ใช้, 100 GB) ครบฟีเจอร์พื้นฐาน RFI, Submittal, Inspection, Work Order และ Analytics Report
+• Standard Package (แนะนำ) : เพิ่ม Document Management, Online Markup บนแบบ, Schedule, Inspection Test Plan (ITP) และบริการ Onsite Implementation
+• Premium Package : ครบทุกอย่างใน Standard พร้อมเชื่อมต่อ Construction IoT / AI Camera, API Integration และ Digital Twin 360 View
+แจ้งจำนวนโครงการและผู้ใช้งานได้เลยนะคะ เดี๋ยวช่วยประสานงานนัดสาธิตระบบให้ค่ะ
+
+Cloud SaaS
+All-in-one cloud construction and facility management platform integrating CM, FM, digital inspections, and site IoT.
+- Developer · Swift Dynamics Co., Ltd. (Thailand)
+- Platform · Cloud SaaS (Web Portal & Mobile App)
+- Core Modules · Sitearound CM / FM / IoT & AI Camera
+- Licensing · Cloud Subscription (Free / Standard / Premium)
+Sitearound Package Comparison
+Capability | Free Package (Starter) | Standard Package (Recommended) | Premium Package (Enterprise & IoT)
+Project & User Capacity | 1 Project / 5 Users / 100GB | Scalable by Project | Enterprise Multi-Project
+RFI, Submittals & Unlimited Templates | ✓ | ✓ | ✓
+Inspection, Work Orders & Analytics Reports | ✓ | ✓ | ✓
+Centralized Document Management | — | ✓ | ✓
+Online Drawing Markup Collaboration | — | ✓ | ✓
+Schedule Management & Inspection Test Plan (ITP) | — | ✓ | ✓
+Onsite Implementation & Onboarding | — | ✓ | ✓
+IoT Sensors & AI Camera Integration (Custom) | — | — | ✓
+Custom External API Integration | — | — | ✓
+Digital Twin & 360 View Solution | — | — | ✓
+https://www.sitearound.com/pricing/
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -814,6 +1124,35 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 11. SketchUp (Pro / Studio)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/sketchup.html
 - Summary: ซอฟต์แวร์ขึ้นโมเดล 3D สำหรับสถาปัตยกรรม อินทีเรีย และก่อสร้าง ใช้งานง่ายพร้อมคลังโมเดล 3D Warehouse และปลั๊กอิน
+- ผู้พัฒนา · Trimble Inc. (สหรัฐอเมริกา)
+- รุ่นหลัก · SketchUp Go / Pro / Studio (Win & macOS)
+- ระบบเสริม · 3D Warehouse, Extension Warehouse & LayOut
+- สิทธิ์ใช้งาน · Subscription ผ่าน Trimble ID (รายปี)
+
+สรุปเปรียบเทียบรุ่น SketchUp เพื่อประกอบการเลือกค่ะ :
+• SketchUp Go : ใช้งานบนเบราว์เซอร์และ iPad เหมาะกับงานสเก็ตช์เร็วและพรีเซนต์นอกสถานที่
+• SketchUp Pro (แนะนำ) : ครบทั้ง Desktop (Win/macOS), LayOut ทำแบบ 2D, 3D Warehouse และติดตั้งปลั๊กอิน Extension Warehouse ได้เต็มรูปแบบ
+• SketchUp Studio : ครบทุกฟีเจอร์ใน Pro พร้อม V-Ray เรนเดอร์ภาพเสมือนจริง, Scan Essentials (Point Cloud) และ Revit Importer (Windows)
+หากต้องการเทียบสเปกหรือขอใบเสนอราคา แจ้งจำนวนสิทธิ์ที่ใช้งานได้เลยนะคะ
+
+Pro / Studio
+Intuitive 3D modeling software for architecture, interior design, and construction with 3D Warehouse and Extensions.
+- Developer · Trimble Inc. (USA)
+- Editions · SketchUp Go / Pro / Studio (Win & macOS)
+- Ecosystem · 3D Warehouse, Extension Warehouse & LayOut
+- Licensing · Annual Subscription via Trimble ID
+Compare SketchUp Editions (Go / Pro / Studio)
+Feature Comparison | Go (Web & iPad) | Pro (Recommended) | Studio (BIM & V-Ray)
+SketchUp for Web & iPad + Trimble Connect | ✓ | ✓ | ✓
+SketchUp Desktop (Windows / macOS) | — | ✓ | ✓
+LayOut 2D Documentation & Style Builder | — | ✓ | ✓
+Extension Warehouse Plugins | — | ✓ | ✓
+PreDesign Climate Analysis | — | ✓ | ✓
+V-Ray for SketchUp Photorealistic Render | — | — | ✓
+Scan Essentials (Point Cloud Import) | — | — | ✓
+Revit Importer (.RVT Direct Import) | — | — | ✓
+https://www.sketchup.com/plans-and-pricing
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -877,6 +1216,33 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 12. Matterport (3D Digital Twin)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/matterport.html
 - Summary: โซลูชันสแกนพื้นที่ 3 มิติ Digital Twin, กล้อง Matterport Pro3 และบริการสแกน AppliCAD Capture Service
+- ผู้พัฒนา · Matterport (CoStar Group)
+- โซลูชันหลัก · 3D Digital Twin, Pro3 LiDAR & Capture Service
+- ไฟล์ส่งออก · 3D Walkthrough, E57 Point Cloud, MatterPak, BIM (.RVT)
+- สิทธิ์ใช้งาน · Cloud Subscription + บริการสแกนหน้างาน
+
+สรุปการเปรียบเทียบแพ็กเกจ Matterport Cloud :
+• Starter : เหมาะสำหรับเริ่มต้นสแกนด้วยมือถือหรือกล้อง 360° ทำ Virtual Tour 3D
+• Professional (แนะนำ) : รองรับกล้อง Matterport Pro3 LiDAR พร้อมส่งออกไฟล์ Point Cloud (.E57), MatterPak และ BIM (.RVT/.DWG)
+• Business : สำหรับองค์กรที่มีหลายโครงการ รองรับ Active Spaces และผู้ใช้งานจำนวนมาก
+หากไม่สะดวกซื้อกล้องเอง สามารถใช้บริการสแกนหน้างาน AppliCAD Capture Service ได้ทันทีค่ะ
+
+3D Digital Twin
+3D Digital Twin reality capture platform, Matterport Pro3 LiDAR camera, and AppliCAD Capture Service.
+- Developer · Matterport (CoStar Group)
+- Core Solutions · 3D Digital Twin, Pro3 LiDAR & Capture Service
+- Deliverables · 3D Walkthrough, E57 Point Cloud, MatterPak, BIM (.RVT)
+- Licensing · Cloud Subscription + On-site Capture Service
+Compare Matterport Cloud Plans
+Feature Comparison | Starter (Entry) | Professional (Recommended) | Business (Enterprise)
+3D Dollhouse & Interactive Virtual Tour | ✓ | ✓ | ✓
+Matterport Pro3 / Pro2 Camera Support | — | ✓ | ✓
+MatterPak & E57 Point Cloud Add-ons | — | ✓ | ✓
+BIM File (.RVT / .DWG) Ordering | — | ✓ | ✓
+Multi-user Roles & Private Sharing | — | ✓ | ✓
+High-volume Enterprise Active Spaces | — | — | ✓
+https://matterport.com/plans
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
@@ -914,6 +1280,31 @@ Totals: 13 Products · 447 Links & Resources · 143 FAQs
 ## 13. Utility Tools (Support Utilities)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/utilities.html
 - Summary: รวมโปรแกรมช่วยงานทั่วไปสำหรับฝ่ายขายและทีมซัพพอร์ต: Camtasia 2019, TeamViewer และ PicPick
+- หมวดหมู่ · โปรแกรมช่วยงานทั่วไป (Support & Utility Tools)
+- รายการโปรแกรม · Camtasia 2019, TeamViewer และ PicPick
+- ระบบปฏิบัติการ · Windows 10+ และ macOS 13+ (TeamViewer)
+- การใช้งานหลัก · รีโมตซัพพอร์ต อัดวิดีโอสอน และจับภาพหน้าจอทำคู่มือ
+
+สรุปการใช้งานโปรแกรมช่วยงานทั่วไป 3 ตัวหลัก :
+• TeamViewer : รีโมตช่วยเหลือลูกค้า (มีทั้ง Windows 10+ และ macOS 13+)
+• Camtasia 2019 : อัดหน้าจอและตัดต่อวิดีโอสอนใช้งาน (มี Key ในชุด)
+• PicPick : จับภาพหน้าจอและมาร์กอัปจุดสำคัญเพื่อทำคู่มือหรือรายงานปัญหา
+
+Support Utilities
+General support and productivity utilities for sales and technical teams: Camtasia 2019, TeamViewer, and PicPick.
+- Category · General Support & Utility Tools
+- Included Apps · Camtasia 2019, TeamViewer, and PicPick
+- OS Support · Windows 10+ and macOS 13+ (TeamViewer)
+- Primary Uses · Remote support, screen recording, and annotated screenshots
+Compare Utility Tools
+Use Case | Camtasia 2019 (Video) | TeamViewer (Remote) | PicPick (Capture)
+Remote desktop customer support | — | ✓ | —
+Screen recording & tutorial editing | ✓ | — | —
+Screenshot capture with callouts & arrows | — | — | ✓
+Windows 10+ support | ✓ | ✓ | ✓
+macOS 13+ support | — | ✓ | —
+https://www.teamviewer.com/
+
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download

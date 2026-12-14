@@ -2,7 +2,7 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-14 14:25+07:00",
   "productCount": 13,
   "linkCount": 447,
   "faqCount": 143,
@@ -40,8 +40,118 @@
           "value": "Cloud License ผ่าน Graphisoft ID"
         }
       ],
-      "editions": [],
+      "editions": [
+        "Archicad Studio",
+        "Archicad Collaborate",
+        "Archicad Max"
+      ],
       "editionComparisonSummary": "สรุปเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด (Subscription รายปี) ค่ะ\n\n1. Archicad Studio : เหมาะกับผู้ใช้เดี่ยวหรือทีมเล็กในออฟฟิศเดียว\n• ได้โปรแกรม Archicad 30 เต็มรูปแบบ + BIMx Pro + AI มาตรฐาน + BIMcloud Basic\n\n2. Archicad Collaborate (รุ่นแนะนำ) : เหมาะกับทีมหลายสาขาหรือมีงานระบบ\n• ครบทุกอย่างใน Studio + BIMcloud SaaS + MEP Designer + ProKit + AI ขั้นสูง\n\n3. Archicad Max : เหมาะกับองค์กรขนาดใหญ่และงานซับซ้อนสูง\n• ครบทุกอย่างใน Collaborate + โควตา AI สูงสุด + Archicad MCP + ครบทุกภาษา\n\nอ้างอิงจากเว็บไซต์ทางการ Graphisoft : https://www.graphisoft.com/en-th/pricing/\nแจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยค่ะ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ค่ะ",
+      "comparison": {
+        "title": "ตารางเปรียบเทียบรุ่นล่าสุด",
+        "columns": [
+          {
+            "label": "Archicad Studio"
+          },
+          {
+            "label": "Archicad Collaborate",
+            "featured": true,
+            "tag": "แนะนำ"
+          },
+          {
+            "label": "Archicad Max"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "กลุ่มผู้ใช้งาน",
+            "values": [
+              "ผู้ใช้เดี่ยว / ทีมเล็ก",
+              "ทีมหลายสาขา / งานระบบ",
+              "องค์กรขนาดใหญ่"
+            ]
+          },
+          {
+            "feature": "โปรแกรมหลัก Archicad 30",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ระบบทำงานร่วมกัน",
+            "values": [
+              "BIMcloud Basic",
+              "BIMcloud SaaS",
+              "BIMcloud SaaS"
+            ]
+          },
+          {
+            "feature": "ออกแบบงานระบบ MEP Designer",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "นำเสนอ 3D ผ่าน BIMx Pro",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ชุดเสริม ProKit และ Forma",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "เครื่องมือ AI และระบบ MCP",
+            "values": [
+              "AI มาตรฐาน",
+              "AI ขั้นสูง & Spaces",
+              "โควตาสูงสุด & MCP"
+            ]
+          },
+          {
+            "feature": "เวอร์ชันภาษาที่ใช้งานได้",
+            "values": [
+              "Local",
+              "Local + INT",
+              "ครบทุกภาษา"
+            ]
+          }
+        ],
+        "reference": "https://www.graphisoft.com/en-th/pricing/"
+      },
+      "detailsEn": {
+        "version": "Latest v30",
+        "summary": "3D BIM architectural software with sales tools & guides.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Graphisoft, Hungary"
+          },
+          {
+            "label": "Version",
+            "value": "Archicad 30 (Windows / macOS)"
+          },
+          {
+            "label": "Standards",
+            "value": "Open BIM (IFC4x3), DWG, BIMx"
+          },
+          {
+            "label": "License",
+            "value": "Cloud License via Graphisoft ID"
+          }
+        ],
+        "comparison": "Latest Plan Comparison\nCapability | Archicad Studio | Archicad Collaborate (Popular) | Archicad Max\nBest For | Solo / Small teams | Multi-office / MEP teams | Enterprise practices\nFull Archicad 30 Core | ✓ | ✓ | ✓\nTeamwork Platform | BIMcloud Basic | BIMcloud SaaS | BIMcloud SaaS\nMEP Designer Included | — | ✓ | ✓\nBIMx Pro Presentation | ✓ | ✓ | ✓\nProKit & Forma Add-ons | — | ✓ | ✓\nAI & MCP Workflows | Standard AI | Advanced AI & Spaces | Max Credits & MCP\nLanguage Versions | Local only | Local + INT | All languages\nhttps://www.graphisoft.com/en-th/pricing/"
+      },
       "salesPitch": "",
       "resources": {
         "install": [
@@ -1005,7 +1115,7 @@
       "slug": "gstarcad",
       "name": "GstarCAD",
       "latestVersion": "2027",
-      "summary": "ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP.AI+",
+      "summary": "ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP AI+",
       "pageUrl": "https://ci-3dteam.github.io/CI-Site-tool/products/gstarcad.html",
       "support": {
         "team": "CI-3D Support",
@@ -1037,6 +1147,135 @@
         "GstarADC"
       ],
       "editionComparisonSummary": "สรุปการเปรียบเทียบรุ่น GstarCAD 2027 เพื่อประกอบการพิจารณาค่ะ :\n• GstarCAD Standard : เหมาะกับงานเขียนแบบ 2D ทั่วไป รองรับ DWG/DXF แท้, Dynamic Block และ LISP\n• GstarCAD Professional (แนะนำ) : ครบทั้ง 2D/3D ACIS Solid, นำเข้า STEP/IGES, รองรับ API (.NET/GRX) และปลั๊กอินเสริมเต็มรูปแบบ\n• GstarCAD Mechanical : เฉพาะทางงานเครื่องกลและโรงงาน รองรับไฟล์ ACM, คลังชิ้นส่วนมาตรฐาน, Auto BOM และคำนวณเพลา/เฟือง\n• GstarADC 2027 : แพ็กเกจรวม GstarCAD (STD หรือ PRO) + GstarBIM LT ลงทะเบียนด้วย Serial Number เดียวกัน\nทุกรุ่นเลือกได้ทั้งซื้อขาด (Perpetual) และเช่าใช้ (Subscription) ทั้งแบบเครื่องเดี่ยวและ Network Floating ค่ะ",
+      "comparison": {
+        "title": "ตารางเปรียบเทียบรุ่น GstarCAD ล่าสุด",
+        "columns": [
+          {
+            "label": "Standard",
+            "tag": "งาน 2D ทั่วไป"
+          },
+          {
+            "label": "Professional",
+            "tag": "แนะนำ",
+            "featured": true
+          },
+          {
+            "label": "Mechanical",
+            "tag": "งานเครื่องกล"
+          },
+          {
+            "label": "GstarADC",
+            "tag": "CAD + BIM LT"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "เขียนแบบ 2D มาตรฐาน DWG / DXF และ LISP",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "แก้ไข Dynamic Block และจัดการ Xref / PDF",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ขึ้นรูป 3D ACIS Solid Modeling และเรนเดอร์",
+            "values": [
+              false,
+              true,
+              true,
+              "รุ่น PRO"
+            ]
+          },
+          {
+            "feature": "นำเข้าไฟล์ 3D STEP / IGES และพัฒนา API (.NET / GRX)",
+            "values": [
+              false,
+              true,
+              true,
+              "รุ่น PRO"
+            ]
+          },
+          {
+            "feature": "รองรับ IFC และเชื่อมต่อโมเดล BIM (GstarBIM LT)",
+            "values": [
+              "นำเข้า/ส่งออก",
+              "นำเข้า/ส่งออก",
+              false,
+              "รวม GstarBIM LT"
+            ]
+          },
+          {
+            "feature": "คลังชิ้นส่วนมาตรฐาน เครื่องกล Auto BOM และ Balloon",
+            "values": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "feature": "เปิดไฟล์ AutoCAD Mechanical (ACM) แบบสองทาง",
+            "values": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "feature": "รองรับปลั๊กอิน APP AI+ และ CADprofi งานระบบ",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "รูปแบบสิทธิ์ซื้อขาด (Perpetual) / เช่าใช้ / Network",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "reference": "https://www.gstarcad.net/cad/compare/"
+      },
+      "detailsEn": {
+        "version": "2027",
+        "summary": "High-performance 2D/3D native DWG CAD software with flexible Perpetual & Subscription licensing, GstarADC, and APP AI+.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Gstarsoft (China)"
+          },
+          {
+            "label": "Latest Version",
+            "value": "GstarCAD 2027 (Win / macOS / Linux)"
+          },
+          {
+            "label": "File Standards",
+            "value": "DWG / DXF / IFC / STEP / IGES / PDF"
+          },
+          {
+            "label": "Licensing",
+            "value": "Perpetual & Subscription (Standalone / Network)"
+          }
+        ],
+        "comparison": "GstarCAD Latest Edition Comparison\nCapability | Standard (2D CAD) | Professional (Recommended) | Mechanical (Manufacturing) | GstarADC (CAD + BIM LT)\nNative 2D DWG / DXF Drafting & LISP | ✓ | ✓ | ✓ | ✓\nDynamic Block Editor, Xref & PDF Underlay | ✓ | ✓ | ✓ | ✓\n3D ACIS Solid Modeling & Rendering | — | ✓ | ✓ | PRO Tier\nSTEP / IGES Import & Full API (.NET / GRX) | — | ✓ | ✓ | PRO Tier\nIFC Exchange & BIM Modeling (GstarBIM LT) | Import/Export | Import/Export | — | Includes GstarBIM LT\nMechanical Standard Parts, Auto BOM & Balloons | — | — | ✓ | —\nBidirectional AutoCAD Mechanical (ACM) DWG | — | — | ✓ | —\nAPP AI+ & CADprofi MEP/Mechanical Plug-ins | ✓ | ✓ | ✓ | ✓\nPerpetual, Subscription & Network Floating Options | ✓ | ✓ | ✓ | ✓\nhttps://www.gstarcad.net/cad/compare/"
+      },
       "salesPitch": "แนะนำ GstarCAD 2027 ซอฟต์แวร์เขียนแบบ DWG มาตรฐานสากลที่ช่วยลดต้นทุนค่าลิขสิทธิ์ได้ชัดเจนค่ะ :\n• ใช้งานต่อได้ทันที : คำสั่ง คีย์ลัด เมนู Ribbon/Classic และไฟล์ DWG/DXF เหมือนเดิม 100%\n• เลือกสิทธิ์ได้ตามงบ : มีทั้งแบบซื้อขาด (Perpetual), เช่าใช้ (Subscription) และแชร์แบบ Network Floating\n• รองรับครบทุกสายงาน : มีรุ่น Standard (2D), Professional (2D/3D+API), Mechanical (เครื่องกล) และ GstarADC (รวม GstarBIM LT)\n• เสริมพลังด้วย APP.AI+ : ปลั๊กอิน AI สำหรับงานเขียนแบบที่ควบคุมความปลอดภัยข้อมูลภายในองค์กร\nหากสนใจทดสอบกับไฟล์แบบจริงของทีม สามารถรับตัวติดตั้งทดลองใช้ฟรี 30 วันได้เลยนะคะ",
       "resources": {
         "install": [
@@ -1259,7 +1498,7 @@
           },
           {
             "group": "CADprofi & Plugins",
-            "title": "APP.AI+ GstarCAD (v1.7.4.0)",
+            "title": "APP AI+ GstarCAD (v1.7.4.0)",
             "description": "ปลั๊กอิน AI ช่วยงานออกแบบและเรนเดอร์บน GstarCAD",
             "label": "",
             "url": "https://drive.google.com/file/d/19yIJtFBClvRDzi3Z32e6T9hi-EHa2zLj/view?usp=sharing"
@@ -1353,22 +1592,22 @@
             "url": "https://app-service.synology.me:8080/sharing/7GmCgkfeS"
           },
           {
-            "group": "คู่มือ CADprofi & APP.AI+",
+            "group": "คู่มือ CADprofi & APP AI+",
             "title": "คู่มือติดตั้ง CADprofi",
             "description": "ขั้นตอนติดตั้งปลั๊กอิน CADprofi",
             "label": "เปิด PDF",
             "url": "https://drive.google.com/file/d/14JV4Zk-hQyZK0YsLp7MtgQDL7VZUgHdp/view?usp=drive_link"
           },
           {
-            "group": "คู่มือ CADprofi & APP.AI+",
+            "group": "คู่มือ CADprofi & APP AI+",
             "title": "คู่มือใช้งาน CADprofi",
             "description": "คู่มือใช้งานคำสั่งงานระบบและสถาปัตย์",
             "label": "เปิด PDF",
             "url": "https://drive.google.com/file/d/1Qc_1UnpsSlKA6O9R14rmxbiJDAy521lm/view?usp=drive_link"
           },
           {
-            "group": "คู่มือ CADprofi & APP.AI+",
-            "title": "คู่มือติดตั้ง APP.AI+",
+            "group": "คู่มือ CADprofi & APP AI+",
+            "title": "คู่มือติดตั้ง APP AI+",
             "description": "ขั้นตอนติดตั้งและเริ่มใช้งาน AI ช่วยออกแบบ",
             "label": "เปิด PDF",
             "url": "https://drive.google.com/file/d/1ggvaHISAuSmbBNUoioPky1EidIpEEXYL/view?usp=sharing"
@@ -1426,7 +1665,7 @@
           },
           {
             "group": "Slide & Brochure GstarCAD",
-            "title": "Brochure APP.AI+",
+            "title": "Brochure APP AI+",
             "description": "Brochure Plugin ผู้ช่วย AI สำหรับ GstarCAD",
             "label": "เปิด PDF",
             "url": "https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing"
@@ -1468,7 +1707,7 @@
           },
           {
             "group": "อื่นๆ (Sales Script)",
-            "title": "5 คำถามลดข้อโต้แย้ง APP.AI+",
+            "title": "5 คำถามลดข้อโต้แย้ง APP AI+",
             "description": "สคริปต์ตอบคำถามลูกค้าสำหรับทีมขาย",
             "label": "เปิดเอกสาร",
             "url": "https://drive.google.com/file/d/15Na24UxzeCIKQ8yzY4JGpT1sJ4NjoJg9/view?usp=sharing"
@@ -1485,8 +1724,8 @@
           "answer": "GstarADC คือแพ็กเกจรวม GstarCAD + GstarBIM LT ในตัวติดตั้งเดียว มี 2 รุ่นคือ GstarADC Standard และ GstarADC Professional โดยสามารถ Activate ด้วย Serial Number เดียวร่วมกันได้ทั้ง 2 โปรแกรมค่ะ"
         },
         {
-          "question": "ปลั๊กอิน APP.AI+ GstarCAD รองรับเวอร์ชันไหน และปลอดภัยอย่างไร?",
-          "answer": "APP.AI+ รองรับ GstarCAD 2026, GstarCAD 2027 และ GstarADC 2027 เป็น AI เฉพาะทางที่เข้าใจโครงสร้าง Drawing และทำงานร่วมกับ GstarCAD โดยตรง พร้อมควบคุมไม่ให้ข้อมูลแบบก่อสร้างรั่วไหลออกนอกองค์กรค่ะ"
+          "question": "ปลั๊กอิน APP AI+ GstarCAD รองรับเวอร์ชันไหน และปลอดภัยอย่างไร?",
+          "answer": "APP AI+ รองรับ GstarCAD 2026, GstarCAD 2027 และ GstarADC 2027 เป็น AI เฉพาะทางที่เข้าใจโครงสร้าง Drawing และทำงานร่วมกับ GstarCAD โดยตรง พร้อมควบคุมไม่ให้ข้อมูลแบบก่อสร้างรั่วไหลออกนอกองค์กรค่ะ"
         },
         {
           "question": "GstarCAD มีรูปแบบ License แบบไหนบ้าง และติดต่อซัพพอร์ตได้ที่ช่องทางใด?",
@@ -1566,6 +1805,144 @@
         "Max"
       ],
       "editionComparisonSummary": "สรุปการเปรียบเทียบแผน Bluebeam Revu 21 เพื่อประกอบการพิจารณาค่ะ :\n• Basics : เหมาะกับผู้ตรวจดูแบบทั่วไป ทำ Markup พื้นฐาน วัดความยาว/พื้นที่ และเข้าร่วม Studio Session ได้\n• Core : เพิ่มเครื่องมือวัดครบ (ปริมาตร, นับจำนวน), เทียบแบบ Overlay/Compare, ปลั๊กอิน CAD และสร้าง/ดูแลห้อง Studio เองได้\n• Complete (แนะนำ) : เพิ่ม Dynamic Fill, Quantity Link เชื่อมค่าถอดปริมาณเข้า Excel อัตโนมัติ, Batch Link และ Batch Slip Sheet\n• Max : แผนระดับองค์กรที่เพิ่ม AI Drawing Review, การเชื่อมต่อ MCP, Magic Markups และเชื่อมต่อ Studio กับ Revit\nทุกแผนใช้ไฟล์ติดตั้ง Revu 21 ตัวเดียวกันและสามารถเลือกผสมแผนตามตำแหน่งงานในองค์กรได้ค่ะ",
+      "comparison": {
+        "title": "Compare แผน Bluebeam Revu 21 ล่าสุด",
+        "columns": [
+          {
+            "label": "Basics",
+            "tag": "พื้นฐาน"
+          },
+          {
+            "label": "Core",
+            "tag": "ตรวจแบบ"
+          },
+          {
+            "label": "Complete",
+            "tag": "แนะนำ",
+            "featured": true
+          },
+          {
+            "label": "Max",
+            "tag": "AI & BIM"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "สร้าง แก้ไข และทำ PDF Markup พร้อม Tool Chest",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ใช้งาน Bluebeam Web & Mobile และคลาวด์ไม่จำกัดพื้นที่",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "วัดระยะ ความยาว และพื้นที่ (Length & Area)",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "วัดเส้นรอบรูป ปริมาตร นับจำนวน (Count) และมุม",
+            "values": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "เทียบแบบซ้อนทับ (Overlay & Compare Drawings)",
+            "values": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Bluebeam Studio (ประชุมตรวจแบบและแชร์โฟลเดอร์)",
+            "values": [
+              "เข้าร่วมได้",
+              "สร้าง/คุมห้องได้",
+              "สร้าง/คุมห้องได้",
+              "สร้าง/คุมห้องได้"
+            ]
+          },
+          {
+            "feature": "Plugin แปลง PDF จาก CAD / BIM (Revit, AutoCAD, Navisworks)",
+            "values": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Dynamic Fill และ Quantity Link เชื่อมข้อมูลไป Excel แบบเรียลไทม์",
+            "values": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Batch Link, Batch Slip Sheet และ Scripting อัตโนมัติ",
+            "values": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "AI Drawing Review, MCP, Magic Markups และ Revit Studio Sync",
+            "values": [
+              false,
+              false,
+              false,
+              true
+            ]
+          }
+        ],
+        "reference": "https://www.bluebeam.com/pricing/"
+      },
+      "detailsEn": {
+        "version": "2026",
+        "summary": "AEC-focused PDF markup, drawing comparison, quantity takeoff, and real-time Studio collaboration across desktop, web, and mobile.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Bluebeam, Inc. (USA)"
+          },
+          {
+            "label": "Latest Version",
+            "value": "Bluebeam Revu 21 (Windows + Web & Mobile)"
+          },
+          {
+            "label": "File Standards",
+            "value": "PDF / 3D PDF / CAD Plug-ins / Excel Quantity Link"
+          },
+          {
+            "label": "Licensing",
+            "value": "Annual Subscription (Named User via BBID)"
+          }
+        ],
+        "comparison": "Bluebeam Revu 21 Plan Comparison\nCapability | Basics (Essential) | Core (Review) | Complete (Recommended) | Max (AI & BIM)\nPDF Creation, Editing, Markup & Tool Chest | ✓ | ✓ | ✓ | ✓\nBluebeam Web & Mobile + Unlimited Cloud Storage | ✓ | ✓ | ✓ | ✓\nLength & Area Measurements | ✓ | ✓ | ✓ | ✓\nPerimeter, Count, Angle & Volume Takeoff | — | ✓ | ✓ | ✓\nDrawing Overlay & Batch Compare | — | ✓ | ✓ | ✓\nBluebeam Studio Sessions & Projects | Join Only | Host & Manage | Host & Manage | Host & Manage\nCAD / BIM Plug-ins (Revit, AutoCAD, Navisworks) | — | ✓ | ✓ | ✓\nDynamic Fill & Real-Time Quantity Link to Excel | — | — | ✓ | ✓\nBatch Link, Batch Slip Sheet & Custom Scripting | — | — | ✓ | ✓\nAI Drawing Review, MCP, Magic Markups & Revit Studio | — | — | — | ✓\nhttps://www.bluebeam.com/pricing/"
+      },
       "salesPitch": "แนะนำ Bluebeam Revu 21 ซอฟต์แวร์ PDF มาตรฐานงานก่อสร้างสำหรับตรวจแบบและถอดปริมาณค่ะ :\n• ตรวจแบบแม่นยำ : ทำ Markup ตามมาตรฐาน AEC พร้อมเทียบแบบ Overlay/Compare หาจุดแก้ไขได้ทันที\n• ถอดปริมาณไวขึ้น : แผน Complete มี Dynamic Fill และ Quantity Link เชื่อมตัวเลขเข้าตาราง Excel อัตโนมัติ\n• ทำงานร่วมกันบนคลาวด์ : ประชุมตรวจแบบพร้อมกันผ่าน Bluebeam Studio ทั้งบนคอม เว็บ และมือถือ\n• จัดงบยืดหยุ่น : เลือกผสมแผน Basics / Core / Complete / Max ตามบทบาทของแต่ละตำแหน่งงานได้\nหากต้องการลิงก์ทดลองใช้ฟรี 14 วัน หรือตารางเปรียบเทียบแผน แจ้งได้เลยนะคะ",
       "resources": {
         "install": [
@@ -1720,6 +2097,135 @@
         "Premium"
       ],
       "editionComparisonSummary": "สรุปการเปรียบเทียบแผน Solibri ล่าสุด (2026) เพื่อประกอบการพิจารณาค่ะ :\n• Solibri Starter : สำหรับผู้ตรวจดูโมเดล เปิดรวมไฟล์ IFC ตรวจคุณสมบัติ และอ่านคอมเมนต์ BCF (แทนกลุ่มเปิดดูโมเดลเดิม)\n• Solibri Essential : สำหรับทีมประสานงาน BIM รองรับ IFC และ Revit ตรวจ Clash Detection ด้วยกฎสำเร็จรูป พร้อมซิงค์ BCF และ CDE\n• Solibri Advanced (แนะนำ) : เทียบเท่า Solibri Office เดิม รองรับการสร้าง Rulesets เอง, มาตรฐาน IDS, ถอดปริมาณ ITO/QTO และ Autorun\n• Solibri Premium : สำหรับองค์กรขนาดใหญ่ เพิ่ม Superrun สร้างเวิร์กโฟลว์ตรวจอัตโนมัติ, ตรวจเทียบ Point Cloud, AI และส่วนขยายเฉพาะองค์กร\nนอกจากนี้ยังมีรุ่น Security+ สำหรับหน่วยงานภาครัฐ/โครงสร้างพื้นฐานที่ต้องการใช้งานแบบออฟไลน์เต็มรูปแบบค่ะ",
+      "comparison": {
+        "title": "Compare แผน Solibri ล่าสุด (2026)",
+        "columns": [
+          {
+            "label": "Starter",
+            "tag": "เปิดดูโมเดล"
+          },
+          {
+            "label": "Essential",
+            "tag": "ประสานแบบ"
+          },
+          {
+            "label": "Advanced",
+            "tag": "แนะนำ",
+            "featured": true
+          },
+          {
+            "label": "Premium",
+            "tag": "องค์กร & AI"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "รวมโมเดล IFC (Federation) ตรวจดูคุณสมบัติและวัดระยะ",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "เปิดดูและติดตามประเด็นปัญหา BCF ร่วมกับทีมงาน",
+            "values": [
+              "ดู/คอมเมนต์",
+              "จัดการครบ",
+              "จัดการครบ",
+              "จัดการครบ"
+            ]
+          },
+          {
+            "feature": "นำเข้าโมเดล Revit โดยตรงควบคู่ไฟล์มาตรฐาน IFC",
+            "values": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ตรวจสอบการชนกัน (Clash Detection) ด้วยกฎมาตรฐาน",
+            "values": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "เชื่อมต่อ CDE (BIMcollab, ACC, BIM Track) และ Archicad",
+            "values": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "สร้างและปรับแต่ง Rulesets เอง + ตรวจมาตรฐาน IDS / COBie",
+            "values": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ถอดปริมาณและดึงข้อมูลจากโมเดล (ITO / QTO) ส่งออก Excel",
+            "values": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ระบบตรวจอัตโนมัติ Autorun และ Superrun (Visual Workflow)",
+            "values": [
+              false,
+              false,
+              "Autorun",
+              "Autorun + Superrun"
+            ]
+          },
+          {
+            "feature": "ตรวจเทียบ Point Cloud, ปลั๊กอินเฉพาะองค์กร และ AI Workflows",
+            "values": [
+              false,
+              false,
+              false,
+              true
+            ]
+          }
+        ],
+        "reference": "https://www.solibri.com/our-offerings"
+      },
+      "detailsEn": {
+        "version": "v26.9",
+        "summary": "OpenBIM model checking, rule-based QA/QC, clash detection, Information Takeoff (ITO), and Superrun visual workflow automation.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Solibri, Inc. (Finland)"
+          },
+          {
+            "label": "Latest Version",
+            "value": "Solibri 26.9 (Windows 64-bit / macOS)"
+          },
+          {
+            "label": "File Standards",
+            "value": "IFC / BCF / IDS / RVT / COBie / Point Cloud"
+          },
+          {
+            "label": "Licensing",
+            "value": "Subscription (Named User / Floating via Solibri Center)"
+          }
+        ],
+        "comparison": "Solibri 2026 Offerings Comparison\nCapability | Starter (Review) | Essential (Coordination) | Advanced (Recommended) | Premium (Enterprise AI)\nIFC Model Federation, Visual Inspection & Properties | ✓ | ✓ | ✓ | ✓\nBCF Issue Review & Collaboration Workflows | View/Comment | Full BCF | Full BCF | Full BCF\nNative Revit Model Federation alongside IFC | — | ✓ | ✓ | ✓\nPredefined Rule-Based Checking & Clash Detection | — | ✓ | ✓ | ✓\nCDE Integrations (BIMcollab, ACC, BIM Track) & Archicad | — | ✓ | ✓ | ✓\nCustom Ruleset Authoring & IDS / COBie Validation | — | — | ✓ | ✓\nInformation Takeoff (ITO / QTO) to Excel | — | — | ✓ | ✓\nAutomated Checking (Autorun & Superrun Visual Flows) | — | — | Autorun | Autorun + Superrun\nPoint Cloud Checking, Custom Extensions & AI Workflows | — | — | — | ✓\nhttps://www.solibri.com/our-offerings"
+      },
       "salesPitch": "แนะนำ Solibri 26.9 ซอฟต์แวร์ตรวจสอบคุณภาพโมเดล BIM (QA/QC & Model Checking) มาตรฐานสากลค่ะ :\n• Rule-based Checking : ตรวจมากกว่าการชนกัน เช็กได้ถึงระยะปลอดภัย กฎเกณฑ์อาคาร และมาตรฐาน IDS / COBie\n• เชื่อมต่อ OpenBIM ครบวงจร : รองรับ IFC และ Revit โดยตรง พร้อมซิงค์ปัญหา BCF กลับ Archicad และ CDE ชั้นนำ\n• ถอดปริมาณแม่นยำ (ITO) : ดึงข้อมูลจากโมเดลออกเป็น Excel พร้อมไฮไลต์ตำแหน่ง 3 มิติชัดเจน\n• แผนใหม่ยืดหยุ่นตามหน้าที่ : เลือกได้ตั้งแต่ Starter, Essential, Advanced (เทียบเท่า Office เดิม) ถึง Premium พร้อม Superrun\nหากสนใจนัด Demo ทดสอบตรวจไฟล์ IFC จริงของโครงการ แจ้งวันเวลาที่สะดวกได้เลยนะคะ",
       "resources": {
         "install": [
@@ -1960,6 +2466,108 @@
         "Enterprise"
       ],
       "editionComparisonSummary": "สรุปความแตกต่างของ ProtaStructure 2026 ทั้ง 3 รุ่นค่ะ\n• Standard : เหมาะกับอาคาร คสล. ขนาดเล็กถึงกลาง (สูงสุด 6 ชั้น / 50 เสาและผนังต่อชั้น) รวม ProtaDetails และ ProtaBIM\n• Professional : ไม่จำกัดจำนวนชั้นและชิ้นส่วน รองรับวิเคราะห์ขั้นสูง เช่น Pushover, Time History, Nonlinear และ P-Delta เหมาะกับอาคารสูงและโครงการขนาดใหญ่\n• Enterprise (แนะนำ) : ครบทุกความสามารถของรุ่น Professional พร้อม ProtaSteel สำหรับออกแบบจุดต่อโครงสร้างเหล็กและสร้าง Steel Shop Drawing อัตโนมัติค่ะ\n• ตรวจสอบตารางฉบับทางการ : https://protasoftware.com/products/product-comparison-table/",
+      "comparison": {
+        "title": "ตารางเปรียบเทียบรุ่น ProtaStructure 2026",
+        "columns": [
+          {
+            "label": "Standard",
+            "tag": "อาคาร คสล. ทั่วไป",
+            "featured": false
+          },
+          {
+            "label": "Professional",
+            "tag": "อาคารสูง / แผ่นดินไหว",
+            "featured": false
+          },
+          {
+            "label": "Enterprise",
+            "tag": "แนะนำ",
+            "featured": true
+          }
+        ],
+        "rows": [
+          {
+            "feature": "จำนวนชั้นสูงสุด (Max Stories)",
+            "values": [
+              "สูงสุด 6 ชั้น",
+              "ไม่จำกัด",
+              "ไม่จำกัด"
+            ]
+          },
+          {
+            "feature": "จำนวนเสา/ผนังต่อชั้น (Columns & Walls)",
+            "values": [
+              "สูงสุด 50 ต้น/ชั้น",
+              "ไม่จำกัด",
+              "ไม่จำกัด"
+            ]
+          },
+          {
+            "feature": "วิเคราะห์โครงสร้าง 3D FE และออกแบบ คสล. / เหล็ก",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "วิเคราะห์แผ่นดินไหวขั้นสูง (Pushover / Nonlinear / P-Delta)",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ProtaDetails (เขียนแบบขยาย คสล. และถอดปริมาณ BOQ)",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ProtaSteel (ออกแบบจุดต่อเหล็ก & Steel Shop Drawing)",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "ProtaBIM (เชื่อม Revit / Tekla / IFC4 / IDEA StatiCa)",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "reference": "https://protasoftware.com/products/product-comparison-table/"
+      },
+      "detailsEn": {
+        "version": "2026",
+        "summary": "All-in-one structural BIM platform for 3D modeling, finite element analysis, RC and steel design, automated detailing, and quantity takeoff.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Prota Software (Turkey)"
+          },
+          {
+            "label": "Latest Version",
+            "value": "ProtaStructure 2026 (v9.0)"
+          },
+          {
+            "label": "Codes & BIM Formats",
+            "value": "ACI / Eurocode / BS, IFC4, Revit, Tekla"
+          },
+          {
+            "label": "Licensing",
+            "value": "Standalone / Network (Standard, Pro, Enterprise)"
+          }
+        ],
+        "comparison": "ProtaStructure 2026 Edition Comparison\nCapability | Standard (Small RC Projects) | Professional (High-Rise & Seismic) | Enterprise (Recommended)\nMaximum Storeys | Up to 6 Storeys | Unlimited | Unlimited\nMax Columns & Walls per Storey | Up to 50 | Unlimited | Unlimited\n3D FE Analysis & RC/Steel Design | ✓ | ✓ | ✓\nAdvanced Seismic (Pushover / Nonlinear / P-Delta) | — | ✓ | ✓\nProtaDetails (RC Detailing & Auto BOQ) | ✓ | ✓ | ✓\nProtaSteel (Steel Connections & Shop Drawings) | — | — | ✓\nProtaBIM (Revit / Tekla / IFC4 / IDEA StatiCa) | ✓ | ✓ | ✓\nhttps://protasoftware.com/products/product-comparison-table/"
+      },
       "salesPitch": "แนะนำ ProtaStructure 2026 ซอฟต์แวร์ Structural BIM ครบวงจรสำหรับวิศวกรโครงสร้างค่ะ\n• จบครบในชุดเดียว : วิเคราะห์แรงลมและแผ่นดินไหว 3 มิติ ออกแบบ คสล. และเหล็ก พร้อมสร้างแบบขยายและถอดปริมาณ BOQ อัตโนมัติ\n• ลดเวลาเขียนแบบ : ProtaDetails ออกแบบขยายเสา คาน พื้น ฐานราก เป็นไฟล์ DWG ตรงตามรายการคำนวณ\n• งานเหล็กครบจบ : รุ่น Enterprise มาพร้อม ProtaSteel ออกแบบจุดต่อเหล็กและสร้าง Shop Drawing พร้อมเชื่อม IDEA StatiCa ได้\n• เชื่อม BIM สะดวก : รับส่งโมเดลกับ Archicad, Revit และ Tekla ผ่าน ProtaBIM และ IFC4 ค่ะ\nหากสนใจทดลองใช้หรือนัด Demo กับทีมวิศวกร สามารถแจ้งวันเวลาที่สะดวกได้เลยนะคะ",
       "resources": {
         "install": [
@@ -2309,6 +2917,108 @@
         "Complete"
       ],
       "editionComparisonSummary": "สรุปความแตกต่างของแพ็กเกจ IDEA StatiCa 26.1 ค่ะ\n• IDEA StatiCa Steel : สำหรับงานจุดต่อโครงสร้างเหล็กทุกรูปทรง (Connection CBFEM), Base Plate และ Member/Stability\n• IDEA StatiCa Concrete : สำหรับงานคอนกรีต 2D/3D บริเวณจุดต่อเนื่อง (Detail CSFM), ยึดสมอ 3 มิติ พร้อมส่งออก BOM/DXF, RCS และ Beam อัดแรง\n• IDEA StatiCa Complete (แนะนำ) : รวมทั้ง Steel และ Concrete ครบในชุดเดียว เหมาะกับบริษัทที่ปรึกษาและผู้รับเหมาที่ทำทั้งโครงสร้างเหล็กและคอนกรีตค่ะ\n• หมายเหตุ : ทุกแพ็กเกจสามารถเลือกระดับ Expert หรือ Enhanced และแชร์ใช้งานผ่าน Cloud Floating License ค่ะ\n• ดูข้อมูลแพ็กเกจทางการ : https://www.ideastatica.com/th/pricing",
+      "comparison": {
+        "title": "Compare แพ็กเกจ IDEA StatiCa 26.1",
+        "columns": [
+          {
+            "label": "Steel",
+            "tag": "งานโครงสร้างเหล็ก",
+            "featured": false
+          },
+          {
+            "label": "Concrete",
+            "tag": "งานคอนกรีต 2D/3D",
+            "featured": false
+          },
+          {
+            "label": "Complete",
+            "tag": "แนะนำ",
+            "featured": true
+          }
+        ],
+        "rows": [
+          {
+            "feature": "Connection (ออกแบบจุดต่อเหล็ก CBFEM ทุกรูปทรง)",
+            "values": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "Member & Stability App (วิเคราะห์เสถียรภาพโครงเหล็ก)",
+            "values": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "Concrete Detail 2D/3D (CSFM, Anchoring & BOM/DXF)",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "RCS & Beam (หน้าตัด คสล. และคานอัดแรง Prestressing)",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Checkbot & Model Coordinator (เชื่อม BIM/FEM 20+ โปรแกรม)",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "มาตรฐานออกแบบที่รองรับ",
+            "values": [
+              "AISC v16 / Eurocode",
+              "ACI 318-25 / Eurocode",
+              "ครบทุกมาตรฐาน"
+            ]
+          },
+          {
+            "feature": "ระดับแผนย่อย & สิทธิ์ใช้งาน",
+            "values": [
+              "Expert / Enhanced",
+              "Expert / Enhanced",
+              "Cloud Floating ครบชุด"
+            ]
+          }
+        ],
+        "reference": "https://www.ideastatica.com/th/pricing"
+      },
+      "detailsEn": {
+        "version": "v26.1",
+        "summary": "Structural engineering software for steel connections (CBFEM), concrete discontinuities and 3D anchoring (CSFM), integrated with 20+ BIM and FEA tools.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "IDEA StatiCa (Czech Republic)"
+          },
+          {
+            "label": "Latest Version",
+            "value": "IDEA StatiCa 26.1 (2026)"
+          },
+          {
+            "label": "Codes & BIM Links",
+            "value": "AISC v16 / ACI 318-25 / Eurocode, Checkbot"
+          },
+          {
+            "label": "Licensing",
+            "value": "Cloud Floating (Subscription / Perpetual)"
+          }
+        ],
+        "comparison": "IDEA StatiCa 26.1 Package Comparison\nCapability | Steel (Steel Connections) | Concrete (Concrete 2D/3D) | Complete (Recommended)\nConnection (CBFEM Any Steel Joint) | ✓ | — | ✓\nMember & Stability App (Steel Buckling) | ✓ | — | ✓\nConcrete Detail 2D/3D (CSFM, Anchoring & BOM) | — | ✓ | ✓\nRCS & Beam (RC Sections & Prestressing) | — | ✓ | ✓\nCheckbot & Model Coordinator (20+ BIM/FEA) | ✓ | ✓ | ✓\nPrimary Design Codes | AISC v16 / Eurocode | ACI 318-25 / Eurocode | Full Code Coverage\nTiers & Cloud Floating License | Expert / Enhanced | Expert / Enhanced | Full Cloud Suite\nhttps://www.ideastatica.com/th/pricing"
+      },
       "salesPitch": "แนะนำ IDEA StatiCa 26.1 ซอฟต์แวร์ออกแบบและตรวจสอบจุดต่อโครงสร้างเหล็ก (CBFEM) และคอนกรีต 2D/3D (CSFM) ค่ะ\n• จบงานจุดต่อซับซ้อน : ตรวจจุดต่อเหล็กทุกรูปทรง รอยเชื่อม สลักเกลียว Base Plate และ Stability ได้รวดเร็วแม่นยำ\n• งานคอนกรีต 3D ครบ : ตรวจสอบบริเวณ D-Region, หัวเสา, คานเจาะช่อง และงานยึดสมอ Anchor พร้อมส่งออก BOM & DXF\n• เชื่อม BIM/FEM ทันที : ดึงแรงจาก ETABS, SAP2000, STAAD.Pro, Tekla, Revit และ ProtaStructure ผ่าน Checkbot\n• ทดลองใช้ฟรี 14 วัน : สมัครทดลองใช้ครบทั้ง Steel และ Concrete ได้ที่ https://www.ideastatica.com/th/free-trial ค่ะ",
       "resources": {
         "install": [
@@ -2473,6 +3183,138 @@
         "Primavera Cloud"
       ],
       "editionComparisonSummary": "สรุปการเปรียบเทียบโซลูชัน Oracle Primavera 4 รูปแบบ (อ้างอิงเอกสาร CI-3D) ค่ะ\n• P6 Professional (PPM : แนะนำสำหรับ Planner) : โปรแกรม Windows Desktop ทำงานแบบ Standalone (SQLite) หรือแชร์ DB ได้ ซื้อขาด เหมาะกับโครงการเล็ก-กลางที่เน้นคุมแผน CPM, Resource และ S-Curve\n• P6 EPPM (On-Premise) : เข้าผ่าน Web/Client คุมหลายโครงการด้วย EPS, กำหนดสิทธิ์รายตำแหน่ง (Site Engineer/Planner/ผู้บริหาร), Portfolio What-If และเชื่อมต่อ ERP ผ่าน Primavera Gateway\n• P6 Cloud (P6 SaaS) : ยกระบบ P6 คลาสสิกขึ้นคลาวด์ OCI แข็งแกร่งด้านตารางงานระดับหมื่น-แสนกิจกรรมและ Enterprise ERP API ใช้คู่กับ OPC ได้\n• Oracle Primavera Cloud (OPC) : แพลตฟอร์ม Cloud-native 100% รวม Scheduling, Lean/Last Planner, Mobile App ออฟไลน์, Built-in Risk (PMI 6 ขั้นตอน + Monte Carlo) และแถม OIC ฟรี 2 ล้านข้อความ/เดือน รองรับไฟล์ .XER จาก P6 ค่ะ\n• ข้อมูลทางการ : https://www.oracle.com/construction-engineering/primavera-p6/",
+      "comparison": {
+        "title": "Compare โซลูชัน Primavera",
+        "columns": [
+          {
+            "label": "P6 Pro (PPM)",
+            "tag": "แนะนำ",
+            "featured": true
+          },
+          {
+            "label": "P6 EPPM",
+            "tag": "Web On-Prem",
+            "featured": false
+          },
+          {
+            "label": "P6 Cloud",
+            "tag": "P6 SaaS",
+            "featured": false
+          },
+          {
+            "label": "Primavera Cloud",
+            "tag": "OPC ใหม่",
+            "featured": false
+          }
+        ],
+        "rows": [
+          {
+            "feature": "สถาปัตยกรรมและการติดตั้ง",
+            "values": [
+              "Windows (SQLite / DB)",
+              "Web + Client + Server",
+              "Classic P6 (คลาวด์ OCI)",
+              "Cloud-native 100% อัปเดตทุกเดือน"
+            ]
+          },
+          {
+            "feature": "ตารางงาน CPM, WBS และ Multi-Baseline",
+            "values": [
+              true,
+              true,
+              "เด่นงานซับซ้อน 100K+ กิจกรรม",
+              "Contract Schedule + CPM"
+            ]
+          },
+          {
+            "feature": "การจัดการทรัพยากร (Resource Management)",
+            "values": [
+              "ระดับโครงการ / DB",
+              "Global ระดับองค์กร",
+              "Global Pool & Curves",
+              "ยืดหยุ่นระดับ Workspace/Project"
+            ]
+          },
+          {
+            "feature": "Portfolio, What-If & Executive Dashboard",
+            "values": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "บริหารความเสี่ยง (Risk & Monte Carlo)",
+            "values": [
+              false,
+              "เสริม PRA",
+              "เสริม PRA",
+              "Built-in (PMI 6 ขั้นตอน)"
+            ]
+          },
+          {
+            "feature": "งานหน้างาน Lean / Last Planner & Mobile App",
+            "values": [
+              false,
+              "Team Member",
+              "Team Member",
+              "Built-in ออนไลน์/ออฟไลน์"
+            ]
+          },
+          {
+            "feature": "การเชื่อมต่อ ERP / API / Integration",
+            "values": [
+              "XER / XML / Excel",
+              "Primavera Gateway / API",
+              "Enterprise API (SAP/EBS)",
+              "OCI + OIC ฟรี 2 ล้านข้อความ/เดือน"
+            ]
+          },
+          {
+            "feature": "ทำงานร่วมกันข้ามระบบ (XER / MS Project)",
+            "values": [
+              true,
+              true,
+              "เชื่อมคู่กับ OPC ได้",
+              "รับไฟล์ .XER จาก P6 ได้"
+            ]
+          },
+          {
+            "feature": "เหมาะสำหรับ",
+            "values": [
+              "Planner / โครงการเล็ก-กลาง",
+              "PMO / องค์กรมี Server เอง",
+              "องค์กรใหญ่คุมตารางเชิงลึก",
+              "องค์กรยุคดิจิทัลเน้นคล่องตัว"
+            ]
+          }
+        ],
+        "reference": "https://www.oracle.com/construction-engineering/primavera-p6/"
+      },
+      "detailsEn": {
+        "version": "R25.12",
+        "summary": "Enterprise CPM project planning and portfolio solutions (PPM, EPPM, P6 Cloud & OPC) trusted across construction and EPC projects.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Oracle Corporation (USA)"
+          },
+          {
+            "label": "Latest Version",
+            "value": "Primavera P6 R25.12 & Primavera Cloud (OPC)"
+          },
+          {
+            "label": "Core Formats",
+            "value": "CPM, WBS, EVM, .XER / .XML / MS Project"
+          },
+          {
+            "label": "Licensing",
+            "value": "Perpetual (PPM/EPPM) & Cloud SaaS (Request Install Required)"
+          }
+        ],
+        "comparison": "Primavera Solutions Comparison\nCapability | P6 Pro (PPM) (Recommended) | P6 EPPM (Web On-Prem) | P6 Cloud (P6 SaaS) | Primavera Cloud (Modern OPC)\nArchitecture & Deployment | Windows (SQLite / DB) | Web + Client + Server | Classic P6 on OCI Cloud | 100% Cloud-Native SaaS\nCPM Scheduling, WBS & Multi-Baseline | ✓ | ✓ | 100K+ Activity Mega-Schedules | Contract Schedule + CPM\nResource Management Scope | Project / Shared DB | Enterprise Global Pool | Global Pool & Curves | Flexible Workspace/Project\nPortfolio, What-If & Executive Dashboards | — | ✓ | ✓ | ✓\nQuantitative Risk & Monte Carlo | — | Requires PRA | Requires PRA | Built-in (6-Step PMI)\nField Lean / Last Planner & Mobile App | — | Team Member | Team Member | Built-in Online/Offline\nERP Integration & API Platform | XER / XML / Excel | Primavera Gateway / API | Enterprise API (SAP/EBS) | OCI + Free OIC (2M Msg/mo)\nCross-Platform Interoperability (.XER) | ✓ | ✓ | Pairs Seamlessly with OPC | Imports P6 .XER & MS Project\nBest Suited For | Planners / Small-Mid Projects | On-Premise Enterprise PMO | Complex Mega-Project Controls | Agile Digital-First Teams\nhttps://www.oracle.com/construction-engineering/primavera-p6/"
+      },
       "salesPitch": "แนะนำโซลูชัน Oracle Primavera P6 (R25.12) และ Oracle Primavera Cloud (OPC) มาตรฐานสากลด้านการวางแผนโครงการค่ะ\n• P6 Pro (PPM) : ติดตั้งบน Windows แบบ Standalone (SQLite) หรือ DB Server เหมาะกับ Planner คุมแผน CPM, Resource, S-Curve และไฟล์ .XER\n• P6 EPPM & P6 Cloud : คุมหลายโครงการผ่าน Web/OCI พร้อม EPS, Dashboard ผู้บริหาร, What-If Analysis และเชื่อม ERP (SAP/Oracle)\n• Oracle Primavera Cloud (OPC) : Cloud-native 100% รวม Scheduling, Lean/Last Planner, Mobile App และ Built-in Risk (Monte Carlo) รองรับไฟล์ .XER จาก P6\n• บริการครบวงจร : พร้อมอบรมการใช้งานและดูแลขั้นตอนเอกสาร Request Install โดยทีม CI-3D ค่ะ\nหากต้องการตารางเทียบ PPM/EPPM หรือ P6 Cloud vs OPC หรือนัด Demo แจ้งวันเวลาที่สะดวกได้เลยนะคะ",
       "resources": {
         "install": [
@@ -2683,6 +3525,117 @@
         "Chaos Enscape 4"
       ],
       "editionComparisonSummary": "สรุป Compare โปรแกรมในชุด RENDER เพื่อช่วยเลือกรุ่นที่เหมาะกับทีมค่ะ :\n• Twinmotion 2026 : เหมาะกับผู้ใช้ Archicad/Revit ที่ต้องการงานไว รองรับทั้ง Windows/macOS และย้ายเครื่องสะดวกด้วย Epic Account\n• D5 Render 3.0 (แนะนำ) : เหมาะกับทีมที่ต้องการภาพสมจริงระดับ Path Tracing, คลัง Asset กว่า 16,000 ชิ้น และเครื่องมือ AI ช่วยจัดแสง/ฉาก\n• Lumion 2026 Pro : เหมาะกับงานผังโครงการขนาดใหญ่ งานภูมิสถาปัตย์ และงานวิดีโอพรีเซนต์ลูกค้าที่ต้องการจบงานเร็ว\n• Chaos Enscape 4 : เหมาะกับทีมออกแบบที่อยากเห็นภาพเรนเดอร์สดทันทีในหน้าต่าง Archicad/Revit/SketchUp และต่อยอดสู่ V-Ray 7\nแจ้งโปรแกรมออกแบบหลักและ Spec การ์ดจอของทีมได้เลยนะคะ เดี๋ยวช่วยแนะนำตัวที่คุ้มค่าที่สุดให้ค่ะ",
+      "comparison": {
+        "title": "Compare โปรแกรมในชุด RENDER",
+        "columns": [
+          {
+            "label": "Twinmotion 2026",
+            "tag": "UE5"
+          },
+          {
+            "label": "D5 Render 3.0",
+            "tag": "แนะนำ",
+            "featured": true
+          },
+          {
+            "label": "Lumion 2026 Pro",
+            "tag": "Landscape"
+          },
+          {
+            "label": "Chaos Enscape 4",
+            "tag": "In-CAD"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "รูปแบบการทำงาน",
+            "values": [
+              "Standalone + Direct Link",
+              "Standalone + LiveSync",
+              "Standalone + LiveSync",
+              "Plugin ในตัว BIM/CAD"
+            ]
+          },
+          {
+            "feature": "Engine เรนเดอร์",
+            "values": [
+              "UE5 Path Tracer / Nanite",
+              "AI Real-time Path Tracing",
+              "Ray Tracing + Raster",
+              "Real-time Ray Tracing"
+            ]
+          },
+          {
+            "feature": "ซิงค์ Archicad / Revit / SKP",
+            "values": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ระบบปฏิบัติการ (OS)",
+            "values": [
+              "Windows / macOS",
+              "Windows (RTX GPU)",
+              "Windows (RTX GPU)",
+              "Windows / macOS"
+            ]
+          },
+          {
+            "feature": "จุดเด่น Asset & AI",
+            "values": [
+              "Quixel & Photo Match",
+              "16,000+ Assets & AI",
+              "คลังต้นไม้/ฉากใหญ่",
+              "Chaos Cosmos & Veras AI"
+            ]
+          },
+          {
+            "feature": "VR / 360° / Cloud",
+            "values": [
+              "VR / Twinmotion Cloud",
+              "VR / 16K / 4K 120FPS",
+              "VR / Lumion Cloud",
+              "VR / Chaos Cloud"
+            ]
+          },
+          {
+            "feature": "Official License",
+            "values": [
+              "ฟรี (<$1M) / $445 ต่อปี",
+              "Community / Pro / Teams",
+              "Standard / Pro รายปี",
+              "Solo / Premium / ArchDesign"
+            ]
+          }
+        ],
+        "reference": "https://www.twinmotion.com/license"
+      },
+      "detailsEn": {
+        "version": "2026",
+        "summary": "Real-time 3D rendering, animation, and VR suite featuring Twinmotion, D5 Render, Lumion, Chaos, and Artlantis.",
+        "keyInfo": [
+          {
+            "label": "Developers",
+            "value": "Epic Games / D5 / Lumion / Chaos"
+          },
+          {
+            "label": "Latest Versions",
+            "value": "Twinmotion / D5 / Lumion / Enscape (2026)"
+          },
+          {
+            "label": "Workflows",
+            "value": "LiveSync, Datasmith, FBX, SKP, IFC, VR & 4K Video"
+          },
+          {
+            "label": "Licensing",
+            "value": "Account / Cloud Subscription (Windows & macOS*)"
+          }
+        ],
+        "comparison": "RENDER Suite Software Comparison\nCapability | Twinmotion 2026 (UE5) | D5 Render 3.0 (Recommended) | Lumion 2026 Pro (Landscape) | Chaos Enscape 4 (In-CAD)\nPrimary Workflow | Standalone + Direct Link | Standalone + LiveSync | Standalone + LiveSync | In-BIM / In-CAD Plugin\nRendering Engine | UE5 Path Tracer / Nanite | AI Real-time Path Tracing | Ray Tracing + Raster | Real-time Ray Tracing\nArchicad / Revit / SketchUp Sync | ✓ | ✓ | ✓ | ✓\nSupported OS | Windows / macOS | Windows (RTX GPU) | Windows (RTX GPU) | Windows / macOS\nAssets & AI Highlights | Quixel & Photo Match | 16,000+ Assets & AI | Extensive Nature Library | Chaos Cosmos & Veras AI\nVR / Panorama / Cloud | VR / Twinmotion Cloud | VR / 16K / 4K 120FPS | VR / Lumion Cloud | VR / Chaos Cloud\nOfficial Licensing | Free (<$1M) / $445/yr | Community / Pro / Teams | Standard / Pro Annual | Solo / Premium / ArchDesign\nhttps://www.twinmotion.com/license"
+      },
       "salesPitch": "สวัสดีค่ะ แนะนำชุดซอฟต์แวร์เรนเดอร์ 3 มิติ (RENDER Suite) สำหรับงานนำเสนอสถาปัตยกรรมและอสังหาริมทรัพย์ค่ะ :\n• D5 Render 3.0 : ภาพสมจริงด้วย AI Path Tracing คลัง Asset กว่า 16,000 ชิ้น และซิงค์ตรงจาก Archicad/Revit/SketchUp\n• Twinmotion 2026 : ขับเคลื่อนด้วย Unreal Engine 5 รองรับทั้ง Windows/macOS ย้ายเครื่องได้ทันทีผ่าน Epic Account\n• Lumion 2026 Pro : เด่นงานแลนด์สเคป สภาพแวดล้อม และเรนเดอร์วิดีโอพรีเซนต์โครงการขนาดใหญ่ได้รวดเร็ว\n• Chaos Enscape 4 & V-Ray 7 : เรนเดอร์สดในโปรแกรมออกแบบและต่อยอดความสมจริงระดับ Photorealistic\nสนใจทดลองใช้ฟรีหรือให้ช่วยแนะนำตัวที่เหมาะกับ Spec เครื่องของทีม แจ้งได้เลยนะคะ",
       "resources": {
         "install": [
@@ -3457,6 +4410,130 @@
         "PDF Editor+ (Sub)"
       ],
       "editionComparisonSummary": "สรุปการเปรียบเทียบแผน Foxit PDF Editor เพื่อประกอบการพิจารณาค่ะ :\n• PDF Editor (Perpetual v14) : ซื้อขาดจ่ายครั้งเดียว ใช้งานบน Desktop ด้วย License Key เหมาะกับองค์กรที่เน้นตัดงบรายปีและใช้ฟังก์ชันหลักครบ\n• PDF Editor (Subscription v2026) : เช่าใช้รายปี ใช้งานได้ทั้ง Windows, macOS และ Web พร้อมรับอัปเดตเวอร์ชันใหม่และ AI Assistant\n• PDF Editor+ (Subscription v2026 แนะนำ) : ครบทุกแพลตฟอร์ม (Desktop, Web, iOS/Android) เพิ่ม Foxit eSign, AI Smart Redact และ Cloud สูงสุด 150 GB\nแจ้งจำนวนผู้ใช้งานและรูปแบบที่สนใจ (ซื้อขาดหรือรายปี) ได้เลยนะคะ เดี๋ยวจัดทำใบเสนอราคาให้ค่ะ",
+      "comparison": {
+        "title": "Compare แผน Foxit PDF Editor ล่าสุด",
+        "columns": [
+          {
+            "label": "PDF Editor (Perpetual)",
+            "tag": "ซื้อขาด v14"
+          },
+          {
+            "label": "PDF Editor (Sub)",
+            "tag": "รายปี v2026"
+          },
+          {
+            "label": "PDF Editor+ (Sub)",
+            "tag": "แนะนำ",
+            "featured": true
+          }
+        ],
+        "rows": [
+          {
+            "feature": "รูปแบบสิทธิ์การใช้งาน",
+            "values": [
+              "ซื้อขาด (Desktop)",
+              "เช่าใช้รายปี (Named User)",
+              "เช่าใช้รายปี (Named User)"
+            ]
+          },
+          {
+            "feature": "แพลตฟอร์มที่รองรับ",
+            "values": [
+              "Windows หรือ macOS",
+              "Windows / macOS / Web",
+              "Desktop + Web + Mobile"
+            ]
+          },
+          {
+            "feature": "แก้ไขข้อความ รูปภาพ จัดหน้า และแปลง MS Office",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "สแกนข้อความ OCR, สร้างฟอร์ม และเทียบเอกสาร",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "การเข้ารหัส ป้องกันเอกสาร และ Digital Signature",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "อัปเดตเวอร์ชันใหม่และฟีเจอร์ตลอดอายุสิทธิ์",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Foxit AI Assistant & AI Workspace",
+            "values": [
+              "จำกัดเฉพาะรุ่น Desktop",
+              "รวมเครดิตรายเดือน",
+              "รวมเต็มรูปแบบ + AI Redact"
+            ]
+          },
+          {
+            "feature": "ระบบเซ็นเอกสารออนไลน์ Foxit eSign",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "AI Smart Redact ปกปิดข้อมูลส่วนบุคคลอัตโนมัติ",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "พื้นที่จัดเก็บบน Foxit Cloud / DMS",
+            "values": [
+              "ไม่มีพื้นที่คลาวด์เสริม",
+              "20 GB Cloud",
+              "สูงสุด 150 GB Cloud"
+            ]
+          }
+        ],
+        "reference": "https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/"
+      },
+      "detailsEn": {
+        "version": "v2026",
+        "summary": "Fast, lightweight enterprise PDF editing, OCR, eSign, and AI workspace available in Perpetual and Subscription plans.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Foxit Software Inc. (USA)"
+          },
+          {
+            "label": "Latest Version",
+            "value": "Subscription v2026.2 / Perpetual v14"
+          },
+          {
+            "label": "Standards",
+            "value": "PDF / PDF-A / MS Office / OCR / eSign"
+          },
+          {
+            "label": "Licensing",
+            "value": "Perpetual (One-Time) & Annual Subscription"
+          }
+        ],
+        "comparison": "Latest Foxit PDF Editor Plan Comparison\nCapability | PDF Editor (Perpetual) (v14 One-Time) | PDF Editor (Sub) (v2026 Annual) | PDF Editor+ (Sub) (Recommended)\nLicense Model | One-Time (Desktop) | Annual Subscription | Annual Subscription\nSupported Platforms | Windows or macOS | Windows / macOS / Web | Desktop + Web + Mobile\nEdit Text/Images, Organize & Convert Office | ✓ | ✓ | ✓\nOCR Recognition, Forms & Document Compare | ✓ | ✓ | ✓\nEncryption, Permissions & Digital Signatures | ✓ | ✓ | ✓\nContinuous Major Feature Updates | — | ✓ | ✓\nFoxit AI Assistant & AI Workspace | Desktop Baseline | Monthly AI Credits | Full AI + Smart Redact\nBuilt-in Foxit eSign Workflows | — | — | ✓\nAI Smart Redact for PII Data | — | — | ✓\nFoxit Cloud / DMS Storage | No Expanded Cloud | 20 GB Cloud | Up to 150 GB Cloud\nhttps://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/"
+      },
       "salesPitch": "แนะนำ Foxit PDF Editor โปรแกรมจัดการและแก้ไขไฟล์ PDF ระดับองค์กรที่ทำงานไวและคุ้มค่ากว่าเดิมค่ะ :\n• ใช้งานง่ายคุ้นมือ : หน้าตา Ribbon คล้าย Microsoft Office แก้ไขข้อความ แปลงไฟล์ Word/Excel และทำ OCR ได้แม่นยำ\n• ยืดหยุ่นตามงบองค์กร : เลือกได้ทั้งแบบซื้อขาด Perpetual v14 และแบบรายปี Subscription v2026\n• ครบเครื่องในรุ่น Editor+ : ใช้งานได้ทั้งคอม เว็บ มือถือ พร้อม Foxit eSign และ AI Smart Redact ปกปิดข้อมูลลับอัตโนมัติ\n• ควบคุมสิทธิ์ง่าย : รุ่นองค์กรจัดการผู้ใช้งานผ่าน Admin Console และรองรับมาตรฐานความปลอดภัยระดับสากล\nสนใจทดลองใช้ฟรี 14 วัน หรือขอใบเสนอราคาเปรียบเทียบแผน แจ้งได้เลยนะคะ",
       "resources": {
         "install": [
@@ -3686,6 +4763,130 @@
         "Premium Package"
       ],
       "editionComparisonSummary": "สรุปการเปรียบเทียบแพ็กเกจ Sitearound เพื่อประกอบการพิจารณาค่ะ :\n• Free Package : เริ่มต้นใช้งานได้ฟรี (1 โครงการ, 5 ผู้ใช้, 100 GB) ครบฟีเจอร์พื้นฐาน RFI, Submittal, Inspection, Work Order และ Analytics Report\n• Standard Package (แนะนำ) : เพิ่ม Document Management, Online Markup บนแบบ, Schedule, Inspection Test Plan (ITP) และบริการ Onsite Implementation\n• Premium Package : ครบทุกอย่างใน Standard พร้อมเชื่อมต่อ Construction IoT / AI Camera, API Integration และ Digital Twin 360 View\nแจ้งจำนวนโครงการและผู้ใช้งานได้เลยนะคะ เดี๋ยวช่วยประสานงานนัดสาธิตระบบให้ค่ะ",
+      "comparison": {
+        "title": "Compare แพ็กเกจ Sitearound CM",
+        "columns": [
+          {
+            "label": "Free Package",
+            "tag": "เริ่มต้น"
+          },
+          {
+            "label": "Standard Package",
+            "tag": "แนะนำ",
+            "featured": true
+          },
+          {
+            "label": "Premium Package",
+            "tag": "องค์กร & IoT"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "โควตาการใช้งานเริ่มต้น",
+            "values": [
+              "1 โครงการ / 5 ผู้ใช้ / 100GB",
+              "ตามขนาดโครงการ/องค์กร",
+              "รองรับหลายโครงการเต็มรูปแบบ"
+            ]
+          },
+          {
+            "feature": "ระบบ RFI, Submittal และแม่แบบไม่จำกัด",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Inspection, Work Order และ Analytics Report",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Document Management จัดการแบบและเวอร์ชัน",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Online Markup ขีดเขียนคอมเมนต์บนแบบออนไลน์",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "Schedule Management & Inspection Test Plan (ITP)",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "บริการ Onsite Implementation ติดตั้งและสอนทีม",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "เชื่อมต่อ Construction IoT & AI Camera (Customize)",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "เชื่อมต่อระบบภายนอกผ่าน API (Customize)",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "Digital Twin & 360 View Solution",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          }
+        ],
+        "reference": "https://www.sitearound.com/pricing/"
+      },
+      "detailsEn": {
+        "version": "Cloud SaaS",
+        "summary": "All-in-one cloud construction and facility management platform integrating CM, FM, digital inspections, and site IoT.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Swift Dynamics Co., Ltd. (Thailand)"
+          },
+          {
+            "label": "Platform",
+            "value": "Cloud SaaS (Web Portal & Mobile App)"
+          },
+          {
+            "label": "Core Modules",
+            "value": "Sitearound CM / FM / IoT & AI Camera"
+          },
+          {
+            "label": "Licensing",
+            "value": "Cloud Subscription (Free / Standard / Premium)"
+          }
+        ],
+        "comparison": "Sitearound Package Comparison\nCapability | Free Package (Starter) | Standard Package (Recommended) | Premium Package (Enterprise & IoT)\nProject & User Capacity | 1 Project / 5 Users / 100GB | Scalable by Project | Enterprise Multi-Project\nRFI, Submittals & Unlimited Templates | ✓ | ✓ | ✓\nInspection, Work Orders & Analytics Reports | ✓ | ✓ | ✓\nCentralized Document Management | — | ✓ | ✓\nOnline Drawing Markup Collaboration | — | ✓ | ✓\nSchedule Management & Inspection Test Plan (ITP) | — | ✓ | ✓\nOnsite Implementation & Onboarding | — | ✓ | ✓\nIoT Sensors & AI Camera Integration (Custom) | — | — | ✓\nCustom External API Integration | — | — | ✓\nDigital Twin & 360 View Solution | — | — | ✓\nhttps://www.sitearound.com/pricing/"
+      },
       "salesPitch": "แนะนำ SITE AROUND แพลตฟอร์มบริหารและควบคุมงานก่อสร้างบนคลาวด์แบบครบวงจรค่ะ :\n• คุมเอกสารและแบบก่อสร้าง : จัดการ RFI, Submittal, Document Control และขีดเขียน Online Markup ได้จากทุกที่\n• ตรวจงานและติดตาม Defect ไว : ทำ Inspection / ITP และออก Work Order ผ่านแอปมือถือพร้อม Dashboard รายงานเรียลไทม์\n• เริ่มต้นง่ายไม่ต้องลงเซิร์ฟเวอร์ : ใช้งานผ่านเว็บเบราว์เซอร์และแอปมือถือได้ทันที มีทั้ง Free, Standard และ Premium Package\n• รองรับ Smart Construction : เชื่อมต่ออุปกรณ์ IoT, กล้อง AI Camera และต่อยอดบริหารอาคารด้วย Sitearound FM ได้\nหากต้องการนัดสาธิตระบบ (Demo) ตามรูปแบบโครงการของทีม แจ้งวันเวลาที่สะดวกได้เลยนะคะ",
       "resources": {
         "install": [
@@ -3869,6 +5070,114 @@
         "Studio"
       ],
       "editionComparisonSummary": "สรุปเปรียบเทียบรุ่น SketchUp เพื่อประกอบการเลือกค่ะ :\n• SketchUp Go : ใช้งานบนเบราว์เซอร์และ iPad เหมาะกับงานสเก็ตช์เร็วและพรีเซนต์นอกสถานที่\n• SketchUp Pro (แนะนำ) : ครบทั้ง Desktop (Win/macOS), LayOut ทำแบบ 2D, 3D Warehouse และติดตั้งปลั๊กอิน Extension Warehouse ได้เต็มรูปแบบ\n• SketchUp Studio : ครบทุกฟีเจอร์ใน Pro พร้อม V-Ray เรนเดอร์ภาพเสมือนจริง, Scan Essentials (Point Cloud) และ Revit Importer (Windows)\nหากต้องการเทียบสเปกหรือขอใบเสนอราคา แจ้งจำนวนสิทธิ์ที่ใช้งานได้เลยนะคะ",
+      "comparison": {
+        "title": "Compare รุ่น SketchUp (Go / Pro / Studio)",
+        "columns": [
+          {
+            "label": "Go",
+            "tag": "Web & iPad"
+          },
+          {
+            "label": "Pro",
+            "tag": "แนะนำ",
+            "featured": true
+          },
+          {
+            "label": "Studio",
+            "tag": "BIM & V-Ray"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "ใช้งานบน Web & iPad + Trimble Connect",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "SketchUp Desktop (Windows / macOS)",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "LayOut ทำแบบ 2D และ Style Builder",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ติดตั้งปลั๊กอิน Extension Warehouse",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "วิเคราะห์สภาพอากาศ PreDesign",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "V-Ray for SketchUp เรนเดอร์ Photorealistic",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "Scan Essentials นำเข้า Point Cloud",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "Revit Importer นำเข้าไฟล์ .RVT โดยตรง",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          }
+        ],
+        "reference": "https://www.sketchup.com/plans-and-pricing"
+      },
+      "detailsEn": {
+        "version": "Pro / Studio",
+        "summary": "Intuitive 3D modeling software for architecture, interior design, and construction with 3D Warehouse and Extensions.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Trimble Inc. (USA)"
+          },
+          {
+            "label": "Editions",
+            "value": "SketchUp Go / Pro / Studio (Win & macOS)"
+          },
+          {
+            "label": "Ecosystem",
+            "value": "3D Warehouse, Extension Warehouse & LayOut"
+          },
+          {
+            "label": "Licensing",
+            "value": "Annual Subscription via Trimble ID"
+          }
+        ],
+        "comparison": "Compare SketchUp Editions (Go / Pro / Studio)\nFeature Comparison | Go (Web & iPad) | Pro (Recommended) | Studio (BIM & V-Ray)\nSketchUp for Web & iPad + Trimble Connect | ✓ | ✓ | ✓\nSketchUp Desktop (Windows / macOS) | — | ✓ | ✓\nLayOut 2D Documentation & Style Builder | — | ✓ | ✓\nExtension Warehouse Plugins | — | ✓ | ✓\nPreDesign Climate Analysis | — | ✓ | ✓\nV-Ray for SketchUp Photorealistic Render | — | — | ✓\nScan Essentials (Point Cloud Import) | — | — | ✓\nRevit Importer (.RVT Direct Import) | — | — | ✓\nhttps://www.sketchup.com/plans-and-pricing"
+      },
       "salesPitch": "แนะนำ SketchUp ซอฟต์แวร์ขึ้นโมเดล 3D ที่ใช้งานง่ายและรวดเร็วที่สุดสำหรับงานออกแบบค่ะ :\n• ขึ้นงานไว : สร้างแนวคิดและปรับแก้โมเดล 3 มิติพร้อมทำแบบ 2D ด้วย LayOut ในชุดเดียว\n• คลังโมเดลและปลั๊กอินขนาดใหญ่ : เข้าถึง 3D Warehouse และ Extension Warehouse ได้ทันที\n• ยืดหยุ่นตามทีม : เลือกได้ตั้งแต่ SketchUp Pro ไปจนถึง Studio ที่รวม V-Ray และ Scan Essentials\nสนใจทดลองใช้งานฟรีหรือขอใบเสนอราคา แจ้งได้เลยนะคะ",
       "resources": {
         "install": [
@@ -4147,6 +5456,98 @@
         "Business"
       ],
       "editionComparisonSummary": "สรุปการเปรียบเทียบแพ็กเกจ Matterport Cloud :\n• Starter : เหมาะสำหรับเริ่มต้นสแกนด้วยมือถือหรือกล้อง 360° ทำ Virtual Tour 3D\n• Professional (แนะนำ) : รองรับกล้อง Matterport Pro3 LiDAR พร้อมส่งออกไฟล์ Point Cloud (.E57), MatterPak และ BIM (.RVT/.DWG)\n• Business : สำหรับองค์กรที่มีหลายโครงการ รองรับ Active Spaces และผู้ใช้งานจำนวนมาก\nหากไม่สะดวกซื้อกล้องเอง สามารถใช้บริการสแกนหน้างาน AppliCAD Capture Service ได้ทันทีค่ะ",
+      "comparison": {
+        "title": "Compare แผน Matterport Cloud",
+        "columns": [
+          {
+            "label": "Starter",
+            "tag": "เริ่มต้น"
+          },
+          {
+            "label": "Professional",
+            "tag": "แนะนำ",
+            "featured": true
+          },
+          {
+            "label": "Business",
+            "tag": "องค์กร"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "สร้างโมเดล 3D Dollhouse & Virtual Tour",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "ใช้งานร่วมกับกล้อง Matterport Pro3 / Pro2",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "สั่งซื้อไฟล์ MatterPak & Point Cloud (.E57)",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "สั่งทำไฟล์ BIM (.RVT / .DWG) สำหรับ As-Built",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "บริหารสิทธิ์ทีมงานหลายคนและแชร์ลิงก์ส่วนตัว",
+            "values": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "โควตาพื้นที่ Active Spaces สูงสุดระดับองค์กร",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          }
+        ],
+        "reference": "https://matterport.com/plans"
+      },
+      "detailsEn": {
+        "version": "3D Digital Twin",
+        "summary": "3D Digital Twin reality capture platform, Matterport Pro3 LiDAR camera, and AppliCAD Capture Service.",
+        "keyInfo": [
+          {
+            "label": "Developer",
+            "value": "Matterport (CoStar Group)"
+          },
+          {
+            "label": "Core Solutions",
+            "value": "3D Digital Twin, Pro3 LiDAR & Capture Service"
+          },
+          {
+            "label": "Deliverables",
+            "value": "3D Walkthrough, E57 Point Cloud, MatterPak, BIM (.RVT)"
+          },
+          {
+            "label": "Licensing",
+            "value": "Cloud Subscription + On-site Capture Service"
+          }
+        ],
+        "comparison": "Compare Matterport Cloud Plans\nFeature Comparison | Starter (Entry) | Professional (Recommended) | Business (Enterprise)\n3D Dollhouse & Interactive Virtual Tour | ✓ | ✓ | ✓\nMatterport Pro3 / Pro2 Camera Support | — | ✓ | ✓\nMatterPak & E57 Point Cloud Add-ons | — | ✓ | ✓\nBIM File (.RVT / .DWG) Ordering | — | ✓ | ✓\nMulti-user Roles & Private Sharing | — | ✓ | ✓\nHigh-volume Enterprise Active Spaces | — | — | ✓\nhttps://matterport.com/plans"
+      },
       "salesPitch": "แนะนำโซลูชัน Matterport 3D Digital Twin & AppliCAD Capture Service ค่ะ :\n• เก็บสภาพหน้างานจริงเป็น 3D Virtual Tour พร้อมวัดระยะออนไลน์ ลดเวลาสำรวจหน้างานซ้ำ\n• ส่งออกไฟล์ Point Cloud (.E57) และ BIM (.RVT/.DWG) เพื่อนำไปทำแบบ As-Built ต่อได้ทันที\n• มีทั้งจำหน่ายกล้อง Matterport Pro3 พร้อมแพ็กเกจ Cloud และบริการรับจ้างสแกน AppliCAD Capture Service\nสนใจดูพอร์ตงานสแกนหรือประเมินพื้นที่โครงการ แจ้งขนาดพื้นที่ได้เลยนะคะ",
       "resources": {
         "install": [
@@ -4263,6 +5664,90 @@
         "PicPick"
       ],
       "editionComparisonSummary": "สรุปการใช้งานโปรแกรมช่วยงานทั่วไป 3 ตัวหลัก :\n• TeamViewer : รีโมตช่วยเหลือลูกค้า (มีทั้ง Windows 10+ และ macOS 13+)\n• Camtasia 2019 : อัดหน้าจอและตัดต่อวิดีโอสอนใช้งาน (มี Key ในชุด)\n• PicPick : จับภาพหน้าจอและมาร์กอัปจุดสำคัญเพื่อทำคู่มือหรือรายงานปัญหา",
+      "comparison": {
+        "title": "Compare โปรแกรมช่วยงานทั่วไป",
+        "columns": [
+          {
+            "label": "Camtasia 2019",
+            "tag": "วิดีโอ"
+          },
+          {
+            "label": "TeamViewer",
+            "tag": "รีโมต",
+            "featured": true
+          },
+          {
+            "label": "PicPick",
+            "tag": "แคปจอ"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "รีโมตควบคุมหน้าจอช่วยลูกค้า",
+            "values": [
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "feature": "บันทึกวิดีโอหน้าจอและตัดต่อคลิปสอน",
+            "values": [
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "feature": "จับภาพหน้าจอ ใส่ลูกศรและกรอบข้อความ",
+            "values": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "feature": "รองรับ Windows 10 ขึ้นไป",
+            "values": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "feature": "รองรับ macOS 13 ขึ้นไป",
+            "values": [
+              false,
+              true,
+              false
+            ]
+          }
+        ],
+        "reference": "https://www.teamviewer.com/"
+      },
+      "detailsEn": {
+        "version": "Support Utilities",
+        "summary": "General support and productivity utilities for sales and technical teams: Camtasia 2019, TeamViewer, and PicPick.",
+        "keyInfo": [
+          {
+            "label": "Category",
+            "value": "General Support & Utility Tools"
+          },
+          {
+            "label": "Included Apps",
+            "value": "Camtasia 2019, TeamViewer, and PicPick"
+          },
+          {
+            "label": "OS Support",
+            "value": "Windows 10+ and macOS 13+ (TeamViewer)"
+          },
+          {
+            "label": "Primary Uses",
+            "value": "Remote support, screen recording, and annotated screenshots"
+          }
+        ],
+        "comparison": "Compare Utility Tools\nUse Case | Camtasia 2019 (Video) | TeamViewer (Remote) | PicPick (Capture)\nRemote desktop customer support | — | ✓ | —\nScreen recording & tutorial editing | ✓ | — | —\nScreenshot capture with callouts & arrows | — | — | ✓\nWindows 10+ support | ✓ | ✓ | ✓\nmacOS 13+ support | — | ✓ | —\nhttps://www.teamviewer.com/"
+      },
       "salesPitch": "ลิงก์โปรแกรมช่วยงานทั่วไปสำหรับส่งลูกค้าและทีมงาน :\n• TeamViewer (Windows / macOS) : สำหรับรีโมตช่วยติดตั้งและแก้ปัญหา\n• PicPick (Windows) : สำหรับแคปหน้าจอทำคู่มือ\n• Camtasia 2019 : สำหรับอัดและตัดต่อวิดีโอสอนใช้งาน",
       "resources": {
         "install": [

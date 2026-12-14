@@ -626,6 +626,10 @@
             display: block;
         }
 
+        .legacy-version:not(.open) .dl-drawer { display:none }
+        .legacy-version .dl-ver-item, .legacy-version .dl-ver-actions { flex-wrap:wrap }
+        .legacy-version .dl-ver-info { min-width:0; overflow-wrap:anywhere }
+        .legacy-version .dl-ver-title, .legacy-version .dl-ver-sub { white-space:normal }
         .dl-ver-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3290,7 +3294,7 @@
     </footer>
 
     <script src="../cms-overrides.js?v=20261214_v1"></script>
-    <script src="../navbar.js?v=20261214_v13"></script>
+    <script src="../navbar.js?v=20261214_v14"></script>
     <script>
         renderNavbar('../');
     </script>
@@ -5785,6 +5789,19 @@
             }
         };
 
+        function normalizeArchicadTable(det) {
+            if (Array.isArray(det.compareCols)) return;
+            const cols = det.compareCols;
+            det.compareFeatureCol = cols.feature;
+            det.compareCols = [
+                {label: cols.studio},
+                {label: cols.collab, featured: true, tag: cols.collabTag},
+                {label: cols.max}
+            ];
+            det.compareRows = det.compareRows.map(r => ({feature:r.feature, values:[r.studio, r.collab, r.max]}));
+        }
+        ['th','en'].forEach(lang=>normalizeArchicadTable(PAGE_DATA[lang].details));
+
         let currentLang = ((localStorage.getItem('ci3d_lang') || localStorage.getItem('ci3d_archicad_lang')) === 'en') ? 'en' : 'th';
         let emailAttachments = [];
         let activeEmailTemplate = 'overview';
@@ -5824,7 +5841,7 @@
                 ? `${sub.title}\n${sub.btnLabel2} : ${sub.url2}\n${btn1Label} : ${sub.url}`
                 : sub.url;
             return `
-                <div class="dl-ver-item" data-subsearch="${escapeAttr((sub.title + ' ' + (sub.sub || '') + ' ' + btn1Label + ' ' + (sub.btnLabel2 || '')).toLowerCase())}">
+                <div class="dl-ver-item" data-subsearch="${escapeHtml((sub.title + ' ' + (sub.sub || '') + ' ' + btn1Label + ' ' + (sub.btnLabel2 || '')).toLowerCase())}">
                     <div class="dl-ver-info">
                         <div class="dl-ver-title">${sub.latest ? '<span class="dl-latest-dot" aria-hidden="true"></span>' : ''}<span>${escapeHtml(sub.title)}</span></div>
                         ${sub.sub ? `<div class="dl-ver-sub">${escapeHtml(sub.sub)}</div>` : ''}
@@ -5832,7 +5849,7 @@
                     <div class="dl-ver-actions">
                         <a href="${escapeHtml(sub.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
                         ${btn2Html}
-                        <button type="button" class="dl-mini-copy" title="${escapeAttr(copyLabel)}" aria-label="${escapeAttr(copyLabel)}" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">${COPY_ICON}</button>
+                        <button type="button" class="dl-mini-copy" title="${escapeAttr(copyLabel)}" aria-label="${escapeAttr(copyLabel)}" data-copy="${escapeHtml(copyPayload)}" onclick="copyToClipboard(event,this.dataset.copy)">${COPY_ICON}</button>
                     </div>
                 </div>
             `;
@@ -5849,7 +5866,11 @@
                 ? `${item.title}\n${item.btnLabel2} : ${item.url2}\n${btn1Label} : ${item.url}`
                 : item.url;
             const hasDrawer = Array.isArray(item.subItems) && item.subItems.length > 0;
-            const actionsHtml = hasDrawer ? '' : `
+            const actionsHtml = item.legacy ? `
+                    <button type="button" class="dl-drawer-toggle" aria-expanded="false" onclick="toggleInstallDrawer(this)">
+                        ${currentLang==='th'?'รายการดาวน์โหลด':'Downloads'}
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    </button>` : hasDrawer ? '' : `
                     <div class="row-actions">
                         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
                         ${btn2Html}
@@ -5888,7 +5909,7 @@
                 : '';
 
             return `
-                <div class="dl-card-wrap open" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
+                <div class="dl-card-wrap ${item.legacy?'legacy-version':'open'}" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
                     ${rowHtml}
                     <div class="dl-drawer">
                         <div class="dl-ver-grid">
@@ -5900,10 +5921,36 @@
             `;
         }
 
+        function archicadDownloadCards(tabKey,group) {
+            if (tabKey !== 'install' || group.id !== 'legacy') return group.items;
+            // Keep individual files in the CMS, search data and email picker.
+            const versions = new Map(), cards = [];
+            for (const item of group.items) {
+                const match = /(?:Archicad|AC)\s*(1[7-9]|2[0-5])\b/i.exec(item.title);
+                if (!match || item.subItems?.length || item.subResources?.length) {
+                    cards.push(item);
+                    continue;
+                }
+                const version = match[1];
+                if (!versions.has(version)) {
+                    const card = {id:'legacy-'+version, title:'Archicad '+version, img:item.img, logoType:item.logoType, subItems:[], legacy:true};
+                    versions.set(version,card);
+                    cards.push(card);
+                }
+                const card = versions.get(version);
+                card.subItems.push({...item, sub:item.desc || item.sub});
+                card.desc = card.subItems.length + (currentLang==='th' ? ' รายการ' : card.subItems.length===1 ? ' item' : ' items');
+            }
+            return cards;
+        }
+
         function renderGroupedTabSection(tabKey, sectionId, dataObj, defaultBtnLabel, copyLabel) {
             if (!window.__activeGroupCats) window.__activeGroupCats = {};
-            if (!window.__activeGroupCats[tabKey]) window.__activeGroupCats[tabKey] = 'all';
-            const activeCat = window.__activeGroupCats[tabKey];
+            const groups = dataObj.groups;
+            const previous = window.__activeGroupCats[tabKey];
+            const activeCat = groups.some(g=>g.id===previous) ? previous :
+                (dataObj?.hideAll && groups.length ? groups[0].id : 'all');
+            window.__activeGroupCats[tabKey] = activeCat;
             const totalCount = dataObj.groups.reduce((sum, g) => sum + g.items.length, 0);
             const filterInputId = `filter_${tabKey}`;
 
@@ -5913,7 +5960,7 @@
                     <input type="text" class="quick-filter" id="${filterInputId}" placeholder="${escapeHtml(dataObj.filterPlaceholder || '')}" oninput="filterGroupedTab('${tabKey}', '${sectionId}')">
                 </div>
                 <div class="dl-sub-tabs" role="tablist">
-                    <button type="button" class="dl-sub-tab ${activeCat === 'all' ? 'active' : ''}" data-cat="all" onclick="setGroupedTabCategory('${tabKey}', '${sectionId}', 'all')">
+                    <button type="button" style="${dataObj?.hideAll ? 'display:none' : ''}" class="dl-sub-tab ${activeCat === 'all' ? 'active' : ''}" data-cat="all" onclick="setGroupedTabCategory('${tabKey}', '${sectionId}', 'all')">
                         <span>${escapeHtml(dataObj.allTabLabel || 'ทั้งหมด')}</span>
                         <span class="dl-sub-cnt">${totalCount}</span>
                     </button>
@@ -5933,7 +5980,7 @@
                                 <span class="dl-group-pill ${escapeHtml(group.color || 'blue')}">${group.items.length} ${escapeHtml(dataObj.unitLabel || '')}</span>
                             </div>
                             <div class="list-wrapper">
-                                ${group.items.map(item => renderGroupedCard(item, defaultBtnLabel, copyLabel)).join('')}
+                                ${archicadDownloadCards(tabKey,group).map(item => renderGroupedCard(item, defaultBtnLabel, copyLabel)).join('')}
                             </div>
                         </div>
                     `).join('')}
@@ -5946,6 +5993,7 @@
             const wrap = btn.closest('.dl-card-wrap');
             if (!wrap) return;
             const isOpen = wrap.classList.toggle('open');
+            wrap.dataset.expanded=String(isOpen);
             btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
         window.toggleInstallDrawer = toggleInstallDrawer;
@@ -6034,19 +6082,15 @@
                         <table class="compare-table">
                             <thead>
                                 <tr>
-                                    <th>${escapeHtml(det.compareCols.feature)}</th>
-                                    <th class="center">${escapeHtml(det.compareCols.studio)}</th>
-                                    <th class="center col-featured">${escapeHtml(det.compareCols.collab)}<span class="tier-tag">${escapeHtml(det.compareCols.collabTag)}</span></th>
-                                    <th class="center">${escapeHtml(det.compareCols.max)}</th>
+                                    <th>${escapeHtml(det.compareFeatureCol)}</th>
+                                    ${det.compareCols.map(col=>`<th class="center ${col.featured?'col-featured':''}">${escapeHtml(col.label)}${col.tag?`<span class="tier-tag">${escapeHtml(col.tag)}</span>`:''}</th>`).join('')}
                                 </tr>
                             </thead>
                             <tbody>
                                 ${det.compareRows.map(r => `
                                     <tr>
                                         <td>${escapeHtml(r.feature)}</td>
-                                        <td class="center">${renderCompareCell(r.studio)}</td>
-                                        <td class="center col-featured">${renderCompareCell(r.collab)}</td>
-                                        <td class="center">${renderCompareCell(r.max)}</td>
+                                        ${r.values.map((value,i)=>`<td class="center ${det.compareCols[i]?.featured?'col-featured':''}">${renderCompareCell(value)}</td>`).join('')}
                                     </tr>
                                 `).join('')}
                             </tbody>
@@ -6365,7 +6409,12 @@
                     if (!filter) {
                         wrap.style.display = 'block';
                         subEls.forEach(se => { se.style.display = 'flex'; });
-                        if (hasDrawer) wrap.classList.add('open');
+                        if (hasDrawer) {
+                            const toggle=wrap.querySelector('.dl-drawer-toggle');
+                            const expanded=!toggle || wrap.dataset.expanded==='true';
+                            wrap.classList.toggle('open',expanded);
+                            toggle?.setAttribute('aria-expanded',String(expanded));
+                        }
                         visibleCount++;
                     } else {
                         const mainMatch = mainText.indexOf(filter) > -1;
@@ -7546,11 +7595,10 @@
                 ? `<span style="color:#059669;font-weight:700;${OUTLOOK_MSO_FONT}font-size:15pt;">&#10003;</span>`
                 : (val === false ? `<span style="color:#94a3b8;${OUTLOOK_MSO_FONT}font-size:15pt;">No</span>` : escapeHtml(val));
             const renderVal = lang === 'en' ? cellValEn : cellVal;
-            const titleCompare = lang === 'en' ? 'Archicad 30 Subscription Plan Comparison' : 'สรุปตารางเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด';
-            const introCompare = lang === 'en'
-                ? 'Here is a side-by-side comparison of Archicad Studio, Collaborate, and Max to help select the right plan for your team :'
-                : 'ขอส่งตารางสรุปเปรียบเทียบความสามารถของแต่ละรุ่น (Studio, Collaborate และ Max) เพื่อประกอบการเลือกรุ่นที่เหมาะสมกับทีมค่ะ';
-            const refText = lang === 'en' ? 'Official Graphisoft Plans Page' : 'ตรวจสอบรายละเอียดแผนการใช้งานบนเว็บไซต์ทางการ Graphisoft';
+            const titleCompare = det.compareTitle;
+            const introCompare = det.compareCols.map(col=>col.label).join(' · ');
+            const refText = det.compareRefLabel;
+            const plansLink = escapeHtml(det.compareRefUrl);
 
             return baseWrap(`
                 <p style="${OUTLOOK_P_STYLE}">${greetHtml}</p>
@@ -7559,24 +7607,20 @@
                 <table width="100%" cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#cbd5e1;${OUTLOOK_BODY_STYLE}margin-bottom:10pt;">
                     <thead>
                         <tr style="background:#f1f5f9;">
-                            <th align="left" style="${OUTLOOK_TH_STYLE}">${escapeHtml(det.compareCols.feature)}</th>
-                            <th align="center" style="${OUTLOOK_TH_STYLE}">${escapeHtml(det.compareCols.studio)}</th>
-                            <th align="center" style="${OUTLOOK_TH_STYLE}background:#dbeafe;color:#1d4ed8;">${escapeHtml(det.compareCols.collab)} (${escapeHtml(det.compareCols.collabTag)})</th>
-                            <th align="center" style="${OUTLOOK_TH_STYLE}">${escapeHtml(det.compareCols.max)}</th>
+                            <th align="left" style="${OUTLOOK_TH_STYLE}">${escapeHtml(det.compareFeatureCol)}</th>
+                            ${det.compareCols.map(col=>`<th align="center" style="${OUTLOOK_TH_STYLE}${col.featured?'background:#dbeafe;color:#1d4ed8;':''}">${escapeHtml(col.label)}${col.tag?' ('+escapeHtml(col.tag)+')':''}</th>`).join('')}
                         </tr>
                     </thead>
                     <tbody>
                         ${det.compareRows.map(r => `
                             <tr>
                                 <td style="${OUTLOOK_CELL_STYLE}font-weight:700;color:#0f172a;">${escapeHtml(r.feature)}</td>
-                                <td align="center" style="${OUTLOOK_CELL_STYLE}">${renderVal(r.studio)}</td>
-                                <td align="center" style="${OUTLOOK_CELL_STYLE}background:#f8fbff;">${renderVal(r.collab)}</td>
-                                <td align="center" style="${OUTLOOK_CELL_STYLE}">${renderVal(r.max)}</td>
+                                ${r.values.map((v,i)=>`<td align="center" style="${OUTLOOK_CELL_STYLE}${det.compareCols[i]?.featured?'background:#f8fbff;':''}">${renderVal(v)}</td>`).join('')}
                             </tr>
                         `).join('')}
                     </tbody>
                 </table>
-                <p style="${OUTLOOK_P_STYLE}">${escapeHtml(refText)} : <a href="${OFFICIAL_PRICING_URL}" target="_blank" style="${OUTLOOK_LINK_STYLE}">${OFFICIAL_PRICING_URL}</a></p>
+                <p style="${OUTLOOK_P_STYLE}">${escapeHtml(refText)} <a href="${plansLink}" target="_blank" style="${OUTLOOK_LINK_STYLE}">${plansLink}</a></p>
                 ${bannerHtml}
                 ${linksHtml}
                 ${sigHtml}
@@ -8038,9 +8082,16 @@
                 const d = PAGE_DATA[lang];
                 if (!d) return;
                 const lOv = pOv[lang] || pOv;
+                if (lOv.details) {
+                    d.details = {...d.details, ...lOv.details};
+                    d.heroDesc = lOv.heroDesc ?? d.heroDesc;
+                    d.versionPill = lOv.versionPill ?? d.versionPill;
+                }
                 ['install', 'trial', 'docs', 'sales'].forEach(tabKey => {
                     if (lOv[tabKey] && Array.isArray(lOv[tabKey].groups)) {
-                        d[tabKey] = Object.assign({}, d[tabKey] || {}, { groups: lOv[tabKey].groups });
+                        const tab = d[tabKey] = {...d[tabKey],groups:lOv[tabKey].groups};
+                        if (lOv[tabKey].allTabLabel) tab.allTabLabel = lOv[tabKey].allTabLabel;
+                        tab.hideAll = !!lOv[tabKey].hideAll;
                     }
                 });
                 if (Array.isArray(lOv.faq)) {

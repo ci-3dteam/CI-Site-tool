@@ -93,9 +93,16 @@
             const d = CFG[lang];
             if (!d) return;
             const lOv = pOv[lang] || pOv;
+            if (lOv.details) {
+                d.details = {...d.details, ...lOv.details};
+                d.heroDesc = lOv.heroDesc ?? d.heroDesc;
+                d.versionPill = lOv.versionPill ?? d.versionPill;
+            }
             ['install', 'trial', 'docs', 'sales'].forEach(tabKey => {
                 if (lOv[tabKey] && Array.isArray(lOv[tabKey].groups)) {
-                    d[tabKey] = Object.assign({}, d[tabKey] || {}, { groups: lOv[tabKey].groups });
+                    const tab = d[tabKey] = {...d[tabKey],groups:lOv[tabKey].groups};
+                    if (lOv[tabKey].allTabLabel) { tab.allTabLabel = lOv[tabKey].allTabLabel; tab.customAll = true; }
+                    tab.hideAll = !!lOv[tabKey].hideAll;
                 }
             });
             if (Array.isArray(lOv.faq)) {
@@ -572,7 +579,7 @@
 
     function normalizeGroups(tabObj, defaultTitle, defaultColor) {
         if (!tabObj) return [];
-        if (Array.isArray(tabObj.groups) && tabObj.groups.length > 0) return tabObj.groups;
+        if (Array.isArray(tabObj.groups)) return tabObj.groups;
         if (Array.isArray(tabObj.items) && tabObj.items.length > 0) {
             return [{ id: 'main', color: defaultColor || 'blue', tabLabel: defaultTitle, title: defaultTitle, items: tabObj.items }];
         }
@@ -667,19 +674,21 @@
 
     function renderGroupedTabSection(tabKey, sectionId, dataObj, fallbackHeading, defaultBtnLabel, copyLabel) {
         if (!window.__activeGroupCats) window.__activeGroupCats = {};
-        if (!window.__activeGroupCats[tabKey]) window.__activeGroupCats[tabKey] = 'all';
-        const activeCat = window.__activeGroupCats[tabKey];
         const groups = normalizeGroups(dataObj, fallbackHeading, 'blue');
+        const previous = window.__activeGroupCats[tabKey];
+        const activeCat = groups.some(g=>g.id===previous) ? previous :
+            (dataObj?.hideAll && groups.length ? groups[0].id : 'all');
+        window.__activeGroupCats[tabKey] = activeCat;
         const totalCount = groups.reduce((sum, g) => sum + (g.items || []).length, 0);
         const filterInputId = `filter_${tabKey}`;
         const allLabel = (dataObj && dataObj.allTabLabel) || (currentLang === 'en' ? 'All' : 'ทั้งหมด');
         const unitLabel = (dataObj && dataObj.unitLabel) || (currentLang === 'en' ? 'items' : 'รายการ');
         const ph = (dataObj && dataObj.filterPlaceholder) || (currentLang === 'en' ? 'Search...' : 'ค้นหา...');
 
-        const showSubTabs = groups.length > 1;
+        const showSubTabs = groups.length > 1 || (groups.length === 1 && !dataObj?.hideAll && !!dataObj?.customAll);
         const subTabsHtml = showSubTabs ? `
             <div class="dl-sub-tabs" role="tablist">
-                <button type="button" class="dl-sub-tab ${activeCat === 'all' ? 'active' : ''}" data-cat="all" onclick="setGroupedTabCategory('${tabKey}', '${sectionId}', 'all')">
+                <button type="button" style="${dataObj?.hideAll ? 'display:none' : ''}" class="dl-sub-tab ${activeCat === 'all' ? 'active' : ''}" data-cat="all" onclick="setGroupedTabCategory('${tabKey}', '${sectionId}', 'all')">
                     <span>${escapeHtml(allLabel)}</span>
                     <span class="dl-sub-cnt">${totalCount}</span>
                 </button>
@@ -915,7 +924,7 @@
 
         document.getElementById('tab-details').innerHTML = `
             <div class="details-top-bar">
-                <h2 class="section-title">${escapeHtml(ui.detailsHeading)}</h2>
+                <h2 class="section-title">${escapeHtml(det.heading || ui.detailsHeading)}</h2>
                 <div class="details-quick-actions">
                     <a href="#card-compare" class="shortcut-chip compare-jump-chip" onclick="event.preventDefault(); jumpToSection('card-compare')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -935,7 +944,7 @@
                         <span class="key-info-title-icon" aria-hidden="true">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
                         </span>
-                        <span>${escapeHtml(ui.summaryTitle)}</span>
+                        <span>${escapeHtml(det.summaryTitle || ui.summaryTitle)}</span>
                     </h3>
                     <div class="key-info-actions">
                         <button type="button" class="sales-glass-btn" id="openSalesGlassBtn" onclick="openGlassModal()">

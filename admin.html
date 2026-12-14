@@ -1798,8 +1798,8 @@
                 flex-direction: column;
                 height: auto;
                 min-height: 100vh;
-                overflow-x: hidden;
-                overflow-y: auto;
+                overflow-x: clip;
+                overflow-y: visible;
             }
             .main-wrapper {
                 width: 100%;
@@ -2111,6 +2111,46 @@
             .lang-toggle-btn { padding: 0 6px; font-size: 10px; }
         }
     </style>
+<style>
+        .cms-version {border:1px solid var(--border-light);border-radius:12px;padding:0 14px;background:var(--bg-card)}
+        .cms-version summary {padding:13px 0;font-size:15px;cursor:pointer;color:var(--text-main)}
+        .cms-version summary::marker {color:var(--accent)}
+        .cms-version .admin-list {margin-bottom:12px}
+        #categoryEditor {
+            width:min(480px,94vw); margin:auto; padding:22px; border:1px solid var(--border-light);
+            background:var(--bg-card); color:var(--text-main); border-radius:18px; max-height:90dvh;
+        }
+        #categoryEditor::backdrop { background:rgba(7,16,35,.55); backdrop-filter:blur(4px) }
+        #categoryEditor [hidden], #panel-details[hidden] { display:none!important }
+        #catError { color:var(--danger); font-size:13px }
+        .cms-line {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0}
+        .cms-pair,.cms-info {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        .cms-info {grid-template-columns:minmax(120px,1fr) minmax(140px,2fr) auto;margin:8px 0;align-items:center}
+        #panel-details, #panel-details .panel-card {min-width:0;max-width:100%}
+        #panel-details .field,#categoryEditor .field {font-size:13px;color:var(--text-muted);margin:10px 0;min-width:0}
+        #panel-details input:not([type=checkbox]),#categoryEditor input,#categoryEditor select {
+            width:100%;min-width:0;border-radius:9px;border:1px solid var(--border-light);padding:10px 12px;
+            color:var(--text-main);background:var(--bg-input);font:inherit;font-size:14px
+        }
+        #panel-details input:focus,#categoryEditor :is(select,input):focus {outline:2px solid var(--accent);outline-offset:-2px}
+        .cms-scroll {max-width:100%;overflow:auto;margin:12px 0;border:1px solid var(--border-light);border-radius:12px}
+        .cms-table {width:100%;border-spacing:0;font-size:13px}
+        .cms-table :is(th,td) {padding:6px;vertical-align:top;text-align:left;border-bottom:1px solid var(--border-light)}
+        .cms-table :is(th,td):not(:last-child) {min-width:202px}
+        .cms-table th {background:var(--bg-subtle);font-weight:400}
+        .cms-table td:last-child {vertical-align:middle}
+        .cms-save {position:sticky;bottom:8px;z-index:3;padding:12px 16px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:14px}
+        .cms-save span {margin-right:auto}
+        #adminSubTabsWrap .cms-manage {margin-left:auto;flex-shrink:0}
+        @media(max-width:680px){
+            .cms-pair,.cms-info {grid-template-columns:minmax(0,1fr) auto;gap:6px}
+            .cms-pair {display:block}
+            .cms-info input:nth-child(2) {grid-row:2}
+            .cms-info button {grid-column:2;grid-row:1/3}
+            #adminSubTabsWrap .cms-manage {order:-1;margin-left:0}
+            .cms-save {justify-content:flex-end;gap:6px;padding:10px}
+        }
+    </style>
 </head>
 <body class="admin-locked">
     <!-- AUTH GATE -->
@@ -2189,7 +2229,7 @@
                 </li>
                 <li>
                     <a id="navBackup" onclick="switchView('backup')">
-                        <span class="menu-left"><i data-lucide="cloud-upload"></i><span>Publish ออนไลน์ &amp; AI</span></span>
+                        <span class="menu-left"><i data-lucide="cloud-upload"></i><span>สถานะและตั้งค่า GitHub</span></span>
                         <span class="sidebar-cnt" id="sidebarPublishBadge" style="background:rgba(16,185,129,0.14);color:#059669;">LIVE</span>
                     </a>
                 </li>
@@ -2238,9 +2278,9 @@
                         <span class="lang-toggle-code" id="adminLangCode">TH</span>
                     </button>
 
-                    <button type="button" id="btnHeaderPublish" class="btn btn-publish btn-sm" onclick="switchView('backup')" title="Publish ข้อมูลขึ้นเว็บออนไลน์และอัปเดต APP AI">
+                    <button type="button" id="btnHeaderPublish" aria-label="Publish ขึ้นเว็บและอัปเดตฐานความรู้ AI" class="btn btn-publish btn-sm" onclick="handlePublishClick()" title="Publish ข้อมูลขึ้นเว็บออนไลน์และอัปเดต APP AI">
                         <span class="pub-dot" id="headerPublishDot"></span>
-                        <i data-lucide="cloud-upload"></i><span id="headerPublishText">Publish</span>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a4.5 4.5 0 0 1 .4-8.9 7 7 0 0 1 13.4 1.1A4 4 0 0 1 19 17M8 14l4-4 4 4M12 10v12"/></svg><span id="headerPublishText" aria-live="polite">Publish</span>
                     </button>
 
                     <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileDrawer()" aria-label="เปิดเมนูสินค้าและเครื่องมือ" aria-expanded="false">
@@ -2275,13 +2315,15 @@
 
                 <!-- Sub-Tabs Filter (Identical to User Page!) -->
                 <div id="adminSubTabsWrap"></div>
+                <dialog id="categoryEditor" aria-label="จัดการหัวข้อ"></dialog>
+                <form id="panel-details" hidden></form>
 
                 <!-- Add / Edit Item Panel (For Install / Trial / Docs / Sales) -->
                 <div id="panel-item-editor" class="panel-card">
                     <div class="panel-head collapsible-panel-head">
                         <div style="min-width:0;">
                             <h2 class="panel-title" id="itemFormHeading"><i data-lucide="plus-circle"></i> เพิ่มรายการใหม่ในหมวดนี้</h2>
-                            <div class="panel-head-meta">บันทึกแล้วซิงก์เข้าหน้าผู้ใช้ทันที (มาตรฐานโลโก้กรอบขาวเหมือนกันทุกหน้า)</div>
+                            <div class="panel-head-meta">ดูตัวอย่างได้เมื่อโหลดหน้าสินค้าใหม่ในเบราว์เซอร์นี้ กด Publish เพื่อเผยแพร่</div>
                         </div>
                         <button type="button" class="btn btn-primary btn-sm" id="btnToggleItemEditor" onclick="toggleItemEditor()">
                             <i data-lucide="plus"></i><span>เพิ่มรายการใหม่</span>
@@ -2617,10 +2659,10 @@
                         </div>
                         <div style="min-width:0;">
                             <div class="pub-hero-title-row">
-                                <h1 class="pub-hero-title">Publish ออนไลน์ &amp; AI</h1>
+                                <h1 class="pub-hero-title">สถานะการเผยแพร่</h1>
                                 <span class="gh-status-pill" id="ghConnPill">ยังไม่เชื่อมต่อ</span>
                             </div>
-                            <p class="pub-hero-sub">อัปเดตหน้าเว็บ CI-3D TOOLS และฐานข้อมูล APP AI (CI-3D Tools Helper) พร้อมกันในคลิกเดียว</p>
+                            <p class="pub-hero-sub">กด Publish ที่แถบด้านบนครั้งเดียวเพื่ออัปเดตเว็บและฐานความรู้ AI จากข้อมูลที่บันทึกแล้ว</p>
                         </div>
                     </div>
 
@@ -2628,14 +2670,8 @@
                     <div class="pub-sec-head">
                         <h2 class="pub-sec-title">รายละเอียดการเผยแพร่</h2>
                         <div class="pub-sec-actions">
-                            <button type="button" class="btn-pill-soft" onclick="openAppAiAdminModal()">
-                                <i data-lucide="key-round" style="width:14px;height:14px;"></i><span>ตั้งค่า AI & API</span>
-                            </button>
                             <button type="button" class="btn-pill-soft" onclick="openGhConfigModal()">
                                 <i data-lucide="git-branch" style="width:14px;height:14px;"></i><span>ตั้งค่า GitHub</span>
-                            </button>
-                            <button type="button" id="btnPublishNow" class="btn btn-publish btn-sm" onclick="handlePublishClick()">
-                                <i data-lucide="cloud-upload" style="width:15px;height:15px;"></i><span>Publish ขึ้นเว็บ + AI</span>
                             </button>
                         </div>
                     </div>
@@ -2696,7 +2732,7 @@
                                 <tbody>
                                     <tr>
                                         <td>หน้าเว็บ CI-3D TOOLS</td>
-                                        <td>อัปเดตลิงก์ คู่มือ และ FAQ ทุกหน้าสินค้า + ค้นหาหน้าแรก (<code>cms-overrides.js?v=20261214_v1</code>)</td>
+                                        <td>อัปเดตลิงก์ คู่มือ และ FAQ ทุกหน้าสินค้า + ค้นหาหน้าแรก (<code>cms-overrides.js</code>)</td>
                                         <td class="center"><span class="pub-check">✓</span></td>
                                     </tr>
                                     <tr>
@@ -2710,7 +2746,7 @@
                         <div class="pub-table-foot">
                             <span>สำรองข้อมูล &amp; AI Training ออฟไลน์</span>
                             <div class="pub-foot-links">
-                                <button type="button" class="pub-link-btn" onclick="downloadOverridesJs()"><i data-lucide="download" style="width:13px;height:13px;"></i> cms-overrides.js?v=20261214_v1</button>
+                                <button type="button" class="pub-link-btn" onclick="downloadOverridesJs()"><i data-lucide="download" style="width:13px;height:13px;"></i> cms-overrides.js</button>
                                 <button type="button" class="pub-link-btn" onclick="downloadKnowledgeJson()"><i data-lucide="database" style="width:13px;height:13px;"></i> knowledge.json</button>
                                 <button type="button" class="pub-link-btn" onclick="downloadKnowledgeMarkdown('md')"><i data-lucide="file-text" style="width:13px;height:13px;"></i> knowledge.md</button>
                                 <button type="button" class="pub-link-btn" onclick="downloadKnowledgeMarkdown('txt')"><i data-lucide="file-text" style="width:13px;height:13px;"></i> knowledge.txt</button>
@@ -2813,7 +2849,7 @@
                     </div>
                     <select id="adminDefaultAiModel">
                         <option value="app-ai">APP AI (ค่าเริ่มต้น)</option>
-                        <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                        <option value="gemini-2.5-flash">Gemini Flash</option>
                     </select>
                 </div>
 
@@ -2822,7 +2858,7 @@
                         <span id="aiTabDotAppAi" class="ai-cfg-tab-dot"></span><span>APP AI (agent/229)</span>
                     </button>
                     <button type="button" id="aiTabGemini" class="ai-cfg-tab" role="tab" aria-selected="false" onclick="switchAdminAiTab('gemini')">
-                        <span id="aiTabDotGemini" class="ai-cfg-tab-dot"></span><span>Gemini 2.5 Flash</span>
+                        <span id="aiTabDotGemini" class="ai-cfg-tab-dot"></span><span>Gemini Flash</span>
                     </button>
                 </div>
 
@@ -2831,7 +2867,7 @@
                     <div class="ai-cfg-field">
                         <div class="ai-cfg-label-row">
                             <label for="adminAppAiEndpointInput">APP AI Endpoint URL</label>
-                            <span class="ai-cfg-tag">ตอบสด agent/229</span>
+                            <span class="ai-cfg-tag">ตอบสนอง agent/229</span>
                         </div>
                         <input type="url" id="adminAppAiEndpointInput" placeholder="https://your-worker.workers.dev/agent-229">
                         <div class="ai-cfg-hint">เชื่อมห้องแชต agent/229 แชร์ทั้งทีมผ่าน Publish</div>
@@ -2948,7 +2984,7 @@
     </div>
     <div class="toast-wrap" id="toastWrap"></div>
 
-    <script src="cms-catalog.js?v=20261213_v8"></script>
+    <script src="cms-catalog.js?v=20261214_v15"></script>
     <script src="cms-data.js?v=20261213_v3"></script>
     <script src="cms-overrides.js?v=20261214_v1"></script>
     <script>
@@ -2997,6 +3033,7 @@
         ];
 
         const TABS_META = [
+            { id: 'details', label: 'รายละเอียด', labelEn: 'Details', icon: 'clipboard-list' },
             { id: 'install', label: 'ดาวน์โหลด', labelEn: 'Downloads', icon: 'download' },
             { id: 'trial', label: 'ทดลองใช้', labelEn: 'Trial', icon: 'play-circle' },
             { id: 'docs', label: 'คู่มือและวิธีการติดตั้ง', labelEn: 'Docs & Guides', icon: 'file-text' },
@@ -3142,9 +3179,14 @@
             if (ov) {
                 ['th', 'en'].forEach(l => {
                     if (!ov[l]) return;
+                    if (ov[l].details) {
+                        base[l].details = {...base[l].details,...deepClone(ov[l].details)};
+                        base[l].versionPill = ov[l].versionPill ?? base[l].versionPill;
+                        base[l].heroDesc = ov[l].heroDesc ?? base[l].heroDesc;
+                    }
                     ['install', 'trial', 'docs', 'sales'].forEach(tk => {
                         if (ov[l][tk] && Array.isArray(ov[l][tk].groups)) {
-                            base[l][tk].groups = deepClone(ov[l][tk].groups);
+                            Object.assign(base[l][tk],deepClone(ov[l][tk]));
                         }
                     });
                     if (Array.isArray(ov[l].faq)) {
@@ -3157,10 +3199,10 @@
             return base;
         }
 
-        function writeProductTabGroups(slug, lang, tabKey, groups) {
+        function writeProductTabGroups(slug, lang, tabKey, groups, options = {}) {
             if (!state.overrides.products[slug]) state.overrides.products[slug] = {};
             if (!state.overrides.products[slug][lang]) state.overrides.products[slug][lang] = {};
-            state.overrides.products[slug][lang][tabKey] = { groups: deepClone(groups) };
+            state.overrides.products[slug][lang][tabKey] = { ...state.overrides.products[slug][lang][tabKey], ...options, groups: deepClone(groups) };
             persistOverrides();
         }
 
@@ -3289,6 +3331,7 @@
         }
 
         function switchView(v, opts = {}) {
+            if (!discardDetailDraft()) return;
             state.view = v;
             closeMobileDrawer();
             ['view-product', 'view-logo-studio', 'view-home-cards', 'view-backup'].forEach(id => {
@@ -3303,11 +3346,16 @@
             if (v === 'product' && opts.preserveForm) setItemEditorOpen(true);
             if (v === 'logo-studio') initStudioUi();
             if (v === 'home-cards') renderHomeCardsList();
-            if (v === 'backup') renderPublishPanel();
+            if (v === 'backup') {
+                renderPublishPanel();
+                document.querySelector('.admin-content').scrollTop=0;
+                window.scrollTo(0,0);
+            }
             lucide.createIcons();
         }
 
         function selectProduct(slug) {
+            if (!discardDetailDraft()) return;
             state.slug = slug;
             state.activeSubCat = 'all';
             state.editLoc = null;
@@ -3359,7 +3407,15 @@
             }, { passive: true });
         }
 
+        function discardDetailDraft() {
+            if (state.view!=='product'||state.tab!=='details'||!detailDirty) return true;
+            if(!confirm('รายละเอียดที่แก้ยังไม่ได้บันทึก ต้องการทิ้งการแก้ไขและไปต่อหรือไม่?'))return false;
+            detailDirty=false;
+            return true;
+        }
+
         function switchProductTab(tabId) {
+            if (!discardDetailDraft()) return;
             const prevScrollY = window.scrollY || window.pageYOffset || 0;
             const viewEl = document.getElementById('view-product');
             if (viewEl) { viewEl.style.minHeight = ''; delete viewEl.dataset.scrollLockMin; }
@@ -3379,6 +3435,7 @@
         }
 
         function switchAdminLang(l, showNotice = false) {
+            if (!discardDetailDraft()) return;
             const next = l === 'en' ? 'en' : 'th';
             state.lang = next;
             try {
@@ -3406,12 +3463,12 @@
 
             document.getElementById('heroProductLogo').src = p.homeLogo;
             document.getElementById('heroProductName').textContent = p.name;
-            document.getElementById('heroProductVer').textContent = p.versionPill;
-            document.getElementById('heroProductDesc').textContent = p.heroDesc;
+            document.getElementById('heroProductVer').textContent = d.versionPill;
+            document.getElementById('heroProductDesc').textContent = d.heroDesc;
 
             // Top tabs matching user sidebar (desktop + mobile strip)
             const tabsHtml = TABS_META.map(t => {
-                const cnt = t.id === 'faq'
+                const cnt = t.id === 'details' ? null : t.id === 'faq'
                     ? getProductFaqItems(p, state.lang).length
                     : (d[t.id].groups || []).reduce((s, g) => s + (g.items || []).length, 0);
                 const lbl = state.lang === 'en' ? (t.labelEn || t.label) : t.label;
@@ -3419,7 +3476,7 @@
                     <button type="button" class="tab-btn ${state.tab === t.id ? 'active' : ''}" onclick="switchProductTab('${t.id}')">
                         <i data-lucide="${t.icon}"></i>
                         <span>${lbl}</span>
-                        <span class="tab-pill">${cnt}</span>
+                        ${cnt === null ? '' : '<span class="tab-pill">'+cnt+'</span>'}
                     </button>
                 `;
             }).join('');
@@ -3427,6 +3484,14 @@
             const mobTabs = document.getElementById('mobileProductTopTabs');
             if (mobTabs) mobTabs.innerHTML = tabsHtml;
 
+            const isDetails = state.tab === 'details';
+            document.getElementById('panel-details').hidden = !isDetails;
+            if (isDetails) {
+                ['adminSubTabsWrap','panel-item-editor','panel-item-list','panel-faq-manager'].forEach(id=>document.getElementById(id).style.display='none');
+                openDetailEditor();
+                lucide.createIcons();
+                return;
+            }
             const isFaq = state.tab === 'faq';
             document.getElementById('adminSubTabsWrap').style.display = isFaq ? 'none' : 'block';
             document.getElementById('panel-item-editor').style.display = isFaq ? 'none' : 'block';
@@ -3438,6 +3503,7 @@
                 setFaqEditorOpen(false);
                 renderFaqList();
             } else {
+                state.activeSubCat=validCategory(d[state.tab],state.activeSubCat);
                 renderSubTabsFilter();
                 populateGroupSelect();
                 renderLogoPresetStrip();
@@ -3448,20 +3514,254 @@
             lucide.createIcons();
         }
 
+        function currentTabData() {
+            return getLiveProduct(state.slug)[state.lang][state.tab];
+        }
+
+        function validCategory(tab, id) {
+            if (id === 'all' && !tab.hideAll) return id;
+            return tab.groups.some(g => g.id === id) ? id : (tab.hideAll && tab.groups.length ? tab.groups[0].id : 'all');
+        }
+
+        function selectItemGroup() {
+            const tab = currentTabData();
+            const index = tab.groups.findIndex(g => g.id === state.activeSubCat);
+            const sel = document.getElementById('fGroupSelect');
+            sel.value = tab.groups.length ? String(Math.max(index,0)) : '__new__';
+            document.getElementById('fNewGroupName').value = '';
+            handleGroupSelectChange();
+        }
+
+        function categoryDialog() {
+            if (state.editLoc || document.getElementById('panel-item-editor').classList.contains('editor-open')) {
+                if (!confirm('การจัดการหัวข้อจะปิดฟอร์มรายการที่กำลังกรอก ต้องการดำเนินการต่อหรือไม่?')) return;
+                cancelItemEditor();
+            }
+            const dialog = document.getElementById('categoryEditor');
+            const tab = currentTabData();
+            const all = tab.allTabLabel || (state.lang === 'en' ? 'All' : 'ทั้งหมด');
+            dialog.innerHTML = `
+                <form id="categoryForm">
+                    <div class="cms-line"><h2 class="panel-title">จัดการหัวข้อ · ${esc(tab.heading)} (${state.lang.toUpperCase()})</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="this.closest('dialog').close()">ปิด</button></div>
+                    <div class="field"><label for="catIndex">หัวข้อที่ต้องการจัดการ</label>
+                    <select id="catIndex" onchange="categoryFields()">
+                        <option value="new">＋ เพิ่มหัวข้อใหม่</option>
+                        <option value="all">${esc(all)} · รวมทุกรายการ${tab.hideAll?' (ซ่อนอยู่)':''}</option>
+                        ${tab.groups.map((g,i)=>`<option value="${i}">${esc(g.tabLabel || g.title)} (${g.items.length})</option>`).join('')}
+                    </select></div>
+                    <div class="field"><label for="catName">ชื่อบนแถบเมนู</label><input id="catName" required maxlength="80" placeholder="เช่น ปลั๊กอินเสริม"></div>
+                    <div class="field" id="catHeading"><label for="catTitle">ชื่อเหนือรายการ (เว้นว่างเพื่อใช้ชื่อเมนู)</label><input id="catTitle" maxlength="150"></div>
+                    <div id="catRemove"></div>
+                    <div class="cms-line"><button type="button" id="removeCat" class="btn btn-danger btn-sm" onclick="changeCategory(true)">ลบหัวข้อ</button>
+                    <button class="btn btn-primary btn-sm" type="submit" style="margin-left:auto">บันทึกหัวข้อ</button></div>
+                    <div role="alert" id="catError"></div>
+                </form>`;
+            document.getElementById('categoryForm').onsubmit = e => {e.preventDefault();changeCategory(false)};
+            const idx = tab.groups.findIndex(g=>g.id===state.activeSubCat);
+            document.getElementById('catIndex').value = idx < 0 ? 'new' : String(idx);
+            categoryFields();
+            dialog.showModal();
+        }
+
+        function categoryFields() {
+            const tab=currentTabData(), by=id=>document.getElementById(id);
+            const key=by('catIndex').value, g=tab.groups[key];
+            by('catError').textContent='';
+            by('catName').value=key==='all' ? tab.allTabLabel || (state.lang==='th'?'ทั้งหมด':'All') : g?.tabLabel || g?.title || '';
+            by('catHeading').hidden=key==='all';
+            by('catTitle').value=g && g.title!==g.tabLabel?g.title:'';
+            by('removeCat').hidden=key==='new';
+            by('removeCat').textContent=key==='all' ? (tab.hideAll?'แสดงหัวข้ออีกครั้ง':'ซ่อนหัวข้อรวม') : 'ลบหัวข้อ';
+            by('catRemove').innerHTML=key==='all' ? '<p class="panel-head-meta">การซ่อนหัวข้อรวมจะเก็บรายการทุกหมวดไว้</p>' :
+                g?.items.length ? `<div class="field"><label for="catTransfer">หากลบหัวข้อนี้ จะจัดการ ${g.items.length} รายการอย่างไร</label>
+                <select id="catTransfer"><option value="">เลือกก่อนลบ…</option>${tab.groups.map((t,i)=>t===g?'':`<option value="${i}">ย้ายไป ${esc(t.tabLabel||t.title)}</option>`).join('')}
+                <option value="delete">ลบพร้อมรายการทั้งหมดในหัวข้อนี้</option></select></div>` : '';
+        }
+
+        function changeCategory(remove) {
+            const tab=currentTabData(), by=id=>document.getElementById(id);
+            const key=by('catIndex').value, g=tab.groups[key], name=by('catName').value.trim();
+            const fail=msg=>{by('catError').textContent=msg};
+            if (!remove) {
+                if (!name) return fail('กรุณาระบุชื่อหัวข้อ');
+                if (categoryNameTaken(tab,name,g,key==='all')) return fail('ชื่อหัวข้อนี้มีอยู่แล้ว');
+                if (key==='all') tab.allTabLabel=name;
+                else {
+                    const target=g || {id:'custom_'+Date.now(),color:'blue',items:[]};
+                    target.tabLabel=name;
+                    target.title=by('catTitle').value.trim()||name;
+                    if (!g) tab.groups.push(target);
+                    state.activeSubCat=target.id;
+                }
+            } else if (key==='all') {
+                tab.hideAll=!tab.hideAll;
+            } else if (g) {
+                const move=by('catTransfer')?.value;
+                if (g.items.length && !move) return fail('เลือกหมวดปลายทางหรือเลือกลบพร้อมรายการก่อน');
+                const dest=tab.groups[move];
+                const effect=dest?`ย้าย ${g.items.length} รายการไปยัง “${dest.tabLabel||dest.title}”`:`ลบ ${g.items.length} รายการในหัวข้อนี้ด้วย`;
+                if (!confirm(`ลบหัวข้อ “${g.tabLabel||g.title}”${g.items.length?' และ'+effect:''} ใช่ไหม?`)) return;
+                if (dest) dest.items.push(...g.items);
+                tab.groups.splice(Number(key),1);
+                state.activeSubCat=dest?.id || 'all';
+            }
+            writeProductTabGroups(state.slug,state.lang,state.tab,tab.groups,{allTabLabel:tab.allTabLabel,hideAll:!!tab.hideAll});
+            by('categoryEditor').close();
+            by('adminSearchInput').value='';
+            renderSidebar();
+            renderProductWorkspace();
+            showToast('บันทึกหัวข้อแล้ว กด Publish เพื่อเผยแพร่');
+        }
+
+        function categoryNameTaken(tab,name,skip,skipAll=false) {
+            const same=s=>String(s||'').trim().toLowerCase()===name.toLowerCase();
+            return (!skipAll && same(tab.allTabLabel || (state.lang==='th'?'ทั้งหมด':'All'))) ||
+                tab.groups.some(g=>g!==skip && same(g.tabLabel||g.title));
+        }
+
+        let detailDraft, detailDirty=false;
+        function openDetailEditor() {
+            detailDirty=false;
+            const live=getLiveProduct(state.slug)[state.lang];
+            detailDraft={versionPill:live.versionPill,heroDesc:live.heroDesc,details:live.details};
+            drawDetails();
+        }
+
+        function drawDetails() {
+            const root=document.getElementById('panel-details');
+            const d=detailDraft.details;
+            const field=(label,path,value,required=true,type='text') =>
+                `<label class="field">${esc(label)}<input aria-label="${esc(label)}" data-path="${path}" type="${type}" value="${esc(value)}" ${required?'required':''}></label>`;
+            const cell=(label,path,v)=>`<input aria-label="${esc(label)}" data-path="${path}" value="${esc(v===true?'✓':v===false?'—':v)}" required>`;
+            const del=(action,label,disabled)=>`<button type="button" aria-label="${label}" class="btn btn-danger btn-xs" onclick="editStructure('${action}')" ${disabled?'disabled':''}>ลบ</button>`;
+            root.innerHTML=`
+              <section class="panel-card">
+                <div class="cms-line"><h2 class="panel-title">รายละเอียดซอฟต์แวร์ · ${state.lang.toUpperCase()}</h2>
+                    <span class="panel-head-meta">แก้ไขเฉพาะภาษาที่เลือก</span></div>
+                <div class="cms-pair">
+                  ${field('หัวข้อหน้า','details.heading',d.heading)}
+                  ${field('เวอร์ชันล่าสุด','versionPill',detailDraft.versionPill)}
+                </div>
+                ${field('คำอธิบายใต้ชื่อสินค้า','heroDesc',detailDraft.heroDesc)}
+                ${field('หัวข้อข้อมูลสำคัญ','details.summaryTitle',d.summaryTitle)}
+                <div class="cms-line"><strong>ข้อมูลสำคัญ</strong><button type="button" class="btn btn-outline btn-sm" onclick="editStructure('info')">＋ เพิ่มข้อมูล</button></div>
+                ${d.summaryItems.map((r,i)=>`<div class="cms-info">
+                    ${cell('หัวข้อ '+(i+1),'details.summaryItems.'+i+'.label',r.label)}
+                    ${cell('รายละเอียด '+(i+1),'details.summaryItems.'+i+'.value',r.value)}
+                    ${del('info:'+i,'ลบข้อมูล '+(i+1),d.summaryItems.length===1)}</div>`).join('')}
+              </section>
+              <section class="panel-card">
+                <div class="cms-line"><h2 class="panel-title">ตารางเปรียบเทียบรุ่นล่าสุด</h2>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="editStructure('col')">＋ เพิ่มรุ่น</button></div>
+                ${field('ชื่อตาราง','details.compareTitle',d.compareTitle)}
+                <p class="panel-head-meta">กรอกข้อความ หรือใส่ ✓ สำหรับมี และ — สำหรับไม่มี · เลื่อนตารางด้านข้างเพื่อดูทุกรุ่น</p>
+                <div class="cms-scroll"><table class="cms-table"><thead><tr>
+                <th>${field('หัวข้อเปรียบเทียบ','details.compareFeatureCol',d.compareFeatureCol)}</th>
+                ${d.compareCols.map((col,j)=>`<th>
+                  ${field('ชื่อรุ่น '+(j+1),'details.compareCols.'+j+'.label',col.label)}
+                  ${field('ป้ายกำกับ','details.compareCols.'+j+'.tag',col.tag,false)}
+                  <div class="cms-line"><label><input type="checkbox" data-path="details.compareCols.${j}.featured" ${col.featured?'checked':''}> เน้นรุ่น</label>
+                  ${del('col:'+j,'ลบรุ่น '+(j+1),d.compareCols.length===1)}</div></th>`).join('')}
+                <th></th></tr></thead><tbody>
+                ${d.compareRows.map((r,i)=>`<tr><td>${cell('รายการ '+(i+1),'details.compareRows.'+i+'.feature',r.feature)}</td>
+                    ${d.compareCols.map((col,j)=>`<td>${cell('แถว '+(i+1)+' รุ่น '+(j+1),'details.compareRows.'+i+'.values.'+j,r.values[j])}</td>`).join('')}
+                    <td>${del('row:'+i,'ลบแถว '+(i+1),d.compareRows.length===1)}</td></tr>`).join('')}
+                </tbody></table></div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="editStructure('row')">＋ เพิ่มแถวเปรียบเทียบ</button>
+                <div class="cms-pair">${field('แหล่งอ้างอิง','details.compareRefLabel',d.compareRefLabel,false)}
+                ${field('ข้อความลิงก์','details.compareRefLinkText',d.compareRefLinkText)}</div>
+                ${field('ลิงก์อ้างอิง','details.compareRefUrl',d.compareRefUrl,true,'url')}
+              </section>
+              <div class="cms-line cms-save"><span id="detailStatus" role="status" class="panel-head-meta">บันทึกก่อนเปลี่ยนแท็บหรือภาษา</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openDetailEditor()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary btn-sm">บันทึกรายละเอียด</button></div>`;
+            root.oninput=e=>{
+                const el=e.target;
+                if(!el.dataset.path)return;
+                detailDirty=true;
+                const parts=el.dataset.path.split('.'),key=parts.pop();
+                const obj=parts.reduce((o,k)=>o[k],detailDraft);
+                obj[key]=el.type==='checkbox'?el.checked:el.value;
+                el.setCustomValidity('');
+                document.getElementById('detailStatus').textContent='ยังไม่ได้บันทึก';
+            };
+            root.onsubmit=e=>{e.preventDefault();saveDetails()};
+        }
+
+        function editStructure(action) {
+            const [op,index]=action.split(':'), del=index!==undefined;
+            const d=detailDraft.details;
+            const scroll=document.querySelector('.cms-scroll').scrollLeft;
+            if(del && !confirm('นำ'+({info:'ข้อมูล',col:'รุ่นและข้อมูลทั้งคอลัมน์',row:'แถว'}[op])+'นี้ออกจากแบบร่างใช่ไหม?'))return;
+            if(op==='info'){
+                if(del)d.summaryItems.splice(index,1);
+                else d.summaryItems.push({label:'',value:''});
+            } else if(op==='row'){
+                if(del)d.compareRows.splice(index,1);
+                else d.compareRows.push({feature:'',values:d.compareCols.map(()=>'')});
+            } else {
+                if(del)d.compareCols.splice(index,1);
+                else d.compareCols.push({label:'',tag:''});
+                d.compareRows.forEach(r=>del?r.values.splice(index,1):r.values.push(''));
+            }
+            detailDirty=true;
+            drawDetails();
+            document.getElementById('detailStatus').textContent='ยังไม่ได้บันทึก';
+            const box=document.querySelector('.cms-scroll');
+            box.scrollLeft=op==='col'&&!del?box.scrollWidth:scroll;
+            if(!del) document.querySelector({info:'.cms-info:last-child input',row:'.cms-table tbody tr:last-child input',col:'.cms-table th:nth-last-child(2) input'}[op])?.focus();
+        }
+
+        function saveDetails() {
+            const root=document.getElementById('panel-details');
+            for(const el of root.querySelectorAll('input[data-path]')){
+                if(el.type==='checkbox')continue;
+                if(el.required && !el.value.trim())el.setCustomValidity('กรุณากรอกข้อมูล');
+                if(el.type==='url'&&!/^https?:\/\//i.test(el.value.trim()))el.setCustomValidity('กรุณาใช้ลิงก์ http หรือ https');
+                if(!el.reportValidity())return;
+            }
+            const next=deepClone(detailDraft),d=next.details,prev=getLiveProduct(state.slug)[state.lang];
+            d.compareRows.forEach(r=>r.values=r.values.map(val=>typeof val!=='string'?val:val.trim()==='✓'?true:val.trim()==='—'?false:val.trim()));
+            const changed=keys=>keys.some(k=>JSON.stringify(d[k])!==JSON.stringify(prev.details[k]));
+            if(changed(['summaryTitle','summaryItems']) || next.heroDesc!==prev.heroDesc || next.versionPill!==prev.versionPill)
+                d.summaryCopyText=[next.heroDesc,next.versionPill,d.summaryTitle,...d.summaryItems.map(x=>`${x.label} · ${x.value}`)].join('\n');
+            if(changed(['compareTitle','compareFeatureCol','compareCols','compareRows','compareRefUrl','compareRefLabel','compareRefLinkText']))
+                d.compareCopyText=comparisonText(d);
+            const draft=deepClone(state.overrides);
+            const product=draft.products[state.slug] ||= {};
+            product[state.lang]={...product[state.lang],...next};
+            try {localStorage.setItem(OVERRIDES_KEY,JSON.stringify(draft))}
+            catch {showToast('พื้นที่บันทึกไม่พอ กรุณาสำรองข้อมูลก่อนลองอีกครั้ง','error');return}
+            state.overrides=draft;
+            updatePublishIndicators();
+            renderProductWorkspace();
+            document.getElementById('detailStatus').textContent='บันทึกแล้ว';
+            showToast('บันทึกรายละเอียดแล้ว กด Publish เพื่อเผยแพร่');
+        }
+
+        function comparisonText(d){
+            return [d.compareTitle,[d.compareFeatureCol,...d.compareCols.map(c=>c.label+(c.tag?' ('+c.tag+')':''))].join(' | '),
+                ...d.compareRows.map(r=>[r.feature,...r.values.map(v=>v===true?'✓':v===false?'—':v)].join(' | ')),
+                d.compareRefUrl].join('\n');
+        }
+
         function renderSubTabsFilter() {
             const p = getLiveProduct(state.slug);
-            const groups = (p[state.lang][state.tab].groups) || [];
+            const tab=p[state.lang][state.tab];
+            const groups = tab.groups || [];
             const total = groups.reduce((s, g) => s + (g.items || []).length, 0);
             document.getElementById('adminSubTabsWrap').innerHTML = `
                 <div class="dl-sub-tabs">
-                    <button type="button" class="dl-sub-tab ${state.activeSubCat === 'all' ? 'active' : ''}" onclick="setAdminSubCat('all')">
-                        <span>${state.lang === 'en' ? 'All' : 'ทั้งหมด'}</span><span class="dl-sub-cnt">${total}</span>
+                    <button type="button" style="${tab.hideAll?'display:none':''}" class="dl-sub-tab ${state.activeSubCat === 'all' ? 'active' : ''}" onclick="setAdminSubCat('all')">
+                        <span>${esc(tab.allTabLabel || (state.lang === 'en' ? 'All' : 'ทั้งหมด'))}</span><span class="dl-sub-cnt">${total}</span>
                     </button>
                     ${groups.map(g => `
                         <button type="button" class="dl-sub-tab ${state.activeSubCat === g.id ? 'active' : ''}" onclick="setAdminSubCat('${esc(g.id)}')">
                             <span>${esc(g.tabLabel || g.title)}</span><span class="dl-sub-cnt">${(g.items || []).length}</span>
                         </button>
                     `).join('')}
+                    <button type="button" class="btn btn-outline btn-sm cms-manage" onclick="categoryDialog()">จัดการหัวข้อ</button>
                 </div>
             `;
         }
@@ -3475,6 +3775,7 @@
             const listPanel = document.getElementById('panel-item-list');
 
             state.activeSubCat = cat;
+            if (!state.editLoc) { selectItemGroup(); updateLivePreview(); }
             renderSubTabsFilter();
             if (listPanel) {
                 listPanel.style.minHeight = '';
@@ -3683,6 +3984,7 @@
         }
 
         function resetItemForm() {
+            selectItemGroup();
             state.editLoc = null;
             state.subVerDrafts = [];
             document.getElementById('itemFormHeading').innerHTML = '<i data-lucide="plus-circle"></i> เพิ่มรายการใหม่ในหมวดนี้';
@@ -3729,6 +4031,7 @@
 
             if (selVal === '__new__') {
                 const gName = document.getElementById('fNewGroupName').value.trim() || 'หมวดเพิ่มเติม';
+                if (categoryNameTaken(p[state.lang][state.tab],gName)) return showToast('ชื่อหัวข้อนี้มีอยู่แล้ว','error');
                 const gCol = document.getElementById('fNewGroupColor').value;
                 groups.push({
                     id: 'custom_' + Date.now(),
@@ -3782,16 +4085,18 @@
                 groups[targetGi].items.unshift(newItem);
             }
 
+            state.activeSubCat=groups[targetGi].id;
+            document.getElementById('adminSearchInput').value='';
             const wasEdit = Boolean(state.editLoc);
             writeProductTabGroups(state.slug, state.lang, state.tab, groups);
             recordRecentUpdate(state.slug, state.tab, title, wasEdit ? 'อัปเดต' : 'เพิ่มใหม่', {
-                desc: desc,
+                desc: newItem.desc,
                 url: url1,
                 groupTitle: (groups[targetGi] && (groups[targetGi].title || groups[targetGi].tabLabel)) || ''
             });
             renderSidebar();
             renderProductWorkspace();
-            showToast('บันทึกข้อมูลแล้ว (ซิงก์หน้าผู้ใช้ทันที)');
+            showToast('บันทึกรายการแล้ว กด Publish เพื่อเผยแพร่');
         }
 
         function editItem(gi, ii) {
@@ -3925,6 +4230,21 @@
             clearRowDragClasses();
         }
 
+        function renderAdminRows(group, filtered, renderRow, query) {
+            if (state.slug !== 'archicad' || state.tab !== 'install' || group.id !== 'legacy')
+                return filtered.map(renderRow).join('');
+            const byVersion = new Map();
+            filtered.forEach(row=>{
+                const version=/(?:Archicad|AC)\s*(1[7-9]|2[0-5])\b/i.exec(row.item.title)?.[1] || '';
+                if(!byVersion.has(version))byVersion.set(version,[]);
+                byVersion.get(version).push(row);
+            });
+            return Array.from(byVersion, ([version,items])=>version
+                ? `<details class="cms-version" ${query?'open':''}><summary>Archicad ${version} <span class="g-pill">${items.length} รายการ</span></summary>
+                    <div class="admin-list">${items.map(renderRow).join('')}</div></details>`
+                : items.map(renderRow).join('')).join('');
+        }
+
         function renderItemsList() {
             const p = getLiveProduct(state.slug);
             const groups = p[state.lang][state.tab].groups || [];
@@ -3950,7 +4270,7 @@
                             </div>
                         </div>
                         <div class="admin-list">
-                            ${filtered.map(({ item, ii }) => `
+                            ${renderAdminRows(g,filtered,({ item, ii }) => `
                                 <div class="admin-row" draggable="true" data-gi="${gi}" data-ii="${ii}"
                                     ondragstart="onItemDragStart(event,${gi},${ii})"
                                     ondragover="onItemDragOver(event,${gi},${ii})"
@@ -3974,7 +4294,7 @@
                                         <button type="button" class="btn btn-danger btn-xs" onclick="deleteItem(${gi},${ii})">ลบ</button>
                                     </div>
                                 </div>
-                            `).join('')}
+                            `,q)}
                         </div>
                     </div>
                 `;
@@ -4403,7 +4723,7 @@
 
             // Preserve current form values (do NOT reset edited item!)
             switchView('product', { preserveForm: returnToForm });
-            if (state.tab === 'faq') {
+            if (state.tab === 'faq' || state.tab === 'details') {
                 state.tab = 'install';
                 renderProductWorkspace();
             }
@@ -4519,10 +4839,19 @@
             const desc = document.getElementById('hDesc').value.trim();
             if (!title || !link) { showToast('กรุณากรอกชื่อและลิงก์ค่ะ', 'error'); return; }
             const list = getLiveHomeCards();
-            const entry = { id: 'home_' + Date.now(), slug: title.toLowerCase().replace(/\s+/g, '-'), title, link, img, desc, isCustomIcon: false };
             const wasHomeEdit = state.editHomeIdx !== null;
-            if (wasHomeEdit) list[state.editHomeIdx] = Object.assign({}, list[state.editHomeIdx], entry);
-            else list.push(entry);
+            if (wasHomeEdit) {
+                const prev = list[state.editHomeIdx] || {};
+                list[state.editHomeIdx] = Object.assign({}, prev, {
+                    title,
+                    link,
+                    img,
+                    desc,
+                    slug: prev.slug || title.toLowerCase().replace(/\s+/g, '-')
+                });
+            } else {
+                list.push({ id: 'home_' + Date.now(), slug: title.toLowerCase().replace(/\s+/g, '-'), title, link, img, desc, isCustomIcon: false });
+            }
             persistHomeCards(list);
             recordRecentUpdate('home', 'home', title, wasHomeEdit ? 'อัปเดต' : 'เพิ่มใหม่', {
                 productName: 'Home Page',
@@ -4553,9 +4882,9 @@
             const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'cms-overrides.js?v=20261214_v1';
+            a.download = 'cms-overrides.js';
             a.click();
-            showToast('ดาวน์โหลด cms-overrides.js?v=20261214_v1 แล้ว');
+            showToast('ดาวน์โหลด cms-overrides.js แล้ว');
         }
 
         function exportBackupJson() {
@@ -4602,7 +4931,7 @@
         }
 
         // ============================================================
-        // GITHUB ONE-CLICK PUBLISH (cms-overrides.js?v=20261214_v1 + api/knowledge.json)
+        // GITHUB ONE-CLICK PUBLISH (cms-overrides.js + api/knowledge.json)
         // ============================================================
         const GH_CFG_KEY = 'ci3d_gh_publish_cfg_v1';
         const LIVE_KNOWLEDGE_API_URL = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json';
@@ -4670,11 +4999,12 @@
                 const url2 = String(obj.url2 || '').trim();
                 const btn2 = String(obj.btnLabel2 || obj.btn2 || '').trim();
                 if (desc) entry.description = desc;
-                if (url) entry.url = url;
-                if (btn) entry.button = btn;
-                if (url2) entry.url2 = url2;
-                if (btn2) entry.button2 = btn2;
-                out.push(entry);
+                // AI consumers expect one resource per link, including the second platform.
+                if (url) out.push({ ...entry, label: btn, url });
+                if (url2 && url2 !== url) {
+                    const suffix = btn2 ? ' (' + btn2 + ')' : '';
+                    out.push({ ...entry, title: entry.title + suffix, label: btn2, url: url2 });
+                }
             };
             (groups || []).forEach(g => {
                 const groupName = String(g.title || '').trim();
@@ -4807,17 +5137,19 @@
                 return {
                     slug: slug,
                     name: prev.name || (live && live.name) || slug,
-                    latestVersion: prev.latestVersion || '',
-                    summary: prev.summary || '',
+                    latestVersion: th.versionPill || prev.latestVersion || '',
+                    summary: th.heroDesc || prev.summary || '',
                     pageUrl: prev.pageUrl || `https://ci-3dteam.github.io/CI-Site-tool/products/${slug}.html`,
                     support: prev.support || {
                         team: slug === 'gstarcad' ? 'Support Ci 2D' : 'CI-3D Support',
                         phone: slug === 'gstarcad' ? '02-744-9669' : '090-198-6308',
                         email: slug === 'gstarcad' ? 'supportgstarcad@applicadthai.com' : 'support.ci3d@applicadthai.com'
                     },
-                    keyInfo: Array.isArray(prev.keyInfo) ? prev.keyInfo : [],
-                    editions: Array.isArray(prev.editions) ? prev.editions : [],
-                    editionComparisonSummary: prev.editionComparisonSummary || '',
+                    keyInfo: th.details.summaryItems,
+                    editions: th.details.compareCols.map(c=>c.label),
+                    editionComparisonSummary: th.details.compareCopyText || comparisonText(th.details),
+                    comparison: {title:th.details.compareTitle, columns:th.details.compareCols, rows:th.details.compareRows, reference:th.details.compareRefUrl},
+                    detailsEn: {version:live.en.versionPill,summary:live.en.heroDesc,keyInfo:live.en.details.summaryItems,comparison:comparisonText(live.en.details)},
                     salesPitch: prev.salesPitch || '',
                     resources: resources,
                     faq: faq
@@ -4848,7 +5180,7 @@
             const cfg = loadGhCfg();
             const editedSlugs = getEditedSlugs();
             const curHash = computeOverridesHash();
-            const hasPending = editedSlugs.length > 0 && curHash !== cfg.lastPublishedHash;
+            const hasPending = (editedSlugs.length > 0 || cfg.lastPublishedHash || state.overrides.appAiConfig) && curHash !== cfg.lastPublishedHash;
 
             const dot = document.getElementById('headerPublishDot');
             const text = document.getElementById('headerPublishText');
@@ -4858,12 +5190,12 @@
                 dot.className = 'pub-dot ' + (hasPending ? 'pending' : (cfg.token ? 'connected' : ''));
             }
             if (text) {
-                const suffix = hasPending ? ` (${editedSlugs.length})` : '';
-                text.innerHTML = `<span class="pub-label-full">Publish${suffix}</span><span class="pub-label-short">Publish${suffix}</span>`;
+                const suffix = hasPending && editedSlugs.length ? ` (${editedSlugs.length})` : '';
+                text.textContent = publishing ? 'กำลังส่ง…' : 'Publish'+suffix;
             }
             if (badge) {
                 if (hasPending) {
-                    badge.textContent = `${editedSlugs.length} รอส่ง`;
+                    badge.textContent = editedSlugs.length ? `${editedSlugs.length} รอส่ง` : `รอส่ง`;
                     badge.style.background = 'rgba(245,158,11,0.16)';
                     badge.style.color = '#d97706';
                 } else if (cfg.token) {
@@ -5036,52 +5368,95 @@
                     return;
                 }
 
-                const modelsToTry = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-                let lastErr = null;
+                // Auto-discover active Flash models for this API key first
+                let discovered = [];
+                try {
+                    const mResp = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(geminiKey) + '&pageSize=100');
+                    if (mResp.ok) {
+                        const mData = await mResp.json().catch(() => ({}));
+                        const skipRe = /embedding|aqa|imagen|veo|tts|audio|live|vision|robotics|computer-use|learnlm|gemma|bison|gecko|nano/i;
+                        const names = (Array.isArray(mData && mData.models) ? mData.models : [])
+                            .filter(m => m && m.name && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                            .map(m => String(m.name).replace(/^models\//, ''))
+                            .filter(n => /^gemini-/i.test(n) && !skipRe.test(n));
+                        const score = (n) => {
+                            const l = n.toLowerCase();
+                            let s = 0;
+                            if (l.includes('flash')) s += 120;
+                            if (l.includes('latest')) s += 45;
+                            if (!l.includes('preview') && !l.includes('exp')) s += 20;
+                            const v = l.match(/gemini-(\d+(?:\.\d+)?)/);
+                            if (v) s += Math.round(parseFloat(v[1]) * 10);
+                            if (l.includes('lite')) s -= 2;
+                            return s;
+                        };
+                        names.sort((a, b) => score(b) - score(a));
+                        discovered = names.slice(0, 8);
+                    }
+                } catch (e) {}
+
+                const fallbackModels = ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+                const modelsToTry = [...discovered, ...fallbackModels].filter((m, i, arr) => m && arr.indexOf(m) === i);
+                let bestErr = null;
+                const rankErr = (e) => {
+                    const st = Number(e && e.status || 0);
+                    if (st === 401 || st === 403) return 5;
+                    if (st === 400 && /key|api_key/i.test(String(e && e.message || ''))) return 5;
+                    if (st === 429) return 4;
+                    if (st === 503 || st === 500 || st === 502) return 3;
+                    if (st === 404) return 2;
+                    return 1;
+                };
+
                 for (const mName of modelsToTry) {
                     const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(mName) + ':generateContent?key=' + encodeURIComponent(geminiKey);
-                    const genCfg = { maxOutputTokens: 64 };
-                    if (/^gemini-2\.5/i.test(mName)) genCfg.thinkingConfig = { thinkingBudget: 0 };
                     let resp = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
-                            generationConfig: genCfg
+                            generationConfig: { maxOutputTokens: 128 }
                         })
                     });
                     let data = await resp.json().catch(() => ({}));
-                    if (!resp.ok && resp.status === 400 && /thinkingConfig|thinking_config/i.test(String(data && data.error && data.error.message || ''))) {
-                        resp = await fetch(url, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
-                                generationConfig: { maxOutputTokens: 64 }
-                            })
-                        });
-                        data = await resp.json().catch(() => ({}));
-                    }
                     if (resp.ok) {
                         const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-                        const reply = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('').trim()
+                        let reply = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('').trim()
                             || parts.map(p => p && p.text || '').join('').trim();
+                        if (!reply && /^gemini-2\.5/i.test(mName)) {
+                            const r2 = await fetch(url, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
+                                    generationConfig: { maxOutputTokens: 128, thinkingConfig: { thinkingBudget: 0 } }
+                                })
+                            });
+                            if (r2.ok) {
+                                const d2 = await r2.json().catch(() => ({}));
+                                const p2 = (d2 && d2.candidates && d2.candidates[0] && d2.candidates[0].content && d2.candidates[0].content.parts) || [];
+                                reply = p2.filter(p => p && !p.thought && p.text).map(p => p.text).join('').trim() || p2.map(p => p && p.text || '').join('').trim();
+                            }
+                        }
                         if (reply) {
                             if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ พร้อมใช้ (' + mName + ')'; }
                             return;
                         }
                         const err = new Error('ตอบกลับว่างเปล่า (' + (data?.candidates?.[0]?.finishReason || 'NO_TEXT') + ')');
                         err.status = 502;
-                        lastErr = err;
+                        if (!bestErr || rankErr(err) > rankErr(bestErr)) bestErr = err;
                         continue;
                     }
                     const err = new Error((data && data.error && (data.error.message || data.error)) || ('HTTP ' + resp.status));
                     err.status = resp.status;
-                    lastErr = err;
-                    if (resp.status === 404 || resp.status === 429 || resp.status === 503) continue;
+                    if (!bestErr || rankErr(err) > rankErr(bestErr)) bestErr = err;
+                    if (resp.status === 401 || resp.status === 403 || (resp.status === 400 && /api key not valid|api_key_invalid|permission/i.test(err.message))) {
+                        throw err;
+                    }
+                    if (resp.status === 404 || resp.status === 429 || resp.status === 500 || resp.status === 502 || resp.status === 503 || resp.status === 400) continue;
                     throw err;
                 }
-                throw lastErr || new Error('ไม่สามารถเชื่อมต่อ Gemini ได้');
+                throw bestErr || new Error('ไม่สามารถเชื่อมต่อ Gemini ได้');
             } catch (err) {
                 const diag = formatGeminiTestDiagnosis(err && err.status, err && err.message);
                 if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = '✗ เชื่อมต่อไม่สำเร็จ'; }
@@ -5255,14 +5630,20 @@
             document.getElementById('ghConfigModal')?.classList.remove('open');
         }
 
+        let publishing = false;
         function handlePublishClick() {
+            if (publishing) return;
+            if (state.view==='product' && state.tab==='details' && detailDirty) {
+                showToast('กรุณาบันทึกรายละเอียดหรือกดยกเลิกก่อน Publish','error');
+                return;
+            }
             const cfg = loadGhCfg();
             if (!cfg.token) {
                 openGhConfigModal();
                 showToast('กรุณาใส่ GitHub Token ครั้งแรกก่อน Publish ค่ะ', 'error');
                 return;
             }
-            publishToGitHub();
+            return publishToGitHub(cfg);
         }
 
         function renderPublishPanel() {
@@ -5393,24 +5774,21 @@
             showToast('ล้าง Token เรียบร้อยแล้วค่ะ');
         }
 
-        async function publishToGitHub() {
-            const cfg = readGhFormIntoCfg();
-            if (!cfg.token) {
-                setPublishLog(['⚠️ กรุณากรอก GitHub Token ในกล่อง "ตั้งค่าการเชื่อมต่อ GitHub" ด้านล่าง แล้วกด "บันทึก & ทดสอบการเชื่อมต่อ" ก่อนนะคะ'], 'err');
-                document.getElementById('ghTokenInput')?.focus();
-                showToast('กรุณาตั้งค่า GitHub Token ก่อน Publish ค่ะ', 'error');
-                return;
-            }
-            saveGhCfg(cfg);
-
-            const btn = document.getElementById('btnPublishNow');
-            if (btn) btn.disabled = true;
+        async function publishToGitHub(cfg) {
+            if (publishing || !cfg?.token) return;
+            publishing = true;
+            const btn = document.getElementById('btnHeaderPublish');
+            btn.disabled = true;
+            btn.setAttribute('aria-busy','true');
+            updatePublishIndicators();
             const log = [];
             const pushLog = (msg, mode = '') => { log.push(msg); setPublishLog(log, mode); };
 
             try {
-                pushLog('⏳ <strong>ขั้นที่ 1/5:</strong> กำลังรวมข้อมูล Admin + สร้างไฟล์ <code>cms-overrides.js?v=20261214_v1</code>, <code>api/knowledge.json</code> และฐานความรู้ <code>.md/.txt</code>...');
+                pushLog('⏳ <strong>ขั้นที่ 1/5:</strong> กำลังรวมข้อมูล Admin + สร้างไฟล์ <code>cms-overrides.js</code>, <code>api/knowledge.json</code> และฐานความรู้ <code>.md/.txt</code>...');
                 const baseKnowledge = await fetchBaseKnowledgeJson(cfg);
+                if (!baseKnowledge) throw new Error('โหลดฐานความรู้เดิมไม่ได้ จึงหยุดก่อนส่งข้อมูล');
+                const publishedHash = computeOverridesHash();
                 const knowledgePayload = buildLiveKnowledgePayload(baseKnowledge);
                 const knowledgeJsonStr = JSON.stringify(knowledgePayload, null, 2) + '\n';
                 const knowledgeMdStr = buildKnowledgeMarkdown(knowledgePayload);
@@ -5423,7 +5801,7 @@
                 const commitData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/commits/${baseCommitSha}`);
                 const baseTreeSha = commitData.tree.sha;
 
-                pushLog('⏳ <strong>ขั้นที่ 3/5:</strong> อัปโหลดไฟล์ <code>cms-overrides.js?v=20261214_v1</code>, <code>api/knowledge.json</code> และ <code>ci3d-knowledge-base.md/.txt</code>...');
+                pushLog('⏳ <strong>ขั้นที่ 3/5:</strong> อัปโหลดไฟล์ <code>cms-overrides.js</code>, <code>api/knowledge.json</code> และ <code>ci3d-knowledge-base.md/.txt</code>...');
                 const [blobOverrides, blobKnowledge, blobMd] = await Promise.all([
                     ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
                         method: 'POST',
@@ -5445,7 +5823,7 @@
                     body: JSON.stringify({
                         base_tree: baseTreeSha,
                         tree: [
-                            { path: 'cms-overrides.js?v=20261214_v1', mode: '100644', type: 'blob', sha: blobOverrides.sha },
+                            { path: 'cms-overrides.js', mode: '100644', type: 'blob', sha: blobOverrides.sha },
                             { path: 'api/knowledge.json', mode: '100644', type: 'blob', sha: blobKnowledge.sha },
                             { path: 'api/ci3d-knowledge-base.md', mode: '100644', type: 'blob', sha: blobMd.sha },
                             { path: 'api/ci3d-knowledge-base.txt', mode: '100644', type: 'blob', sha: blobMd.sha }
@@ -5475,7 +5853,7 @@
 
                 cfg.lastPublishedAt = formatBangkokTimestamp(new Date());
                 cfg.lastPublishedCommit = newCommit.sha;
-                cfg.lastPublishedHash = computeOverridesHash();
+                cfg.lastPublishedHash = publishedHash;
                 saveGhCfg(cfg);
                 renderPublishPanel();
 
@@ -5485,9 +5863,12 @@
                 showToast('Publish ขึ้นเว็บ + อัปเดต AI สำเร็จแล้วค่ะ!');
             } catch (err) {
                 pushLog(`❌ <strong>Publish ไม่สำเร็จ:</strong> ${esc(err.message || String(err))}`, 'err');
-                showToast('Publish ไม่สำเร็จ กรุณาตรวจสอบข้อความด้านล่างค่ะ', 'error');
+                showToast('Publish ไม่สำเร็จ ดูสาเหตุที่เมนูสถานะและตั้งค่า GitHub', 'error');
             } finally {
-                if (btn) btn.disabled = false;
+                publishing = false;
+                btn.disabled = false;
+                btn.removeAttribute('aria-busy');
+                updatePublishIndicators();
             }
         }
 
@@ -5500,9 +5881,9 @@
             }
             const btn = document.getElementById('btnSyncFromGh');
             if (btn) btn.disabled = true;
-            setPublishLog(['⏳ กำลังดึงไฟล์ <code>cms-overrides.js?v=20261214_v1</code> ล่าสุดจาก GitHub...']);
+            setPublishLog(['⏳ กำลังดึงไฟล์ <code>cms-overrides.js</code> ล่าสุดจาก GitHub...']);
             try {
-                const f = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/cms-overrides.js?v=20261214_v1?ref=${encodeURIComponent(cfg.branch)}`);
+                const f = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/cms-overrides.js?ref=${encodeURIComponent(cfg.branch)}`);
                 const txt = decodeBase64Utf8(f.content || '');
                 const m = txt.match(/window\.CI3D_ADMIN_OVERRIDES\s*=\s*(\{[\s\S]*\})\s*;?/);
                 if (m && m[1]) {
@@ -5579,6 +5960,13 @@
                 lines.push(`## ${idx + 1}. ${p.name}${p.latestVersion ? ` (${p.latestVersion})` : ''}`);
                 if (p.pageUrl) lines.push(`- Page: ${p.pageUrl}`);
                 if (p.summary) lines.push(`- Summary: ${p.summary}`);
+                (p.keyInfo||[]).forEach(k=>lines.push(`- ${k.label} · ${k.value}`));
+                if(p.editionComparisonSummary)lines.push('',p.editionComparisonSummary,'');
+                if(p.detailsEn) {
+                    lines.push(p.detailsEn.version,p.detailsEn.summary);
+                    p.detailsEn.keyInfo.forEach(k=>lines.push(`- ${k.label} · ${k.value}`));
+                    lines.push(p.detailsEn.comparison,'');
+                }
                 if (p.support) lines.push(`- Support: ${p.support.team || ''} | Tel: ${p.support.phone || ''} | Email: ${p.support.email || ''}`);
                 lines.push('');
                 ['install', 'trial', 'docs', 'sales'].forEach(tk => {
@@ -5589,7 +5977,7 @@
                         const grp = item.group ? `[${item.group}] ` : '';
                         const desc = item.description ? ` — ${item.description}` : '';
                         const url = item.url ? ` (${item.url})` : '';
-                        lines.push(`- ${grp}${item.title}${desc}${url}`);
+                        lines.push(`- ${grp}${item.title}${desc}${url}${item.url2?' ('+item.url2+')':''}`);
                     });
                     lines.push('');
                 });
@@ -5663,7 +6051,7 @@
             const reqProd = (params.get('product') || '').toLowerCase();
             const reqTab = (params.get('tab') || '').toLowerCase();
             if (reqProd && getBaseProduct(reqProd)) state.slug = reqProd;
-            if (['install', 'trial', 'docs', 'sales', 'faq'].includes(reqTab)) state.tab = reqTab;
+            if (TABS_META.some(t=>t.id===reqTab)) state.tab = reqTab;
             renderSidebar();
             renderProductWorkspace();
             updatePublishIndicators();

@@ -666,15 +666,33 @@
             let replyText = '';
             if (cfg.provider === 'gemini') {
                 const cleanKey = String(cfg.apiKey || '').trim().replace(/^(GEMINI_API_KEY|GOOGLE_API_KEY|API_KEY)\s*=\s*/i, '').replace(/^["'`]+|["'`]+$/g, '');
-                const primary = (cfg.model || 'gemini-2.5-flash').trim();
-                const modelsToTry = [primary, 'gemini-2.5-flash-lite', 'gemini-2.0-flash'].filter((m, i, a) => m && a.indexOf(m) === i);
+                let discovered = [];
+                try {
+                    const mResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}&pageSize=100`);
+                    if (mResp.ok) {
+                        const mData = await mResp.json().catch(() => ({}));
+                        const skipRe = /embedding|aqa|imagen|veo|tts|audio|live|vision|robotics|computer-use|learnlm|gemma|bison|gecko|nano/i;
+                        const names = (Array.isArray(mData?.models) ? mData.models : [])
+                            .filter(m => m && m.name && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                            .map(m => String(m.name).replace(/^models\//, ''))
+                            .filter(n => /^gemini-/i.test(n) && !skipRe.test(n));
+                        const score = (n) => {
+                            const l = n.toLowerCase();
+                            let sc = (l.includes('flash') ? 120 : 0) + (l.includes('latest') ? 45 : 0) + ((!l.includes('preview') && !l.includes('exp')) ? 20 : 0);
+                            const v = l.match(/gemini-(\d+(?:\.\d+)?)/);
+                            if (v) sc += Math.round(parseFloat(v[1]) * 10);
+                            return sc;
+                        };
+                        names.sort((a, b) => score(b) - score(a));
+                        discovered = names.slice(0, 6);
+                    }
+                } catch (e) {}
+                const modelsToTry = [...discovered, 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'].filter((m, i, a) => m && a.indexOf(m) === i);
                 for (const model of modelsToTry) {
                     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
-                    const genCfg = { temperature: 0.25, maxOutputTokens: 600 };
-                    if (/^gemini-2\.5/i.test(model)) genCfg.thinkingConfig = { thinkingBudget: 0 };
                     const baseBody = {
                         contents: [{ role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
-                        generationConfig: genCfg
+                        generationConfig: { temperature: 0.25, maxOutputTokens: 600 }
                     };
                     let resp = await fetch(url, {
                         method: 'POST',
@@ -689,7 +707,7 @@
                         });
                     }
                     if (!resp.ok) {
-                        if (resp.status === 404 || resp.status === 429 || resp.status === 503) continue;
+                        if (resp.status === 404 || resp.status === 429 || resp.status === 503 || resp.status === 400) continue;
                         throw new Error('HTTP ' + resp.status);
                     }
                     const data = await resp.json();

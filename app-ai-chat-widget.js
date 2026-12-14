@@ -29,10 +29,10 @@
         },
         {
             id: 'gemini-2.5-flash',
-            name: 'Gemini 2.5 Flash',
-            short: 'Gemini 2.5 Flash',
+            name: 'Gemini Flash',
+            short: 'Gemini Flash',
             provider: 'gemini',
-            apiModel: 'gemini-2.5-flash',
+            apiModel: 'gemini-flash-latest',
             descTh: 'สอบถามรูปแบบข้อความเท่านั้น',
             descEn: 'Text-only queries'
         }
@@ -196,7 +196,7 @@
         if (knowledgeCache) return knowledgeCache;
         if (knowledgePromise) return knowledgePromise;
         const base = getBasePath();
-        const url = base + 'api/knowledge.json?v=20261214_v2';
+        const url = base + 'api/knowledge.json?v=20261214_v15';
         knowledgePromise = fetch(url, { cache: 'default' })
             .then(r => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -633,35 +633,89 @@
         return parsed.text;
     }
 
+    const GEMINI_FALLBACK_MODELS = [
+        'gemini-flash-latest',
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash'
+    ];
+    const discoveredGeminiCache = {};
+
+    async function discoverGeminiFlashModels(apiKey) {
+        const keyTag = String(apiKey || '').slice(0, 14);
+        if (!keyTag) return [];
+        if (discoveredGeminiCache[keyTag]) return discoveredGeminiCache[keyTag];
+        try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`);
+            if (!resp.ok) return [];
+            const data = await resp.json().catch(() => ({}));
+            const list = Array.isArray(data && data.models) ? data.models : [];
+            const skipRe = /embedding|aqa|imagen|veo|tts|audio|live|vision|robotics|computer-use|learnlm|gemma|bison|gecko|nano/i;
+            const names = list
+                .filter(m => m && m.name && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                .map(m => String(m.name).replace(/^models\//, ''))
+                .filter(n => /^gemini-/i.test(n) && !skipRe.test(n));
+
+            const score = (n) => {
+                const l = n.toLowerCase();
+                let s = 0;
+                if (l.includes('flash')) s += 120;
+                if (l.includes('latest')) s += 45;
+                if (!l.includes('preview') && !l.includes('exp')) s += 20;
+                const v = l.match(/gemini-(\d+(?:\.\d+)?)/);
+                if (v) s += Math.round(parseFloat(v[1]) * 10);
+                if (l.includes('lite')) s -= 2;
+                return s;
+            };
+            names.sort((a, b) => score(b) - score(a));
+            const top = names.slice(0, 8);
+            if (top.length) discoveredGeminiCache[keyTag] = top;
+            return top;
+        } catch (e) {
+            return [];
+        }
+    }
+
     async function callDirectGeminiModel(apiModel, apiKey, sysPrompt, contents) {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(apiModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const makeBody = (withThinking) => {
+
+        const sendReq = async (bodyObj) => {
+            const resp = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyObj)
+            });
+            const data = await resp.json().catch(() => ({}));
+            return { resp, data };
+        };
+
+        const makeBody = (opts) => {
             const genCfg = { temperature: 0.35, maxOutputTokens: 2048 };
-            if (withThinking && /^gemini-2\.5/i.test(apiModel)) {
+            if (opts && opts.disableThinking) {
                 genCfg.thinkingConfig = { thinkingBudget: 0 };
             }
+            if (opts && opts.inlineSystem) {
+                const merged = contents.map((c, idx) => idx === 0
+                    ? { role: c.role, parts: [{ text: sysPrompt + '\n\n' + ((c.parts && c.parts[0] && c.parts[0].text) || '') }] }
+                    : c
+                );
+                return { contents: merged, generationConfig: genCfg };
+            }
             return {
-                system_instruction: { parts: [{ text: sysPrompt }] },
+                systemInstruction: { parts: [{ text: sysPrompt }] },
                 contents,
                 generationConfig: genCfg
             };
         };
 
-        let resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(makeBody(true))
-        });
-        let data = await resp.json().catch(() => ({}));
+        // Attempt 1: Standard camelCase payload without forcing legacy thinkingConfig
+        let { resp, data } = await sendReq(makeBody({}));
 
-        // If the endpoint/model does not recognize thinkingConfig, retry cleanly without it
-        if (!resp.ok && resp.status === 400 && /thinkingConfig|thinking_config/i.test(String(data && data.error && data.error.message || ''))) {
-            resp = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(makeBody(false))
-            });
-            data = await resp.json().catch(() => ({}));
+        // If 400 complains about systemInstruction, retry with inline system prompt
+        if (!resp.ok && resp.status === 400 && /systemInstruction|system_instruction/i.test(String(data && data.error && data.error.message || ''))) {
+            ({ resp, data } = await sendReq(makeBody({ inlineSystem: true })));
         }
 
         if (!resp.ok) {
@@ -672,7 +726,16 @@
             throw e;
         }
 
-        const text = extractGeminiReplyText(data);
+        let text = extractGeminiReplyText(data);
+        // If response text is empty (e.g. thinking consumed token budget on 2.5 Flash), retry once with thinkingBudget: 0
+        if (!text && /^gemini-2\.5/i.test(apiModel)) {
+            const retry = await sendReq(makeBody({ disableThinking: true }));
+            if (retry.resp.ok) {
+                text = extractGeminiReplyText(retry.data);
+                data = retry.data;
+            }
+        }
+
         if (!text) {
             const finish = data && data.candidates && data.candidates[0] && data.candidates[0].finishReason;
             const e = new Error(finish ? `Empty response (${finish})` : 'Empty response from Gemini');
@@ -694,38 +757,45 @@
         ].join('\n');
 
         const historyTurns = getPriorHistoryTurns(6);
+        let proxyErr = null;
 
         // 1. Prefer Team Gemini Proxy URL (configured by Admin and shared via Publish)
         if (cfg.customEndpoint) {
-            const resp = await fetch(cfg.customEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    model: model.apiModel || 'gemini-2.5-flash',
-                    temperature: 0.35,
-                    max_tokens: 2048,
-                    messages: [
-                        { role: 'system', content: sysPrompt },
-                        ...historyTurns,
-                        { role: 'user', content: String(query) }
-                    ]
-                })
-            });
-            const data = await resp.json().catch(() => ({}));
-            if (!resp.ok) {
-                const e = new Error((data && data.error && (data.error.message || data.error)) || `Proxy HTTP ${resp.status}`);
-                e.status = resp.status;
-                throw e;
+            try {
+                const resp = await fetch(cfg.customEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: model.apiModel || 'gemini-flash-latest',
+                        temperature: 0.35,
+                        max_tokens: 2048,
+                        messages: [
+                            { role: 'system', content: sysPrompt },
+                            ...historyTurns,
+                            { role: 'user', content: String(query) }
+                        ]
+                    })
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    const e = new Error((data && data.error && (data.error.message || data.error)) || `Proxy HTTP ${resp.status}`);
+                    e.status = resp.status;
+                    throw e;
+                }
+                const text = extractGeminiReplyText(data);
+                if (!text) throw new Error('Empty response from Gemini Proxy');
+                return text;
+            } catch (err) {
+                proxyErr = err;
+                // If user also has a direct Gemini Key on this device, fall through to try it
+                if (!cfg.geminiKey) throw err;
             }
-            const text = extractGeminiReplyText(data);
-            if (!text) throw new Error('Empty response from Gemini Proxy');
-            return text;
         }
 
-        // 2. Direct Google Gemini API (key saved via Admin on this device) with automatic Flash fallback
+        // 2. Direct Google Gemini API with automatic live model discovery + fallback
         if (cfg.geminiKey) {
-            const primary = model.apiModel || 'gemini-2.5-flash';
-            const candidates = [primary, 'gemini-2.5-flash-lite', 'gemini-2.0-flash']
+            const discovered = await discoverGeminiFlashModels(cfg.geminiKey);
+            const candidates = [...discovered, ...GEMINI_FALLBACK_MODELS]
                 .filter((m, idx, arr) => m && arr.indexOf(m) === idx);
             const contents = historyTurns.map(h => ({
                 role: h.role === 'assistant' ? 'model' : 'user',
@@ -733,24 +803,39 @@
             }));
             contents.push({ role: 'user', parts: [{ text: String(query) }] });
 
-            let lastErr = null;
+            let bestErr = null;
+            const errRank = (e) => {
+                const st = Number(e && e.status || 0);
+                if (st === 401 || st === 403) return 5;
+                if (st === 400 && /key|api_key|invalid_argument/i.test(String(e && e.message || ''))) return 5;
+                if (st === 429) return 4;
+                if (st === 503 || st === 500 || st === 502) return 3;
+                if (st === 404) return 2;
+                return 1;
+            };
+
             for (const apiModel of candidates) {
                 try {
                     return await callDirectGeminiModel(apiModel, cfg.geminiKey, sysPrompt, contents);
                 } catch (err) {
-                    lastErr = err;
+                    if (!bestErr || errRank(err) > errRank(bestErr)) bestErr = err;
                     const st = Number(err && err.status || 0);
-                    // Only fallback on model-not-found / quota / overload / empty-output; stop immediately on invalid key or referrer block
-                    if (st === 404 || st === 429 || st === 500 || st === 502 || st === 503) {
+                    const msg = String(err && err.message || '');
+                    // Stop immediately on invalid API key or referrer/permission block
+                    if (st === 401 || st === 403 || (st === 400 && /api key not valid|api_key_invalid|permission/i.test(msg))) {
+                        throw err;
+                    }
+                    // Continue trying next active Flash model on 404 / 429 / 5xx / model-unsupported 400
+                    if (st === 404 || st === 429 || st === 500 || st === 502 || st === 503 || st === 400) {
                         continue;
                     }
                     throw err;
                 }
             }
-            throw lastErr || new Error('Gemini unavailable');
+            throw bestErr || proxyErr || new Error('Gemini unavailable');
         }
 
-        throw new Error('ADMIN_SETUP_REQUIRED');
+        throw proxyErr || new Error('ADMIN_SETUP_REQUIRED');
     }
 
     function formatRichText(text) {
@@ -841,7 +926,7 @@
     }
 
     function openAppAiZohoWindow(mode) {
-        const url = mode === 'login' ? getAppAiZohoLoginUrl() : getAppAiPortalUrl();
+        const url = mode === 'direct' ? getAppAiPortalUrl() : getAppAiZohoLoginUrl();
 
         // Reuse existing docked popup if still open
         try {
@@ -1891,8 +1976,7 @@
                             </div>
                         </div>
                         <div class="ci3d-ai-zoho-actions">
-                            <button type="button" class="ci3d-ai-zoho-primary" data-zoho-open="chat">${isEn ? 'Open APP AI (Zoho) ↗' : 'เปิดแชต APP AI (Zoho) ↗'}</button>
-                            <button type="button" class="ci3d-ai-zoho-secondary" data-zoho-open="login">${isEn ? 'Zoho Login' : 'ล็อกอิน Zoho'}</button>
+                            <button type="button" class="ci3d-ai-zoho-primary" data-zoho-open="login">${isEn ? 'Sign in' : 'เข้าสู่ระบบ'}</button>
                         </div>
                     </div>
                 ` : '';
@@ -2075,6 +2159,12 @@
                 } else if (errStatus === 400 || errStatus === 401 || errStatus === 403 || /key not valid|permission|referrer|unauthorized|forbidden/i.test(errMsg)) {
                     friendlyTh = 'สิทธิ์การเชื่อมต่อไม่ถูกต้องหรือถูกจำกัด กรุณาตรวจสอบการตั้งค่าระบบอีกครั้งค่ะ';
                     friendlyEn = 'Connection credentials are invalid or restricted. Please verify the configuration.';
+                } else if (errStatus === 404) {
+                    friendlyTh = 'ไม่พบรุ่นโมเดลที่พร้อมใช้งาน กรุณาตรวจสอบการตั้งค่าระบบอีกครั้งค่ะ';
+                    friendlyEn = 'No active model is available for this setup. Please verify the configuration.';
+                } else if (errStatus === 500 || errStatus === 502 || errStatus === 503) {
+                    friendlyTh = 'เซิร์ฟเวอร์ AI หนาแน่นชั่วคราว กรุณารอสักครู่แล้วลองใหม่อีกครั้งค่ะ';
+                    friendlyEn = 'The AI server is temporarily busy. Please wait a moment and try again.';
                 }
                 messages[pendingIdx] = {
                     role: 'assistant',
