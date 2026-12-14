@@ -77,12 +77,7 @@
 
     // Live Admin CMS Overrides Merger (Syncs custom items & edits from admin.html)
     function applyAdminOverridesToConfig() {
-        let store = null;
-        try {
-            const raw = localStorage.getItem('ci3d_admin_overrides_v3');
-            if (raw) store = JSON.parse(raw);
-        } catch (e) {}
-        if (!store && window.CI3D_ADMIN_OVERRIDES) store = window.CI3D_ADMIN_OVERRIDES;
+        const store = window.CI3D_ADMIN_OVERRIDES;
         if (!store || !store.products) return;
 
         const slug = CFG.slug || location.pathname.split('/').pop().replace(/\.html$/i, '');

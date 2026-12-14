@@ -13,10 +13,9 @@
     if (window.__ci3dAiChatWidgetInit) return;
     window.__ci3dAiChatWidgetInit = true;
 
-    const DEFAULT_BUDDY_URL = 'https://ai.applicad.app/chat/agent/229';
     const API_CFG_KEY = 'ci3d_app_ai_config_v1';
     const CHAT_CFG_KEY = 'ci3d_app_ai_chat_cfg_v2';
-    const ADMIN_OV_KEY = 'ci3d_admin_overrides_v3';
+    const PORTAL_PREVIEW_KEY = 'ci3d_portal_preview_v1';
 
     const MODELS = [
         {
@@ -32,7 +31,7 @@
             name: 'Gemini Flash',
             short: 'Gemini Flash',
             provider: 'gemini',
-            apiModel: 'gemini-flash-latest',
+            apiModel: window.CI3DAi.primary,
             descTh: 'สอบถามรูปแบบข้อความเท่านั้น',
             descEn: 'Text-only queries'
         }
@@ -109,18 +108,7 @@
     }
 
     function getAdminOverrides() {
-        let localOv = {};
-        let pubOv = {};
-        try {
-            const raw = localStorage.getItem(ADMIN_OV_KEY);
-            if (raw) localOv = JSON.parse(raw) || {};
-        } catch (e) {}
-        try {
-            if (window.CI3D_ADMIN_OVERRIDES) pubOv = window.CI3D_ADMIN_OVERRIDES || {};
-        } catch (e) {}
-        return Object.assign({}, pubOv, localOv, {
-            appAiConfig: Object.assign({}, pubOv.appAiConfig || {}, localOv.appAiConfig || {})
-        });
+        return window.CI3D_ADMIN_OVERRIDES || {};
     }
 
     function normalizeModelId(id) {
@@ -129,48 +117,12 @@
         return null;
     }
 
-    function sanitizeApiKey(raw) {
-        let s = String(raw || '').trim();
-        s = s.replace(/^(GEMINI_API_KEY|GOOGLE_API_KEY|API_KEY)\s*=\s*/i, '');
-        s = s.replace(/^["'`]+|["'`]+$/g, '');
-        s = s.replace(/[\r\n\t]+/g, '').trim();
-        return s;
-    }
-
-    function extractAgentIdFromUrl(url) {
-        const m = String(url || '').match(/\/agent\/([a-zA-Z0-9_-]+)/i);
-        return m ? m[1] : '';
-    }
-
     function loadChatConfig() {
-        const ov = getAdminOverrides();
-        const pubCfg = (ov && ov.appAiConfig) || {};
+        const pub = getAdminOverrides().appAiConfig || {};
         let saved = {};
-        let legacy = {};
-        try { saved = JSON.parse(localStorage.getItem(CHAT_CFG_KEY) || '{}') || {}; } catch (e) {}
-        try { legacy = JSON.parse(localStorage.getItem(API_CFG_KEY) || '{}') || {}; } catch (e) {}
-
-        const rawGeminiKey = saved.geminiKey || (legacy.provider === 'gemini' ? legacy.apiKey : '') || '';
-        const proxyUrl = pubCfg.proxyUrl || saved.customEndpoint || '';
-        const appAiEndpoint = pubCfg.appAiEndpoint || saved.appAiEndpoint || '';
-        const rawAppAiKey = saved.appAiApiKey || (legacy.provider === 'app-ai' ? legacy.apiKey : '') || '';
-        const buddyUrl = pubCfg.buddyUrl || legacy.buddyUrl || DEFAULT_BUDDY_URL;
-        const inferredAgentId = extractAgentIdFromUrl(buddyUrl) || '229';
-        const appAiAgentId = pubCfg.appAiAgentId || saved.appAiAgentId || inferredAgentId;
-        const appAiFormat = pubCfg.appAiFormat || saved.appAiFormat || 'auto';
-        const selectedModel = normalizeModelId(saved.selectedModel)
-            || normalizeModelId(pubCfg.defaultModel)
-            || MODELS[0].id;
-
-        return {
-            selectedModel,
-            geminiKey: sanitizeApiKey(rawGeminiKey),
-            customEndpoint: String(proxyUrl || '').trim(),
-            appAiEndpoint: String(appAiEndpoint || '').trim(),
-            appAiApiKey: sanitizeApiKey(rawAppAiKey),
-            appAiAgentId: String(appAiAgentId || '229').trim() || '229',
-            appAiFormat: String(appAiFormat || 'auto').trim() || 'auto'
-        };
+        try { saved = JSON.parse(localStorage.getItem(CHAT_CFG_KEY)) || {}; } catch {}
+        const selectedModel = normalizeModelId(saved.selectedModel) || normalizeModelId(pub.defaultModel) || MODELS[0].id;
+        return { ...window.CI3DAi.config(), selectedModel };
     }
 
     function saveSelectedModel(modelId) {
@@ -196,8 +148,8 @@
         if (knowledgeCache) return knowledgeCache;
         if (knowledgePromise) return knowledgePromise;
         const base = getBasePath();
-        const url = base + 'api/knowledge.json?v=20261214_v15';
-        knowledgePromise = fetch(url, { cache: 'default' })
+        const url = base + 'api/knowledge.json?v=20261214_v17';
+        knowledgePromise = fetch(url, { cache: 'no-cache' })
             .then(r => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.json();
@@ -206,7 +158,7 @@
                 knowledgeCache = data;
                 return data;
             })
-            .catch(() => null);
+            .catch(() => { knowledgePromise = null; return null; });
         return knowledgePromise;
     }
 
@@ -404,113 +356,6 @@
     }
 
     let appAiConversationId = '';
-    function getAppAiSessionUser() {
-        const key = 'ci3d_app_ai_user_sid_v1';
-        try {
-            let sid = sessionStorage.getItem(key);
-            if (!sid) {
-                sid = 'ci3d-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
-                sessionStorage.setItem(key, sid);
-            }
-            return sid;
-        } catch (e) {
-            return 'ci3d-web-user';
-        }
-    }
-
-    function extractAiReplyFromJson(obj) {
-        if (!obj) return { text: '', conversationId: '' };
-        const convId = obj.conversation_id || obj.conversationId || obj.topic_id || obj.topicId || obj.session_id || obj.sessionId || obj.thread_id || (obj.data && (obj.data.conversation_id || obj.data.topic_id || obj.data.session_id)) || '';
-        let text = '';
-        if (typeof obj === 'string') {
-            text = obj;
-        } else if (obj.choices && obj.choices[0]) {
-            const c0 = obj.choices[0];
-            text = (c0.message && c0.message.content) || (c0.delta && c0.delta.content) || c0.text || '';
-        } else if (obj.candidates && obj.candidates[0] && obj.candidates[0].content && obj.candidates[0].content.parts) {
-            text = obj.candidates[0].content.parts.map(p => p.text || '').join('\n');
-        } else if (typeof obj.answer === 'string') {
-            text = obj.answer;
-        } else if (obj.data && typeof obj.data.answer === 'string') {
-            text = obj.data.answer;
-        } else if (obj.data && typeof obj.data.reply === 'string') {
-            text = obj.data.reply;
-        } else if (obj.data && typeof obj.data.response === 'string') {
-            text = obj.data.response;
-        } else if (obj.data && typeof obj.data.text === 'string') {
-            text = obj.data.text;
-        } else if (obj.data && typeof obj.data.content === 'string') {
-            text = obj.data.content;
-        } else if (typeof obj.reply === 'string') {
-            text = obj.reply;
-        } else if (typeof obj.response === 'string') {
-            text = obj.response;
-        } else if (typeof obj.output === 'string') {
-            text = obj.output;
-        } else if (typeof obj.result === 'string') {
-            text = obj.result;
-        } else if (typeof obj.content === 'string') {
-            text = obj.content;
-        } else if (typeof obj.text === 'string') {
-            text = obj.text;
-        } else if (typeof obj.message === 'string') {
-            text = obj.message;
-        } else if (obj.message && typeof obj.message.content === 'string') {
-            text = obj.message.content;
-        } else if (obj.message && typeof obj.message.text === 'string') {
-            text = obj.message.text;
-        }
-        return { text: String(text || '').trim(), conversationId: String(convId || '').trim() };
-    }
-
-    function parseAppAiResponseBody(rawText, contentType) {
-        const trimmed = String(rawText || '').trim();
-        if (!trimmed) return { text: '', conversationId: '' };
-
-        // Try direct JSON first
-        if (trimmed.startsWith('{') || trimmed.startsWith('[') || (contentType && contentType.includes('application/json'))) {
-            try {
-                const parsed = JSON.parse(trimmed);
-                const res = extractAiReplyFromJson(parsed);
-                if (res.text) return res;
-            } catch (e) {}
-        }
-
-        // Parse Server-Sent Events (SSE) stream chunks
-        if (trimmed.includes('data:') || (contentType && contentType.includes('text/event-stream'))) {
-            const chunks = [];
-            let convId = '';
-            const lines = trimmed.split(/\r?\n/);
-            for (const line of lines) {
-                const m = line.match(/^data:\s*(.+)$/);
-                if (!m) continue;
-                const payload = m[1].trim();
-                if (!payload || payload === '[DONE]') continue;
-                try {
-                    const obj = JSON.parse(payload);
-                    if (!convId) convId = obj.conversation_id || obj.conversationId || obj.topic_id || obj.topicId || obj.session_id || '';
-                    const chunk = (obj.choices && obj.choices[0] && ((obj.choices[0].delta && obj.choices[0].delta.content) || (obj.choices[0].message && obj.choices[0].message.content)))
-                        || (typeof obj.answer === 'string' ? obj.answer : '')
-                        || (typeof obj.delta === 'string' ? obj.delta : '')
-                        || (typeof obj.text === 'string' ? obj.text : '')
-                        || (typeof obj.content === 'string' ? obj.content : '');
-                    if (chunk) chunks.push(chunk);
-                } catch (e) {
-                    chunks.push(payload);
-                }
-            }
-            if (chunks.length) {
-                return { text: chunks.join('').trim(), conversationId: String(convId || '').trim() };
-            }
-        }
-
-        // Plain text fallback (guard against accidentally returning full HTML error pages)
-        if (!/^<!doctype html|^<html/i.test(trimmed)) {
-            return { text: trimmed, conversationId: '' };
-        }
-        return { text: '', conversationId: '' };
-    }
-
     function getPriorHistoryTurns(maxTurns) {
         // messages currently ends with [..., currentUserMsg, pendingAssistantPlaceholder]
         const prior = messages.slice(0, Math.max(0, messages.length - 2))
@@ -532,220 +377,13 @@
         return merged;
     }
 
-    function extractGeminiReplyText(data) {
-        if (!data) return '';
-        const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-        if (Array.isArray(parts) && parts.length) {
-            const visible = parts
-                .filter(p => p && !p.thought && typeof p.text === 'string' && p.text.trim())
-                .map(p => p.text)
-                .join('\n')
-                .trim();
-            if (visible) return visible;
-            const anyText = parts
-                .filter(p => p && typeof p.text === 'string')
-                .map(p => p.text)
-                .join('\n')
-                .trim();
-            if (anyText) return anyText;
-        }
-        return String(
-            (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content)
-            || data.reply
-            || data.answer
-            || data.text
-            || ''
-        ).trim();
-    }
-
     async function callAppAiAgent(cfg, query) {
-        const endpoint = cfg.appAiEndpoint;
-        if (!endpoint) throw new Error('APPAI_ENDPOINT_MISSING');
-
-        const agentId = cfg.appAiAgentId || '229';
-        const fmt = cfg.appAiFormat || 'auto';
-        const historyTurns = getPriorHistoryTurns(8);
-
-        const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream, text/plain' };
-        if (cfg.appAiApiKey) {
-            headers['Authorization'] = /^Bearer\s+/i.test(cfg.appAiApiKey) ? cfg.appAiApiKey : ('Bearer ' + cfg.appAiApiKey);
-        }
-
-        let payload;
-        if (fmt === 'openai') {
-            payload = {
-                model: 'agent/' + agentId,
-                agent_id: agentId,
-                messages: [...historyTurns, { role: 'user', content: String(query) }],
-                stream: false
-            };
-        } else if (fmt === 'agent') {
-            payload = {
-                agent_id: agentId,
-                agentId,
-                query: String(query),
-                message: String(query),
-                prompt: String(query),
-                inputs: {},
-                response_mode: 'blocking',
-                conversation_id: appAiConversationId || '',
-                topic_id: appAiConversationId || '',
-                user: getAppAiSessionUser()
-            };
-        } else {
-            payload = {
-                agent_id: agentId,
-                agentId,
-                model: 'agent/' + agentId,
-                query: String(query),
-                message: String(query),
-                prompt: String(query),
-                inputs: {},
-                response_mode: 'blocking',
-                stream: false,
-                conversation_id: appAiConversationId || '',
-                topic_id: appAiConversationId || '',
-                user: getAppAiSessionUser(),
-                messages: [...historyTurns, { role: 'user', content: String(query) }]
-            };
-        }
-
-        const resp = await fetch(endpoint, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify(payload)
-        });
-        const ct = resp.headers.get('content-type') || '';
-        const rawText = await resp.text();
-        if (!resp.ok) {
-            let errMsg = `APP AI HTTP ${resp.status}`;
-            try {
-                const errObj = JSON.parse(rawText);
-                errMsg = (errObj && errObj.error && (errObj.error.message || errObj.error)) || errObj.message || errMsg;
-            } catch (e) {}
-            const e = new Error(String(errMsg));
-            e.status = resp.status;
-            throw e;
-        }
-        const parsed = parseAppAiResponseBody(rawText, ct);
-        if (parsed.conversationId) appAiConversationId = parsed.conversationId;
-        if (!parsed.text) throw new Error('Empty response from APP AI');
-        return parsed.text;
+        const result = await window.CI3DAi.agent(cfg, query, getPriorHistoryTurns(8), appAiConversationId);
+        if (result.conversationId) appAiConversationId = result.conversationId;
+        return result.text;
     }
 
-    const GEMINI_FALLBACK_MODELS = [
-        'gemini-flash-latest',
-        'gemini-3.8-flash',
-        'gemini-3.5-flash-lite',
-        'gemini-2.5-flash',
-        'gemini-2.5-flash-lite',
-        'gemini-2.0-flash'
-    ];
-    const discoveredGeminiCache = {};
-
-    async function discoverGeminiFlashModels(apiKey) {
-        const keyTag = String(apiKey || '').slice(0, 14);
-        if (!keyTag) return [];
-        if (discoveredGeminiCache[keyTag]) return discoveredGeminiCache[keyTag];
-        try {
-            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`);
-            if (!resp.ok) return [];
-            const data = await resp.json().catch(() => ({}));
-            const list = Array.isArray(data && data.models) ? data.models : [];
-            const skipRe = /embedding|aqa|imagen|veo|tts|audio|live|vision|robotics|computer-use|learnlm|gemma|bison|gecko|nano/i;
-            const names = list
-                .filter(m => m && m.name && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-                .map(m => String(m.name).replace(/^models\//, ''))
-                .filter(n => /^gemini-/i.test(n) && !skipRe.test(n));
-
-            const score = (n) => {
-                const l = n.toLowerCase();
-                let s = 0;
-                if (l.includes('flash')) s += 120;
-                if (l.includes('latest')) s += 45;
-                if (!l.includes('preview') && !l.includes('exp')) s += 20;
-                const v = l.match(/gemini-(\d+(?:\.\d+)?)/);
-                if (v) s += Math.round(parseFloat(v[1]) * 10);
-                if (l.includes('lite')) s -= 2;
-                return s;
-            };
-            names.sort((a, b) => score(b) - score(a));
-            const top = names.slice(0, 8);
-            if (top.length) discoveredGeminiCache[keyTag] = top;
-            return top;
-        } catch (e) {
-            return [];
-        }
-    }
-
-    async function callDirectGeminiModel(apiModel, apiKey, sysPrompt, contents) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(apiModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-        const sendReq = async (bodyObj) => {
-            const resp = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(bodyObj)
-            });
-            const data = await resp.json().catch(() => ({}));
-            return { resp, data };
-        };
-
-        const makeBody = (opts) => {
-            const genCfg = { temperature: 0.35, maxOutputTokens: 2048 };
-            if (opts && opts.disableThinking) {
-                genCfg.thinkingConfig = { thinkingBudget: 0 };
-            }
-            if (opts && opts.inlineSystem) {
-                const merged = contents.map((c, idx) => idx === 0
-                    ? { role: c.role, parts: [{ text: sysPrompt + '\n\n' + ((c.parts && c.parts[0] && c.parts[0].text) || '') }] }
-                    : c
-                );
-                return { contents: merged, generationConfig: genCfg };
-            }
-            return {
-                systemInstruction: { parts: [{ text: sysPrompt }] },
-                contents,
-                generationConfig: genCfg
-            };
-        };
-
-        // Attempt 1: Standard camelCase payload without forcing legacy thinkingConfig
-        let { resp, data } = await sendReq(makeBody({}));
-
-        // If 400 complains about systemInstruction, retry with inline system prompt
-        if (!resp.ok && resp.status === 400 && /systemInstruction|system_instruction/i.test(String(data && data.error && data.error.message || ''))) {
-            ({ resp, data } = await sendReq(makeBody({ inlineSystem: true })));
-        }
-
-        if (!resp.ok) {
-            const msg = (data && data.error && data.error.message) || `Gemini HTTP ${resp.status}`;
-            const e = new Error(msg);
-            e.status = resp.status;
-            e.code = (data && data.error && data.error.status) || '';
-            throw e;
-        }
-
-        let text = extractGeminiReplyText(data);
-        // If response text is empty (e.g. thinking consumed token budget on 2.5 Flash), retry once with thinkingBudget: 0
-        if (!text && /^gemini-2\.5/i.test(apiModel)) {
-            const retry = await sendReq(makeBody({ disableThinking: true }));
-            if (retry.resp.ok) {
-                text = extractGeminiReplyText(retry.data);
-                data = retry.data;
-            }
-        }
-
-        if (!text) {
-            const finish = data && data.candidates && data.candidates[0] && data.candidates[0].finishReason;
-            const e = new Error(finish ? `Empty response (${finish})` : 'Empty response from Gemini');
-            e.status = 502;
-            throw e;
-        }
-        return text;
-    }
-
-    async function callGemini(model, cfg, query, kb) {
+    async function callGemini(cfg, query, kb) {
         const ragContext = buildRagPromptContext(kb, query);
         const isEn = getLang() === 'en';
         const sysPrompt = [
@@ -757,85 +395,10 @@
         ].join('\n');
 
         const historyTurns = getPriorHistoryTurns(6);
-        let proxyErr = null;
-
-        // 1. Prefer Team Gemini Proxy URL (configured by Admin and shared via Publish)
-        if (cfg.customEndpoint) {
-            try {
-                const resp = await fetch(cfg.customEndpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        model: model.apiModel || 'gemini-flash-latest',
-                        temperature: 0.35,
-                        max_tokens: 2048,
-                        messages: [
-                            { role: 'system', content: sysPrompt },
-                            ...historyTurns,
-                            { role: 'user', content: String(query) }
-                        ]
-                    })
-                });
-                const data = await resp.json().catch(() => ({}));
-                if (!resp.ok) {
-                    const e = new Error((data && data.error && (data.error.message || data.error)) || `Proxy HTTP ${resp.status}`);
-                    e.status = resp.status;
-                    throw e;
-                }
-                const text = extractGeminiReplyText(data);
-                if (!text) throw new Error('Empty response from Gemini Proxy');
-                return text;
-            } catch (err) {
-                proxyErr = err;
-                // If user also has a direct Gemini Key on this device, fall through to try it
-                if (!cfg.geminiKey) throw err;
-            }
-        }
-
-        // 2. Direct Google Gemini API with automatic live model discovery + fallback
-        if (cfg.geminiKey) {
-            const discovered = await discoverGeminiFlashModels(cfg.geminiKey);
-            const candidates = [...discovered, ...GEMINI_FALLBACK_MODELS]
-                .filter((m, idx, arr) => m && arr.indexOf(m) === idx);
-            const contents = historyTurns.map(h => ({
-                role: h.role === 'assistant' ? 'model' : 'user',
-                parts: [{ text: String(h.content) }]
-            }));
-            contents.push({ role: 'user', parts: [{ text: String(query) }] });
-
-            let bestErr = null;
-            const errRank = (e) => {
-                const st = Number(e && e.status || 0);
-                if (st === 401 || st === 403) return 5;
-                if (st === 400 && /key|api_key|invalid_argument/i.test(String(e && e.message || ''))) return 5;
-                if (st === 429) return 4;
-                if (st === 503 || st === 500 || st === 502) return 3;
-                if (st === 404) return 2;
-                return 1;
-            };
-
-            for (const apiModel of candidates) {
-                try {
-                    return await callDirectGeminiModel(apiModel, cfg.geminiKey, sysPrompt, contents);
-                } catch (err) {
-                    if (!bestErr || errRank(err) > errRank(bestErr)) bestErr = err;
-                    const st = Number(err && err.status || 0);
-                    const msg = String(err && err.message || '');
-                    // Stop immediately on invalid API key or referrer/permission block
-                    if (st === 401 || st === 403 || (st === 400 && /api key not valid|api_key_invalid|permission/i.test(msg))) {
-                        throw err;
-                    }
-                    // Continue trying next active Flash model on 404 / 429 / 5xx / model-unsupported 400
-                    if (st === 404 || st === 429 || st === 500 || st === 502 || st === 503 || st === 400) {
-                        continue;
-                    }
-                    throw err;
-                }
-            }
-            throw bestErr || proxyErr || new Error('Gemini unavailable');
-        }
-
-        throw proxyErr || new Error('ADMIN_SETUP_REQUIRED');
+        const result = await window.CI3DAi.gemini({
+            key: cfg.geminiKey, proxy: cfg.customEndpoint, system: sysPrompt, history: historyTurns, query
+        });
+        return result.text;
     }
 
     function formatRichText(text) {
@@ -879,14 +442,7 @@
     }
 
     function getAppAiPortalUrl() {
-        const ov = getAdminOverrides();
-        const raw = (ov && ov.appAiConfig && ov.appAiConfig.buddyUrl) || DEFAULT_BUDDY_URL;
-        const clean = String(raw || '').trim();
-        if (!clean || clean === 'https://ai.applicad.app/' || clean === 'https://ai.applicad.app' ||
-            clean === 'https://app-ai.applicadthai.com/' || clean === 'https://app-ai.applicadthai.com') {
-            return DEFAULT_BUDDY_URL;
-        }
-        return clean;
+        return window.CI3DAi.config().buddyUrl;
     }
 
     function getAppAiZohoLoginUrl() {
@@ -2127,33 +1683,37 @@
                         provider: 'app-ai',
                         zohoHandoff: zohoHandoff
                     };
-                } else if (!isModelReady(cfg, model)) {
-                    messages[pendingIdx] = {
-                        role: 'assistant',
-                        text: t(
-                            'ขณะนี้ระบบแชตยังไม่พร้อมให้บริการชั่วคราว กรุณาลองใหม่อีกครั้งภายหลังค่ะ',
-                            'Chat is temporarily unavailable. Please try again later.'
-                        ),
-                        modelName: model.name,
-                        provider: model.provider,
-                        isSystemError: true
-                    };
                 } else {
-                    const replyText = await callGemini(model, cfg, query, kb);
+                    let reply, note = '';
+                    if (isModelReady(cfg, model)) {
+                        try {
+                            reply = await callGemini(model, cfg, query, kb);
+                        } catch (error) {
+                            if (!kb || ![408, 429, 500, 502, 503, 504].includes(error.status)) throw error;
+                            note = error.status === 429
+                                ? t('Gemini ใช้โควต้าครบแล้ว', 'Gemini quota reached.')
+                                : t('Gemini ไม่ตอบกลับในขณะนี้', 'Gemini is temporarily unavailable.');
+                        }
+                    } else {
+                        note = t('ยังไม่ได้เชื่อมต่อ Gemini', 'Gemini is not connected.');
+                    }
                     messages[pendingIdx] = {
                         role: 'assistant',
-                        text: replyText,
-                        modelName: model.name,
-                        provider: model.provider
+                        text: note ? note + '\n\n' + answerWithAppAi(query, kb) : reply,
+                        modelName: note ? t('ฐานข้อมูลเว็บ CI-3D', 'CI-3D catalog') : model.name,
+                        provider: note ? 'catalog' : model.provider
                     };
                 }
             } catch (err) {
-                try { console.warn('[CI3D AI]', model.id, err && err.status, err && err.message); } catch (e) {}
+                try { console.warn('[CI3D AI]', model.id, err && err.status); } catch (e) {}
                 const errMsg = String(err && err.message || '');
                 const errStatus = Number(err && err.status || 0);
                 let friendlyTh = 'ไม่สามารถเชื่อมต่อระบบได้ชั่วคราว กรุณาลองใหม่อีกครั้งค่ะ';
                 let friendlyEn = 'Unable to reach the assistant right now. Please try again shortly.';
-                if (errStatus === 429 || /quota|rate|resource_exhausted/i.test(errMsg)) {
+                if (errStatus === 408) {
+                    friendlyTh = 'หมดเวลารอคำตอบ กรุณาลองอีกครั้งค่ะ';
+                    friendlyEn = 'Response timed out. Please try again.';
+                } else if (errStatus === 429 || /quota|rate|resource_exhausted/i.test(errMsg)) {
                     friendlyTh = 'โควต้าการใช้งานเต็มชั่วคราว กรุณารอสักครู่แล้วลองใหม่อีกครั้งค่ะ';
                     friendlyEn = 'Usage quota reached temporarily. Please wait a moment and try again.';
                 } else if (errStatus === 400 || errStatus === 401 || errStatus === 403 || /key not valid|permission|referrer|unauthorized|forbidden/i.test(errMsg)) {
@@ -2284,7 +1844,7 @@
         });
 
         window.addEventListener('storage', (e) => {
-            if (e.key === 'ci3d-lang' || e.key === CHAT_CFG_KEY || e.key === API_CFG_KEY || e.key === ADMIN_OV_KEY) {
+            if (e.key === 'ci3d-lang' || e.key === CHAT_CFG_KEY || e.key === API_CFG_KEY || e.key === PORTAL_PREVIEW_KEY) {
                 updateModelHeader();
                 if (isOpen) renderMessages();
             }

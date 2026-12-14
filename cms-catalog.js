@@ -1,5 +1,6 @@
 // CI-3D TOOLS — Live 13-Product Catalog (Auto-Synced with User Pages)
 window.CI3D_LIVE_CATALOG = {
+  "revision": "20261214.16",
   "products": {
     "archicad": {
       "slug": "archicad",
@@ -22,6 +23,15 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "โปรแกรมหลัก",
               "title": "Archicad (v26–v29)",
               "items": [
+                {
+                  "title": "Archicad 29 Professional",
+                  "desc": "Installer v29.0.0 INT",
+                  "url": "https://app-service.synology.me:8080/sharing/VtFoCJs76",
+                  "btnLabel": "macOS",
+                  "url2": "https://app-service.synology.me:8080/sharing/JMJBwHaed",
+                  "btnLabel2": "Windows",
+                  "img": "../images/Product logo/Archicad new logo.png"
+                },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
                   "title": "Archicad 29 Tech Preview",
@@ -329,6 +339,13 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 18 · ขอตัวติดตั้ง",
+                  "desc": "แจ้งรุ่น 18 ภาษา และระบบปฏิบัติการกับ Graphisoft เพื่อขอลิงก์หากยังมีไฟล์",
+                  "btnLabel": "วิธีขอลิงก์",
+                  "url": "https://support.graphisoft.com/hc/en-us/articles/33248861383569-Where-can-I-download-Archicad-and-Archicad-Updates"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
                   "title": "Archicad 17 Solo (Folder)",
                   "desc": "โฟลเดอร์ตัวติดตั้งหลัก Archicad 17 Solo",
                   "btnLabel": "เปิดโฟลเดอร์",
@@ -517,7 +534,7 @@ window.CI3D_LIVE_CATALOG = {
                   "img": "../images/Logo BIM/Eptar.jpg",
                   "title": "Eptar Reinforcement 7.0",
                   "desc": "Add-On เสริมเหล็ก Rebar 3D (Archicad 23–28 ล่าสุด 2025)",
-                  "btnLabel": "Windows",
+                  "btnLabel": "เว็บไซต์ Eptar",
                   "btnPrimary": true,
                   "url": "https://shop.eptar.hu/en"
                 },
@@ -1206,6 +1223,15 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Archicad Installers (v26–v29)",
               "items": [
                 {
+                  "title": "Archicad 29 Professional",
+                  "desc": "Installer v29.0.0 INT",
+                  "url": "https://app-service.synology.me:8080/sharing/VtFoCJs76",
+                  "btnLabel": "macOS",
+                  "url2": "https://app-service.synology.me:8080/sharing/JMJBwHaed",
+                  "btnLabel2": "Windows",
+                  "img": "../images/Product logo/Archicad new logo.png"
+                },
+                {
                   "img": "../images/Product logo/Archicad new logo.png",
                   "title": "Archicad 29 Tech Preview",
                   "desc": "v29.0.0 INT preview installer (Latest)",
@@ -1512,6 +1538,13 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 18 · Request installer",
+                  "desc": "Ask Graphisoft for availability. Specify version 18, language and operating system.",
+                  "btnLabel": "Request guide",
+                  "url": "https://support.graphisoft.com/hc/en-us/articles/33248861383569-Where-can-I-download-Archicad-and-Archicad-Updates"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
                   "title": "Archicad 17 Solo (Folder)",
                   "desc": "Legacy v17 installer folder",
                   "btnLabel": "Open Folder",
@@ -1700,7 +1733,7 @@ window.CI3D_LIVE_CATALOG = {
                   "img": "../images/Logo BIM/Eptar.jpg",
                   "title": "Eptar Reinforcement 7.0",
                   "desc": "3D concrete Rebar Add-On (Archicad 23–28 Latest 2025)",
-                  "btnLabel": "Windows",
+                  "btnLabel": "Eptar website",
                   "btnPrimary": true,
                   "url": "https://shop.eptar.hu/en"
                 },

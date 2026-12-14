@@ -1020,6 +1020,7 @@
         body.admin-locked .main-wrapper,
         body.admin-locked .sidebar-backdrop { display: none !important; }
         .admin-auth-card {
+            max-height:calc(100dvh - 32px);overflow:auto;
             width: 100%;
             max-width: 400px;
             background: var(--glass-bg);
@@ -2162,10 +2163,21 @@
                 </div>
                 <div>
                     <h2 style="font-size:17px;font-weight:600;">CI-3D Admin Studio</h2>
-                    <p style="font-size:12px;color:var(--text-muted);">กรอกรหัสผ่านผู้ดูแลระบบเพื่อจัดการข้อมูล</p>
+                    <p style="font-size:12px;color:var(--text-muted);">เข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์เผยแพร่</p>
                 </div>
             </div>
-            <form id="adminGateForm">
+            <form id="publisherLogin" style="margin-bottom:16px">
+                <div class="field">
+                    <label for="publisherKey">GitHub Token ส่วนตัว</label>
+                    <input type="password" id="publisherKey" required autocomplete="off" placeholder="วาง Token ของผู้ดูแล">
+                </div>
+                <p style="font-size:12px;color:var(--text-muted);margin:8px 0 12px">ใช้บัญชีที่มีสิทธิ์เขียน CI-Site-tool และเลือก Contents: Read and write เก็บ Token เฉพาะแท็บนี้</p>
+                <div id="publisherError" role="alert" class="gate-err"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%">เข้าสู่ระบบและเชื่อมต่อ GitHub</button>
+            </form>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin:12px 0"><a href="index.html">กลับหน้าหลัก</a><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">สร้าง Token ส่วนตัว ↗</a></div>
+            <details><summary style="cursor:pointer;font-size:13px">ใช้รหัสผ่านผู้ดูแลเดิมเพื่อแก้ร่าง</summary>
+            <form id="adminGateForm" style="margin-top:10px">
                 <div class="field" style="margin-bottom:12px;">
                     <label for="adminGatePassInput">รหัสผ่านผู้ดูแล</label>
                     <div style="position:relative;">
@@ -2180,7 +2192,7 @@
                     <a href="index.html" class="btn btn-outline btn-sm">กลับหน้าหลัก</a>
                     <button type="submit" class="btn btn-primary btn-sm">เข้าสู่ระบบ Admin</button>
                 </div>
-            </form>
+            </form></details>
         </div>
     </div>
 
@@ -2323,7 +2335,7 @@
                     <div class="panel-head collapsible-panel-head">
                         <div style="min-width:0;">
                             <h2 class="panel-title" id="itemFormHeading"><i data-lucide="plus-circle"></i> เพิ่มรายการใหม่ในหมวดนี้</h2>
-                            <div class="panel-head-meta">ดูตัวอย่างได้เมื่อโหลดหน้าสินค้าใหม่ในเบราว์เซอร์นี้ กด Publish เพื่อเผยแพร่</div>
+                            <div class="panel-head-meta">บันทึกเป็นร่างส่วนตัว แล้วกด Publish เพื่ออัปเดตหน้าเว็บและ AI</div>
                         </div>
                         <button type="button" class="btn btn-primary btn-sm" id="btnToggleItemEditor" onclick="toggleItemEditor()">
                             <i data-lucide="plus"></i><span>เพิ่มรายการใหม่</span>
@@ -2443,7 +2455,7 @@
                         <div class="panel-head collapsible-panel-head">
                             <div style="min-width:0;">
                                 <h2 class="panel-title" id="faqFormHeading"><i data-lucide="help-circle"></i> เพิ่มคำถามที่พบบ่อย (FAQ)</h2>
-                                <div class="panel-head-meta">คำถามที่บันทึกจะซิงก์เข้าหน้าสินค้าและฐานความรู้ APP AI ทันที</div>
+                                <div class="panel-head-meta">บันทึกแล้วกด Publish เพื่ออัปเดตคำถามบนเว็บและฐานความรู้ APP AI</div>
                             </div>
                             <button type="button" class="btn btn-primary btn-sm" id="btnToggleFaqEditor" onclick="toggleFaqEditor()">
                                 <i data-lucide="plus"></i><span>เพิ่มคำถาม FAQ</span>
@@ -2687,6 +2699,7 @@
                                 <span>ข้อมูลสำคัญ</span>
                             </h3>
                             <div class="pub-sec-actions">
+                                <button type="button" id="btnPrevious" class="btn-pill-soft" onclick="syncFromGitHub(true)">โหลดรุ่นก่อนเป็นร่าง</button>
                                 <button type="button" id="btnSyncFromGh" class="btn-pill-accent" onclick="syncFromGitHub()">
                                     <i data-lucide="refresh-cw" style="width:13px;height:13px;"></i><span>ดึงข้อมูลล่าสุด</span>
                                 </button>
@@ -2701,7 +2714,7 @@
                                 <span class="pub-key-value" id="ghInfoRepo">ci-3dteam / CI-Site-tool (main)</span>
                             </div>
                             <div class="pub-key-cell">
-                                <span class="pub-key-label">รายการที่แก้ไขบนเครื่องนี้</span>
+                                <span class="pub-key-label">รายการรอเผยแพร่</span>
                                 <span class="pub-key-value" id="ghInfoEdited">ยังไม่มีการแก้ไขใหม่</span>
                             </div>
                             <div class="pub-key-cell">
@@ -2710,7 +2723,7 @@
                             </div>
                             <div class="pub-key-cell">
                                 <span class="pub-key-label">Publish ล่าสุด</span>
-                                <span class="pub-key-value" id="ghLastPublishText">ยังไม่เคย Publish จากเครื่องนี้</span>
+                                <span class="pub-key-value" id="ghLastPublishText">ยังไม่เคย Publish ในแท็บนี้</span>
                             </div>
                         </div>
                     </div>
@@ -2751,6 +2764,7 @@
                                 <button type="button" class="pub-link-btn" onclick="downloadKnowledgeMarkdown('md')"><i data-lucide="file-text" style="width:13px;height:13px;"></i> knowledge.md</button>
                                 <button type="button" class="pub-link-btn" onclick="downloadKnowledgeMarkdown('txt')"><i data-lucide="file-text" style="width:13px;height:13px;"></i> knowledge.txt</button>
                                 <button type="button" class="pub-link-btn" onclick="exportBackupJson()"><i data-lucide="file-json" style="width:13px;height:13px;"></i> สำรอง JSON</button>
+                                <button type="button" class="pub-link-btn" onclick="exportPreviousDraft()">ดาวน์โหลดร่างระบบเดิม</button>
                                 <label class="pub-link-btn" style="cursor:pointer;">
                                     <i data-lucide="upload" style="width:13px;height:13px;"></i> นำเข้า JSON
                                     <input type="file" accept=".json" style="display:none;" onchange="importBackupJson(event)">
@@ -2775,14 +2789,14 @@
             </div>
             <div class="gh-modal-body">
                 <div class="form-group" style="margin-bottom:12px;">
-                    <label for="ghTokenInput">GitHub Personal Access Token (ใส่ครั้งเดียวต่อเครื่อง)</label>
+                    <label for="ghTokenInput">GitHub Token ส่วนตัว</label>
                     <div class="gh-token-wrap">
                         <input type="password" id="ghTokenInput" placeholder="github_pat_... หรือ ghp_..." autocomplete="off">
                         <button type="button" class="gh-token-eye" onclick="toggleGhTokenVisibility()" aria-label="แสดง/ซ่อน Token">
                             <i data-lucide="eye" style="width:16px;height:16px;"></i>
                         </button>
                     </div>
-                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">เก็บเฉพาะในเบราว์เซอร์เครื่องนี้ (LocalStorage) ไม่ถูกอัปโหลดขึ้นเว็บ</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">ใช้เฉพาะแท็บนี้จนกว่าจะออกจากระบบ ต้องมีสิทธิ์เขียน Contents</div>
                 </div>
 
                 <div class="form-group" style="margin-bottom:12px;">
@@ -2984,11 +2998,12 @@
     </div>
     <div class="toast-wrap" id="toastWrap"></div>
 
-    <script src="cms-catalog.js?v=20261214_v15"></script>
+    <script src="ai-client.js?v=20261214_v17"></script>
+    <script src="cms-catalog.js?v=20261214_v17"></script>
     <script src="cms-data.js?v=20261213_v3"></script>
-    <script src="cms-overrides.js?v=20261214_v1"></script>
+    <script src="cms-overrides.js?v=20261214_v17"></script>
     <script>
-        const OVERRIDES_KEY = 'ci3d_admin_overrides_v3';
+        let OVERRIDES_KEY;
 
         const LOGO_SVGS = {
             pdf: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#DC2626"/><path d="M24 2v8a2 2 0 0 0 2 2h12" fill="rgba(255,255,255,0.22)"/><text x="20" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Prompt,Arial,sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.4">PDF</text></svg>',
@@ -3082,7 +3097,7 @@
             el.className = `toast ${type}`;
             el.textContent = msg;
             w.appendChild(el);
-            setTimeout(() => el.remove(), 2600);
+            setTimeout(() => el.remove(), type==='error'?7500:3000);
         }
 
         // Theme sync (100% synced with index.html & product pages via [data-theme] + .dark + checkbox)
@@ -3153,19 +3168,54 @@
         }
 
         // Overrides load/save
-        function loadOverrides() {
-            let store = null;
-            try {
-                const raw = localStorage.getItem(OVERRIDES_KEY);
-                if (raw) store = JSON.parse(raw);
-            } catch (e) {}
-            if (!store && window.CI3D_ADMIN_OVERRIDES) store = deepClone(window.CI3D_ADMIN_OVERRIDES);
-            state.overrides = (store && store.products) ? store : { products: {} };
+        // Public pages use published data only. A draft remembers the data it was based on.
+        let publishBase;
+        let baselineCatalog;
+        const sameData=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+        function workspaceKey(cfg) {
+            return ['ci3d_draft_v4',cfg.owner,cfg.repo,cfg.branch,cfg.user||'local'].map(encodeURIComponent).join(':');
         }
-
+        function saveDraft(data) {
+            localStorage.setItem(OVERRIDES_KEY,JSON.stringify({base:publishBase,catalog:baselineCatalog,data}));
+        }
+        function loadOverrides(live) {
+            const cfg=loadGhCfg();
+            OVERRIDES_KEY=workspaceKey(cfg);
+            publishBase=deepClone(live || window.CI3D_ADMIN_OVERRIDES || {products:{}});
+            baselineCatalog=window.CI3D_LIVE_CATALOG.revision;
+            state.overrides=deepClone(publishBase);
+            // Recover only the known incomplete upload, never reinsert intentionally deleted groups.
+            if (live && incompleteUploads.has(live) && window.CI3D_ADMIN_OVERRIDES?.products?.archicad?.th?.install?.groups?.some(g=>g.id==='legacy')) {
+                state.overrides.products.archicad.th.install=deepClone(window.CI3D_ADMIN_OVERRIDES.products.archicad.th.install);
+                showToast('โหลดรายการ Archicad ที่กู้คืนเป็นร่างแล้ว ตรวจสอบก่อนกด Publish');
+            }
+            let draft;
+            try { draft=JSON.parse(localStorage.getItem(OVERRIDES_KEY)||'null'); }
+            catch { showToast('อ่านร่างในเครื่องไม่ได้ แสดงข้อมูลที่เผยแพร่แทน','error'); }
+            if(draft) {
+                if(draft?.data?.products && draft?.base?.products && !sameData(draft.data,draft.base)) {
+                    state.overrides=draft.data;
+                    if (!sameData(state.overrides,publishBase)) {
+                        if (!sameData(draft.base,publishBase) || draft.catalog!==baselineCatalog)
+                            showToast('มีข้อมูลใหม่บนเว็บ ร่างเดิมยังอยู่ กรุณาสำรองร่างแล้วดึงข้อมูลล่าสุด','error');
+                        publishBase=draft.base;
+                        baselineCatalog=draft.catalog;
+                    }
+                }
+            }
+        }
         function persistOverrides() {
-            localStorage.setItem(OVERRIDES_KEY, JSON.stringify(state.overrides));
-            if (typeof updatePublishIndicators === 'function') updatePublishIndicators();
+            saveDraft(state.overrides);
+            updatePublishIndicators();
+        }
+        function exportPreviousDraft() {
+            const raw=localStorage.getItem('ci3d_admin_overrides_v3');
+            if(!raw) return showToast('ไม่พบร่างจากระบบเดิมในเครื่องนี้');
+            const a=document.createElement('a');
+            a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+            a.download='ci3d-legacy-draft.json';
+            a.click();
+            setTimeout(()=>URL.revokeObjectURL(a.href),1000);
         }
 
         function getBaseProduct(slug) {
@@ -3351,7 +3401,7 @@
                 document.querySelector('.admin-content').scrollTop=0;
                 window.scrollTo(0,0);
             }
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function selectProduct(slug) {
@@ -3489,7 +3539,7 @@
             if (isDetails) {
                 ['adminSubTabsWrap','panel-item-editor','panel-item-list','panel-faq-manager'].forEach(id=>document.getElementById(id).style.display='none');
                 openDetailEditor();
-                lucide.createIcons();
+                window.lucide?.createIcons();
                 return;
             }
             const isFaq = state.tab === 'faq';
@@ -3511,7 +3561,7 @@
                 setItemEditorOpen(false);
                 renderItemsList();
             }
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function currentTabData() {
@@ -3731,7 +3781,7 @@
             const draft=deepClone(state.overrides);
             const product=draft.products[state.slug] ||= {};
             product[state.lang]={...product[state.lang],...next};
-            try {localStorage.setItem(OVERRIDES_KEY,JSON.stringify(draft))}
+            try {saveDraft(draft)}
             catch {showToast('พื้นที่บันทึกไม่พอ กรุณาสำรองข้อมูลก่อนลองอีกครั้ง','error');return}
             state.overrides=draft;
             updatePublishIndicators();
@@ -3923,7 +3973,7 @@
                     ? '<i data-lucide="chevron-up"></i><span>ซ่อนฟอร์ม</span>'
                     : '<i data-lucide="plus"></i><span>เพิ่มรายการใหม่</span>';
             }
-            if (window.lucide) lucide.createIcons();
+            if (window.lucide) window.lucide?.createIcons();
         }
         function toggleItemEditor() {
             const panel = document.getElementById('panel-item-editor');
@@ -3945,7 +3995,7 @@
                     ? '<i data-lucide="chevron-up"></i><span>ซ่อนฟอร์ม</span>'
                     : '<i data-lucide="plus"></i><span>เพิ่มคำถาม FAQ</span>';
             }
-            if (window.lucide) lucide.createIcons();
+            if (window.lucide) window.lucide?.createIcons();
         }
         function toggleFaqEditor() {
             const panel = document.getElementById('panel-faq-editor');
@@ -4008,7 +4058,7 @@
             renderLogoPresetStrip();
             renderSubVerDrafts();
             updateLivePreview();
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function saveItem() {
@@ -4019,6 +4069,9 @@
                 url: s.url.trim()
             }));
             const url1 = document.getElementById('fUrl1').value.trim() || (cleanSubs.length > 0 ? cleanSubs[0].url : '');
+            const resourceUrls=[url1,document.getElementById('fUrl2').value.trim(),...cleanSubs.map(i=>i.url)];
+            if(resourceUrls.some(v=>{if(!v)return false;try{return !/^https?:\/\//i.test(v)||!new URL(v).hostname}catch{return true}}))
+                return showToast('กรุณาใส่ลิงก์ที่ขึ้นต้นด้วย https:// หรือ http:// ให้ถูกต้อง','error');
             if (!title || !url1) {
                 showToast('กรุณากรอกชื่อรายการและลิงก์หลัก (หรือรายการเวอร์ชันย่อย) ค่ะ', 'error');
                 return;
@@ -4131,7 +4184,7 @@
             updateLivePreview();
             setItemEditorOpen(true);
             document.getElementById('panel-item-editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function deleteItem(gi, ii) {
@@ -4300,7 +4353,7 @@
                 `;
             });
             container.innerHTML = html || '<p style="text-align:center;color:var(--text-muted);padding:24px;">ไม่พบรายการที่ค้นหา</p>';
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         // FAQ CRUD
@@ -4310,7 +4363,7 @@
             document.getElementById('btnCancelFaq').style.display = 'none';
             document.getElementById('fFaqQ').value = '';
             document.getElementById('fFaqA').value = '';
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function saveFaq() {
@@ -4342,7 +4395,7 @@
             document.getElementById('fFaqA').value = f.a || '';
             setFaqEditorOpen(true);
             document.getElementById('panel-faq-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function deleteFaq(idx) {
@@ -4444,7 +4497,7 @@
                     </div>
                 </div>
             `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:24px;">ไม่พบคำถาม FAQ ที่ค้นหา</p>';
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function resetCurrentProduct() {
@@ -4760,7 +4813,7 @@
                     ? '<i data-lucide="chevron-up"></i><span>ซ่อนฟอร์ม</span>'
                     : '<i data-lucide="plus"></i><span>เพิ่มการ์ดหน้าแรก</span>';
             }
-            if (window.lucide) lucide.createIcons();
+            if (window.lucide) window.lucide?.createIcons();
         }
 
         function toggleHomeEditor() {
@@ -4815,7 +4868,7 @@
             document.getElementById('hImg').value = '';
             document.getElementById('hDesc').value = '';
             document.getElementById('btnCancelHome').style.display = 'none';
-            if (window.lucide) lucide.createIcons();
+            if (window.lucide) window.lucide?.createIcons();
         }
 
         function editHomeCard(i) {
@@ -4921,7 +4974,7 @@
         function resetAllOverrides() {
             if (!confirm('รีเซ็ตข้อมูลที่แก้ไขทั้งหมดทุกสินค้าใช่ไหมคะ?')) return;
             state.overrides = { products: {} };
-            localStorage.removeItem(OVERRIDES_KEY);
+            persistOverrides();
             renderSidebar();
             applySidebarCollapse(localStorage.getItem(SIDEBAR_COLLAPSE_KEY) === '1');
             renderProductWorkspace();
@@ -4936,44 +4989,44 @@
         const GH_CFG_KEY = 'ci3d_gh_publish_cfg_v1';
         const LIVE_KNOWLEDGE_API_URL = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json';
 
+        // GitHub verifies each editor's own account. Keep the credential in this tab only.
+        const GH_SESSION_KEY = 'ci3d_github_session_v2';
         function loadGhCfg() {
-            const def = {
-                owner: 'ci-3dteam',
-                repo: 'CI-Site-tool',
-                branch: 'main',
-                token: '',
-                user: '',
-                lastPublishedAt: '',
-                lastPublishedCommit: '',
-                lastPublishedHash: ''
-            };
+            const def = {owner:'ci-3dteam',repo:'CI-Site-tool',branch:'main',token:'',user:'',
+                lastPublishedAt:'',lastPublishedCommit:''};
             try {
-                const raw = localStorage.getItem(GH_CFG_KEY);
-                if (raw) return Object.assign(def, JSON.parse(raw));
-            } catch (e) {}
+                const saved=JSON.parse(sessionStorage.getItem(GH_SESSION_KEY)||'null');
+                if (saved) return {...def,...saved};
+            } catch {}
             return def;
         }
-
         function saveGhCfg(cfg) {
-            localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+            sessionStorage.setItem(GH_SESSION_KEY, JSON.stringify(cfg));
+            // Retire the previous shared browser credential after a successful connection.
+            if (cfg.token) localStorage.removeItem(GH_CFG_KEY);
         }
 
-        function computeOverridesHash() {
-            const str = JSON.stringify(state.overrides || { products: {} });
-            let h = 2166136261;
-            for (let i = 0; i < str.length; i++) {
-                h = Math.imul(h ^ str.charCodeAt(i), 16777619) >>> 0;
-            }
-            return h.toString(16).padStart(8, '0');
+        function repoPath(cfg) {
+            if (!/^[\w.-]+$/.test(cfg.owner) || !/^[\w.-]+$/.test(cfg.repo) ||
+                !/^[\w./-]+$/.test(cfg.branch) || [cfg.owner,cfg.repo,cfg.branch].some(x=>x.includes('..')))
+                throw new Error('ตรวจชื่อเจ้าของ คลัง และสาขา GitHub');
+            return '/repos/'+cfg.owner+'/'+cfg.repo;
+        }
+        async function verifyPublisher(cfg) {
+            const root=repoPath(cfg);
+            const user=await ghApiRequest(cfg,'/user');
+            const repo=await ghApiRequest(cfg,root);
+            if (!user?.login || !repo?.permissions?.push)
+                throw new Error('บัญชีนี้ยังไม่มีสิทธิ์เขียนคลัง กรุณาใช้บัญชีผู้ดูแลที่ได้รับสิทธิ์');
+            cfg.user=user.login;
+            return readRevision(cfg);
         }
 
         function getEditedSlugs() {
             const prods = (state.overrides && state.overrides.products) || {};
-            const slugs = Object.keys(prods).filter(slug => {
-                const ov = prods[slug];
-                return ov && ((ov.th && Object.keys(ov.th).length) || (ov.en && Object.keys(ov.en).length));
-            });
-            if (Array.isArray(state.overrides && state.overrides.homeCards) && state.overrides.homeCards.length) {
+            const all = new Set([...Object.keys(prods), ...Object.keys(publishBase?.products||{})]);
+            const slugs = [...all].filter(slug=>!sameData(prods[slug],publishBase?.products?.[slug]));
+            if (!sameData(state.overrides?.homeCards,publishBase?.homeCards)) {
                 slugs.push('home');
             }
             return slugs;
@@ -5047,27 +5100,52 @@
         }
 
         async function ghApiRequest(cfg, apiPath, options = {}) {
-            if (!cfg.token) throw new Error('ยังไม่ได้ใส่ GitHub Token ค่ะ');
-            const url = `https://api.github.com${apiPath}`;
-            const headers = Object.assign({
-                'Accept': 'application/vnd.github+json',
-                'Authorization': `Bearer ${cfg.token.trim()}`,
-                'X-GitHub-Api-Version': '2022-11-28'
-            }, options.headers || {});
-            if (options.body && !headers['Content-Type']) {
-                headers['Content-Type'] = 'application/json';
-            }
-            const res = await fetch(url, Object.assign({}, options, { headers }));
-            let data = null;
-            try { data = await res.json(); } catch (e) {}
-            if (!res.ok) {
-                const detail = (data && data.message) ? data.message : `HTTP ${res.status}`;
-                if (res.status === 401) throw new Error(`Token ไม่ถูกต้องหรือหมดอายุ (${detail})`);
-                if (res.status === 403) throw new Error(`Token ไม่มีสิทธิ์เขียนไฟล์ Contents ในคลังนี้ (${detail})`);
-                if (res.status === 404) throw new Error(`ไม่พบคลัง ${cfg.owner}/${cfg.repo} หรือสาขา ${cfg.branch} (${detail})`);
-                throw new Error(`GitHub API Error (${res.status}): ${detail}`);
-            }
-            return data;
+            if (!cfg.token?.trim()) throw new Error('กรุณาเชื่อมต่อบัญชี GitHub ก่อน');
+            const read=!options.method || options.method==='GET';
+            const url=new URL('https://api.github.com'+apiPath);
+            if(read) url.searchParams.set('_',Date.now());
+            const headers={Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.token.trim(),
+                'X-GitHub-Api-Version':'2022-11-28'};
+            if(options.body) headers['Content-Type']='application/json';
+            const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),30000);
+            let res,data;
+            try {
+                res=await fetch(url.href,{...options,cache:'no-store',headers,signal:ctrl.signal,redirect:'error'});
+                data=await res.json().catch(()=>null);
+            } catch {
+                throw Object.assign(new Error('การเชื่อมต่อ GitHub ขัดข้อง ตรวจเครือข่ายแล้วลองใหม่'),{network:true});
+            } finally {clearTimeout(timer)}
+            if(res.ok && data) return data;
+            const status=res.status, msg=data?.message||'';
+            const wait=res.headers.get('retry-after');
+            let reason='GitHub ตอบกลับ '+status+' กรุณาตรวจสถานะการเชื่อมต่อ';
+            if(status===429 || (status===403 && (wait || res.headers.get('x-ratelimit-remaining')==='0' || /rate limit|abuse/i.test(msg))))
+                reason='GitHub จำกัดจำนวนคำขอ กรุณารอ'+(wait?' '+wait+' วินาที':'สักครู่')+'แล้วลองใหม่';
+            else if(status===401) reason='Token ไม่ถูกต้องหรือหมดอายุ กรุณาเชื่อมต่อใหม่';
+            else if(status===403) reason='GitHub ปฏิเสธสิทธิ์ ตรวจสิทธิ์คลังและ Contents: Read and write';
+            else if(status===404) reason='ไม่พบคลัง สาขา หรือไฟล์ โปรดตรวจสิทธิ์เข้าถึงและชื่อสาขา';
+            else if(status===409 || status===422) reason='GitHub ไม่รับการเปลี่ยนแปลง ตรวจข้อมูลล่าสุดและกฎของสาขา ('+status+')';
+            throw Object.assign(new Error(reason),{status});
+        }
+        async function readRevision(cfg){
+            const root=repoPath(cfg);
+            const branch=cfg.branch.split('/').map(encodeURIComponent).join('/');
+            const ref=await ghApiRequest(cfg,root+'/git/ref/heads/'+branch);
+            const sha=ref.object.sha;
+            const commit=await ghApiRequest(cfg,root+'/git/commits/'+sha);
+            return {sha,tree:commit.tree.sha,branch};
+        }
+        const incompleteUploads=new WeakSet();
+        async function readOverridesAt(cfg,sha) {
+            const file=await ghApiRequest(cfg,repoPath(cfg)+'/contents/cms-overrides.js?ref='+encodeURIComponent(sha));
+            const src=decodeBase64Utf8(file.content||'');
+            const match=src.match(/window\.CI3D_ADMIN_OVERRIDES\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+            if(!match && /window\.CI3D_ADMIN_OVERRIDES\s*=\s*window\.CI3D_ADMIN_OVERRIDES\s*\|\|\s*null;\s*$/.test(src))return {products:{}};
+            const value=match && JSON.parse(match[1]);
+            if (!value?.products || typeof value.products!=='object' || Array.isArray(value.products))
+                throw new Error('อ่านข้อมูลเว็บไม่ได้ จึงหยุดก่อนเขียนทับ');
+            if (file.sha==='16c1a376450c8f9d7d79fc76bd4b4205532c67de') incompleteUploads.add(value);
+            return value;
         }
 
         async function fetchBaseKnowledgeJson(cfg) {
@@ -5179,8 +5257,7 @@
         function updatePublishIndicators() {
             const cfg = loadGhCfg();
             const editedSlugs = getEditedSlugs();
-            const curHash = computeOverridesHash();
-            const hasPending = (editedSlugs.length > 0 || cfg.lastPublishedHash || state.overrides.appAiConfig) && curHash !== cfg.lastPublishedHash;
+            const hasPending = publishBase && !sameData(state.overrides,publishBase);
 
             const dot = document.getElementById('headerPublishDot');
             const text = document.getElementById('headerPublishText');
@@ -5227,12 +5304,12 @@
             try { localCfg = JSON.parse(localStorage.getItem(APPAI_CFG_KEY) || '{}') || {}; } catch (e) {}
             try { chatCfg = JSON.parse(localStorage.getItem('ci3d_app_ai_chat_cfg_v2') || '{}') || {}; } catch (e) {}
             const ovCfg = (state.overrides && state.overrides.appAiConfig) || {};
-            const rawBuddy = ovCfg.buddyUrl || localCfg.buddyUrl || DEFAULT_BUDDY_PORTAL;
+            const rawBuddy = ovCfg.buddyUrl || DEFAULT_BUDDY_PORTAL;
             const buddyUrl = LEGACY_BUDDY_PORTALS.includes(String(rawBuddy).trim()) ? DEFAULT_BUDDY_PORTAL : rawBuddy;
             const geminiKey = sanitizeAdminKey(chatCfg.geminiKey || (localCfg.provider === 'gemini' ? localCfg.apiKey : '') || '');
-            const proxyUrl = String(ovCfg.proxyUrl || chatCfg.customEndpoint || '').trim();
-            const appAiEndpoint = String(ovCfg.appAiEndpoint || chatCfg.appAiEndpoint || '').trim();
-            const appAiApiKey = sanitizeAdminKey(chatCfg.appAiApiKey || (localCfg.provider === 'app-ai' ? localCfg.apiKey : '') || '');
+            const proxyUrl = String(ovCfg.proxyUrl ?? chatCfg.customEndpoint ?? '').trim();
+            const appAiEndpoint = String(ovCfg.appAiEndpoint ?? chatCfg.appAiEndpoint ?? '').trim();
+            const appAiApiKey = appAiEndpoint === (chatCfg.appAiEndpoint || localCfg.endpoint) ? sanitizeAdminKey(chatCfg.appAiApiKey || (localCfg.provider === 'app-ai' ? localCfg.apiKey : '') || '') : '';
             const appAiAgentId = String(ovCfg.appAiAgentId || chatCfg.appAiAgentId || '229').trim() || '229';
             const appAiFormat = String(ovCfg.appAiFormat || chatCfg.appAiFormat || 'auto').trim() || 'auto';
             return { buddyUrl, geminiKey, proxyUrl, appAiEndpoint, appAiApiKey, appAiAgentId, appAiFormat };
@@ -5348,115 +5425,14 @@
             if (btn) btn.disabled = true;
             if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'กำลังทดสอบเชื่อมต่อ...'; }
             try {
-                if (proxyUrl) {
-                    const resp = await fetch(proxyUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            model: 'gemini-2.5-flash',
-                            max_tokens: 64,
-                            messages: [{ role: 'user', content: 'Reply OK' }]
-                        })
-                    });
-                    const data = await resp.json().catch(() => ({}));
-                    if (!resp.ok) {
-                        const err = new Error((data && data.error && (data.error.message || data.error)) || ('HTTP ' + resp.status));
-                        err.status = resp.status;
-                        throw err;
-                    }
-                    if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ เชื่อมต่อ Proxy สำเร็จ'; }
-                    return;
+                // A failed proxy test must not silently pass via a local API key.
+                const result = await window.CI3DAi.gemini({
+                    key: proxyUrl ? '' : geminiKey, proxy: proxyUrl, query: 'Reply OK', maxTokens: 128
+                });
+                if (msgEl) {
+                    msgEl.style.color = '#059669';
+                    msgEl.textContent = (proxyUrl ? '✓ เชื่อมต่อ Proxy สำเร็จ' : '✓ พร้อมใช้') + ' (' + result.model + ')';
                 }
-
-                // Auto-discover active Flash models for this API key first
-                let discovered = [];
-                try {
-                    const mResp = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(geminiKey) + '&pageSize=100');
-                    if (mResp.ok) {
-                        const mData = await mResp.json().catch(() => ({}));
-                        const skipRe = /embedding|aqa|imagen|veo|tts|audio|live|vision|robotics|computer-use|learnlm|gemma|bison|gecko|nano/i;
-                        const names = (Array.isArray(mData && mData.models) ? mData.models : [])
-                            .filter(m => m && m.name && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-                            .map(m => String(m.name).replace(/^models\//, ''))
-                            .filter(n => /^gemini-/i.test(n) && !skipRe.test(n));
-                        const score = (n) => {
-                            const l = n.toLowerCase();
-                            let s = 0;
-                            if (l.includes('flash')) s += 120;
-                            if (l.includes('latest')) s += 45;
-                            if (!l.includes('preview') && !l.includes('exp')) s += 20;
-                            const v = l.match(/gemini-(\d+(?:\.\d+)?)/);
-                            if (v) s += Math.round(parseFloat(v[1]) * 10);
-                            if (l.includes('lite')) s -= 2;
-                            return s;
-                        };
-                        names.sort((a, b) => score(b) - score(a));
-                        discovered = names.slice(0, 8);
-                    }
-                } catch (e) {}
-
-                const fallbackModels = ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-                const modelsToTry = [...discovered, ...fallbackModels].filter((m, i, arr) => m && arr.indexOf(m) === i);
-                let bestErr = null;
-                const rankErr = (e) => {
-                    const st = Number(e && e.status || 0);
-                    if (st === 401 || st === 403) return 5;
-                    if (st === 400 && /key|api_key/i.test(String(e && e.message || ''))) return 5;
-                    if (st === 429) return 4;
-                    if (st === 503 || st === 500 || st === 502) return 3;
-                    if (st === 404) return 2;
-                    return 1;
-                };
-
-                for (const mName of modelsToTry) {
-                    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(mName) + ':generateContent?key=' + encodeURIComponent(geminiKey);
-                    let resp = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
-                            generationConfig: { maxOutputTokens: 128 }
-                        })
-                    });
-                    let data = await resp.json().catch(() => ({}));
-                    if (resp.ok) {
-                        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-                        let reply = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('').trim()
-                            || parts.map(p => p && p.text || '').join('').trim();
-                        if (!reply && /^gemini-2\.5/i.test(mName)) {
-                            const r2 = await fetch(url, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                    contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
-                                    generationConfig: { maxOutputTokens: 128, thinkingConfig: { thinkingBudget: 0 } }
-                                })
-                            });
-                            if (r2.ok) {
-                                const d2 = await r2.json().catch(() => ({}));
-                                const p2 = (d2 && d2.candidates && d2.candidates[0] && d2.candidates[0].content && d2.candidates[0].content.parts) || [];
-                                reply = p2.filter(p => p && !p.thought && p.text).map(p => p.text).join('').trim() || p2.map(p => p && p.text || '').join('').trim();
-                            }
-                        }
-                        if (reply) {
-                            if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ พร้อมใช้ (' + mName + ')'; }
-                            return;
-                        }
-                        const err = new Error('ตอบกลับว่างเปล่า (' + (data?.candidates?.[0]?.finishReason || 'NO_TEXT') + ')');
-                        err.status = 502;
-                        if (!bestErr || rankErr(err) > rankErr(bestErr)) bestErr = err;
-                        continue;
-                    }
-                    const err = new Error((data && data.error && (data.error.message || data.error)) || ('HTTP ' + resp.status));
-                    err.status = resp.status;
-                    if (!bestErr || rankErr(err) > rankErr(bestErr)) bestErr = err;
-                    if (resp.status === 401 || resp.status === 403 || (resp.status === 400 && /api key not valid|api_key_invalid|permission/i.test(err.message))) {
-                        throw err;
-                    }
-                    if (resp.status === 404 || resp.status === 429 || resp.status === 500 || resp.status === 502 || resp.status === 503 || resp.status === 400) continue;
-                    throw err;
-                }
-                throw bestErr || new Error('ไม่สามารถเชื่อมต่อ Gemini ได้');
             } catch (err) {
                 const diag = formatGeminiTestDiagnosis(err && err.status, err && err.message);
                 if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = '✗ เชื่อมต่อไม่สำเร็จ'; }
@@ -5482,27 +5458,9 @@
             if (btn) btn.disabled = true;
             if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'กำลังทดสอบเชื่อมต่อ...'; }
             try {
-                const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream, text/plain' };
-                if (apiKey) headers['Authorization'] = /^Bearer\s+/i.test(apiKey) ? apiKey : ('Bearer ' + apiKey);
-                let payload;
-                if (fmt === 'openai') {
-                    payload = { model: 'agent/' + agentId, agent_id: agentId, messages: [{ role: 'user', content: 'ทดสอบเชื่อมต่อ สวัสดี' }], stream: false };
-                } else if (fmt === 'agent') {
-                    payload = { agent_id: agentId, agentId, query: 'ทดสอบเชื่อมต่อ สวัสดี', message: 'ทดสอบเชื่อมต่อ สวัสดี', inputs: {}, response_mode: 'blocking', user: 'ci3d-admin-test' };
-                } else {
-                    payload = { agent_id: agentId, agentId, model: 'agent/' + agentId, query: 'ทดสอบเชื่อมต่อ สวัสดี', message: 'ทดสอบเชื่อมต่อ สวัสดี', inputs: {}, response_mode: 'blocking', stream: false, user: 'ci3d-admin-test', messages: [{ role: 'user', content: 'ทดสอบเชื่อมต่อ สวัสดี' }] };
-                }
-                const resp = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) });
-                const rawText = await resp.text();
-                if (!resp.ok) {
-                    let errTxt = 'HTTP ' + resp.status;
-                    try { const j = JSON.parse(rawText); errTxt = (j && j.error && (j.error.message || j.error)) || j.message || errTxt; } catch (e) {}
-                    throw new Error(errTxt);
-                }
-                if (/^<!doctype html|^<html/i.test(rawText.trim())) {
-                    throw new Error('ปลายทางตอบกลับมาเป็นหน้า HTML (อาจติดหน้าล็อกอินหรือ URL ไม่ใช่ API Endpoint)');
-                }
-                if (!rawText.trim()) throw new Error('ปลายทางตอบกลับว่างเปล่า');
+                await window.CI3DAi.agent({
+                    appAiEndpoint: endpoint, appAiApiKey: apiKey, appAiAgentId: agentId, appAiFormat: fmt
+                }, 'ทดสอบเชื่อมต่อ สวัสดี');
                 if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ เชื่อม agent/' + agentId + ' สำเร็จ'; }
             } catch (err) {
                 const m = String(err && err.message || 'Unknown error');
@@ -5524,7 +5482,12 @@
             if (defModelEl) defModelEl.value = (savedDef === 'gemini-2.5-flash-free' ? 'gemini-2.5-flash' : (savedDef === 'gemini-2.5-flash' ? 'gemini-2.5-flash' : 'app-ai'));
 
             const epEl = document.getElementById('adminAppAiEndpointInput');
-            if (epEl) epEl.value = st.appAiEndpoint;
+            if (epEl) {
+                epEl.value = st.appAiEndpoint;
+                epEl.oninput = () => {
+                    if (epEl.value.trim() !== st.appAiEndpoint) document.getElementById('adminAppAiApiKeyInput').value = '';
+                };
+            }
             const appKeyEl = document.getElementById('adminAppAiApiKeyInput');
             if (appKeyEl) { appKeyEl.value = st.appAiApiKey; appKeyEl.type = 'password'; }
             const appVisBtn = document.getElementById('btnToggleAppAiKeyVis');
@@ -5555,7 +5518,7 @@
             switchAdminAiTab(initialTab || (savedDef === 'gemini-2.5-flash' ? 'gemini' : 'app-ai'));
             updateGeminiApiBadge();
             document.getElementById('appAiAdminModal')?.classList.add('open');
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function closeAppAiAdminModal() {
@@ -5577,13 +5540,22 @@
             const appAiAgentId = (document.getElementById('adminAppAiAgentIdInput')?.value || '229').trim() || '229';
             const appAiFormat = (document.getElementById('adminAppAiFormatSelect')?.value || 'auto');
 
+            if ([buddyUrl, proxyUrl, appAiEndpoint].some(url => {
+                if (!url) return false;
+                try {
+                    const parsed = new URL(url);
+                    return parsed.protocol !== 'https:' || parsed.username || parsed.password ||
+                        Array.from(parsed.searchParams.keys()).some(k=>/^(api[_-]?key|token|access_token|secret|key)$/i.test(k));
+                } catch { return true; }
+            })) return showToast('กรุณาใช้ลิงก์ HTTPS ที่ไม่มีรหัสผ่านหรือคีย์ใน URL','error');
+            window.CI3DAi.previewPortal(buddyUrl);
             // Save local config (API keys stay strictly in localStorage, NEVER published)
             try {
                 localStorage.setItem(APPAI_CFG_KEY, JSON.stringify({
                     buddyUrl,
                     provider: geminiKey ? 'gemini' : (appAiApiKey ? 'app-ai' : 'none'),
-                    endpoint: proxyUrl || appAiEndpoint,
-                    model: 'gemini-2.5-flash',
+                    endpoint: geminiKey ? proxyUrl : appAiEndpoint,
+                    model: proxyUrl || geminiKey ? window.CI3DAi.primary : 'agent/' + appAiAgentId,
                     apiKey: geminiKey || appAiApiKey
                 }));
             } catch (e) {}
@@ -5605,10 +5577,11 @@
             renderPublishPanel();
             updateGeminiApiBadge();
             closeAppAiAdminModal();
-            showToast('บันทึกการตั้งค่า AI & API เรียบร้อยแล้วค่ะ');
+            showToast('บันทึกแล้ว ลองลิงก์แชตในเครื่องได้ 1 ชั่วโมง กด Publish เพื่อใช้ทั้งทีม');
         }
 
         function resetAppAiAdminSettings() {
+            window.CI3DAi.previewPortal(null);
             localStorage.removeItem(APPAI_CFG_KEY);
             localStorage.removeItem('ci3d_app_ai_chat_cfg_v2');
             delete state.overrides.appAiConfig;
@@ -5622,7 +5595,7 @@
         function openGhConfigModal() {
             renderPublishPanel();
             document.getElementById('ghConfigModal')?.classList.add('open');
-            lucide.createIcons();
+            window.lucide?.createIcons();
             setTimeout(() => document.getElementById('ghTokenInput')?.focus(), 60);
         }
 
@@ -5659,7 +5632,7 @@
             if (ownerEl) ownerEl.value = cfg.owner || 'ci-3dteam';
             if (repoEl) repoEl.value = cfg.repo || 'CI-Site-tool';
             if (branchEl) branchEl.value = cfg.branch || 'main';
-            if (tokenEl && document.activeElement !== tokenEl) tokenEl.value = cfg.token || '';
+            if (tokenEl && document.activeElement !== tokenEl) { tokenEl.value=''; tokenEl.placeholder=cfg.token?'เชื่อมต่อแล้ว · วาง Token ใหม่เพื่อเปลี่ยน':'วาง Token ส่วนตัว'; }
 
             const pill = document.getElementById('ghConnPill');
             if (pill) {
@@ -5692,11 +5665,11 @@
             if (lastEl) {
                 lastEl.textContent = cfg.lastPublishedAt
                     ? `${cfg.lastPublishedAt}${cfg.lastPublishedCommit ? ` · ${cfg.lastPublishedCommit.slice(0, 7)}` : ''}`
-                    : 'ยังไม่เคย Publish จากเครื่องนี้';
+                    : 'ยังไม่เคย Publish ในแท็บนี้';
             }
 
             updatePublishIndicators();
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function setPublishLog(lines, mode = '') {
@@ -5717,195 +5690,178 @@
             cfg.owner = (document.getElementById('ghOwnerInput')?.value || 'ci-3dteam').trim();
             cfg.repo = (document.getElementById('ghRepoInput')?.value || 'CI-Site-tool').trim();
             cfg.branch = (document.getElementById('ghBranchInput')?.value || 'main').trim();
-            cfg.token = (document.getElementById('ghTokenInput')?.value || '').trim();
+            cfg.token = (document.getElementById('ghTokenInput')?.value || cfg.token || '').trim();
             return cfg;
         }
 
         async function saveAndTestGitHubConfig() {
-            const cfg = readGhFormIntoCfg();
-            if (!cfg.owner || !cfg.repo || !cfg.branch) {
-                showToast('กรุณากรอก Owner, Repo และ Branch ให้ครบค่ะ', 'error');
-                return;
-            }
-            if (!cfg.token) {
-                showToast('กรุณาวาง GitHub Personal Access Token ก่อนค่ะ', 'error');
-                return;
-            }
-            const btn = document.getElementById('btnTestGhConn');
-            if (btn) btn.disabled = true;
-            setPublishLog(['⏳ กำลังตรวจสอบสิทธิ์ Token กับ GitHub...']);
-            try {
-                const user = await ghApiRequest(cfg, '/user');
-                const repo = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}`);
-                const canPush = Boolean(repo && repo.permissions && repo.permissions.push);
-                cfg.user = (user && user.login) || '';
-                saveGhCfg(cfg);
-                renderPublishPanel();
-                if (!canPush) {
-                    setPublishLog([
-                        `⚠️ เชื่อมต่อบัญชี <strong>@${esc(cfg.user)}</strong> สำเร็จ แต่ Token นี้ยังไม่มีสิทธิ์เขียน (<code>Contents: Read and write</code>) ในคลัง <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code>`
-                    ], 'err');
-                    showToast('Token ยังไม่มีสิทธิ์เขียนไฟล์ในคลังนี้ค่ะ', 'error');
-                } else {
-                    setPublishLog([
-                        `✅ เชื่อมต่อ GitHub สำเร็จ! บัญชี: <strong>@${esc(cfg.user)}</strong>`,
-                        `✅ ยืนยันสิทธิ์เขียนไฟล์ในคลัง <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code> (สาขา <code>${esc(cfg.branch)}</code>) พร้อมกด Publish แล้วค่ะ`
-                    ], 'ok');
-                    closeGhConfigModal();
-                    showToast('เชื่อมต่อ GitHub สำเร็จแล้วค่ะ');
+            if(publishing) return;
+            const btn=document.getElementById('btnTestGhConn');
+            btn.disabled=true;
+            try{
+                const cfg=readGhFormIntoCfg();
+                const rev=await verifyPublisher(cfg);
+                const live=await readOverridesAt(cfg,rev.sha);
+                const previous=loadGhCfg();
+                const changedAccount=previous.user && workspaceKey(previous)!==workspaceKey(cfg);
+                const pending=!sameData(publishBase,state.overrides);
+                if(changedAccount)throw new Error('กรุณาออกจากระบบก่อนเปลี่ยนบัญชีหรือคลัง เพื่อแยกงานผู้ดูแล');
+                if(!previous.user && pending && localStorage.getItem(workspaceKey(cfg))) {
+                    const existing=JSON.parse(localStorage.getItem(workspaceKey(cfg)));
+                    if(!sameData(existing.data,existing.base) && !sameData(existing.data,state.overrides))
+                        throw new Error('บัญชีนี้มีร่างอีกชุด กรุณาสำรองร่างก่อนเปลี่ยนบัญชี');
                 }
-            } catch (err) {
-                setPublishLog([`❌ ${esc(err.message || String(err))}`], 'err');
-                showToast(err.message || 'เชื่อมต่อ GitHub ไม่สำเร็จค่ะ', 'error');
-            } finally {
-                if (btn) btn.disabled = false;
-            }
+                saveGhCfg(cfg);
+                if(!pending) {
+                    loadOverrides(live);
+                    renderSidebar();
+                    if(state.view==='product') renderProductWorkspace();
+                } else {
+                    const prior=OVERRIDES_KEY;
+                    OVERRIDES_KEY=workspaceKey(cfg);
+                    persistOverrides();
+                    if(prior!==OVERRIDES_KEY) localStorage.removeItem(prior);
+                }
+                renderPublishPanel();
+                closeGhConfigModal();
+                setPublishLog(['เชื่อมต่อ @'+esc(cfg.user)+' แล้ว · ต้องมีสิทธิ์ Contents: Read and write เพื่อ Publish'],'ok');
+                showToast('เชื่อมต่อ @'+cfg.user+' แล้ว');
+            }catch(err){
+                setPublishLog([esc(err.message)],'err');
+                showToast(err.message,'error');
+            }finally{btn.disabled=false}
         }
 
         function clearGitHubToken() {
-            const cfg = loadGhCfg();
-            cfg.token = '';
-            cfg.user = '';
-            saveGhCfg(cfg);
-            const inp = document.getElementById('ghTokenInput');
-            if (inp) inp.value = '';
+            if(publishing) return;
+            if(!sameData(publishBase,state.overrides) && !confirm('ร่างจะอยู่ในบัญชีเดิม ต้องเชื่อมต่อบัญชีเดิมเพื่อแก้ต่อ ล้าง Token หรือไม่?'))return;
+            sessionStorage.removeItem(GH_SESSION_KEY);
+            localStorage.removeItem(GH_CFG_KEY);
+            document.getElementById('ghTokenInput').value='';
             renderPublishPanel();
-            setPublishLog(['🧹 ล้าง GitHub Token ออกจากเบราว์เซอร์เครื่องนี้เรียบร้อยแล้วค่ะ']);
-            showToast('ล้าง Token เรียบร้อยแล้วค่ะ');
+            adminLogout();
+        }
+
+        // One tree request for all files, then one commit and a fast-forward only.
+        async function sendPublication(cfg,files,base,proposed,message) {
+            const root=repoPath(cfg)+'/git';
+            const send=(path,body,method='POST')=>ghApiRequest(cfg,root+path,{method,body:JSON.stringify(body)});
+            for(let attempt=0;attempt<2;attempt++){
+                const rev=await readRevision(cfg);
+                const live=await readOverridesAt(cfg,rev.sha);
+                if(sameData(live,proposed)) return {sha:rev.sha,existing:true};
+                if(!sameData(live,base)) throw new Error('มีผู้เผยแพร่ข้อมูลใหม่ ร่างยังอยู่ กรุณาสำรอง JSON แล้วดึงข้อมูลล่าสุดก่อนแก้ต่อ');
+                const tree=await send('/trees',{base_tree:rev.tree,tree:files});
+                const commit=await send('/commits',{message,tree:tree.sha,parents:[rev.sha]});
+                try{
+                    await send('/refs/heads/'+rev.branch,{sha:commit.sha,force:false},'PATCH');
+                    return {sha:commit.sha};
+                }catch(err){
+                    if(![409,422].includes(err.status) && !err.network && !(err.status>=500)) throw err;
+                    // An interrupted response can mean the commit already landed.
+                    const current=await readRevision(cfg);
+                    if(current.sha===commit.sha) return {sha:commit.sha};
+                    if(attempt || (current.sha===rev.sha && ![409,422].includes(err.status))) throw err;
+                    // Rebuild once only if another commit left the source data intact.
+                }
+            }
         }
 
         async function publishToGitHub(cfg) {
-            if (publishing || !cfg?.token) return;
-            publishing = true;
-            const btn = document.getElementById('btnHeaderPublish');
-            btn.disabled = true;
+            if(publishing || !cfg?.token) return;
+            if(sameData(publishBase,state.overrides))return showToast('ไม่มีการแก้ไขใหม่ที่ต้องเผยแพร่');
+            if(baselineCatalog!==window.CI3D_LIVE_CATALOG.revision)
+                return showToast('แคตตาล็อกเปลี่ยนแล้ว กรุณาสำรองร่างและดึงข้อมูลล่าสุด','error');
+            const legacyCount=ov=>(ov.products?.archicad?.th?.install || getBaseProduct('archicad').th.install).groups
+                .find(g=>g.id==='legacy')?.items?.length || 0;
+            const before=legacyCount(publishBase), after=legacyCount(state.overrides);
+            if(before>after && !confirm('รายการ Archicad รุ่นเดิมจะลดจาก '+before+' เหลือ '+after+' รายการ ยืนยันเผยแพร่หรือไม่?'))return;
+            const btn=document.getElementById('btnHeaderPublish');
+            publishing=true;
+            btn.disabled=true;
             btn.setAttribute('aria-busy','true');
             updatePublishIndicators();
-            const log = [];
-            const pushLog = (msg, mode = '') => { log.push(msg); setPublishLog(log, mode); };
-
-            try {
-                pushLog('⏳ <strong>ขั้นที่ 1/5:</strong> กำลังรวมข้อมูล Admin + สร้างไฟล์ <code>cms-overrides.js</code>, <code>api/knowledge.json</code> และฐานความรู้ <code>.md/.txt</code>...');
-                const baseKnowledge = await fetchBaseKnowledgeJson(cfg);
-                if (!baseKnowledge) throw new Error('โหลดฐานความรู้เดิมไม่ได้ จึงหยุดก่อนส่งข้อมูล');
-                const publishedHash = computeOverridesHash();
-                const knowledgePayload = buildLiveKnowledgePayload(baseKnowledge);
-                const knowledgeJsonStr = JSON.stringify(knowledgePayload, null, 2) + '\n';
-                const knowledgeMdStr = buildKnowledgeMarkdown(knowledgePayload);
-                const overridesJsStr = buildOverridesJsContent();
-                pushLog(`✓ เตรียมข้อมูลครบแล้ว: <strong>${knowledgePayload.productCount} สินค้า · ${knowledgePayload.totals.linksAndResources} ลิงก์ · ${knowledgePayload.totals.faqs} FAQ</strong>`);
-
-                pushLog(`⏳ <strong>ขั้นที่ 2/5:</strong> ตรวจสอบสถานะล่าสุดของสาขา <code>${esc(cfg.branch)}</code> บน GitHub...`);
-                const refData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/ref/heads/${encodeURIComponent(cfg.branch)}`);
-                const baseCommitSha = refData.object.sha;
-                const commitData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/commits/${baseCommitSha}`);
-                const baseTreeSha = commitData.tree.sha;
-
-                pushLog('⏳ <strong>ขั้นที่ 3/5:</strong> อัปโหลดไฟล์ <code>cms-overrides.js</code>, <code>api/knowledge.json</code> และ <code>ci3d-knowledge-base.md/.txt</code>...');
-                const [blobOverrides, blobKnowledge, blobMd] = await Promise.all([
-                    ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
-                        method: 'POST',
-                        body: JSON.stringify({ content: overridesJsStr, encoding: 'utf-8' })
-                    }),
-                    ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
-                        method: 'POST',
-                        body: JSON.stringify({ content: knowledgeJsonStr, encoding: 'utf-8' })
-                    }),
-                    ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
-                        method: 'POST',
-                        body: JSON.stringify({ content: knowledgeMdStr, encoding: 'utf-8' })
-                    })
-                ]);
-
-                pushLog('⏳ <strong>ขั้นที่ 4/5:</strong> สร้าง Commit รวมทั้ง 4 ไฟล์ในครั้งเดียว...');
-                const treeData = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/trees`, {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        base_tree: baseTreeSha,
-                        tree: [
-                            { path: 'cms-overrides.js', mode: '100644', type: 'blob', sha: blobOverrides.sha },
-                            { path: 'api/knowledge.json', mode: '100644', type: 'blob', sha: blobKnowledge.sha },
-                            { path: 'api/ci3d-knowledge-base.md', mode: '100644', type: 'blob', sha: blobMd.sha },
-                            { path: 'api/ci3d-knowledge-base.txt', mode: '100644', type: 'blob', sha: blobMd.sha }
-                        ]
-                    })
-                });
-
-                const editedNames = getEditedSlugs().map(s => (window.CI3D_LIVE_CATALOG.products[s]?.name) || s);
-                const autoMsg = editedNames.length
-                    ? `Update CI-3D Admin & AI knowledge (${editedNames.join(', ')})`
-                    : `Sync CI-3D Admin & AI knowledge (${formatBangkokTimestamp(new Date()).slice(0, 16)})`;
-                const commitMsg = (document.getElementById('ghCommitMsg')?.value || '').trim() || autoMsg;
-                const newCommit = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/commits`, {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        message: commitMsg,
-                        tree: treeData.sha,
-                        parents: [baseCommitSha]
-                    })
-                });
-
-                pushLog('⏳ <strong>ขั้นที่ 5/5:</strong> เผยแพร่ขึ้นสาขา <code>' + esc(cfg.branch) + '</code>...');
-                await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/refs/heads/${encodeURIComponent(cfg.branch)}`, {
-                    method: 'PATCH',
-                    body: JSON.stringify({ sha: newCommit.sha, force: false })
-                });
-
-                cfg.lastPublishedAt = formatBangkokTimestamp(new Date());
-                cfg.lastPublishedCommit = newCommit.sha;
-                cfg.lastPublishedHash = publishedHash;
-                saveGhCfg(cfg);
+            setPublishLog(['กำลังตรวจข้อมูลล่าสุดและเผยแพร่เว็บพร้อมฐานความรู้ AI']);
+            try{
+                const snapshot=JSON.stringify(state.overrides);
+                const knowledge=await fetchBaseKnowledgeJson(cfg);
+                if(snapshot!==JSON.stringify(state.overrides))throw new Error('ร่างมีการเปลี่ยนแปลง กรุณาตรวจสอบแล้วกด Publish อีกครั้ง');
+                if(!knowledge)throw new Error('โหลดฐานความรู้เดิมไม่ได้ จึงหยุดก่อนส่งข้อมูล');
+                const base=deepClone(publishBase), proposed=deepClone(state.overrides);
+                if(sameData(proposed,base))return showToast('ไม่มีข้อมูลใหม่');
+                const payload=buildLiveKnowledgePayload(knowledge);
+                const md=buildKnowledgeMarkdown(payload);
+                const files=Object.entries({
+                    'cms-overrides.js':buildOverridesJsContent(),
+                    'api/knowledge.json':JSON.stringify(payload,null,2)+'\n',
+                    'api/ci3d-knowledge-base.md':md,
+                    'api/ci3d-knowledge-base.txt':md
+                }).map(([path,content])=>({path,mode:'100644',type:'blob',content}));
+                const message=document.getElementById('ghCommitMsg').value.trim() || 'Update CI-3D website and AI knowledge';
+                const result=await sendPublication(cfg,files,base,proposed,message);
+                publishBase=proposed;
+                window.CI3DAi.previewPortal(null);
+                window.CI3D_ADMIN_OVERRIDES=deepClone(proposed);
+                cfg.lastPublishedAt=formatBangkokTimestamp(new Date());
+                cfg.lastPublishedCommit=result.sha;
+                const text=result.existing?'ข้อมูลนี้อยู่บน GitHub แล้ว':'ส่งข้อมูลเว็บและ AI แล้ว รอ GitHub Pages อัปเดต';
+                try{
+                    saveGhCfg(cfg);
+                    saveDraft(state.overrides);
+                }catch{
+                    showToast('ส่งสำเร็จ แต่บันทึกสถานะในเครื่องไม่ได้ กรุณาสำรองร่าง','error');
+                }
                 renderPublishPanel();
-
-                const commitUrl = `https://github.com/${cfg.owner}/${cfg.repo}/commit/${newCommit.sha}`;
-                pushLog(`✅ <strong>Publish สำเร็จเรียบร้อยแล้วค่ะ!</strong> Commit: <a href="${commitUrl}" target="_blank" rel="noopener">${newCommit.sha.slice(0, 7)} ↗</a>`, 'ok');
-                pushLog(`🌐 GitHub Pages จะอัปเดตหน้าเว็บและฐานความรู้ APP AI (<code>api/knowledge.json</code> + <code>.md/.txt</code>) ภายในประมาณ <strong>30–60 วินาที</strong> (กดปุ่ม "ตรวจสอบ Live API" เพื่อเช็กเวลาอัปเดตได้ทันทีค่ะ)`, 'ok');
-                showToast('Publish ขึ้นเว็บ + อัปเดต AI สำเร็จแล้วค่ะ!');
-            } catch (err) {
-                pushLog(`❌ <strong>Publish ไม่สำเร็จ:</strong> ${esc(err.message || String(err))}`, 'err');
-                showToast('Publish ไม่สำเร็จ ดูสาเหตุที่เมนูสถานะและตั้งค่า GitHub', 'error');
-            } finally {
-                publishing = false;
-                btn.disabled = false;
+                setPublishLog([text],'ok');
+                showToast(text+(sameData(proposed,state.overrides)?'':' · ยังมีร่างใหม่รอส่ง'));
+            }catch(err){
+                setPublishLog([esc(err.message)],'err');
+                showToast(err.message,'error');
+            }finally{
+                publishing=false;
+                btn.disabled=false;
                 btn.removeAttribute('aria-busy');
                 updatePublishIndicators();
             }
         }
 
-        async function syncFromGitHub() {
-            const cfg = readGhFormIntoCfg();
-            if (!cfg.token) {
-                openGhConfigModal();
-                showToast('กรุณาใส่ GitHub Token ก่อนดึงข้อมูลล่าสุดค่ะ', 'error');
-                return;
-            }
-            const btn = document.getElementById('btnSyncFromGh');
-            if (btn) btn.disabled = true;
-            setPublishLog(['⏳ กำลังดึงไฟล์ <code>cms-overrides.js</code> ล่าสุดจาก GitHub...']);
-            try {
-                const f = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/cms-overrides.js?ref=${encodeURIComponent(cfg.branch)}`);
-                const txt = decodeBase64Utf8(f.content || '');
-                const m = txt.match(/window\.CI3D_ADMIN_OVERRIDES\s*=\s*(\{[\s\S]*\})\s*;?/);
-                if (m && m[1]) {
-                    const parsed = JSON.parse(m[1]);
-                    state.overrides = (parsed && parsed.products) ? parsed : { products: {} };
-                } else {
-                    state.overrides = { products: {} };
+        async function syncFromGitHub(previous=false) {
+            if(publishing) return;
+            const cfg=loadGhCfg();
+            if(!cfg.token)return openGhConfigModal();
+            const start=JSON.stringify(state.overrides);
+            const btn=document.getElementById(previous?'btnPrevious':'btnSyncFromGh');
+            btn.disabled=true;
+            try{
+                const {sha}=await readRevision(cfg);
+                const live=await readOverridesAt(cfg,sha);
+                let next=live;
+                if(previous){
+                    const changes=await ghApiRequest(cfg,repoPath(cfg)+'/commits?path=cms-overrides.js&per_page=1&sha='+sha);
+                    const parent=changes[0]?.parents?.[0]?.sha;
+                    if(!parent) throw new Error('ไม่พบข้อมูลเวอร์ชันก่อนหน้า');
+                    next=await readOverridesAt(cfg,parent);
                 }
-                persistOverrides();
-                cfg.lastPublishedHash = computeOverridesHash();
-                saveGhCfg(cfg);
+                if(publishing || start!==JSON.stringify(state.overrides)) throw new Error('ข้อมูลในเครื่องเปลี่ยนระหว่างดึง กรุณาลองใหม่');
+                if(previous || !sameData(state.overrides,publishBase)){
+                    const msg=previous?'โหลดข้อมูล Admin ก่อนหน้า 1 รุ่นเป็นร่างแทนข้อมูลในเครื่อง? เว็บจะเปลี่ยนเมื่อกด Publish เท่านั้น':'ดึงข้อมูลล่าสุดแทนร่างในเครื่อง?';
+                    if(!confirm(msg+' หากมีร่างค้าง ให้สำรอง JSON ก่อน'))return;
+                }
+                localStorage.setItem(OVERRIDES_KEY,JSON.stringify({base:live,data:next,catalog:window.CI3D_LIVE_CATALOG.revision}));
+                publishBase=deepClone(live);
+                window.CI3DAi.previewPortal(null);
+                baselineCatalog=window.CI3D_LIVE_CATALOG.revision;
+                state.overrides=deepClone(next);
                 renderSidebar();
                 renderPublishPanel();
-                const editedCount = getEditedSlugs().length;
-                setPublishLog([`✅ ดึงข้อมูลล่าสุดจาก GitHub เรียบร้อยแล้วค่ะ (พบการแก้ไขถาวรใน ${editedCount} สินค้า)`], 'ok');
-                showToast('ดึงข้อมูลล่าสุดจาก GitHub แล้วค่ะ');
-            } catch (err) {
-                setPublishLog([`❌ ดึงข้อมูลไม่สำเร็จ: ${esc(err.message || String(err))}`], 'err');
-                showToast('ดึงข้อมูลจาก GitHub ไม่สำเร็จค่ะ', 'error');
-            } finally {
-                if (btn) btn.disabled = false;
-            }
+                if(state.view==='product')renderProductWorkspace();
+                const msg=previous?'โหลดรุ่นก่อนเป็นร่างแล้ว ตรวจข้อมูลก่อนกด Publish':'ดึงข้อมูลล่าสุดแล้ว';
+                setPublishLog([msg],'ok');
+                showToast(msg);
+            }catch(err){
+                setPublishLog([esc(err.message)],'err');
+                showToast(err.message,'error');
+            }finally{btn.disabled=false}
         }
 
         async function checkLiveKnowledgeApi() {
@@ -6042,11 +5998,11 @@
         }
 
         let __adminBooted = false;
-        function bootAdminWorkspace() {
+        function bootAdminWorkspace(live) {
             if (__adminBooted) return;
+            loadOverrides(live);
             __adminBooted = true;
             document.body.classList.remove('admin-locked');
-            loadOverrides();
             const params = new URLSearchParams(window.location.search);
             const reqProd = (params.get('product') || '').toLowerCase();
             const reqTab = (params.get('tab') || '').toLowerCase();
@@ -6056,24 +6012,68 @@
             renderProductWorkspace();
             updatePublishIndicators();
             updateGeminiApiBadge();
-            lucide.createIcons();
+            window.lucide?.createIcons();
             if (window.location.hash === '#gemini-api' || window.location.hash === '#ai-settings') {
                 const tab = window.location.hash === '#gemini-api' ? 'gemini' : 'app-ai';
                 setTimeout(() => openAppAiAdminModal(tab), 120);
             }
         }
 
-        function initAdminAuthGate() {
+        async function initAdminAuthGate() {
             const gate = document.getElementById('adminAuthGate');
             const form = document.getElementById('adminGateForm');
             const input = document.getElementById('adminGatePassInput');
             const err = document.getElementById('adminGateErr');
             const eyeBtn = document.getElementById('adminGateEyeBtn');
             if (sessionStorage.getItem(ADMIN_AUTH_KEY) === ADMIN_SHA256) {
+                const cfg=loadGhCfg();
+                let live;
+                if(cfg.token){
+                    const submit=document.querySelector('#publisherLogin button');
+                    submit.disabled=true;
+                    submit.textContent='กำลังดึงข้อมูลล่าสุด…';
+                    form.querySelector('button[type=submit]').disabled=true;
+                    try {
+                        const rev=await readRevision(cfg);
+                        live=await readOverridesAt(cfg,rev.sha);
+                    } catch(e) {
+                        showToast(e.message+' · ใช้ชุดข้อมูลในหน้าเว็บชั่วคราว','error');
+                    }
+                    submit.disabled=false;
+                    form.querySelector('button[type=submit]').disabled=false;
+                }
+                bootAdminWorkspace(live);
                 gate.classList.add('unlocked');
-                bootAdminWorkspace();
                 return;
             }
+            const pub=document.getElementById('publisherLogin');
+            pub.addEventListener('submit',async event=>{
+                event.preventDefault();
+                const button=pub.querySelector('button');
+                if(button.disabled) return;
+                const field=document.getElementById('publisherKey');
+                const warning=document.getElementById('publisherError');
+                warning.classList.remove('show');
+                button.disabled=true;
+                button.textContent='กำลังตรวจสิทธิ์…';
+                try {
+                    const cfg={owner:'ci-3dteam',repo:'CI-Site-tool',branch:'main',token:field.value.trim()};
+                    const rev=await verifyPublisher(cfg);
+                    const live=await readOverridesAt(cfg,rev.sha);
+                    saveGhCfg(cfg);
+                    sessionStorage.setItem(ADMIN_AUTH_KEY,ADMIN_SHA256);
+                    field.value='';
+                    bootAdminWorkspace(live);
+                    gate.classList.add('unlocked');
+                    showToast('เชื่อมต่อ @'+cfg.user+' แล้ว');
+                } catch(e) {
+                    warning.textContent=e.message;
+                    warning.classList.add('show');
+                } finally {
+                    button.disabled=false;
+                    button.textContent='เข้าสู่ระบบและเชื่อมต่อ GitHub';
+                }
+            });
             if (eyeBtn && input) {
                 eyeBtn.addEventListener('click', () => {
                     input.type = input.type === 'password' ? 'text' : 'password';
@@ -6094,11 +6094,15 @@
                     }
                 });
             }
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         function adminLogout() {
+            if(publishing) return showToast('รอการเผยแพร่เสร็จก่อนออกจากระบบ','error');
+            sessionStorage.removeItem(GH_SESSION_KEY);
+            localStorage.removeItem(GH_CFG_KEY);
             sessionStorage.removeItem(ADMIN_AUTH_KEY);
+            window.CI3DAi.previewPortal(null);
             window.location.href = 'index.html';
         }
 

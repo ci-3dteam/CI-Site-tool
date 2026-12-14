@@ -3293,8 +3293,9 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="../cms-overrides.js?v=20261214_v1"></script>
-    <script src="../navbar.js?v=20261214_v14"></script>
+    <script src="../cms-overrides.js?v=20261214_v17"></script>
+    <script src="../ai-client.js?v=20261214_v17"></script>
+    <script src="../navbar.js?v=20261214_v17"></script>
     <script>
         renderNavbar('../');
     </script>
@@ -3639,6 +3640,7 @@
                             tabLabel: 'โปรแกรมหลัก',
                             title: 'Archicad (v26–v29)',
                             items: [
+                                {"title":"Archicad 29 Professional","desc":"Installer v29.0.0 INT","url":"https://app-service.synology.me:8080/sharing/VtFoCJs76","btnLabel":"macOS","url2":"https://app-service.synology.me:8080/sharing/JMJBwHaed","btnLabel2":"Windows","img":"../images/Product logo/Archicad new logo.png"},
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 29 Tech Preview',
@@ -3944,6 +3946,7 @@
                                     btnLabel: 'Windows',
                                     url: 'https://app-service.synology.me:8080/sharing/XeoYyvOgV'
                                 },
+                                {"img":"../images/Product logo/Archicad new logo.png","title":"Archicad 18 · ขอตัวติดตั้ง","desc":"แจ้งรุ่น 18 ภาษา และระบบปฏิบัติการกับ Graphisoft เพื่อขอลิงก์หากยังมีไฟล์","btnLabel":"วิธีขอลิงก์","url":"https://support.graphisoft.com/hc/en-us/articles/33248861383569-Where-can-I-download-Archicad-and-Archicad-Updates"},
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 17 Solo (Folder)',
@@ -4134,7 +4137,7 @@
                                     img: '../images/Logo BIM/Eptar.jpg',
                                     title: 'Eptar Reinforcement 7.0',
                                     desc: 'Add-On เสริมเหล็ก Rebar 3D (Archicad 23–28 ล่าสุด 2025)',
-                                    btnLabel: 'Windows',
+                                    btnLabel: 'เว็บไซต์ Eptar',
                                     btnPrimary: true,
                                     url: 'https://shop.eptar.hu/en'
                                 },
@@ -4864,6 +4867,7 @@
                             tabLabel: 'Installers',
                             title: 'Archicad Installers (v26–v29)',
                             items: [
+                                {"title":"Archicad 29 Professional","desc":"Installer v29.0.0 INT","url":"https://app-service.synology.me:8080/sharing/VtFoCJs76","btnLabel":"macOS","url2":"https://app-service.synology.me:8080/sharing/JMJBwHaed","btnLabel2":"Windows","img":"../images/Product logo/Archicad new logo.png"},
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 29 Tech Preview',
@@ -5169,6 +5173,7 @@
                                     btnLabel: 'Windows',
                                     url: 'https://app-service.synology.me:8080/sharing/XeoYyvOgV'
                                 },
+                                {"img":"../images/Product logo/Archicad new logo.png","title":"Archicad 18 · Request installer","desc":"Ask Graphisoft for availability. Specify version 18, language and operating system.","btnLabel":"Request guide","url":"https://support.graphisoft.com/hc/en-us/articles/33248861383569-Where-can-I-download-Archicad-and-Archicad-Updates"},
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 17 Solo (Folder)',
@@ -5359,7 +5364,7 @@
                                     img: '../images/Logo BIM/Eptar.jpg',
                                     title: 'Eptar Reinforcement 7.0',
                                     desc: '3D concrete Rebar Add-On (Archicad 23–28 Latest 2025)',
-                                    btnLabel: 'Windows',
+                                    btnLabel: 'Eptar website',
                                     btnPrimary: true,
                                     url: 'https://shop.eptar.hu/en'
                                 },
@@ -5868,7 +5873,7 @@
             const hasDrawer = Array.isArray(item.subItems) && item.subItems.length > 0;
             const actionsHtml = item.legacy ? `
                     <button type="button" class="dl-drawer-toggle" aria-expanded="false" onclick="toggleInstallDrawer(this)">
-                        ${currentLang==='th'?'รายการดาวน์โหลด':'Downloads'}
+                        ${item.id==='legacy-18' ? (currentLang==='th'?'วิธีขอลิงก์':'Request guide') : (currentLang==='th'?'รายการดาวน์โหลด':'Downloads')}
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
                     </button>` : hasDrawer ? '' : `
                     <div class="row-actions">
@@ -8070,12 +8075,7 @@
         });
 
         function applyAdminOverridesToArchicad() {
-            let store = null;
-            try {
-                const raw = localStorage.getItem('ci3d_admin_overrides_v3');
-                if (raw) store = JSON.parse(raw);
-            } catch (e) {}
-            if (!store && window.CI3D_ADMIN_OVERRIDES) store = window.CI3D_ADMIN_OVERRIDES;
+            const store = window.CI3D_ADMIN_OVERRIDES;
             if (!store || !store.products || !store.products.archicad) return;
             const pOv = store.products.archicad;
             ['th', 'en'].forEach(lang => {

@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-14 15:18+07:00)
+// CI-3D TOOLS | Published content
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -15,7 +15,7 @@ window.CI3D_ADMIN_OVERRIDES = {
                   "title": "Archicad 29 Professional",
                   "desc": "Installer v29.0.0 INT",
                   "url": "https://app-service.synology.me:8080/sharing/VtFoCJs76",
-                  "btnLabel": "MacOS",
+                  "btnLabel": "macOS",
                   "url2": "https://app-service.synology.me:8080/sharing/JMJBwHaed",
                   "btnLabel2": "Windows",
                   "img": "../images/Product logo/Archicad new logo.png"
@@ -23,10 +23,17 @@ window.CI3D_ADMIN_OVERRIDES = {
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
                   "title": "Archicad 29 Tech Preview",
-                  "desc": "Installer v29.0.0 INT (รุ่นทดสอบ)",
+                  "desc": "Installer v29.0.0 INT (รุ่นทดสอบล่าสุด)",
                   "btnLabel": "Windows",
                   "btnPrimary": true,
                   "url": "https://dl.graphisoft.com/tech-preview/29/INT/Archicad-29.0.0-Technology-Preview-INT.exe"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 28 Tech Preview",
+                  "desc": "Installer v28.0.0 INT (รุ่นทดสอบ)",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/xI7GUibRE"
                 },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
@@ -39,33 +46,298 @@ window.CI3D_ADMIN_OVERRIDES = {
                   "btn2Primary": true
                 },
                 {
+                  "img": "../images/Product logo/Archicad new logo.png",
                   "title": "Archicad 28 Solo",
-                  "desc": "Installer Standalone",
-                  "url": "https://app-service.synology.me:8080/sharing/gxqOhIIRU",
+                  "desc": "Standalone สำหรับใช้งานเดี่ยว",
                   "btnLabel": "macOS",
-                  "url2": "https://app-service.synology.me:8080/sharing/Q75wUNyau",
+                  "url": "https://app-service.synology.me:8080/sharing/gxqOhIIRU",
                   "btnLabel2": "Windows",
-                  "btn2Primary": true,
-                  "img": "../images/Product logo/Archicad new logo.png"
+                  "url2": "https://app-service.synology.me:8080/sharing/Q75wUNyau",
+                  "btn2Primary": true
                 },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
-                  "title": "Archicad 27 Professional",
-                  "desc": "Installer Build 3001",
-                  "url": "https://app-service.synology.me:8080/sharing/Kq0W2rTLF"
+                  "title": "Archicad 27 Professional (Build 3001)",
+                  "desc": "ตัวติดตั้งหลัก Full Version รองรับ Teamwork",
+                  "btnLabel": "macOS",
+                  "url": "https://app-service.synology.me:8080/sharing/UOCInrfNn",
+                  "btnLabel2": "Windows",
+                  "url2": "https://app-service.synology.me:8080/sharing/Kq0W2rTLF",
+                  "btn2Primary": true
                 },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
-                  "title": "Archicad 27 Solo",
-                  "desc": "Installer Standalone",
-                  "url": "https://app-service.synology.me:8080/sharing/g46fAcsiC"
-                },
-                {
-                  "title": "Archicad 26 Solo",
-                  "desc": "Installer Standalone",
-                  "url": "https://app-service.synology.me:8080/sharing/45BpQZMPW",
+                  "title": "AC27 Pro Update 27.2.1 Hotfix",
+                  "desc": "แพตช์ล่าสุดสำหรับ Archicad 27 Professional",
                   "btnLabel": "Windows",
-                  "img": "../images/Product logo/Archicad new logo.png"
+                  "url": "https://app-service.synology.me:8080/sharing/t0CVeFHaA"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC27 Pro Update 27.2.0",
+                  "desc": "แพตช์อัปเดตสำหรับ Archicad 27 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/A6Nh8Exkc"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC27 Pro Update 27.2.0 (Build 5003)",
+                  "desc": "แพตช์ Archicad 27 Pro Build 5003",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/snwUtjlKP"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 27 Solo (Build 3002)",
+                  "desc": "ตัวติดตั้งหลัก Standalone สำหรับใช้งานเดี่ยว",
+                  "btnLabel": "macOS",
+                  "url": "https://app-service.synology.me:8080/sharing/z1cDM3g9o",
+                  "btnLabel2": "Windows",
+                  "url2": "https://app-service.synology.me:8080/sharing/g46fAcsiC",
+                  "btn2Primary": true
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC27 Solo Update 27.2.1 Hotfix",
+                  "desc": "แพตช์ล่าสุดสำหรับ Archicad 27 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/lLBeXqRRg"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC27 Solo Update 27.2.0 (Build 5004)",
+                  "desc": "แพตช์ Archicad 27 Solo Build 5004",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/dBTxTsKDs"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC27 Solo Update 27.1.2 Hotfix",
+                  "desc": "แพตช์แก้บั๊ก Archicad 27 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/Fv9JpT7i9"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC27 Solo Update 27.1.0",
+                  "desc": "แพตช์อัปเดต Archicad 27 Solo 27.1.0",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/F7vjfTLiQ"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 26 Professional (Build 3001)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 26 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/WB3ZzGtTi"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC26 Pro Update 7004",
+                  "desc": "แพตช์ล่าสุดสำหรับ Archicad 26 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/Pf4UOqva1"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC26 Pro Update 5002",
+                  "desc": "แพตช์อัปเดต Archicad 26 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/9ucHypJQg"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC26 Pro Update 4019",
+                  "desc": "แพตช์อัปเดต Archicad 26 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/1tz5Frqsn"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 26 Solo (Build 3003)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 26 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/45BpQZMPW"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC26 Solo Update 7006",
+                  "desc": "แพตช์ล่าสุดสำหรับ Archicad 26 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/E5VohOyBJ"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC26 Solo Update 5004",
+                  "desc": "แพตช์อัปเดต Archicad 26 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/MmFhuIEDn"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC26 Solo Update 4020",
+                  "desc": "แพตช์อัปเดต Archicad 26 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/3XKcWpn9P"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "BIMcloud Server (2023–2024)",
+                  "desc": "ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/3PJPP1eSi"
+                }
+              ]
+            },
+            {
+              "id": "legacy",
+              "color": "slate",
+              "tabLabel": "รุ่นเดิม (v17–25)",
+              "title": "Archicad รุ่นเดิม (v17–v25)",
+              "items": [
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 25 Professional (Build 4013)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 25 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/dqpFKr8Oi"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC25 Pro Update 7000",
+                  "desc": "แพตช์อัปเดตสำหรับ Archicad 25 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/zAU0XoacS"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 25 Solo (Build 4014)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 25 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/YSTW0KHxK"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC25 Solo Update 7001",
+                  "desc": "แพตช์อัปเดตสำหรับ Archicad 25 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/pQEZGI7MD"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 24 Professional (Build 3008)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 24 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/soxIv5zj4"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC24 Pro Update 7000",
+                  "desc": "แพตช์อัปเดตสำหรับ Archicad 24 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/Glu7XOLBy"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 24 Solo (Build 3010)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 24 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/CFzANSS8u"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC24 Solo Update 7001",
+                  "desc": "แพตช์อัปเดตสำหรับ Archicad 24 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/TU40G5Cdn"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 23 Professional (Build 3003)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 23 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/Lx1XWPLmX"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC23 Pro Update 7000",
+                  "desc": "แพตช์อัปเดตสำหรับ Archicad 23 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/hUSLQpFZ3"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 23 Solo (Build 3005)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 23 Solo (Win / macOS)",
+                  "btnLabel": "macOS",
+                  "url": "https://app-service.synology.me:8080/sharing/Bn7jRn6uY",
+                  "btnLabel2": "Windows",
+                  "url2": "https://app-service.synology.me:8080/sharing/9BeU9m90V"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC23 Solo Update 7001",
+                  "desc": "แพตช์อัปเดตสำหรับ Archicad 23 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/wWH0wG7hJ"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 22 Professional (Build 3006)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 22 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/psucj8Io5"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 21 Professional (Build 3005)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 21 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/Ns17WUVQE"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 20 Professional",
+                  "desc": "ตัวติดตั้งหลัก Win Build 3012 / macOS 3016",
+                  "btnLabel": "macOS",
+                  "url": "https://app-service.synology.me:8080/sharing/jxu3g3bzE",
+                  "btnLabel2": "Windows",
+                  "url2": "https://app-service.synology.me:8080/sharing/t6A2OTS7o"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 19 Professional (Build 3003)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 19 Professional",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/utei41nRh"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 19 Solo (Build 3009)",
+                  "desc": "ตัวติดตั้งหลัก Archicad 19 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/jYH5t1BJx"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "AC19 Solo Update 9008",
+                  "desc": "แพตช์อัปเดตสำหรับ Archicad 19 Solo",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/XeoYyvOgV"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 18 · ขอตัวติดตั้ง",
+                  "desc": "แจ้งรุ่น 18 ภาษา และระบบปฏิบัติการกับ Graphisoft เพื่อขอลิงก์หากยังมีไฟล์",
+                  "btnLabel": "วิธีขอลิงก์",
+                  "url": "https://support.graphisoft.com/hc/en-us/articles/33248861383569-Where-can-I-download-Archicad-and-Archicad-Updates"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "Archicad 17 Solo (Folder)",
+                  "desc": "โฟลเดอร์ตัวติดตั้งหลัก Archicad 17 Solo",
+                  "btnLabel": "เปิดโฟลเดอร์",
+                  "url": "https://app-service.synology.me:8080/sharing/vXJurISfM"
                 }
               ]
             },
@@ -76,110 +348,104 @@ window.CI3D_ADMIN_OVERRIDES = {
               "title": "Template & ThaiBIM",
               "items": [
                 {
-                  "id": "tpl_thai",
                   "img": "../images/new Template.png",
-                  "title": "Template งานไทย",
-                  "desc": "Standard Template (Archicad 19–27)",
-                  "btnLabel": "ดาวน์โหลด v27",
+                  "title": "Template Archicad 27",
+                  "desc": "Standard Template งานไทย (เวอร์ชันล่าสุด)",
+                  "btnLabel": "ดาวน์โหลด",
                   "btnPrimary": true,
-                  "url": "https://app-service.synology.me:8080/sharing/YbxYm3NJj",
-                  "drawerLabel": "9 เวอร์ชัน",
-                  "subItems": [
-                    {
-                      "title": "Template Archicad 27",
-                      "sub": "เวอร์ชันล่าสุด",
-                      "latest": true,
-                      "url": "https://app-service.synology.me:8080/sharing/YbxYm3NJj"
-                    },
-                    {
-                      "title": "Template Archicad 26",
-                      "sub": "Standard Template",
-                      "url": "https://app-service.synology.me:8080/sharing/3LQ9V1qGR"
-                    },
-                    {
-                      "title": "Template Archicad 25",
-                      "sub": "Standard Template",
-                      "url": "https://app-service.synology.me:8080/sharing/C3mb5EQNy"
-                    },
-                    {
-                      "title": "Template Archicad 24",
-                      "sub": "Standard Template",
-                      "url": "https://app-service.synology.me:8080/sharing/Scjqlcymg"
-                    },
-                    {
-                      "title": "Template Archicad 23",
-                      "sub": "Standard Template",
-                      "url": "https://app-service.synology.me:8080/sharing/RmBDPfowD"
-                    },
-                    {
-                      "title": "Template Archicad 22",
-                      "sub": "Standard Template",
-                      "url": "https://app-service.synology.me:8080/sharing/WiFk5vl6n"
-                    },
-                    {
-                      "title": "Template Archicad 21",
-                      "sub": "Standard Template",
-                      "url": "https://app-service.synology.me:8080/sharing/endUhlZDk"
-                    },
-                    {
-                      "title": "Template Archicad 20",
-                      "sub": "Standard Template",
-                      "url": "https://app-service.synology.me:8080/sharing/wpZQFPG39"
-                    },
-                    {
-                      "title": "Template Archicad 19",
-                      "sub": "รุ่นเดิม",
-                      "url": "https://app-service.synology.me:8080/sharing/XlWXV5LnE"
-                    }
-                  ]
+                  "url": "https://app-service.synology.me:8080/sharing/YbxYm3NJj"
                 },
                 {
-                  "id": "thaibim_pkg",
+                  "img": "../images/new Template.png",
+                  "title": "Template Archicad 26",
+                  "desc": "Standard Template งานไทย สำหรับ AC26",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/3LQ9V1qGR"
+                },
+                {
+                  "img": "../images/new Template.png",
+                  "title": "Template Archicad 25",
+                  "desc": "Standard Template งานไทย สำหรับ AC25",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/C3mb5EQNy"
+                },
+                {
+                  "img": "../images/new Template.png",
+                  "title": "Template Archicad 24",
+                  "desc": "Standard Template งานไทย สำหรับ AC24",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/Scjqlcymg"
+                },
+                {
+                  "img": "../images/new Template.png",
+                  "title": "Template Archicad 23",
+                  "desc": "Standard Template งานไทย สำหรับ AC23",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/RmBDPfowD"
+                },
+                {
+                  "img": "../images/new Template.png",
+                  "title": "Template Archicad 22",
+                  "desc": "Standard Template งานไทย สำหรับ AC22",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/WiFk5vl6n"
+                },
+                {
+                  "img": "../images/new Template.png",
+                  "title": "Template Archicad 21",
+                  "desc": "Standard Template งานไทย สำหรับ AC21",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/endUhlZDk"
+                },
+                {
+                  "img": "../images/new Template.png",
+                  "title": "Template Archicad 20",
+                  "desc": "Standard Template งานไทย สำหรับ AC20",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/wpZQFPG39"
+                },
+                {
+                  "img": "../images/new Template.png",
+                  "title": "Template Archicad 19",
+                  "desc": "Standard Template งานไทย สำหรับ AC19 (รุ่นเดิม)",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/XlWXV5LnE"
+                },
+                {
                   "img": "../images/ThaiBIM 2.png",
-                  "title": "ThaiBIM Installer",
-                  "desc": "Object & Add-On ถอด BOQ ไทย (Archicad 23–26)",
-                  "btnLabel": "ดาวน์โหลด v26",
+                  "title": "ThaiBIM Archicad 26",
+                  "desc": "Object & Add-On ถอด BOQ ไทย (For Softkey ล่าสุด)",
+                  "btnLabel": "ดาวน์โหลด",
                   "btnPrimary": true,
-                  "url": "https://app-service.synology.me:8080/sharing/OuNw09Jyb",
-                  "drawerLabel": "4 เวอร์ชัน & คู่มือ",
-                  "subItems": [
-                    {
-                      "title": "ThaiBIM Archicad 26",
-                      "sub": "For Softkey (ล่าสุด)",
-                      "latest": true,
-                      "url": "https://app-service.synology.me:8080/sharing/OuNw09Jyb"
-                    },
-                    {
-                      "title": "ThaiBIM Archicad 25",
-                      "sub": "Add-On & Object",
-                      "url": "https://app-service.synology.me:8080/sharing/S57aYUH0z"
-                    },
-                    {
-                      "title": "ThaiBIM Archicad 24",
-                      "sub": "Add-On & Object",
-                      "url": "https://app-service.synology.me:8080/sharing/xjoX9R63d"
-                    },
-                    {
-                      "title": "ThaiBIM Archicad 23",
-                      "sub": "Add-On & Object",
-                      "url": "https://app-service.synology.me:8080/sharing/4BmEeBOgT"
-                    }
-                  ],
-                  "subResourcesTitle": "คู่มือและวิดีโอสอนใช้งาน ThaiBIM",
-                  "subResources": [
-                    {
-                      "title": "คู่มือติดตั้ง Add-On ThaiBIM",
-                      "sub": "เอกสาร PDF ขั้นตอนการติดตั้ง",
-                      "btnLabel": "เปิดคู่มือ",
-                      "url": "https://app-service.synology.me:8080/sharing/Ajbufkmfn"
-                    },
-                    {
-                      "title": "รายการบอกให้ BIM (37 EP)",
-                      "sub": "YouTube Playlist สอนใช้งาน",
-                      "btnLabel": "เปิดวิดีโอ",
-                      "url": "https://youtube.com/playlist?list=PLOlTyskhMTyaH24xNyIjzTnfe1ftFR96w&si=h_efmFZ1MAjXFFgf"
-                    }
-                  ]
+                  "url": "https://app-service.synology.me:8080/sharing/OuNw09Jyb"
+                },
+                {
+                  "img": "../images/ThaiBIM 2.png",
+                  "title": "ThaiBIM Archicad 25",
+                  "desc": "Add-On & Object ถอด BOQ งานไทย สำหรับ AC25",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/S57aYUH0z"
+                },
+                {
+                  "img": "../images/ThaiBIM 2.png",
+                  "title": "ThaiBIM Archicad 24",
+                  "desc": "Add-On & Object ถอด BOQ งานไทย สำหรับ AC24",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/xjoX9R63d"
+                },
+                {
+                  "img": "../images/ThaiBIM 2.png",
+                  "title": "ThaiBIM Archicad 23",
+                  "desc": "Add-On & Object ถอด BOQ งานไทย สำหรับ AC23",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/4BmEeBOgT"
+                },
+                {
+                  "img": "../images/ThaiBIM 2.png",
+                  "title": "ThaiBIM Archicad 22",
+                  "desc": "Add-On & Object ถอด BOQ งานไทย สำหรับ AC22 (รุ่นเดิม)",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/4lXy8TwyT"
                 }
               ]
             },
@@ -190,123 +456,47 @@ window.CI3D_ADMIN_OVERRIDES = {
               "title": "Add-On เสริม",
               "items": [
                 {
-                  "id": "eptar_pkg",
-                  "img": "../images/Logo BIM/Eptar.jpg",
-                  "title": "Eptar Reinforcement",
-                  "desc": "Add-On เสริมเหล็ก Rebar 3D (Archicad 20–28)",
-                  "btnLabel": "ดาวน์โหลด v7.0",
+                  "img": "../images/Add-On.png",
+                  "title": "Goodies Suite 28 (Build 3001)",
+                  "desc": "ชุดเครื่องมือเสริมทางการสำหรับ Archicad 28",
+                  "btnLabel": "Windows",
                   "btnPrimary": true,
-                  "url": "https://www.eptar.hu/cad_content/download_manager.php?eid=895",
-                  "drawerLabel": "10 เวอร์ชัน & คู่มือ",
-                  "subItems": [
-                    {
-                      "title": "Eptar Reinforcement 7.0",
-                      "sub": "Archicad 23–28 (ล่าสุด 2025)",
-                      "latest": true,
-                      "btnLabel": "Windows",
-                      "btnPrimary": true,
-                      "url": "https://www.eptar.hu/cad_content/download_manager.php?eid=895"
-                    },
-                    {
-                      "title": "Eptar Reinforcement 6.1.2",
-                      "sub": "Archicad 23–28",
-                      "btnLabel": "Windows",
-                      "url": "https://app-service.synology.me:8080/sharing/Qib1z44ZX"
-                    },
-                    {
-                      "title": "Eptar Reinforcement 6.0.0",
-                      "sub": "Archicad 23–28",
-                      "btnLabel": "Windows",
-                      "url": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ"
-                    },
-                    {
-                      "title": "Eptar Reinforcement 5.1.0",
-                      "sub": "Archicad 23–27",
-                      "btnLabel": "Windows",
-                      "url": "https://app-service.synology.me:8080/sharing/tn0tPSseQ"
-                    },
-                    {
-                      "title": "Eptar Reinforcement 5.0",
-                      "sub": "Archicad 23–27 (v5.0.6 / v5.0.4)",
-                      "btnLabel": "macOS",
-                      "url": "https://app-service.synology.me:8080/sharing/NBstbSLAq",
-                      "btnLabel2": "Windows",
-                      "url2": "https://app-service.synology.me:8080/sharing/TSXN6kdp6",
-                      "btn2Primary": true
-                    },
-                    {
-                      "title": "Eptar Reinforcement 4.5.0",
-                      "sub": "Archicad 24–26",
-                      "btnLabel": "macOS",
-                      "url": "https://app-service.synology.me:8080/sharing/JfNTmVVIC",
-                      "btnLabel2": "Windows",
-                      "url2": "https://app-service.synology.me:8080/sharing/gQW5fjgSY",
-                      "btn2Primary": true
-                    },
-                    {
-                      "title": "Eptar Reinforcement 3.5.0",
-                      "sub": "Archicad 24–25",
-                      "btnLabel": "Windows",
-                      "url": "https://app-service.synology.me:8080/sharing/y9z5Ziie3"
-                    },
-                    {
-                      "title": "Eptar Reinforcement 3.1.0",
-                      "sub": "Archicad 23–24",
-                      "btnLabel": "Windows",
-                      "url": "https://app-service.synology.me:8080/sharing/TBeUg11sg"
-                    },
-                    {
-                      "title": "Eptar Reinforcement 2.1.0",
-                      "sub": "Archicad 22–23",
-                      "btnLabel": "Windows",
-                      "url": "https://app-service.synology.me:8080/sharing/OO9NLEfHL"
-                    },
-                    {
-                      "title": "Eptar Reinforcement 2.0.08",
-                      "sub": "Archicad 20–22",
-                      "btnLabel": "Windows",
-                      "url": "https://app-service.synology.me:8080/sharing/MF3f3rkq5"
-                    }
-                  ],
-                  "subResourcesTitle": "คู่มือติดตั้งและเอกสารเปรียบเทียบ Eptar",
-                  "subResources": [
-                    {
-                      "title": "คู่มือติดตั้ง Eptar 7.0",
-                      "sub": "วิธีติดตั้งและลงทะเบียนรุ่น 7.0",
-                      "btnLabel": "เปิดคู่มือ",
-                      "url": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ"
-                    },
-                    {
-                      "title": "คู่มือติดตั้ง Eptar 6.0",
-                      "sub": "วิธีติดตั้งและลงทะเบียนรุ่น 6.0",
-                      "btnLabel": "เปิดคู่มือ",
-                      "url": "https://drive.google.com/file/d/1MpnRd2q8IYlAMc7Cg4p7ejwU4l-ufd0L/view"
-                    },
-                    {
-                      "title": "คู่มือติดตั้ง Eptar 3.5",
-                      "sub": "คู่มือรุ่นเดิม",
-                      "btnLabel": "เปิดคู่มือ",
-                      "url": "https://drive.google.com/file/d/17VDQMgAaQ-E5yTg8R_C25Tm5uR30STd1/view"
-                    },
-                    {
-                      "title": "Features Compare 6.0",
-                      "sub": "เอกสารเปรียบเทียบฟีเจอร์รุ่น 6.0",
-                      "btnLabel": "เปิด PDF",
-                      "url": "https://drive.google.com/file/d/18zids1D0lyv1vZmvzsnMa_sPT9ngDz-z/view?usp=sharing"
-                    },
-                    {
-                      "title": "Features Compare 5.0",
-                      "sub": "เอกสารเปรียบเทียบฟีเจอร์รุ่น 5.0",
-                      "btnLabel": "เปิด PDF",
-                      "url": "https://drive.google.com/file/d/157C8taq7OLHlhvB4DiKrXgkLHISitgKJ/view"
-                    },
-                    {
-                      "title": "รายละเอียด Eptar 4.0",
-                      "sub": "เอกสารข้อมูลผลิตภัณฑ์",
-                      "btnLabel": "เปิดเอกสาร",
-                      "url": "https://drive.google.com/file/d/13PA8C_8tmNHzgw7P1e1snYOg2g5LQM8C/view"
-                    }
-                  ]
+                  "url": "https://app-service.synology.me:8080/sharing/wcOWS12KC"
+                },
+                {
+                  "img": "../images/Add-On.png",
+                  "title": "Grasshopper-Archicad 28 Connection",
+                  "desc": "เชื่อมต่อ Parametric Design ร่วมกับ Rhino",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/pd5vb1qmr"
+                },
+                {
+                  "img": "../images/Add-On.png",
+                  "title": "Solibri Connection Add-On 28",
+                  "desc": "ส่งโมเดลตรวจสอบ Clash ไปยัง Solibri โดยตรง",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/OAWMNpTrB"
+                },
+                {
+                  "img": "../images/Add-On.png",
+                  "title": "Artlantis Archicad 28 Connection",
+                  "desc": "Export โมเดลจาก AC28 ไปเรนเดอร์ใน Artlantis",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/9JddMgDNM"
+                },
+                {
+                  "img": "../images/Add-On.png",
+                  "title": "Archi-RC Installer",
+                  "desc": "Add-On งานโครงสร้าง คสล. สำหรับ Archicad",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/uefmSkki1"
+                },
+                {
+                  "img": "../images/Product logo/MEP.png",
+                  "title": "DDScad Viewer 2024.2",
+                  "desc": "โปรแกรมเปิดตรวจดูโมเดลงานระบบ MEP ฟรี",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/LD0TeuF2U"
                 },
                 {
                   "img": "../images/Product logo/MEP.png",
@@ -319,6 +509,154 @@ window.CI3D_ADMIN_OVERRIDES = {
                   "title": "Graphisoft Add-Ons",
                   "desc": "คลัง Add-On & Library ทางการ",
                   "url": "https://www.graphisoft.com/en-th/downloads/?section=add-on"
+                }
+              ]
+            },
+            {
+              "id": "eptar",
+              "color": "purple",
+              "tabLabel": "Eptar",
+              "title": "Eptar Reinforcement",
+              "items": [
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 7.0",
+                  "desc": "Add-On เสริมเหล็ก Rebar 3D (Archicad 23–28 ล่าสุด 2025)",
+                  "btnLabel": "เว็บไซต์ Eptar",
+                  "btnPrimary": true,
+                  "url": "https://shop.eptar.hu/en"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 6.1.2",
+                  "desc": "รองรับ Archicad 23–28",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/Qib1z44ZX"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 6.0.2",
+                  "desc": "รองรับ Archicad 23–28",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/NSZfwCGHZ"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 5.1.2.446",
+                  "desc": "รองรับ Archicad 23–27",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/roS6VqUro"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 5.1.0",
+                  "desc": "รองรับ Archicad 23–27",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/tn0tPSseQ"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 5.0",
+                  "desc": "รองรับ Archicad 23–27 (v5.0.6 / v5.0.4)",
+                  "btnLabel": "macOS",
+                  "url": "https://app-service.synology.me:8080/sharing/NBstbSLAq",
+                  "btnLabel2": "Windows",
+                  "url2": "https://app-service.synology.me:8080/sharing/TSXN6kdp6",
+                  "btn2Primary": true
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Migration 4 (.lcf)",
+                  "desc": "Library สำหรับย้ายงาน Eptar AC25–26",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/QXwtiQTPV"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 4.5.0",
+                  "desc": "รองรับ Archicad 24–26",
+                  "btnLabel": "macOS",
+                  "url": "https://app-service.synology.me:8080/sharing/JfNTmVVIC",
+                  "btnLabel2": "Windows",
+                  "url2": "https://app-service.synology.me:8080/sharing/3bdYJ9kst",
+                  "btn2Primary": true
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 4.3.0.6",
+                  "desc": "รุ่น Windows (2023-05)",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/gQW5fjgSY"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 4.0.05",
+                  "desc": "รุ่นเดิม v4.0",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/7a6lXk3HL"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 4.0.00",
+                  "desc": "รุ่นเดิม v4.0",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/SZRKN46k2"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 3.5.04",
+                  "desc": "รองรับ Archicad 24–25",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/y9z5Ziie3"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 3.1.01",
+                  "desc": "รองรับ Archicad 23–24",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/TBeUg11sg"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 3.0.02",
+                  "desc": "รองรับ Archicad 23–24",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/errab7Dkt"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 2.1.05",
+                  "desc": "รองรับ Archicad 22–23",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/OO9NLEfHL"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 2.1.01",
+                  "desc": "รุ่นเดิม v2.1",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/5EtvErRWc"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 2.0.08",
+                  "desc": "รองรับ Archicad 20–22",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/MF3f3rkq5"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 2.0.07",
+                  "desc": "รุ่นเดิม v2.0",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/H0zWWvJNy"
+                },
+                {
+                  "img": "../images/Logo BIM/Eptar.jpg",
+                  "title": "Eptar Reinforcement 2.0.05",
+                  "desc": "รุ่นเดิม v2.0",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/wIpWSzlQC"
                 }
               ]
             },
@@ -349,27 +687,7 @@ window.CI3D_ADMIN_OVERRIDES = {
       }
     }
   },
-  "recentUpdates": [
-    {
-      "id": "archicad:install:1797235568406",
-      "slug": "archicad",
-      "productName": "Archicad",
-      "logo": "images/Product logo/Archicad new logo.png",
-      "tab": "install",
-      "tabLabel": "ดาวน์โหลด",
-      "tabEn": "Downloads",
-      "title": "ทดสอบ",
-      "desc": "ก",
-      "url": "กกดกหดกหด",
-      "groupTitle": "ทดสอบ",
-      "action": "เพิ่มใหม่",
-      "actionEn": "Added",
-      "dateEn": "14 Dec 2026",
-      "isoDate": "2026-12-14T08:06:08.406Z",
-      "updatedAt": "2026-12-14 15:06+07:00",
-      "link": "products/archicad.html#tab-install"
-    }
-  ],
+  "recentUpdates": [],
   "releaseHistory": [
     {
       "id": "archicad:install:1797235568406",

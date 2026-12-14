@@ -8,12 +8,8 @@
 (function () {
     'use strict';
 
-    const DEFAULT_APPAI_URL = 'https://ai.applicad.app/chat/agent/229';
-    const LEGACY_APPAI_URLS = ['https://ai.applicad.app/', 'https://ai.applicad.app', 'https://app-ai.applicadthai.com/', 'https://app-ai.applicadthai.com'];
-    function normalizeBuddyUrl(u) { const s = String(u || '').trim(); if (!s || !/^https?:\/\//i.test(s) || LEGACY_APPAI_URLS.includes(s)) return DEFAULT_APPAI_URL; return s; }
     const LIVE_KNOWLEDGE_API = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json';
     const API_CFG_KEY = 'ci3d_app_ai_config_v1';
-    const ADMIN_OV_KEY = 'ci3d_admin_overrides_v3';
 
     const LOGO_SVGS = {
         pdf: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="9" fill="#DC2626"/><path d="M24 2v8a2 2 0 0 0 2 2h12" fill="rgba(255,255,255,0.22)"/><text x="20" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Prompt,Arial,sans-serif" font-size="11.5" font-weight="800">PDF</text></svg>',
@@ -142,10 +138,6 @@
     }
 
     function loadAdminOverrides() {
-        try {
-            const raw = localStorage.getItem(ADMIN_OV_KEY);
-            if (raw) return JSON.parse(raw);
-        } catch (e) {}
         return window.CI3D_ADMIN_OVERRIDES || null;
     }
 
@@ -600,44 +592,23 @@
         `;
     }
 
-    function getAdminPublishedBuddyUrl() {
-        try {
-            const ov = loadAdminOverrides();
-            const u = ov && ov.appAiConfig && ov.appAiConfig.buddyUrl;
-            if (u && /^https?:\/\//i.test(String(u).trim())) return normalizeBuddyUrl(u);
-        } catch (e) {}
-        return window.CI3D_BUDDY_CONNECT_URL || DEFAULT_APPAI_URL;
-    }
-
     function getApiConfig() {
-        const pubUrl = getAdminPublishedBuddyUrl();
+        const cfg = window.CI3DAi.config();
+        if (cfg.customEndpoint || cfg.geminiKey) return { ...cfg, provider: 'gemini' };
+        if (cfg.appAiEndpoint) return { ...cfg, provider: 'app-ai' };
         try {
-            const raw = localStorage.getItem(API_CFG_KEY);
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                const merged = Object.assign({ provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: pubUrl }, parsed);
-                if (!merged.buddyUrl || LEGACY_APPAI_URLS.includes(String(merged.buddyUrl).trim()) || merged.buddyUrl === DEFAULT_APPAI_URL) merged.buddyUrl = pubUrl;
-                return merged;
-            }
-        } catch (e) {}
-        return { provider: 'none', endpoint: '', apiKey: '', model: '', buddyUrl: pubUrl };
+            const legacy = JSON.parse(localStorage.getItem(API_CFG_KEY));
+            if (legacy?.provider === 'openai' && legacy.apiKey) return legacy;
+        } catch {}
+        return { provider: 'none' };
     }
 
     function getBuddyConnectUrl() {
-        const cfg = getApiConfig();
-        const u = (cfg.buddyUrl || '').trim();
-        return /^https?:\/\//i.test(u) ? u : DEFAULT_APPAI_URL;
-    }
-
-    function saveApiConfig(cfg) {
-        try {
-            localStorage.setItem(API_CFG_KEY, JSON.stringify(cfg));
-        } catch (e) {}
+        return window.CI3DAi.config().buddyUrl;
     }
 
     function isLiveApiConfigured() {
-        const c = getApiConfig();
-        return c && c.provider !== 'none' && Boolean((c.apiKey || '').trim());
+        return getApiConfig().provider !== 'none';
     }
 
     async function askLiveAiApi(query, results) {
@@ -665,79 +636,21 @@
         try {
             let replyText = '';
             if (cfg.provider === 'gemini') {
-                const cleanKey = String(cfg.apiKey || '').trim().replace(/^(GEMINI_API_KEY|GOOGLE_API_KEY|API_KEY)\s*=\s*/i, '').replace(/^["'`]+|["'`]+$/g, '');
-                let discovered = [];
-                try {
-                    const mResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}&pageSize=100`);
-                    if (mResp.ok) {
-                        const mData = await mResp.json().catch(() => ({}));
-                        const skipRe = /embedding|aqa|imagen|veo|tts|audio|live|vision|robotics|computer-use|learnlm|gemma|bison|gecko|nano/i;
-                        const names = (Array.isArray(mData?.models) ? mData.models : [])
-                            .filter(m => m && m.name && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-                            .map(m => String(m.name).replace(/^models\//, ''))
-                            .filter(n => /^gemini-/i.test(n) && !skipRe.test(n));
-                        const score = (n) => {
-                            const l = n.toLowerCase();
-                            let sc = (l.includes('flash') ? 120 : 0) + (l.includes('latest') ? 45 : 0) + ((!l.includes('preview') && !l.includes('exp')) ? 20 : 0);
-                            const v = l.match(/gemini-(\d+(?:\.\d+)?)/);
-                            if (v) sc += Math.round(parseFloat(v[1]) * 10);
-                            return sc;
-                        };
-                        names.sort((a, b) => score(b) - score(a));
-                        discovered = names.slice(0, 6);
-                    }
-                } catch (e) {}
-                const modelsToTry = [...discovered, 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'].filter((m, i, a) => m && a.indexOf(m) === i);
-                for (const model of modelsToTry) {
-                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
-                    const baseBody = {
-                        contents: [{ role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
-                        generationConfig: { temperature: 0.25, maxOutputTokens: 600 }
-                    };
-                    let resp = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(!results.length ? Object.assign({}, baseBody, { tools: [{ google_search: {} }] }) : baseBody)
-                    });
-                    if (!resp.ok && !results.length) {
-                        resp = await fetch(url, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(baseBody)
-                        });
-                    }
-                    if (!resp.ok) {
-                        if (resp.status === 404 || resp.status === 429 || resp.status === 503 || resp.status === 400) continue;
-                        throw new Error('HTTP ' + resp.status);
-                    }
-                    const data = await resp.json();
-                    const parts = data?.candidates?.[0]?.content?.parts || [];
-                    replyText = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('\n').trim()
-                        || parts.map(p => p?.text || '').join('\n').trim();
-                    if (replyText) break;
-                }
-            } else {
-                const endpoint = (cfg.endpoint || 'https://api.openai.com/v1/chat/completions').trim();
-                const model = (cfg.model || 'gpt-4o-mini').trim();
-                const resp = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': 'Bearer ' + cfg.apiKey.trim()
-                    },
-                    body: JSON.stringify({
-                        model,
-                        temperature: 0.25,
-                        max_tokens: 320,
-                        messages: [
-                            { role: 'system', content: systemPrompt },
-                            { role: 'user', content: userPrompt }
-                        ]
-                    })
+                const result = await window.CI3DAi.gemini({
+                    key: cfg.geminiKey, proxy: cfg.customEndpoint, system: systemPrompt,
+                    query: userPrompt, temperature: 0.25, maxTokens: 600, web: !results.length
                 });
-                if (!resp.ok) throw new Error('HTTP ' + resp.status);
-                const data = await resp.json();
-                replyText = data?.choices?.[0]?.message?.content || '';
+                replyText = result.text;
+            } else if (cfg.provider === 'app-ai') {
+                const result = await window.CI3DAi.agent(cfg, systemPrompt + '\n\n' + userPrompt);
+                replyText = result.text;
+            } else {
+                const endpoint = cfg.endpoint || 'https://api.openai.com/v1/chat/completions';
+                const { data } = await window.CI3DAi.post(endpoint, {
+                    model: cfg.model || 'gpt-4o-mini', temperature: 0.25, max_tokens: 320,
+                    messages: [{role: 'system', content: systemPrompt}, {role: 'user', content: userPrompt}]
+                }, { Authorization: 'Bearer ' + cfg.apiKey.trim() });
+                replyText = data.choices?.[0]?.message?.content || '';
             }
 
             if (replyText.trim()) {

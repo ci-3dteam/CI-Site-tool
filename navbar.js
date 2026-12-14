@@ -1380,6 +1380,7 @@ function renderNavbar(basePath) {
                 </div>
                 <button type="button" class="ci3d-admin-close" id="ci3dAdminCloseBtn" aria-label="ปิดหน้าต่าง">&times;</button>
             </div>
+            <a href="${basePath}admin.html" class="ci3d-admin-btn ci3d-admin-btn-submit" style="display:block;text-align:center;margin-bottom:14px;text-decoration:none">เข้าสู่ระบบด้วย GitHub Token</a>
             <form id="ci3dAdminForm" autocomplete="off">
                 <div class="ci3d-admin-field">
                     <input type="password" id="ci3dAdminPassInput" class="ci3d-admin-input" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" required />
@@ -1764,7 +1765,7 @@ function renderNavbar(basePath) {
     if (!document.getElementById('ci3d-ai-chat-widget-loader')) {
         const wScript = document.createElement('script');
         wScript.id = 'ci3d-ai-chat-widget-loader';
-        wScript.src = basePath + 'app-ai-chat-widget.js?v=20261214_v14';
+        wScript.src = basePath + 'app-ai-chat-widget.js?v=20261214_v17';
         wScript.defer = true;
         document.body.appendChild(wScript);
     }

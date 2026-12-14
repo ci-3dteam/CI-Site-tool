@@ -493,8 +493,9 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="cms-overrides.js?v=20261214_v1"></script>
-    <script src="navbar.js?v=20261214_v14"></script>
+    <script src="cms-overrides.js?v=20261214_v17"></script>
+    <script src="ai-client.js?v=20261214_v17"></script>
+    <script src="navbar.js?v=20261214_v17"></script>
     <script>
         renderNavbar('./');
 
@@ -848,16 +849,6 @@
 
         function getSystemReleaseEntries() {
             const rawLists = [];
-            try {
-                const stored = localStorage.getItem(OVERRIDES_KEY);
-                if (stored) {
-                    const parsed = JSON.parse(stored);
-                    if (parsed) {
-                        if (Array.isArray(parsed.releaseHistory)) rawLists.push(parsed.releaseHistory);
-                        if (Array.isArray(parsed.recentUpdates)) rawLists.push(parsed.recentUpdates);
-                    }
-                }
-            } catch (e) {}
 
             if (window.CI3D_ADMIN_OVERRIDES) {
                 if (Array.isArray(window.CI3D_ADMIN_OVERRIDES.releaseHistory)) rawLists.push(window.CI3D_ADMIN_OVERRIDES.releaseHistory);
@@ -868,7 +859,7 @@
             const seen = new Set();
             rawLists.forEach(arr => {
                 arr.forEach((u, idx) => {
-                    if (!u || !u.title) return;
+                    if (!u || !u.title || (u.url && !/^https?:\/\//i.test(u.url))) return;
                     const key = `${u.slug || ''}|${u.tab || ''}|${u.title}|${u.updatedAt || ''}`;
                     if (seen.has(key)) return;
                     seen.add(key);

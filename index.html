@@ -1806,11 +1806,12 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="navbar.js?v=20261214_v14"></script>
+    <script src="ai-client.js?v=20261214_v17"></script>
+    <script src="navbar.js?v=20261214_v17"></script>
     <script src="cms-data.js?v=20261213_v3"></script>
-    <script src="cms-catalog.js?v=20261214_v15"></script>
-    <script src="cms-overrides.js?v=20261214_v1"></script>
-    <script src="app-ai-search.js?v=20261214_v14"></script>
+    <script src="cms-catalog.js?v=20261214_v17"></script>
+    <script src="cms-overrides.js?v=20261214_v17"></script>
+    <script src="app-ai-search.js?v=20261214_v17"></script>
     <script>
         // Render Navbar with relative path
         renderNavbar('./');
@@ -2011,15 +2012,6 @@
 
         function getRecentUpdates() {
             let fromOv = null;
-            try {
-                const raw = localStorage.getItem('ci3d_admin_overrides_v3');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && Array.isArray(parsed.recentUpdates) && parsed.recentUpdates.length) {
-                        fromOv = parsed.recentUpdates;
-                    }
-                }
-            } catch (e) {}
             if (!fromOv && window.CI3D_ADMIN_OVERRIDES && Array.isArray(window.CI3D_ADMIN_OVERRIDES.recentUpdates) && window.CI3D_ADMIN_OVERRIDES.recentUpdates.length) {
                 fromOv = window.CI3D_ADMIN_OVERRIDES.recentUpdates;
             }
@@ -2188,13 +2180,6 @@
         });
 
         function loadPublishedHomeCards() {
-            try {
-                const raw = localStorage.getItem('ci3d_admin_overrides_v3');
-                if (raw) {
-                    const ov = JSON.parse(raw);
-                    if (ov && Array.isArray(ov.homeCards) && ov.homeCards.length) return ov.homeCards;
-                }
-            } catch (e) {}
             if (window.CI3D_ADMIN_OVERRIDES && Array.isArray(window.CI3D_ADMIN_OVERRIDES.homeCards) && window.CI3D_ADMIN_OVERRIDES.homeCards.length) {
                 return window.CI3D_ADMIN_OVERRIDES.homeCards;
             }
