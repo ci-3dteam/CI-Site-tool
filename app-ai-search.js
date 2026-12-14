@@ -665,28 +665,39 @@
         try {
             let replyText = '';
             if (cfg.provider === 'gemini') {
-                const model = (cfg.model || 'gemini-2.5-flash').trim();
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey.trim())}`;
-                const baseBody = {
-                    contents: [{ role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
-                    generationConfig: { temperature: 0.25, maxOutputTokens: 320 }
-                };
-                // Enable Google Search grounding when info wasn't found locally, with automatic fallback
-                let resp = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(!results.length ? Object.assign({}, baseBody, { tools: [{ google_search: {} }] }) : baseBody)
-                });
-                if (!resp.ok && !results.length) {
-                    resp = await fetch(url, {
+                const cleanKey = String(cfg.apiKey || '').trim().replace(/^(GEMINI_API_KEY|GOOGLE_API_KEY|API_KEY)\s*=\s*/i, '').replace(/^["'`]+|["'`]+$/g, '');
+                const primary = (cfg.model || 'gemini-2.5-flash').trim();
+                const modelsToTry = [primary, 'gemini-2.5-flash-lite', 'gemini-2.0-flash'].filter((m, i, a) => m && a.indexOf(m) === i);
+                for (const model of modelsToTry) {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+                    const genCfg = { temperature: 0.25, maxOutputTokens: 600 };
+                    if (/^gemini-2\.5/i.test(model)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+                    const baseBody = {
+                        contents: [{ role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
+                        generationConfig: genCfg
+                    };
+                    let resp = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(baseBody)
+                        body: JSON.stringify(!results.length ? Object.assign({}, baseBody, { tools: [{ google_search: {} }] }) : baseBody)
                     });
+                    if (!resp.ok && !results.length) {
+                        resp = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(baseBody)
+                        });
+                    }
+                    if (!resp.ok) {
+                        if (resp.status === 404 || resp.status === 429 || resp.status === 503) continue;
+                        throw new Error('HTTP ' + resp.status);
+                    }
+                    const data = await resp.json();
+                    const parts = data?.candidates?.[0]?.content?.parts || [];
+                    replyText = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('\n').trim()
+                        || parts.map(p => p?.text || '').join('\n').trim();
+                    if (replyText) break;
                 }
-                if (!resp.ok) throw new Error('HTTP ' + resp.status);
-                const data = await resp.json();
-                replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
             } else {
                 const endpoint = (cfg.endpoint || 'https://api.openai.com/v1/chat/completions').trim();
                 const model = (cfg.model || 'gpt-4o-mini').trim();

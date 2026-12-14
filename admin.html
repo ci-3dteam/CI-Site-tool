@@ -1526,9 +1526,9 @@
         .gh-guide a { color: var(--accent); font-weight: 400; }
 
         /* Redesigned Gemini API Settings Modal (Single-line clean layout) */
-        .ai-cfg-card { max-width: 480px; }
+        .ai-cfg-card { max-width: 480px; scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.32) transparent; }
         .ai-cfg-head {
-            padding: 15px 20px;
+            padding: 12px 18px;
             border-bottom: 1px solid var(--border-light);
             display: flex;
             align-items: center;
@@ -1582,10 +1582,10 @@
             border-color: rgba(16, 185, 129, 0.24);
         }
         .ai-cfg-body {
-            padding: 16px 20px;
+            padding: 12px 18px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 10px;
         }
         .ai-cfg-field {
             display: flex;
@@ -1629,13 +1629,13 @@
             flex-shrink: 0;
         }
         .ai-cfg-panel {
-            padding: 14px;
+            padding: 12px;
             border-radius: 14px;
             background: var(--bg-subtle);
             border: 1px solid var(--border-light);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 9px;
         }
         .ai-cfg-divider {
             height: 1px;
@@ -1662,6 +1662,57 @@
             white-space: nowrap;
             flex-shrink: 0;
         }
+        .ai-cfg-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 4px;
+            border-radius: 12px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+        }
+        .ai-cfg-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 33px;
+            padding: 0 10px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.16s ease;
+        }
+        .ai-cfg-tab:hover { color: var(--text-main); }
+        .ai-cfg-tab.active {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-color: var(--border-light);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+        .ai-cfg-tab-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.45);
+            flex-shrink: 0;
+        }
+        .ai-cfg-tab-dot.is-ready { background: #10b981; }
+        .ai-cfg-pane { display: none; }
+        .ai-cfg-pane.active { display: flex; }
+        .ai-cfg-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 10px;
+        }
         .ai-cfg-test-msg {
             font-size: 11.5px;
             color: var(--text-muted);
@@ -1671,6 +1722,18 @@
             min-width: 0;
             text-align: right;
         }
+        .ai-cfg-test-detail {
+            display: none;
+            font-size: 11.5px;
+            line-height: 1.45;
+            padding: 8px 10px;
+            border-radius: 9px;
+            background: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            color: #ef4444;
+            word-break: break-word;
+        }
+        .ai-cfg-test-detail.open { display: block; }
         .ai-cfg-adv {
             margin-top: 0;
             padding: 10px 14px;
@@ -1703,7 +1766,7 @@
         }
         .ai-cfg-adv[open] .ai-cfg-adv-chev { transform: rotate(180deg); }
         .ai-cfg-foot {
-            padding: 13px 20px;
+            padding: 10px 18px;
             border-top: 1px solid var(--border-light);
             display: flex;
             align-items: center;
@@ -2120,7 +2183,7 @@
                 </li>
                 <li>
                     <a id="navGeminiApi" onclick="openAppAiAdminModal()">
-                        <span class="menu-left"><i data-lucide="key-round"></i><span>ตั้งค่า Gemini API</span></span>
+                        <span class="menu-left"><i data-lucide="key-round"></i><span>ตั้งค่า AI & API</span></span>
                         <span class="sidebar-cnt" id="sidebarGeminiBadge" style="background:rgba(245,158,11,0.14);color:#b45309;">ยังไม่ตั้ง</span>
                     </a>
                 </li>
@@ -2566,7 +2629,7 @@
                         <h2 class="pub-sec-title">รายละเอียดการเผยแพร่</h2>
                         <div class="pub-sec-actions">
                             <button type="button" class="btn-pill-soft" onclick="openAppAiAdminModal()">
-                                <i data-lucide="key-round" style="width:14px;height:14px;"></i><span>ตั้งค่า Gemini API</span>
+                                <i data-lucide="key-round" style="width:14px;height:14px;"></i><span>ตั้งค่า AI & API</span>
                             </button>
                             <button type="button" class="btn-pill-soft" onclick="openGhConfigModal()">
                                 <i data-lucide="git-branch" style="width:14px;height:14px;"></i><span>ตั้งค่า GitHub</span>
@@ -2730,13 +2793,13 @@
         </div>
     </div>
 
-    <!-- GEMINI API SETTINGS MODAL (ADMIN ONLY — REMOVED FROM USER CHAT) -->
+    <!-- AI & API SETTINGS MODAL (ADMIN ONLY — REMOVED FROM USER CHAT) -->
     <div class="gh-modal-backdrop" id="appAiAdminModal" onclick="if(event.target===this) closeAppAiAdminModal()">
         <div class="gh-modal-card ai-cfg-card" role="dialog" aria-modal="true" aria-labelledby="appAiModalTitle">
             <div class="ai-cfg-head">
                 <div class="ai-cfg-head-left">
                     <span class="ai-cfg-icon"><i data-lucide="key-round" style="width:15px;height:15px;"></i></span>
-                    <h3 id="appAiModalTitle">ตั้งค่า Gemini API</h3>
+                    <h3 id="appAiModalTitle">ตั้งค่า AI & API</h3>
                     <span id="adminGeminiStatusBanner" class="ai-cfg-status-pill">○ ยังไม่ตั้งค่า</span>
                 </div>
                 <button type="button" class="icon-btn" onclick="closeAppAiAdminModal()" aria-label="ปิด">
@@ -2754,7 +2817,70 @@
                     </select>
                 </div>
 
-                <div class="ai-cfg-panel">
+                <div class="ai-cfg-tabs" role="tablist">
+                    <button type="button" id="aiTabAppAi" class="ai-cfg-tab active" role="tab" aria-selected="true" onclick="switchAdminAiTab('app-ai')">
+                        <span id="aiTabDotAppAi" class="ai-cfg-tab-dot"></span><span>APP AI (agent/229)</span>
+                    </button>
+                    <button type="button" id="aiTabGemini" class="ai-cfg-tab" role="tab" aria-selected="false" onclick="switchAdminAiTab('gemini')">
+                        <span id="aiTabDotGemini" class="ai-cfg-tab-dot"></span><span>Gemini 2.5 Flash</span>
+                    </button>
+                </div>
+
+                <!-- PANE 1: APP AI (agent/229) LIVE -->
+                <div id="aiPaneAppAi" class="ai-cfg-panel ai-cfg-pane active" role="tabpanel">
+                    <div class="ai-cfg-field">
+                        <div class="ai-cfg-label-row">
+                            <label for="adminAppAiEndpointInput">APP AI Endpoint URL</label>
+                            <span class="ai-cfg-tag">ตอบสด agent/229</span>
+                        </div>
+                        <input type="url" id="adminAppAiEndpointInput" placeholder="https://your-worker.workers.dev/agent-229">
+                        <div class="ai-cfg-hint">เชื่อมห้องแชต agent/229 แชร์ทั้งทีมผ่าน Publish</div>
+                    </div>
+
+                    <div class="ai-cfg-divider"></div>
+
+                    <div class="ai-cfg-field">
+                        <div class="ai-cfg-label-row">
+                            <label for="adminAppAiApiKeyInput">APP AI Key / Token</label>
+                            <span class="ai-cfg-link" style="color:var(--text-muted);cursor:default;text-decoration:none;">ไม่บังคับ</span>
+                        </div>
+                        <div class="pub-inline-row">
+                            <input type="password" id="adminAppAiApiKeyInput" placeholder="Bearer ... หรือ API Key (ถ้ามี)" autocomplete="off">
+                            <button type="button" class="btn-pill-soft" id="btnToggleAppAiKeyVis" onclick="toggleAdminAppAiKeyVis()" style="white-space:nowrap;">แสดง</button>
+                        </div>
+                        <div class="ai-cfg-hint">เก็บเฉพาะเครื่องนี้ ไม่ขึ้น GitHub</div>
+                    </div>
+
+                    <div class="ai-cfg-grid-2">
+                        <div class="ai-cfg-field">
+                            <div class="ai-cfg-label-row">
+                                <label for="adminAppAiAgentIdInput">Agent ID</label>
+                            </div>
+                            <input type="text" id="adminAppAiAgentIdInput" placeholder="229" autocomplete="off">
+                        </div>
+                        <div class="ai-cfg-field">
+                            <div class="ai-cfg-label-row">
+                                <label for="adminAppAiFormatSelect">รูปแบบ API</label>
+                            </div>
+                            <select id="adminAppAiFormatSelect">
+                                <option value="auto">อัตโนมัติ (แนะนำ)</option>
+                                <option value="agent">Agent / Dify API</option>
+                                <option value="openai">OpenAI Compatible</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="ai-cfg-test-row">
+                        <button type="button" class="btn-pill-soft" id="btnTestAppAiApi" onclick="testAdminAppAiConnection()">
+                            <i data-lucide="activity" style="width:13px;height:13px;"></i><span>ทดสอบเชื่อมต่อ</span>
+                        </button>
+                        <span id="adminAppAiTestMsg" class="ai-cfg-test-msg"></span>
+                    </div>
+                    <div id="adminAppAiTestDetail" class="ai-cfg-test-detail"></div>
+                </div>
+
+                <!-- PANE 2: GEMINI 2.5 FLASH -->
+                <div id="aiPaneGemini" class="ai-cfg-panel ai-cfg-pane" role="tabpanel">
                     <div class="ai-cfg-field">
                         <div class="ai-cfg-label-row">
                             <label for="adminGeminiApiKey">Gemini API Key</label>
@@ -2784,6 +2910,7 @@
                         </button>
                         <span id="adminGeminiTestMsg" class="ai-cfg-test-msg"></span>
                     </div>
+                    <div id="adminGeminiTestDetail" class="ai-cfg-test-detail"></div>
                 </div>
 
                 <details class="gh-guide ai-cfg-adv">
@@ -4755,6 +4882,13 @@
         const DEFAULT_BUDDY_PORTAL = 'https://ai.applicad.app/chat/agent/229';
         const LEGACY_BUDDY_PORTALS = ['https://app-ai.applicadthai.com/', 'https://app-ai.applicadthai.com', 'https://ai.applicad.app/', 'https://ai.applicad.app'];
 
+        function sanitizeAdminKey(raw) {
+            let s = String(raw || '').trim();
+            s = s.replace(/^(GEMINI_API_KEY|GOOGLE_API_KEY|API_KEY)\s*=\s*/i, '');
+            s = s.replace(/^["'`]+|["'`]+$/g, '');
+            return s.replace(/[\r\n\t]+/g, '').trim();
+        }
+
         function getCurrentGeminiAdminState() {
             let localCfg = {};
             let chatCfg = {};
@@ -4763,19 +4897,41 @@
             const ovCfg = (state.overrides && state.overrides.appAiConfig) || {};
             const rawBuddy = ovCfg.buddyUrl || localCfg.buddyUrl || DEFAULT_BUDDY_PORTAL;
             const buddyUrl = LEGACY_BUDDY_PORTALS.includes(String(rawBuddy).trim()) ? DEFAULT_BUDDY_PORTAL : rawBuddy;
-            const geminiKey = String(chatCfg.geminiKey || (localCfg.provider === 'gemini' ? localCfg.apiKey : '') || '').trim();
+            const geminiKey = sanitizeAdminKey(chatCfg.geminiKey || (localCfg.provider === 'gemini' ? localCfg.apiKey : '') || '');
             const proxyUrl = String(ovCfg.proxyUrl || chatCfg.customEndpoint || '').trim();
-            return { buddyUrl, geminiKey, proxyUrl };
+            const appAiEndpoint = String(ovCfg.appAiEndpoint || chatCfg.appAiEndpoint || '').trim();
+            const appAiApiKey = sanitizeAdminKey(chatCfg.appAiApiKey || (localCfg.provider === 'app-ai' ? localCfg.apiKey : '') || '');
+            const appAiAgentId = String(ovCfg.appAiAgentId || chatCfg.appAiAgentId || '229').trim() || '229';
+            const appAiFormat = String(ovCfg.appAiFormat || chatCfg.appAiFormat || 'auto').trim() || 'auto';
+            return { buddyUrl, geminiKey, proxyUrl, appAiEndpoint, appAiApiKey, appAiAgentId, appAiFormat };
+        }
+
+        function switchAdminAiTab(tabName) {
+            const isGemini = tabName === 'gemini';
+            document.getElementById('aiTabAppAi')?.classList.toggle('active', !isGemini);
+            document.getElementById('aiTabAppAi')?.setAttribute('aria-selected', !isGemini ? 'true' : 'false');
+            document.getElementById('aiTabGemini')?.classList.toggle('active', isGemini);
+            document.getElementById('aiTabGemini')?.setAttribute('aria-selected', isGemini ? 'true' : 'false');
+            document.getElementById('aiPaneAppAi')?.classList.toggle('active', !isGemini);
+            document.getElementById('aiPaneGemini')?.classList.toggle('active', isGemini);
         }
 
         function updateGeminiApiBadge() {
             const st = getCurrentGeminiAdminState();
             const badge = document.getElementById('sidebarGeminiBadge');
             const banner = document.getElementById('adminGeminiStatusBanner');
+            const dotAppAi = document.getElementById('aiTabDotAppAi');
+            const dotGemini = document.getElementById('aiTabDotGemini');
+            const readyAppAi = Boolean(st.appAiEndpoint);
             const readyProxy = Boolean(st.proxyUrl);
             const readyKey = Boolean(st.geminiKey);
+            const readyGemini = readyProxy || readyKey;
+
+            if (dotAppAi) dotAppAi.classList.toggle('is-ready', readyAppAi);
+            if (dotGemini) dotGemini.classList.toggle('is-ready', readyGemini);
+
             if (badge) {
-                if (readyProxy || readyKey) {
+                if (readyAppAi || readyGemini) {
                     badge.textContent = 'พร้อมใช้';
                     badge.style.background = 'rgba(16,185,129,0.14)';
                     badge.style.color = '#059669';
@@ -4786,7 +4942,13 @@
                 }
             }
             if (banner) {
-                if (readyProxy) {
+                if (readyAppAi && readyGemini) {
+                    banner.textContent = '● พร้อมใช้ทั้งคู่';
+                    banner.classList.add('is-ready');
+                } else if (readyAppAi) {
+                    banner.textContent = '● พร้อมใช้ (APP AI)';
+                    banner.classList.add('is-ready');
+                } else if (readyProxy) {
                     banner.textContent = '● พร้อมใช้ (Proxy)';
                     banner.classList.add('is-ready');
                 } else if (readyKey) {
@@ -4808,11 +4970,45 @@
             btn.textContent = show ? 'ซ่อน' : 'แสดง';
         }
 
+        function toggleAdminAppAiKeyVis() {
+            const inp = document.getElementById('adminAppAiApiKeyInput');
+            const btn = document.getElementById('btnToggleAppAiKeyVis');
+            if (!inp || !btn) return;
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            btn.textContent = show ? 'ซ่อน' : 'แสดง';
+        }
+
+        function formatGeminiTestDiagnosis(status, rawMsg) {
+            const m = String(rawMsg || '');
+            if (status === 400 && /API key not valid|API_KEY_INVALID/i.test(m)) {
+                return 'API Key ไม่ถูกต้อง — ตรวจสอบว่าคัดลอกครบจาก Google AI Studio (ขึ้นต้นด้วย AIza) และไม่มีเว้นวรรคเกิน';
+            }
+            if (status === 403 && /referrer|referer|origin/i.test(m)) {
+                return 'คีย์ถูกจำกัดโดเมน (HTTP Referrer) — ให้เพิ่มโดเมนเว็บนี้ใน Google Cloud Console หรือปลดข้อจำกัดเว็บ';
+            }
+            if (status === 403) {
+                return 'คีย์ไม่มีสิทธิ์ใช้งาน Gemini API (403) — ตรวจสอบว่าเปิด Generative Language API ในโปรเจกต์แล้ว';
+            }
+            if (status === 429 || /quota|RESOURCE_EXHAUSTED/i.test(m)) {
+                return 'โควต้าของคีย์เต็มชั่วคราวหรือถูกจำกัด (429) — ตรวจโควต้าที่ Google AI Studio หรือรอสักครู่แล้วทดสอบใหม่';
+            }
+            if (status === 404) {
+                return 'ไม่พบรุ่นโมเดลบนคีย์นี้ (404) — ' + m;
+            }
+            if (/Failed to fetch|NetworkError|Load failed/i.test(m)) {
+                return 'เรียกปลายทางไม่ได้ (เครือข่าย/CORS ถูกบล็อก) — ตรวจสอบ URL หรือการตั้งค่า CORS บน Proxy';
+            }
+            return m || ('HTTP ' + status);
+        }
+
         async function testAdminGeminiConnection() {
             const msgEl = document.getElementById('adminGeminiTestMsg');
+            const detailEl = document.getElementById('adminGeminiTestDetail');
             const btn = document.getElementById('btnTestGeminiApi');
-            const geminiKey = (document.getElementById('adminGeminiApiKey')?.value || '').trim();
+            const geminiKey = sanitizeAdminKey(document.getElementById('adminGeminiApiKey')?.value || '');
             const proxyUrl = (document.getElementById('adminProxyUrlInput')?.value || '').trim();
+            if (detailEl) { detailEl.textContent = ''; detailEl.classList.remove('open'); }
             if (!geminiKey && !proxyUrl) {
                 if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = 'กรุณาใส่ Key หรือ Proxy ก่อน'; }
                 return;
@@ -4820,44 +5016,149 @@
             if (btn) btn.disabled = true;
             if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'กำลังทดสอบเชื่อมต่อ...'; }
             try {
-                let resp;
                 if (proxyUrl) {
-                    resp = await fetch(proxyUrl, {
+                    const resp = await fetch(proxyUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             model: 'gemini-2.5-flash',
-                            max_tokens: 16,
+                            max_tokens: 64,
                             messages: [{ role: 'user', content: 'Reply OK' }]
                         })
                     });
-                } else {
-                    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(geminiKey);
-                    resp = await fetch(url, {
+                    const data = await resp.json().catch(() => ({}));
+                    if (!resp.ok) {
+                        const err = new Error((data && data.error && (data.error.message || data.error)) || ('HTTP ' + resp.status));
+                        err.status = resp.status;
+                        throw err;
+                    }
+                    if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ เชื่อมต่อ Proxy สำเร็จ'; }
+                    return;
+                }
+
+                const modelsToTry = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+                let lastErr = null;
+                for (const mName of modelsToTry) {
+                    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(mName) + ':generateContent?key=' + encodeURIComponent(geminiKey);
+                    const genCfg = { maxOutputTokens: 64 };
+                    if (/^gemini-2\.5/i.test(mName)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+                    let resp = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
-                            generationConfig: { maxOutputTokens: 16 }
+                            generationConfig: genCfg
                         })
                     });
+                    let data = await resp.json().catch(() => ({}));
+                    if (!resp.ok && resp.status === 400 && /thinkingConfig|thinking_config/i.test(String(data && data.error && data.error.message || ''))) {
+                        resp = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
+                                generationConfig: { maxOutputTokens: 64 }
+                            })
+                        });
+                        data = await resp.json().catch(() => ({}));
+                    }
+                    if (resp.ok) {
+                        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+                        const reply = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('').trim()
+                            || parts.map(p => p && p.text || '').join('').trim();
+                        if (reply) {
+                            if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ พร้อมใช้ (' + mName + ')'; }
+                            return;
+                        }
+                        const err = new Error('ตอบกลับว่างเปล่า (' + (data?.candidates?.[0]?.finishReason || 'NO_TEXT') + ')');
+                        err.status = 502;
+                        lastErr = err;
+                        continue;
+                    }
+                    const err = new Error((data && data.error && (data.error.message || data.error)) || ('HTTP ' + resp.status));
+                    err.status = resp.status;
+                    lastErr = err;
+                    if (resp.status === 404 || resp.status === 429 || resp.status === 503) continue;
+                    throw err;
                 }
-                const data = await resp.json().catch(() => ({}));
-                if (!resp.ok) throw new Error((data && data.error && (data.error.message || data.error)) || ('HTTP ' + resp.status));
-                if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ เชื่อมต่อสำเร็จ'; }
+                throw lastErr || new Error('ไม่สามารถเชื่อมต่อ Gemini ได้');
             } catch (err) {
-                if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = '✗ เชื่อมต่อไม่สำเร็จ: ' + (err && err.message ? err.message : 'Unknown error'); }
+                const diag = formatGeminiTestDiagnosis(err && err.status, err && err.message);
+                if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = '✗ เชื่อมต่อไม่สำเร็จ'; }
+                if (detailEl) { detailEl.textContent = diag; detailEl.classList.add('open'); }
             } finally {
                 if (btn) btn.disabled = false;
             }
         }
 
-        function openAppAiAdminModal() {
+        async function testAdminAppAiConnection() {
+            const msgEl = document.getElementById('adminAppAiTestMsg');
+            const detailEl = document.getElementById('adminAppAiTestDetail');
+            const btn = document.getElementById('btnTestAppAiApi');
+            const endpoint = (document.getElementById('adminAppAiEndpointInput')?.value || '').trim();
+            const apiKey = sanitizeAdminKey(document.getElementById('adminAppAiApiKeyInput')?.value || '');
+            const agentId = (document.getElementById('adminAppAiAgentIdInput')?.value || '229').trim() || '229';
+            const fmt = (document.getElementById('adminAppAiFormatSelect')?.value || 'auto');
+            if (detailEl) { detailEl.textContent = ''; detailEl.classList.remove('open'); }
+            if (!endpoint) {
+                if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = 'กรุณาใส่ Endpoint URL ก่อน'; }
+                return;
+            }
+            if (btn) btn.disabled = true;
+            if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'กำลังทดสอบเชื่อมต่อ...'; }
+            try {
+                const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream, text/plain' };
+                if (apiKey) headers['Authorization'] = /^Bearer\s+/i.test(apiKey) ? apiKey : ('Bearer ' + apiKey);
+                let payload;
+                if (fmt === 'openai') {
+                    payload = { model: 'agent/' + agentId, agent_id: agentId, messages: [{ role: 'user', content: 'ทดสอบเชื่อมต่อ สวัสดี' }], stream: false };
+                } else if (fmt === 'agent') {
+                    payload = { agent_id: agentId, agentId, query: 'ทดสอบเชื่อมต่อ สวัสดี', message: 'ทดสอบเชื่อมต่อ สวัสดี', inputs: {}, response_mode: 'blocking', user: 'ci3d-admin-test' };
+                } else {
+                    payload = { agent_id: agentId, agentId, model: 'agent/' + agentId, query: 'ทดสอบเชื่อมต่อ สวัสดี', message: 'ทดสอบเชื่อมต่อ สวัสดี', inputs: {}, response_mode: 'blocking', stream: false, user: 'ci3d-admin-test', messages: [{ role: 'user', content: 'ทดสอบเชื่อมต่อ สวัสดี' }] };
+                }
+                const resp = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) });
+                const rawText = await resp.text();
+                if (!resp.ok) {
+                    let errTxt = 'HTTP ' + resp.status;
+                    try { const j = JSON.parse(rawText); errTxt = (j && j.error && (j.error.message || j.error)) || j.message || errTxt; } catch (e) {}
+                    throw new Error(errTxt);
+                }
+                if (/^<!doctype html|^<html/i.test(rawText.trim())) {
+                    throw new Error('ปลายทางตอบกลับมาเป็นหน้า HTML (อาจติดหน้าล็อกอินหรือ URL ไม่ใช่ API Endpoint)');
+                }
+                if (!rawText.trim()) throw new Error('ปลายทางตอบกลับว่างเปล่า');
+                if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ เชื่อม agent/' + agentId + ' สำเร็จ'; }
+            } catch (err) {
+                const m = String(err && err.message || 'Unknown error');
+                const hint = /Failed to fetch|NetworkError|Load failed/i.test(m)
+                    ? 'เรียก Endpoint ไม่ได้ (อาจติด CORS หรือลิงก์ผิด) — แนะนำให้ส่งผ่าน Proxy/Cloudflare Worker ที่เปิด Access-Control-Allow-Origin'
+                    : m;
+                if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = '✗ เชื่อมต่อไม่สำเร็จ'; }
+                if (detailEl) { detailEl.textContent = hint; detailEl.classList.add('open'); }
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function openAppAiAdminModal(initialTab) {
             if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
             const st = getCurrentGeminiAdminState();
             const defModelEl = document.getElementById('adminDefaultAiModel');
             const savedDef = (state.overrides.appAiConfig && state.overrides.appAiConfig.defaultModel) || 'app-ai';
             if (defModelEl) defModelEl.value = (savedDef === 'gemini-2.5-flash-free' ? 'gemini-2.5-flash' : (savedDef === 'gemini-2.5-flash' ? 'gemini-2.5-flash' : 'app-ai'));
+
+            const epEl = document.getElementById('adminAppAiEndpointInput');
+            if (epEl) epEl.value = st.appAiEndpoint;
+            const appKeyEl = document.getElementById('adminAppAiApiKeyInput');
+            if (appKeyEl) { appKeyEl.value = st.appAiApiKey; appKeyEl.type = 'password'; }
+            const appVisBtn = document.getElementById('btnToggleAppAiKeyVis');
+            if (appVisBtn) appVisBtn.textContent = 'แสดง';
+            const agentEl = document.getElementById('adminAppAiAgentIdInput');
+            if (agentEl) agentEl.value = st.appAiAgentId || '229';
+            const fmtEl = document.getElementById('adminAppAiFormatSelect');
+            if (fmtEl) fmtEl.value = st.appAiFormat || 'auto';
+
             const keyEl = document.getElementById('adminGeminiApiKey');
             if (keyEl) { keyEl.value = st.geminiKey; keyEl.type = 'password'; }
             const visBtn = document.getElementById('btnToggleGeminiKeyVis');
@@ -4866,9 +5167,17 @@
             if (proxyEl) proxyEl.value = st.proxyUrl;
             const buddyEl = document.getElementById('adminBuddyUrlInput');
             if (buddyEl) buddyEl.value = st.buddyUrl;
-            const msgEl = document.getElementById('adminGeminiTestMsg');
-            if (msgEl) msgEl.textContent = '';
 
+            ['adminGeminiTestMsg', 'adminAppAiTestMsg'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '';
+            });
+            ['adminGeminiTestDetail', 'adminAppAiTestDetail'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.textContent = ''; el.classList.remove('open'); }
+            });
+
+            switchAdminAiTab(initialTab || (savedDef === 'gemini-2.5-flash' ? 'gemini' : 'app-ai'));
             updateGeminiApiBadge();
             document.getElementById('appAiAdminModal')?.classList.add('open');
             lucide.createIcons();
@@ -4886,34 +5195,42 @@
         function saveAppAiAdminSettings() {
             const buddyUrl = (document.getElementById('adminBuddyUrlInput')?.value || '').trim() || DEFAULT_BUDDY_PORTAL;
             const defaultModel = (document.getElementById('adminDefaultAiModel')?.value || 'app-ai');
-            const geminiKey = (document.getElementById('adminGeminiApiKey')?.value || '').trim();
+            const geminiKey = sanitizeAdminKey(document.getElementById('adminGeminiApiKey')?.value || '');
             const proxyUrl = (document.getElementById('adminProxyUrlInput')?.value || '').trim();
+            const appAiEndpoint = (document.getElementById('adminAppAiEndpointInput')?.value || '').trim();
+            const appAiApiKey = sanitizeAdminKey(document.getElementById('adminAppAiApiKeyInput')?.value || '');
+            const appAiAgentId = (document.getElementById('adminAppAiAgentIdInput')?.value || '229').trim() || '229';
+            const appAiFormat = (document.getElementById('adminAppAiFormatSelect')?.value || 'auto');
 
-            // Save local config (API key stays strictly in localStorage, NEVER published)
+            // Save local config (API keys stay strictly in localStorage, NEVER published)
             try {
                 localStorage.setItem(APPAI_CFG_KEY, JSON.stringify({
                     buddyUrl,
-                    provider: geminiKey ? 'gemini' : 'none',
-                    endpoint: proxyUrl,
+                    provider: geminiKey ? 'gemini' : (appAiApiKey ? 'app-ai' : 'none'),
+                    endpoint: proxyUrl || appAiEndpoint,
                     model: 'gemini-2.5-flash',
-                    apiKey: geminiKey
+                    apiKey: geminiKey || appAiApiKey
                 }));
             } catch (e) {}
             try {
                 localStorage.setItem('ci3d_app_ai_chat_cfg_v2', JSON.stringify({
                     selectedModel: defaultModel,
                     geminiKey,
-                    customEndpoint: proxyUrl
+                    customEndpoint: proxyUrl,
+                    appAiEndpoint,
+                    appAiApiKey,
+                    appAiAgentId,
+                    appAiFormat
                 }));
             } catch (e) {}
 
-            // Save ONLY public config into overrides so Publish shares Proxy URL with team (NEVER apiKey!)
-            state.overrides.appAiConfig = { buddyUrl, defaultModel, proxyUrl };
+            // Save ONLY public config into overrides so Publish shares endpoints with team (NEVER apiKeys!)
+            state.overrides.appAiConfig = { buddyUrl, defaultModel, proxyUrl, appAiEndpoint, appAiAgentId, appAiFormat };
             persistOverrides();
             renderPublishPanel();
             updateGeminiApiBadge();
             closeAppAiAdminModal();
-            showToast('บันทึกการตั้งค่า Gemini API เรียบร้อยแล้วค่ะ');
+            showToast('บันทึกการตั้งค่า AI & API เรียบร้อยแล้วค่ะ');
         }
 
         function resetAppAiAdminSettings() {
@@ -4924,7 +5241,7 @@
             renderPublishPanel();
             updateGeminiApiBadge();
             closeAppAiAdminModal();
-            showToast('ล้างการตั้งค่า Gemini API แล้วค่ะ');
+            showToast('ล้างการตั้งค่า AI & API แล้วค่ะ');
         }
 
         function openGhConfigModal() {
@@ -5352,8 +5669,9 @@
             updatePublishIndicators();
             updateGeminiApiBadge();
             lucide.createIcons();
-            if (window.location.hash === '#gemini-api') {
-                setTimeout(() => openAppAiAdminModal(), 120);
+            if (window.location.hash === '#gemini-api' || window.location.hash === '#ai-settings') {
+                const tab = window.location.hash === '#gemini-api' ? 'gemini' : 'app-ai';
+                setTimeout(() => openAppAiAdminModal(tab), 120);
             }
         }
 
