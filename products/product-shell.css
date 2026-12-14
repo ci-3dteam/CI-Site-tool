@@ -36,7 +36,7 @@ html {
             gap: 6px;
             color: var(--text-muted);
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 400;
             font-size: 13.5px;
             padding: 6px 12px 6px 8px;
             border-radius: 8px;
@@ -103,7 +103,7 @@ html {
 
         .page-title {
             font-size: 25px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-main);
             line-height: 1.2;
             letter-spacing: -0.2px;
@@ -115,7 +115,7 @@ html {
             padding: 3px 10px;
             border-radius: 999px;
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             background: rgba(37, 99, 235, 0.1);
             color: var(--accent-color);
         }
@@ -169,7 +169,7 @@ html {
             text-decoration: none;
             border-radius: 10px;
             font-size: 13.5px;
-            font-weight: 500;
+            font-weight: 400;
             transition: all 0.18s ease;
         }
 
@@ -188,7 +188,7 @@ html {
         .sidebar-menu a.active {
             color: var(--accent-color);
             background-color: rgba(37, 99, 235, 0.09);
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .sidebar-menu a.active svg {
@@ -208,7 +208,7 @@ html {
         .nav-count {
             margin-left: auto;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 1px 7px;
             border-radius: 999px;
             background: var(--search-bg);
@@ -251,7 +251,7 @@ html {
             padding: 6px 12px;
             border-radius: 999px;
             font-size: 12.5px;
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-muted);
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -279,7 +279,7 @@ html {
             color: #ffffff;
             border-color: transparent;
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            font-weight: 600;
+            font-weight: 500;
             padding: 6px 14px;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
         }
@@ -333,7 +333,7 @@ html {
 
         .section-title {
             font-size: 18px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -352,7 +352,7 @@ html {
 
         .subsection-title {
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             margin: 24px 0 12px 0;
             display: flex;
@@ -420,7 +420,7 @@ html {
             color: var(--text-muted);
             font-family: 'Prompt', sans-serif;
             font-size: 12.5px;
-            font-weight: 500;
+            font-weight: 400;
             padding: 6px 12px;
             border-radius: 999px;
             cursor: pointer;
@@ -442,13 +442,13 @@ html {
             background: var(--accent-color);
             border-color: var(--accent-color);
             color: #ffffff;
-            font-weight: 600;
+            font-weight: 500;
             box-shadow: 0 3px 10px -4px rgba(37, 99, 235, 0.5);
         }
 
         .dl-sub-cnt {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 0 6px;
             line-height: 17px;
             border-radius: 999px;
@@ -475,7 +475,7 @@ html {
             gap: 8px;
             margin: 0 0 10px 2px;
             font-size: 13.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
         }
 
@@ -495,7 +495,7 @@ html {
 
         .dl-group-pill {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 2px 8px;
             border-radius: 999px;
         }
@@ -558,7 +558,7 @@ html {
             padding: 5px 11px;
             border-radius: 999px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             font-family: 'Prompt', sans-serif;
             cursor: pointer;
             display: inline-flex;
@@ -634,7 +634,7 @@ html {
 
         .dl-ver-title {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             line-height: 1.3;
             display: flex;
@@ -674,7 +674,7 @@ html {
             padding: 3px 10px;
             border-radius: 999px;
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             text-decoration: none;
             white-space: nowrap;
             display: inline-flex;
@@ -730,7 +730,7 @@ html {
 
         .dl-sub-res-label {
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-muted);
             margin-bottom: 7px;
         }
@@ -763,7 +763,7 @@ html {
             align-items: center;
             gap: 9px;
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             margin: 0;
         }
@@ -801,7 +801,7 @@ html {
             border-radius: 999px;
             font-family: 'Prompt', sans-serif;
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--accent-color);
             background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(56, 189, 248, 0.12));
             border: 1px solid rgba(37, 99, 235, 0.3);
@@ -862,7 +862,7 @@ html {
 
         .key-info-label {
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-muted);
         }
 
@@ -993,7 +993,7 @@ html {
             padding: 7px 16px;
             border-radius: 999px;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: #475569;
             cursor: pointer;
             transition: all 0.18s ease;
@@ -1021,7 +1021,7 @@ html {
             gap: 6px;
             font-family: 'IBM Plex Mono', monospace;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             color: #475569;
             background: rgba(255, 255, 255, 0.62);
             border: 1px solid rgba(255, 255, 255, 0.86);
@@ -1069,7 +1069,7 @@ html {
 
         .lg-pane-label {
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: #475569;
             margin-bottom: 12px;
             display: flex;
@@ -1095,7 +1095,7 @@ html {
 
         .lg-story-text .story-em {
             color: #1d4ed8;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         [data-theme="dark"] .lg-story-text .story-em {
@@ -1130,7 +1130,7 @@ html {
 
         details.lg-pillar-row summary {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: #1d4ed8;
             line-height: 1.4;
         }
@@ -1225,7 +1225,7 @@ html {
             border-radius: 999px;
             font-family: 'Prompt', sans-serif;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.92));
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1294,7 +1294,7 @@ html {
 
         .compare-head h3 {
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             margin: 0;
         }
@@ -1320,7 +1320,7 @@ html {
         .compare-table th {
             background: var(--search-bg);
             color: var(--text-main);
-            font-weight: 600;
+            font-weight: 500;
             font-size: 13px;
             white-space: nowrap;
         }
@@ -1357,14 +1357,14 @@ html {
         }
 
         .compare-table td:first-child {
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-main);
         }
 
         .tier-tag {
             display: inline-block;
             font-size: 10.5px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 1px 7px;
             border-radius: 999px;
             background: var(--accent-color);
@@ -1382,14 +1382,14 @@ html {
             border-radius: 50%;
             background: rgba(16, 185, 129, 0.12);
             color: #10b981;
-            font-weight: 700;
+            font-weight: 600;
             font-size: 13px;
         }
 
         .sym-no {
             color: var(--text-muted);
             opacity: 0.55;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .compare-foot {
@@ -1415,7 +1415,7 @@ html {
         .compare-foot a {
             color: var(--accent-color);
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 400;
             white-space: nowrap;
             flex-shrink: 0;
         }
@@ -1442,7 +1442,7 @@ html {
 
         .support-strip strong {
             color: var(--text-main);
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .support-links {
@@ -1455,7 +1455,7 @@ html {
         .support-links a {
             color: var(--accent-color);
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 400;
         }
 
         .support-links a:hover {
@@ -1544,7 +1544,7 @@ html {
             justify-content: center;
             flex-shrink: 0;
             overflow: hidden;
-            font-weight: 600;
+            font-weight: 500;
             font-size: 12px;
             color: #ffffff;
         }
@@ -1584,7 +1584,7 @@ html {
         .app-info h3,
         .app-info h4 {
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             margin-bottom: 2px;
             line-height: 1.35;
@@ -1598,7 +1598,7 @@ html {
             display: inline-flex;
             align-items: center;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-muted);
             background: var(--search-bg);
             border: 1px solid var(--border-color);
@@ -1628,7 +1628,7 @@ html {
 
         .mini-dl-tag {
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--accent-color);
             background: rgba(37, 99, 235, 0.08);
             border: 1px solid rgba(37, 99, 235, 0.22);
@@ -1663,7 +1663,7 @@ html {
         .app-footer-text {
             font-size: 12px;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 400;
         }
 
         /* Buttons */
@@ -1674,7 +1674,7 @@ html {
             padding: 5px 14px;
             border-radius: 999px;
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -1696,7 +1696,7 @@ html {
             padding: 5px 10px;
             border-radius: 8px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 400;
             font-family: 'Prompt', sans-serif;
             cursor: pointer;
             display: inline-flex;
@@ -1740,7 +1740,7 @@ html {
 
         summary {
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             cursor: pointer;
             outline: none;
@@ -1825,7 +1825,7 @@ html {
 
         .modal-header h3 {
             font-size: 15.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -1865,7 +1865,7 @@ html {
         /* Template Selector Grid */
         .template-section-label {
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-muted);
             margin-bottom: 6px;
             display: block;
@@ -1911,7 +1911,7 @@ html {
 
         .tpl-btn-title {
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             line-height: 1.3;
         }
@@ -1967,7 +1967,7 @@ html {
             top: 50%;
             transform: translateY(-50%);
             font-size: 12.5px;
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-muted);
             pointer-events: none;
             transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1983,7 +1983,7 @@ html {
             top: 6px;
             transform: none;
             font-size: 10px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--accent-color);
         }
 
@@ -2013,7 +2013,7 @@ html {
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
             font-size: 12.5px;
-            font-weight: 500;
+            font-weight: 400;
             cursor: pointer;
             transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
         }
@@ -2106,7 +2106,7 @@ html {
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
             font-size: 11.5px;
-            font-weight: 500;
+            font-weight: 400;
             padding: 5px 8px;
             border-radius: 999px;
             cursor: pointer;
@@ -2134,7 +2134,7 @@ html {
 
         .dt-cal-month {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
         }
 
@@ -2172,7 +2172,7 @@ html {
 
         .dt-weekday {
             font-size: 10.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-muted);
             padding: 3px 0;
         }
@@ -2185,7 +2185,7 @@ html {
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 400;
             cursor: pointer;
             transition: all 0.12s ease;
         }
@@ -2203,14 +2203,14 @@ html {
         .dt-day-btn.today {
             border-color: rgba(37, 99, 235, 0.45);
             color: var(--accent-color);
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .dt-day-btn.selected {
             background: var(--accent-color);
             border-color: var(--accent-color);
             color: #ffffff;
-            font-weight: 600;
+            font-weight: 500;
             box-shadow: 0 3px 8px rgba(37, 99, 235, 0.28);
         }
 
@@ -2230,7 +2230,7 @@ html {
 
         .dt-time-label {
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-muted);
         }
 
@@ -2261,7 +2261,7 @@ html {
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
             font-size: 11.5px;
-            font-weight: 500;
+            font-weight: 400;
             padding: 4px 4px;
             border-radius: 7px;
             cursor: pointer;
@@ -2277,7 +2277,7 @@ html {
             background: var(--accent-color);
             border-color: var(--accent-color);
             color: #ffffff;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .dt-pop-foot {
@@ -2292,7 +2292,7 @@ html {
             color: #ffffff;
             font-family: 'Prompt', sans-serif;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 5px 14px;
             border-radius: 8px;
             cursor: pointer;
@@ -2322,7 +2322,7 @@ html {
 
         .field-group label {
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-muted);
         }
 
@@ -2335,7 +2335,7 @@ html {
         .date-preview-pill {
             font-size: 11.5px;
             color: var(--accent-color);
-            font-weight: 500;
+            font-weight: 400;
             margin-top: 2px;
         }
 
@@ -2394,7 +2394,7 @@ html {
             color: var(--text-muted);
             font-family: 'Prompt', sans-serif;
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 4px 10px;
             border-radius: 6px;
             cursor: pointer;
@@ -2412,7 +2412,7 @@ html {
             align-items: center;
             gap: 6px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-main);
             cursor: pointer;
             user-select: none;
@@ -2457,7 +2457,7 @@ html {
             color: inherit;
             font-family: 'Prompt', sans-serif;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 2px 9px;
             border-radius: 6px;
             cursor: pointer;
@@ -2505,7 +2505,7 @@ html {
 
         .attach-head span.attach-title {
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             display: inline-flex;
             align-items: center;
@@ -2514,7 +2514,7 @@ html {
 
         .sel-count-badge {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 1px 7px;
             border-radius: 999px;
             background: rgba(37, 99, 235, 0.12);
@@ -2540,7 +2540,7 @@ html {
             color: var(--text-muted);
             font-family: 'Prompt', sans-serif;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: 400;
             padding: 3px 9px;
             border-radius: 999px;
             cursor: pointer;
@@ -2573,7 +2573,7 @@ html {
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
             font-size: 11.5px;
-            font-weight: 500;
+            font-weight: 400;
             cursor: pointer;
             transition: all 0.15s ease;
             user-select: none;
@@ -2587,7 +2587,7 @@ html {
             border-color: var(--accent-color);
             background: rgba(37, 99, 235, 0.1);
             color: var(--accent-color);
-            font-weight: 600;
+            font-weight: 500;
         }
 
         [data-theme="dark"] .page-link-chip.selected {
@@ -2624,7 +2624,7 @@ html {
             color: var(--accent-color);
             background: var(--card-bg);
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 400;
             cursor: pointer;
             transition: all 0.18s ease;
         }
@@ -2679,7 +2679,7 @@ html {
             background: var(--accent-color);
             color: #ffffff;
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 600;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2694,7 +2694,7 @@ html {
 
         .attach-name {
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             max-width: 165px;
             white-space: nowrap;
@@ -2758,7 +2758,7 @@ html {
             padding: 8px 16px;
             border-radius: 10px;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             font-family: 'Prompt', sans-serif;
             cursor: pointer;
             display: inline-flex;
@@ -2780,7 +2780,7 @@ html {
             padding: 8px 14px;
             border-radius: 10px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 400;
             font-family: 'Prompt', sans-serif;
             cursor: pointer;
             display: inline-flex;
@@ -2807,7 +2807,7 @@ html {
             padding: 9px 18px;
             border-radius: 999px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 400;
             white-space: nowrap;
             max-width: calc(100vw - 24px);
             box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);

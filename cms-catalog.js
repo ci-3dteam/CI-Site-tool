@@ -10136,7 +10136,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "TeamViewer (รีโมตซัพพอร์ต)",
               "items": [
                 {
-                  "logoType": "folder",
+                  "img": "../images/Product logo/TEAMVIEWER.svg",
                   "title": "TeamViewer (Windows)",
                   "desc": "ตัวติดตั้งสำหรับ Windows 10 ขึ้นไป",
                   "btnLabel": "Windows",
@@ -10144,7 +10144,7 @@ window.CI3D_LIVE_CATALOG = {
                   "url": "https://app-service.synology.me:8080/sharing/y9yLO6Q05"
                 },
                 {
-                  "logoType": "folder",
+                  "img": "../images/Product logo/TEAMVIEWER.svg",
                   "title": "TeamViewer (macOS)",
                   "desc": "ตัวติดตั้งสำหรับ macOS 13 ขึ้นไป",
                   "btnLabel": "macOS",
@@ -10159,7 +10159,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Camtasia (อัดหน้าจอ & ตัดต่อวิดีโอ)",
               "items": [
                 {
-                  "logoType": "video",
+                  "img": "../images/Product logo/CAMTASIA.svg",
                   "title": "Camtasia 2019",
                   "desc": "ตัวติดตั้งโปรแกรมอัดหน้าจอและตัดต่อวิดีโอ (มี Key)",
                   "btnLabel": "Windows",
@@ -10174,7 +10174,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "PicPick (จับภาพหน้าจอ)",
               "items": [
                 {
-                  "logoType": "folder",
+                  "img": "../images/Product logo/PICPICK.svg",
                   "title": "PicPick (Windows)",
                   "desc": "ตัวติดตั้งโปรแกรมจับภาพหน้าจอและใส่ลูกศรทำคู่มือ",
                   "btnLabel": "Windows",
@@ -10197,7 +10197,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "เว็บไซต์ทางการของผู้พัฒนา",
               "items": [
                 {
-                  "logoType": "web",
+                  "img": "../images/Product logo/TEAMVIEWER.svg",
                   "title": "TeamViewer Official Download",
                   "desc": "ดาวน์โหลด TeamViewer QuickSupport รุ่นล่าสุดจากผู้พัฒนา",
                   "btnLabel": "Official Site",
@@ -10245,7 +10245,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "ลิงก์อ้างอิงผู้พัฒนา",
               "items": [
                 {
-                  "logoType": "web",
+                  "img": "../images/Product logo/PICPICK.svg",
                   "title": "PicPick Official Website",
                   "desc": "รายละเอียดฟีเจอร์และเวอร์ชันล่าสุดของ PicPick",
                   "btnLabel": "Official Site",
@@ -10300,7 +10300,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "TeamViewer (Remote Support)",
               "items": [
                 {
-                  "logoType": "folder",
+                  "img": "../images/Product logo/TEAMVIEWER.svg",
                   "title": "TeamViewer (Windows)",
                   "desc": "Installer for Windows 10 and newer",
                   "btnLabel": "Windows",
@@ -10308,7 +10308,7 @@ window.CI3D_LIVE_CATALOG = {
                   "url": "https://app-service.synology.me:8080/sharing/y9yLO6Q05"
                 },
                 {
-                  "logoType": "folder",
+                  "img": "../images/Product logo/TEAMVIEWER.svg",
                   "title": "TeamViewer (macOS)",
                   "desc": "Installer for macOS 13 and newer",
                   "btnLabel": "macOS",
@@ -10323,7 +10323,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Camtasia (Screen Recording & Video)",
               "items": [
                 {
-                  "logoType": "video",
+                  "img": "../images/Product logo/CAMTASIA.svg",
                   "title": "Camtasia 2019",
                   "desc": "Screen recorder & video editor (Key included)",
                   "btnLabel": "Windows",
@@ -10338,7 +10338,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "PicPick (Screen Capture)",
               "items": [
                 {
-                  "logoType": "folder",
+                  "img": "../images/Product logo/PICPICK.svg",
                   "title": "PicPick (Windows)",
                   "desc": "Screenshot capture and annotation tool for Windows",
                   "btnLabel": "Windows",
@@ -10361,7 +10361,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Official Download Portal",
               "items": [
                 {
-                  "logoType": "web",
+                  "img": "../images/Product logo/TEAMVIEWER.svg",
                   "title": "TeamViewer Official Download",
                   "desc": "Download latest TeamViewer QuickSupport from vendor",
                   "btnLabel": "Official Site",
@@ -10409,7 +10409,7 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Official Product References",
               "items": [
                 {
-                  "logoType": "web",
+                  "img": "../images/Product logo/PICPICK.svg",
                   "title": "PicPick Official Website",
                   "desc": "Feature overview and latest release info for PicPick",
                   "btnLabel": "Official Site",

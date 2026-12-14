@@ -109,13 +109,13 @@
             gap: 9px;
             text-decoration: none;
             color: var(--text-main);
-            font-weight: 700;
+            font-weight: 600;
             font-size: 16px;
         }
 
         .brand-pill {
             font-size: 10.5px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 2px 8px;
             border-radius: 999px;
             background: var(--accent-soft);
@@ -131,7 +131,7 @@
         .menu-label {
             padding: 10px 10px 5px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-muted);
             letter-spacing: 0.6px;
             text-transform: uppercase;
@@ -148,13 +148,13 @@
             color: var(--text-muted);
             text-decoration: none;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 400;
             cursor: pointer;
             transition: all 0.15s ease;
         }
 
         .admin-menu a:hover { background: var(--bg-subtle); color: var(--text-main); }
-        .admin-menu a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+        .admin-menu a.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
         .menu-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
         .menu-left span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .menu-left svg { width: 16px; height: 16px; flex-shrink: 0; }
@@ -172,7 +172,7 @@
 
         .sidebar-cnt {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 1px 7px;
             border-radius: 999px;
             background: var(--bg-subtle);
@@ -224,7 +224,7 @@
         .brand.brand-c1 .c1-sub {
             font-family: 'IBM Plex Mono', monospace;
             font-size: 10.5px;
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: 0.22em;
             color: #475569;
             padding-top: 1px;
@@ -358,7 +358,7 @@
             cursor: pointer;
             font-family: 'Prompt', sans-serif;
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: 0.04em;
             line-height: 1;
             white-space: nowrap;
@@ -495,7 +495,7 @@
             padding: 7px 12px;
             border-radius: 9px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 400;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -509,7 +509,7 @@
         .tab-btn.active {
             background: rgba(37, 99, 235, 0.10);
             color: #1d4ed8;
-            font-weight: 600;
+            font-weight: 500;
         }
         [data-theme="dark"] .tab-btn.active,
         .dark .tab-btn.active {
@@ -519,7 +519,7 @@
         .tab-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
         .tab-pill {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 1px 7px;
             border-radius: 999px;
             background: var(--bg-subtle);
@@ -594,10 +594,10 @@
             flex-shrink: 0;
         }
 
-        .hero-title { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .hero-title { font-size: 19px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .hero-ver {
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 2px 9px;
             border-radius: 999px;
             background: var(--accent-soft);
@@ -623,7 +623,7 @@
             background: transparent;
             color: var(--text-muted);
             font-size: 12.5px;
-            font-weight: 500;
+            font-weight: 400;
             padding: 6px 12px;
             border-radius: 9px;
             cursor: pointer;
@@ -633,10 +633,10 @@
             transition: all 0.16s ease;
         }
         .dl-sub-tab:hover { background: var(--bg-subtle); color: var(--text-main); }
-        .dl-sub-tab.active { background: var(--accent); color: #ffffff; font-weight: 600; }
+        .dl-sub-tab.active { background: var(--accent); color: #ffffff; font-weight: 500; }
         .dl-sub-cnt {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 1px 7px;
             border-radius: 999px;
             background: var(--bg-subtle);
@@ -682,7 +682,7 @@
             margin-bottom: 14px;
             border-bottom: 1px solid var(--border-light);
         }
-        .panel-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .panel-title { font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
         .panel-title svg { width: 17px; height: 17px; color: var(--accent); }
 
         .form-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; margin-bottom: 14px; }
@@ -694,7 +694,7 @@
         @media (max-width: 960px) { .col-8, .col-6, .col-4, .col-3 { grid-column: span 12; } }
 
         .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; max-width: 100%; }
-        .field label { font-size: 12px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
+        .field label { font-size: 12px; font-weight: 400; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
         .btn-input-pair { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; }
         .btn-input-pair input[type="text"] { flex: 1 1 150px; min-width: 0; }
         .btn-input-pair label { white-space: nowrap; font-size: 11.5px; cursor: pointer; gap: 5px; flex-shrink: 0; }
@@ -723,7 +723,7 @@
             padding: 8px 14px;
             border-radius: 9px;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             border: 1px solid transparent;
             display: inline-flex;
@@ -759,7 +759,7 @@
             max-width: 100%;
             overflow: hidden;
         }
-        .preview-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
+        .preview-label { font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
         .user-row-card {
             background: var(--bg-card);
             border: 1px solid var(--border-light);
@@ -774,7 +774,7 @@
         }
         .user-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 260px; max-width: 100%; }
         .user-row-info { min-width: 0; flex: 1 1 0; }
-        .user-row-info h4 { font-size: 14px; font-weight: 600; color: var(--text-main); line-height: 1.4; word-break: break-word; overflow-wrap: anywhere; }
+        .user-row-info h4 { font-size: 14px; font-weight: 500; color: var(--text-main); line-height: 1.4; word-break: break-word; overflow-wrap: anywhere; }
         .user-row-info p { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; margin-top: 2px; word-break: break-word; overflow-wrap: anywhere; }
         .user-row-info code { word-break: break-all; font-size: 11.5px; background: var(--bg-subtle); padding: 1px 5px; border-radius: 5px; }
         .user-row-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex-shrink: 0; }
@@ -785,7 +785,7 @@
             padding: 4px 13px;
             border-radius: 999px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             text-decoration: none;
             white-space: nowrap;
         }
@@ -797,7 +797,7 @@
             padding: 4px 10px;
             border-radius: 8px;
             font-size: 11.5px;
-            font-weight: 500;
+            font-weight: 400;
         }
 
         /* Group Blocks in Admin List */
@@ -809,13 +809,13 @@
             gap: 10px;
             margin: 0 0 9px 2px;
         }
-        .group-head-left { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+        .group-head-left { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; }
         .g-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
         .g-dot.blue { background: #2563eb; }
         .g-dot.green { background: #10b981; }
         .g-dot.purple { background: #8b5cf6; }
         .g-dot.amber { background: #f59e0b; }
-        .g-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+        .g-pill { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 
         .admin-list { display: flex; flex-direction: column; gap: 9px; }
         .admin-row {
@@ -876,7 +876,7 @@
             background: var(--bg-subtle);
             color: var(--text-muted);
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             transition: all 0.15s ease;
         }
@@ -907,7 +907,7 @@
             border: 1px solid var(--border-light);
             color: var(--text-main);
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             white-space: nowrap;
             flex-shrink: 0;
         }
@@ -984,7 +984,7 @@
 
         .slider-row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 100%; min-width: 0; }
         .slider-row input[type="range"] { flex: 1 1 0; min-width: 0; width: 100%; accent-color: var(--accent); }
-        .slider-val { font-size: 12px; font-weight: 600; min-width: 40px; flex-shrink: 0; text-align: right; color: var(--accent); }
+        .slider-val { font-size: 12px; font-weight: 500; min-width: 40px; flex-shrink: 0; text-align: right; color: var(--accent); }
 
         /* Sub-versions editor rows */
         .subver-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
@@ -1049,7 +1049,7 @@
             padding: 10px 16px;
             border-radius: 999px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 400;
             white-space: nowrap;
             box-shadow: var(--shadow-md);
             display: inline-flex;
@@ -1068,7 +1068,7 @@
             align-items: center;
             justify-content: space-between;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.6px;
             color: var(--text-muted);
@@ -1136,7 +1136,7 @@
             border-radius: 999px;
             font-family: inherit;
             font-size: 12.5px;
-            font-weight: 500;
+            font-weight: 400;
             background: var(--bg-card);
             color: var(--text-main);
             border: 1px solid var(--border-light);
@@ -1154,7 +1154,7 @@
             border-radius: 999px;
             font-family: inherit;
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--accent);
             background: rgba(37, 99, 235, 0.09);
             border: 1px solid rgba(37, 99, 235, 0.26);
@@ -1200,7 +1200,7 @@
         }
         .pub-hero-title {
             font-size: 20px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-main);
             margin: 0;
             line-height: 1.25;
@@ -1215,7 +1215,7 @@
             align-items: center;
             gap: 5px;
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 3px 10px;
             border-radius: 999px;
             background: var(--accent-soft);
@@ -1245,7 +1245,7 @@
             align-items: center;
             gap: 10px;
             font-size: 16.5px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-main);
             margin: 0;
         }
@@ -1287,7 +1287,7 @@
             align-items: center;
             gap: 9px;
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             margin: 0;
         }
@@ -1318,7 +1318,7 @@
         }
         .pub-key-cell:nth-child(2n) { border-right: none; }
         .pub-key-cell:nth-last-child(-n+2) { border-bottom: none; }
-        .pub-key-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+        .pub-key-label { font-size: 12px; font-weight: 400; color: var(--text-muted); }
         .pub-key-value { font-size: 14px; font-weight: 400; color: var(--text-main); line-height: 1.45; }
         @media (max-width: 680px) {
             .pub-key-grid { grid-template-columns: 1fr; }
@@ -1343,7 +1343,7 @@
             gap: 10px;
             flex-wrap: wrap;
         }
-        .pub-table-head h3 { font-size: 15px; font-weight: 600; color: var(--text-main); margin: 0; }
+        .pub-table-head h3 { font-size: 15px; font-weight: 500; color: var(--text-main); margin: 0; }
         .pub-table-wrap { overflow-x: auto; }
         .pub-table {
             width: 100%;
@@ -1357,12 +1357,12 @@
         }
         .pub-table th {
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-muted);
             background: var(--bg-subtle);
         }
         .pub-table tbody tr:last-child td { border-bottom: none; }
-        .pub-table td:first-child { font-weight: 500; color: var(--text-main); white-space: nowrap; }
+        .pub-table td:first-child { font-weight: 400; color: var(--text-main); white-space: nowrap; }
         .pub-table td.center, .pub-table th.center { text-align: center; }
         .pub-check {
             width: 22px;
@@ -1374,7 +1374,7 @@
             align-items: center;
             justify-content: center;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
         }
         .dark .pub-check { color: #34d399; background: rgba(16, 185, 129, 0.2); }
 
@@ -1402,7 +1402,7 @@
             padding: 0;
             font-family: inherit;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-muted);
             cursor: pointer;
             display: inline-flex;
@@ -1427,7 +1427,7 @@
         .gh-log-box.ok { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.07); }
         .gh-log-box.err { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.07); }
         .gh-log-line { display: flex; align-items: flex-start; gap: 7px; margin: 2px 0; }
-        .gh-log-box a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+        .gh-log-box a { color: var(--accent); font-weight: 500; text-decoration: underline; }
 
         /* Clean GitHub Settings Modal */
         .gh-modal-backdrop {
@@ -1463,7 +1463,7 @@
             justify-content: space-between;
             gap: 10px;
         }
-        .gh-modal-head h3 { font-size: 15.5px; font-weight: 600; margin: 0; color: var(--text-main); }
+        .gh-modal-head h3 { font-size: 15.5px; font-weight: 500; margin: 0; color: var(--text-main); }
         .gh-modal-body { padding: 18px 20px; }
         .gh-modal-foot {
             padding: 14px 20px;
@@ -1506,7 +1506,7 @@
         }
         .gh-guide summary {
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -1523,7 +1523,202 @@
             font-size: 11.5px;
             color: var(--text-main);
         }
-        .gh-guide a { color: var(--accent); font-weight: 500; }
+        .gh-guide a { color: var(--accent); font-weight: 400; }
+
+        /* Redesigned Gemini API Settings Modal (Single-line clean layout) */
+        .ai-cfg-card { max-width: 480px; }
+        .ai-cfg-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+        .ai-cfg-head-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex-wrap: nowrap;
+        }
+        .ai-cfg-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ai-cfg-head h3 {
+            font-size: 15px;
+            font-weight: 500;
+            margin: 0;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+        .ai-cfg-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.2;
+            white-space: nowrap;
+            flex-shrink: 0;
+            background: rgba(245, 158, 11, 0.14);
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.22);
+        }
+        .ai-cfg-status-pill.is-ready {
+            background: rgba(16, 185, 129, 0.14);
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.24);
+        }
+        .ai-cfg-body {
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ai-cfg-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+        .ai-cfg-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+        .ai-cfg-label-row label {
+            margin: 0;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ai-cfg-link {
+            font-size: 11.5px;
+            color: var(--accent);
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .ai-cfg-link:hover { text-decoration: underline; }
+        .ai-cfg-tag {
+            font-size: 10.5px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            color: #10b981;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .ai-cfg-panel {
+            padding: 14px;
+            border-radius: 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .ai-cfg-divider {
+            height: 1px;
+            background: var(--border-light);
+            margin: 0;
+        }
+        .ai-cfg-hint {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ai-cfg-test-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: nowrap;
+            padding-top: 2px;
+        }
+        .ai-cfg-test-row .btn-pill-soft {
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .ai-cfg-test-msg {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+            text-align: right;
+        }
+        .ai-cfg-adv {
+            margin-top: 0;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+        .ai-cfg-adv summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            list-style: none;
+        }
+        .ai-cfg-adv-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+        .ai-cfg-adv-chev {
+            width: 15px;
+            height: 15px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .ai-cfg-adv[open] .ai-cfg-adv-chev { transform: rotate(180deg); }
+        .ai-cfg-foot {
+            padding: 13px 20px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+        .ai-cfg-foot button { white-space: nowrap; }
+        @media (max-width: 520px) {
+            .ai-cfg-head, .ai-cfg-body, .ai-cfg-foot { padding-left: 14px; padding-right: 14px; }
+            .ai-cfg-icon { display: none; }
+            .ai-cfg-head h3 { font-size: 14px; }
+            .ai-cfg-panel { padding: 12px; }
+            .ai-cfg-hint { font-size: 11px; }
+        }
 
         /* Panel card safe box-sizing */
         .panel-card, .product-hero-bar, .main-wrapper, .admin-content, .pub-shell, .pub-hero-card, .pub-key-card, .pub-table-card {
@@ -1863,7 +2058,7 @@
                     <i data-lucide="shield-check"></i>
                 </div>
                 <div>
-                    <h2 style="font-size:17px;font-weight:700;">CI-3D Admin Studio</h2>
+                    <h2 style="font-size:17px;font-weight:600;">CI-3D Admin Studio</h2>
                     <p style="font-size:12px;color:var(--text-muted);">กรอกรหัสผ่านผู้ดูแลระบบเพื่อจัดการข้อมูล</p>
                 </div>
             </div>
@@ -1921,6 +2116,12 @@
                     <a id="navLogoStudio" onclick="switchView('logo-studio')">
                         <span class="menu-left"><i data-lucide="sparkles"></i><span>สร้าง Logo กรอบขาว</span></span>
                         <span class="sidebar-cnt" style="background:var(--accent-soft);color:var(--accent);">STUDIO</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="navGeminiApi" onclick="openAppAiAdminModal()">
+                        <span class="menu-left"><i data-lucide="key-round"></i><span>ตั้งค่า Gemini API</span></span>
+                        <span class="sidebar-cnt" id="sidebarGeminiBadge" style="background:rgba(245,158,11,0.14);color:#b45309;">ยังไม่ตั้ง</span>
                     </a>
                 </li>
                 <li>
@@ -2269,7 +2470,7 @@
 
                         <!-- Right Preview & Export -->
                         <div class="studio-canvas-stage">
-                            <div style="font-size:12px;font-weight:600;color:var(--text-muted);">ตัวอย่างโลโก้กรอบขาว (512 × 512 PNG)</div>
+                            <div style="font-size:12px;font-weight:500;color:var(--text-muted);">ตัวอย่างโลโก้กรอบขาว (512 × 512 PNG)</div>
                             <canvas id="logoStudioCanvas" width="512" height="512"></canvas>
 
                             <div class="studio-size-row">
@@ -2365,7 +2566,7 @@
                         <h2 class="pub-sec-title">รายละเอียดการเผยแพร่</h2>
                         <div class="pub-sec-actions">
                             <button type="button" class="btn-pill-soft" onclick="openAppAiAdminModal()">
-                                <i data-lucide="settings" style="width:14px;height:14px;"></i><span>ตั้งค่า APP AI</span>
+                                <i data-lucide="key-round" style="width:14px;height:14px;"></i><span>ตั้งค่า Gemini API</span>
                             </button>
                             <button type="button" class="btn-pill-soft" onclick="openGhConfigModal()">
                                 <i data-lucide="git-branch" style="width:14px;height:14px;"></i><span>ตั้งค่า GitHub</span>
@@ -2529,66 +2730,95 @@
         </div>
     </div>
 
-    <!-- APP AI / BUDDY CONNECT SETTINGS MODAL (MOVED FROM USER HOMEPAGE) -->
+    <!-- GEMINI API SETTINGS MODAL (ADMIN ONLY — REMOVED FROM USER CHAT) -->
     <div class="gh-modal-backdrop" id="appAiAdminModal" onclick="if(event.target===this) closeAppAiAdminModal()">
-        <div class="gh-modal-card" role="dialog" aria-modal="true" aria-labelledby="appAiModalTitle">
-            <div class="gh-modal-head">
-                <h3 id="appAiModalTitle">ตั้งค่า APP AI &amp; CI-3D Tools Helper</h3>
+        <div class="gh-modal-card ai-cfg-card" role="dialog" aria-modal="true" aria-labelledby="appAiModalTitle">
+            <div class="ai-cfg-head">
+                <div class="ai-cfg-head-left">
+                    <span class="ai-cfg-icon"><i data-lucide="key-round" style="width:15px;height:15px;"></i></span>
+                    <h3 id="appAiModalTitle">ตั้งค่า Gemini API</h3>
+                    <span id="adminGeminiStatusBanner" class="ai-cfg-status-pill">○ ยังไม่ตั้งค่า</span>
+                </div>
                 <button type="button" class="icon-btn" onclick="closeAppAiAdminModal()" aria-label="ปิด">
                     <i data-lucide="x" style="width:16px;height:16px;"></i>
                 </button>
             </div>
-            <div class="gh-modal-body">
-                <div class="form-group" style="margin-bottom:12px;">
-                    <label for="adminBuddyUrlInput">ลิงก์ห้องแชต APP AI (สำหรับปุ่มลอย APP AI และปุ่ม APP AI ↗ หน้าแรก)</label>
-                    <input type="url" id="adminBuddyUrlInput" placeholder="https://ai.applicad.app/chat/agent/229">
-                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">บันทึกแล้วกด Publish เพื่ออัปเดตลิงก์ให้ทีมทุกคนใช้เหมือนกัน</div>
+            <div class="ai-cfg-body">
+                <div class="ai-cfg-field">
+                    <div class="ai-cfg-label-row">
+                        <label for="adminDefaultAiModel">โมเดลเริ่มต้น</label>
+                    </div>
+                    <select id="adminDefaultAiModel">
+                        <option value="app-ai">APP AI (ค่าเริ่มต้น)</option>
+                        <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                    </select>
                 </div>
 
-                <div class="form-group" style="margin-bottom:12px;">
-                    <label for="adminKnowledgeUrlReadonly">Knowledge API Endpoint (สำหรับเชื่อมต่อใน APP AI)</label>
-                    <div class="pub-inline-row">
-                        <input type="text" id="adminKnowledgeUrlReadonly" readonly value="https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json" style="font-size:12px;background:var(--bg-subtle);">
-                        <button type="button" class="btn-pill-soft" onclick="copyAdminKnowledgeApiUrl()">คัดลอก</button>
+                <div class="ai-cfg-panel">
+                    <div class="ai-cfg-field">
+                        <div class="ai-cfg-label-row">
+                            <label for="adminGeminiApiKey">Gemini API Key</label>
+                            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="ai-cfg-link">รับคีย์ ↗</a>
+                        </div>
+                        <div class="pub-inline-row">
+                            <input type="password" id="adminGeminiApiKey" placeholder="AIza..." autocomplete="off">
+                            <button type="button" class="btn-pill-soft" id="btnToggleGeminiKeyVis" onclick="toggleAdminGeminiKeyVis()" style="white-space:nowrap;">แสดง</button>
+                        </div>
+                        <div class="ai-cfg-hint">เก็บเฉพาะเครื่องนี้ ไม่ขึ้น GitHub</div>
+                    </div>
+
+                    <div class="ai-cfg-divider"></div>
+
+                    <div class="ai-cfg-field">
+                        <div class="ai-cfg-label-row">
+                            <label for="adminProxyUrlInput">Team Proxy URL</label>
+                            <span class="ai-cfg-tag">แนะนำ</span>
+                        </div>
+                        <input type="url" id="adminProxyUrlInput" placeholder="https://your-worker.workers.dev">
+                        <div class="ai-cfg-hint">ใช้ Cloudflare Worker แชร์ทั้งทีมผ่าน Publish</div>
+                    </div>
+
+                    <div class="ai-cfg-test-row">
+                        <button type="button" class="btn-pill-soft" id="btnTestGeminiApi" onclick="testAdminGeminiConnection()">
+                            <i data-lucide="activity" style="width:13px;height:13px;"></i><span>ทดสอบเชื่อมต่อ</span>
+                        </button>
+                        <span id="adminGeminiTestMsg" class="ai-cfg-test-msg"></span>
                     </div>
                 </div>
 
-                <details class="gh-guide">
-                    <summary><i data-lucide="sparkles" style="width:14px;height:14px;color:var(--accent);"></i> ตั้งค่า Live AI API เพิ่มเติม (ไม่บังคับ · เก็บเฉพาะเครื่องนี้)</summary>
-                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label for="adminAiProvider">โหมดการทำงาน</label>
-                            <select id="adminAiProvider">
-                                <option value="none">ค้นหาในเว็บ + เปิดห้องแชต APP AI (แนะนำ)</option>
-                                <option value="openai">OpenAI-Compatible API (APP AI / Gateway)</option>
-                                <option value="gemini">Google Gemini API</option>
-                            </select>
+                <details class="gh-guide ai-cfg-adv">
+                    <summary>
+                        <span class="ai-cfg-adv-title"><i data-lucide="sliders" style="width:14px;height:14px;color:var(--accent);"></i><span>ตั้งค่าเพิ่มเติม</span></span>
+                        <i data-lucide="chevron-down" class="ai-cfg-adv-chev"></i>
+                    </summary>
+                    <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+                        <div class="ai-cfg-field">
+                            <div class="ai-cfg-label-row">
+                                <label for="adminKnowledgeUrlReadonly">Knowledge API</label>
+                            </div>
+                            <div class="pub-inline-row">
+                                <input type="text" id="adminKnowledgeUrlReadonly" readonly value="https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json" style="font-size:12px;background:var(--bg-card);">
+                                <button type="button" class="btn-pill-soft" onclick="copyAdminKnowledgeApiUrl()" style="white-space:nowrap;">คัดลอก</button>
+                            </div>
                         </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label for="adminAiEndpoint">API Endpoint URL</label>
-                            <input type="url" id="adminAiEndpoint" placeholder="https://.../v1/chat/completions">
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label for="adminAiModel">Model</label>
-                            <input type="text" id="adminAiModel" placeholder="เช่น gemini-2.5-flash หรือ gpt-4o-mini">
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label for="adminAiKey">API Key (เก็บเฉพาะ LocalStorage เครื่องนี้ ไม่ถูก Publish)</label>
-                            <input type="password" id="adminAiKey" placeholder="วาง API Key..." autocomplete="off">
+                        <div class="ai-cfg-field">
+                            <div class="ai-cfg-label-row">
+                                <label for="adminBuddyUrlInput">ลิงก์ห้องแชตสำรอง</label>
+                            </div>
+                            <input type="url" id="adminBuddyUrlInput" placeholder="https://ai.applicad.app/chat/agent/229">
                         </div>
                     </div>
                 </details>
             </div>
-            <div class="gh-modal-foot">
-                <button type="button" class="pub-link-btn danger" onclick="resetAppAiAdminSettings()">คืนค่าเริ่มต้น</button>
-                <div style="display:flex;gap:8px;">
+            <div class="ai-cfg-foot">
+                <button type="button" class="pub-link-btn danger" onclick="resetAppAiAdminSettings()">ล้างค่า</button>
+                <div style="display:flex;gap:8px;flex-wrap:nowrap;">
                     <button type="button" class="btn-pill-soft" onclick="closeAppAiAdminModal()">ปิด</button>
-                    <button type="button" class="btn btn-publish btn-sm" onclick="saveAppAiAdminSettings()">บันทึกการตั้งค่า</button>
+                    <button type="button" class="btn btn-publish btn-sm" onclick="saveAppAiAdminSettings()">บันทึก</button>
                 </div>
             </div>
         </div>
     </div>
-
     <div class="toast-wrap" id="toastWrap"></div>
 
     <script src="cms-catalog.js?v=20261213_v8"></script>
@@ -2633,7 +2863,10 @@
             { label: 'Sitearound', path: '../images/Product logo/SITE AROUND.jpg' },
             { label: 'SketchUp', path: '../images/Logo BIM/SKP.png' },
             { label: 'Matterport', path: '../images/Product logo/MATTERPORT.svg' },
-            { label: 'Utilities', path: '../images/Product logo/UTILITIES.svg' }
+            { label: 'Utilities', path: '../images/Product logo/UTILITIES.svg' },
+            { label: 'TeamViewer', path: '../images/Product logo/TEAMVIEWER.svg' },
+            { label: 'Camtasia', path: '../images/Product logo/CAMTASIA.svg' },
+            { label: 'PicPick', path: '../images/Product logo/PICPICK.svg' }
         ];
 
         const TABS_META = [
@@ -4522,22 +4755,121 @@
         const DEFAULT_BUDDY_PORTAL = 'https://ai.applicad.app/chat/agent/229';
         const LEGACY_BUDDY_PORTALS = ['https://app-ai.applicadthai.com/', 'https://app-ai.applicadthai.com', 'https://ai.applicad.app/', 'https://ai.applicad.app'];
 
-        function openAppAiAdminModal() {
+        function getCurrentGeminiAdminState() {
             let localCfg = {};
-            try {
-                const raw = localStorage.getItem(APPAI_CFG_KEY);
-                if (raw) localCfg = JSON.parse(raw) || {};
-            } catch (e) {}
-            const ovUrl = state.overrides && state.overrides.appAiConfig && state.overrides.appAiConfig.buddyUrl;
-            const rawBuddy = ovUrl || localCfg.buddyUrl || DEFAULT_BUDDY_PORTAL;
+            let chatCfg = {};
+            try { localCfg = JSON.parse(localStorage.getItem(APPAI_CFG_KEY) || '{}') || {}; } catch (e) {}
+            try { chatCfg = JSON.parse(localStorage.getItem('ci3d_app_ai_chat_cfg_v2') || '{}') || {}; } catch (e) {}
+            const ovCfg = (state.overrides && state.overrides.appAiConfig) || {};
+            const rawBuddy = ovCfg.buddyUrl || localCfg.buddyUrl || DEFAULT_BUDDY_PORTAL;
             const buddyUrl = LEGACY_BUDDY_PORTALS.includes(String(rawBuddy).trim()) ? DEFAULT_BUDDY_PORTAL : rawBuddy;
+            const geminiKey = String(chatCfg.geminiKey || (localCfg.provider === 'gemini' ? localCfg.apiKey : '') || '').trim();
+            const proxyUrl = String(ovCfg.proxyUrl || chatCfg.customEndpoint || '').trim();
+            return { buddyUrl, geminiKey, proxyUrl };
+        }
 
-            document.getElementById('adminBuddyUrlInput').value = buddyUrl;
-            document.getElementById('adminAiProvider').value = localCfg.provider || 'none';
-            document.getElementById('adminAiEndpoint').value = localCfg.endpoint || '';
-            document.getElementById('adminAiModel').value = localCfg.model || '';
-            document.getElementById('adminAiKey').value = localCfg.apiKey || '';
+        function updateGeminiApiBadge() {
+            const st = getCurrentGeminiAdminState();
+            const badge = document.getElementById('sidebarGeminiBadge');
+            const banner = document.getElementById('adminGeminiStatusBanner');
+            const readyProxy = Boolean(st.proxyUrl);
+            const readyKey = Boolean(st.geminiKey);
+            if (badge) {
+                if (readyProxy || readyKey) {
+                    badge.textContent = 'พร้อมใช้';
+                    badge.style.background = 'rgba(16,185,129,0.14)';
+                    badge.style.color = '#059669';
+                } else {
+                    badge.textContent = 'ยังไม่ตั้ง';
+                    badge.style.background = 'rgba(245,158,11,0.14)';
+                    badge.style.color = '#b45309';
+                }
+            }
+            if (banner) {
+                if (readyProxy) {
+                    banner.textContent = '● พร้อมใช้ (Proxy)';
+                    banner.classList.add('is-ready');
+                } else if (readyKey) {
+                    banner.textContent = '● พร้อมใช้ (Key)';
+                    banner.classList.add('is-ready');
+                } else {
+                    banner.textContent = '○ ยังไม่ตั้งค่า';
+                    banner.classList.remove('is-ready');
+                }
+            }
+        }
 
+        function toggleAdminGeminiKeyVis() {
+            const inp = document.getElementById('adminGeminiApiKey');
+            const btn = document.getElementById('btnToggleGeminiKeyVis');
+            if (!inp || !btn) return;
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            btn.textContent = show ? 'ซ่อน' : 'แสดง';
+        }
+
+        async function testAdminGeminiConnection() {
+            const msgEl = document.getElementById('adminGeminiTestMsg');
+            const btn = document.getElementById('btnTestGeminiApi');
+            const geminiKey = (document.getElementById('adminGeminiApiKey')?.value || '').trim();
+            const proxyUrl = (document.getElementById('adminProxyUrlInput')?.value || '').trim();
+            if (!geminiKey && !proxyUrl) {
+                if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = 'กรุณาใส่ Key หรือ Proxy ก่อน'; }
+                return;
+            }
+            if (btn) btn.disabled = true;
+            if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'กำลังทดสอบเชื่อมต่อ...'; }
+            try {
+                let resp;
+                if (proxyUrl) {
+                    resp = await fetch(proxyUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            model: 'gemini-2.5-flash',
+                            max_tokens: 16,
+                            messages: [{ role: 'user', content: 'Reply OK' }]
+                        })
+                    });
+                } else {
+                    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(geminiKey);
+                    resp = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
+                            generationConfig: { maxOutputTokens: 16 }
+                        })
+                    });
+                }
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok) throw new Error((data && data.error && (data.error.message || data.error)) || ('HTTP ' + resp.status));
+                if (msgEl) { msgEl.style.color = '#059669'; msgEl.textContent = '✓ เชื่อมต่อสำเร็จ'; }
+            } catch (err) {
+                if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = '✗ เชื่อมต่อไม่สำเร็จ: ' + (err && err.message ? err.message : 'Unknown error'); }
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function openAppAiAdminModal() {
+            if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
+            const st = getCurrentGeminiAdminState();
+            const defModelEl = document.getElementById('adminDefaultAiModel');
+            const savedDef = (state.overrides.appAiConfig && state.overrides.appAiConfig.defaultModel) || 'app-ai';
+            if (defModelEl) defModelEl.value = (savedDef === 'gemini-2.5-flash-free' ? 'gemini-2.5-flash' : (savedDef === 'gemini-2.5-flash' ? 'gemini-2.5-flash' : 'app-ai'));
+            const keyEl = document.getElementById('adminGeminiApiKey');
+            if (keyEl) { keyEl.value = st.geminiKey; keyEl.type = 'password'; }
+            const visBtn = document.getElementById('btnToggleGeminiKeyVis');
+            if (visBtn) visBtn.textContent = 'แสดง';
+            const proxyEl = document.getElementById('adminProxyUrlInput');
+            if (proxyEl) proxyEl.value = st.proxyUrl;
+            const buddyEl = document.getElementById('adminBuddyUrlInput');
+            if (buddyEl) buddyEl.value = st.buddyUrl;
+            const msgEl = document.getElementById('adminGeminiTestMsg');
+            if (msgEl) msgEl.textContent = '';
+
+            updateGeminiApiBadge();
             document.getElementById('appAiAdminModal')?.classList.add('open');
             lucide.createIcons();
         }
@@ -4553,31 +4885,46 @@
 
         function saveAppAiAdminSettings() {
             const buddyUrl = (document.getElementById('adminBuddyUrlInput')?.value || '').trim() || DEFAULT_BUDDY_PORTAL;
-            const provider = document.getElementById('adminAiProvider')?.value || 'none';
-            const endpoint = (document.getElementById('adminAiEndpoint')?.value || '').trim();
-            const model = (document.getElementById('adminAiModel')?.value || '').trim();
-            const apiKey = (document.getElementById('adminAiKey')?.value || '').trim();
+            const defaultModel = (document.getElementById('adminDefaultAiModel')?.value || 'app-ai');
+            const geminiKey = (document.getElementById('adminGeminiApiKey')?.value || '').trim();
+            const proxyUrl = (document.getElementById('adminProxyUrlInput')?.value || '').trim();
 
-            // Save full local config (including optional API key strictly in localStorage only)
+            // Save local config (API key stays strictly in localStorage, NEVER published)
             try {
-                localStorage.setItem(APPAI_CFG_KEY, JSON.stringify({ buddyUrl, provider, endpoint, model, apiKey }));
+                localStorage.setItem(APPAI_CFG_KEY, JSON.stringify({
+                    buddyUrl,
+                    provider: geminiKey ? 'gemini' : 'none',
+                    endpoint: proxyUrl,
+                    model: 'gemini-2.5-flash',
+                    apiKey: geminiKey
+                }));
+            } catch (e) {}
+            try {
+                localStorage.setItem('ci3d_app_ai_chat_cfg_v2', JSON.stringify({
+                    selectedModel: defaultModel,
+                    geminiKey,
+                    customEndpoint: proxyUrl
+                }));
             } catch (e) {}
 
-            // Save public Buddy Connect URL into overrides so Publish shares it with all users (NEVER apiKey!)
-            state.overrides.appAiConfig = { buddyUrl };
+            // Save ONLY public config into overrides so Publish shares Proxy URL with team (NEVER apiKey!)
+            state.overrides.appAiConfig = { buddyUrl, defaultModel, proxyUrl };
             persistOverrides();
             renderPublishPanel();
+            updateGeminiApiBadge();
             closeAppAiAdminModal();
-            showToast('บันทึกการตั้งค่า APP AI เรียบร้อยแล้วค่ะ');
+            showToast('บันทึกการตั้งค่า Gemini API เรียบร้อยแล้วค่ะ');
         }
 
         function resetAppAiAdminSettings() {
             localStorage.removeItem(APPAI_CFG_KEY);
+            localStorage.removeItem('ci3d_app_ai_chat_cfg_v2');
             delete state.overrides.appAiConfig;
             persistOverrides();
             renderPublishPanel();
+            updateGeminiApiBadge();
             closeAppAiAdminModal();
-            showToast('คืนค่าเริ่มต้น APP AI แล้วค่ะ');
+            showToast('ล้างการตั้งค่า Gemini API แล้วค่ะ');
         }
 
         function openGhConfigModal() {
@@ -5003,7 +5350,11 @@
             renderSidebar();
             renderProductWorkspace();
             updatePublishIndicators();
+            updateGeminiApiBadge();
             lucide.createIcons();
+            if (window.location.hash === '#gemini-api') {
+                setTimeout(() => openAppAiAdminModal(), 120);
+            }
         }
 
         function initAdminAuthGate() {

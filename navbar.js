@@ -308,7 +308,7 @@ function renderNavbar(basePath) {
         .brand.brand-c1 .c1-sub {
             font-family: 'IBM Plex Mono', monospace;
             font-size: 10.5px;
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: 0.22em;
             color: #475569;
             padding-top: 1px;
@@ -359,7 +359,7 @@ function renderNavbar(basePath) {
             background: transparent;
             font-family: 'Prompt', sans-serif;
             font-size: 13px !important;
-            font-weight: 500;
+            font-weight: 400;
             color: #475569;
             display: inline-flex;
             align-items: center;
@@ -394,7 +394,7 @@ function renderNavbar(basePath) {
         .top-nav .nav-links li.dropdown.open > button.dropbtn.active {
             background-color: rgba(37, 99, 235, 0.10);
             color: #1d4ed8;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         [data-theme="dark"] .top-nav .nav-links li > a.dropbtn,
@@ -496,7 +496,7 @@ function renderNavbar(basePath) {
             cursor: pointer;
             font-family: 'Prompt', sans-serif;
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: 0.04em;
             line-height: 1;
             white-space: nowrap;
@@ -643,7 +643,7 @@ function renderNavbar(basePath) {
 
         .top-nav .dropdown-content .dropdown-header {
             font-size: 10.5px;
-            font-weight: 600;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.6px;
             color: var(--text-muted);
@@ -666,7 +666,7 @@ function renderNavbar(basePath) {
             border-radius: 9px;
             border-bottom: none !important;
             font-size: 13px !important;
-            font-weight: 500 !important;
+            font-weight: 400 !important;
             line-height: 1.35;
             color: var(--text-main) !important;
             text-decoration: none !important;
@@ -690,7 +690,7 @@ function renderNavbar(basePath) {
             border-radius: 6px;
             background: rgba(37, 99, 235, 0.1);
             color: var(--accent-color);
-            font-weight: 600;
+            font-weight: 500;
             white-space: nowrap;
         }
 
@@ -782,7 +782,7 @@ function renderNavbar(basePath) {
 
         .profile-item-title {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             line-height: 1.25;
             display: flex;
@@ -800,7 +800,7 @@ function renderNavbar(basePath) {
 
         .profile-mode-dot {
             font-size: 10px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 1px 6px;
             border-radius: 999px;
             background: rgba(37, 99, 235, 0.12);
@@ -883,7 +883,7 @@ function renderNavbar(basePath) {
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
             font-size: 13.5px;
-            font-weight: 600;
+            font-weight: 500;
             text-align: left;
             cursor: pointer;
             text-decoration: none !important;
@@ -936,7 +936,7 @@ function renderNavbar(basePath) {
 
         .mobile-acc-group-title {
             font-size: 10.5px;
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: 0.4px;
             color: var(--text-muted);
             padding: 6px 10px 3px;
@@ -1017,7 +1017,7 @@ function renderNavbar(basePath) {
 
         .ci3d-admin-title {
             font-size: 15.5px;
-            font-weight: 700;
+            font-weight: 600;
             line-height: 1.25;
         }
 
@@ -1129,7 +1129,7 @@ function renderNavbar(basePath) {
             border-radius: 9px;
             font-family: 'Prompt', sans-serif;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             border: 1px solid transparent;
             transition: all 0.16s ease;
@@ -1169,7 +1169,7 @@ function renderNavbar(basePath) {
             padding: 8px 10px;
             border-radius: 8px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 400;
             color: var(--text-main);
             transition: background-color 0.15s ease, color 0.15s ease;
         }
@@ -1188,7 +1188,7 @@ function renderNavbar(basePath) {
 
         .mobile-acc-badge {
             font-size: 10px;
-            font-weight: 600;
+            font-weight: 500;
             padding: 2px 7px;
             border-radius: 6px;
             background: rgba(37, 99, 235, 0.1);
@@ -1760,11 +1760,11 @@ function renderNavbar(basePath) {
         });
     }
 
-    // Auto-load Floating APP.AI Chat Drawer Widget across public pages
+    // Auto-load Floating Gemini Chat Drawer Widget across public pages
     if (!document.getElementById('ci3d-ai-chat-widget-loader')) {
         const wScript = document.createElement('script');
         wScript.id = 'ci3d-ai-chat-widget-loader';
-        wScript.src = basePath + 'app-ai-chat-widget.js?v=20261214_v3';
+        wScript.src = basePath + 'app-ai-chat-widget.js?v=20261214_v11';
         wScript.defer = true;
         document.body.appendChild(wScript);
     }

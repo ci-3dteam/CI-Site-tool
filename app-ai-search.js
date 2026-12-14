@@ -950,12 +950,16 @@
     window.openAppAiPortal = function (copyQuery) {
         const input = document.getElementById('aiSearchInput');
         const q = (input ? input.value : lastQuery).trim();
+        if (typeof window.openAppAiChat === 'function') {
+            window.openAppAiChat(copyQuery && q ? q : '');
+            return;
+        }
         if (copyQuery && q) {
             const topRefs = lastResults.slice(0, 3).map(r => `- ${r.entry.productName}: ${r.entry.title} (${r.entry.url})`).join('\n');
             const payload = topRefs
                 ? `${q}\n\nข้อมูลอ้างอิงจาก CI-3D Tools:\n${topRefs}`
                 : q;
-            window.appAiCopy(null, payload, 'คัดลอกคำถามแล้ว วางถามต่อใน Buddy Connect ได้เลยค่ะ');
+            window.appAiCopy(null, payload, 'คัดลอกคำถามแล้ว วางถามต่อใน APP AI ได้เลยค่ะ');
         }
         if (typeof window.openAppAiPopup === 'function') {
             window.openAppAiPopup();
@@ -964,124 +968,6 @@
         }
     };
 
-    window.testKnowledgeApi = async function () {
-        const st = document.getElementById('aiApiStatusMsg');
-        if (st) st.textContent = 'กำลังตรวจสอบ...';
-        try {
-            const r = await fetch(LIVE_KNOWLEDGE_API + '?t=' + Date.now(), { cache: 'no-store' });
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            const j = await r.json();
-            const pCnt = (j.products || []).length;
-            const lCnt = (j.totals && j.totals.linksAndResources) || 0;
-            const fCnt = (j.totals && j.totals.faqs) || 0;
-            if (st) st.innerHTML = `<span style="color:#059669;font-weight:600;">✓ ออนไลน์ปกติ (200 OK) · ${pCnt} สินค้า · ${lCnt} ลิงก์ · ${fCnt} FAQ</span>`;
-        } catch (e) {
-            if (st) st.innerHTML = `<span style="color:#dc2626;font-weight:600;">✗ เชื่อมต่อไม่ได้ (${esc(e.message)})</span>`;
-        }
-    };
-
-    window.openAppAiSettings = function () {
-        let modal = document.getElementById('appAiSettingsModal');
-        if (!modal) {
-            modal = document.createElement('div');
-            modal.id = 'appAiSettingsModal';
-            modal.className = 'ai-modal-backdrop';
-            modal.innerHTML = `
-                <div class="ai-modal-card" role="dialog" aria-modal="true" aria-label="ตั้งค่าเชื่อมต่อ APP AI / Buddy Connect">
-                    <div class="ai-modal-head">
-                        <h3>ตั้งค่าเชื่อมต่อ APP AI &amp; Buddy Connect</h3>
-                        <button type="button" class="ai-top-icon-btn" onclick="window.closeAppAiSettings()">&times;</button>
-                    </div>
-                    <p class="ai-modal-desc">ผูกปุ่ม <strong>APP AI ↗</strong> บนหน้าแรกเข้ากับห้องแชต <strong>Buddy Connect (CI-3D Software Tools)</strong> ของคุณโดยตรง พร้อมคัดลอก URL API ให้ Buddy Connect อ่านข้อมูลจากเว็บนี้แบบเรียลไทม์ค่ะ</p>
-
-                    <div class="ai-field">
-                        <label>ลิงก์ห้องแชต Buddy Connect ของฉัน (URL ปุ่ม APP AI ↗)</label>
-                        <input type="url" id="aiCfgBuddyUrl" placeholder="https://ai.applicad.app/chat/agent/229">
-                    </div>
-
-                    <div class="ai-field" style="background:var(--search-bg);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
-                        <label style="margin-bottom:6px;">Knowledge API Endpoint (สำหรับใส่ใน Buddy Connect)</label>
-                        <div style="display:flex;gap:6px;align-items:center;">
-                            <input type="text" readonly value="${LIVE_KNOWLEDGE_API}" style="font-size:11.5px;background:var(--card-bg);padding:6px 9px;">
-                            <button type="button" class="ai-act-copy" onclick="window.appAiCopy(event, '${LIVE_KNOWLEDGE_API}', 'คัดลอก URL API แล้ว')">คัดลอก</button>
-                            <button type="button" class="ai-act-copy" onclick="window.testKnowledgeApi()">ทดสอบ</button>
-                        </div>
-                        <div id="aiApiStatusMsg" style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">กด "ทดสอบ" เพื่อเช็กสถานะ 200 OK ของ API ออนไลน์</div>
-                    </div>
-
-                    <div class="ai-field">
-                        <label>โหมดสรุปคำตอบอัตโนมัติบนหน้าแรก</label>
-                        <select id="aiCfgProvider" onchange="window.toggleAiCfgFields()">
-                            <option value="none">APP AI Smart Search (ค้นลึก 354 รายการ — ไม่ต้องใช้ Key)</option>
-                            <option value="openai">APP AI / OpenAI-Compatible API</option>
-                            <option value="gemini">Google Gemini API</option>
-                        </select>
-                    </div>
-                    <div id="aiCfgEndpointWrap" class="ai-field" style="display:none;">
-                        <label>API Endpoint URL</label>
-                        <input type="url" id="aiCfgEndpoint" placeholder="https://api.openai.com/v1/chat/completions">
-                    </div>
-                    <div id="aiCfgKeyWrap" class="ai-field" style="display:none;">
-                        <label>API Key (เก็บเฉพาะในเครื่องนี้ผ่าน LocalStorage)</label>
-                        <input type="password" id="aiCfgKey" placeholder="วาง API Key...">
-                    </div>
-                    <div id="aiCfgModelWrap" class="ai-field" style="display:none;">
-                        <label>ชื่อโมเดล (Model)</label>
-                        <input type="text" id="aiCfgModel" placeholder="gemini-2.5-flash หรือ gpt-4o-mini">
-                    </div>
-                    <div class="ai-modal-foot">
-                        <button type="button" class="ai-act-link" style="cursor:pointer;" onclick="window.openAppAiPortal(false)">เปิด Buddy Connect ↗</button>
-                        <div style="display:flex;gap:8px;">
-                            <button type="button" class="ai-act-copy" onclick="window.closeAppAiSettings()">ยกเลิก</button>
-                            <button type="button" class="ai-act-link primary" style="cursor:pointer;" onclick="window.saveAppAiSettings()">บันทึกการตั้งค่า</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            modal.addEventListener('click', function (e) {
-                if (e.target === modal) window.closeAppAiSettings();
-            });
-            document.body.appendChild(modal);
-        }
-
-        const cfg = getApiConfig();
-        document.getElementById('aiCfgBuddyUrl').value = cfg.buddyUrl || DEFAULT_APPAI_URL;
-        document.getElementById('aiCfgProvider').value = cfg.provider || 'none';
-        document.getElementById('aiCfgEndpoint').value = cfg.endpoint || '';
-        document.getElementById('aiCfgKey').value = cfg.apiKey || '';
-        document.getElementById('aiCfgModel').value = cfg.model || '';
-        window.toggleAiCfgFields();
-        modal.classList.add('open');
-    };
-
-    window.toggleAiCfgFields = function () {
-        const p = document.getElementById('aiCfgProvider').value;
-        document.getElementById('aiCfgEndpointWrap').style.display = (p === 'openai') ? 'block' : 'none';
-        document.getElementById('aiCfgKeyWrap').style.display = (p !== 'none') ? 'block' : 'none';
-        document.getElementById('aiCfgModelWrap').style.display = (p !== 'none') ? 'block' : 'none';
-        const mInput = document.getElementById('aiCfgModel');
-        if (p === 'gemini' && !mInput.value) mInput.placeholder = 'gemini-2.5-flash';
-        if (p === 'openai' && !mInput.value) mInput.placeholder = 'gpt-4o-mini';
-    };
-
-    window.closeAppAiSettings = function () {
-        const modal = document.getElementById('appAiSettingsModal');
-        if (modal) modal.classList.remove('open');
-    };
-
-    window.saveAppAiSettings = function () {
-        const buddyUrl = (document.getElementById('aiCfgBuddyUrl').value || '').trim() || DEFAULT_APPAI_URL;
-        const provider = document.getElementById('aiCfgProvider').value;
-        const endpoint = document.getElementById('aiCfgEndpoint').value.trim();
-        const apiKey = document.getElementById('aiCfgKey').value.trim();
-        const model = document.getElementById('aiCfgModel').value.trim();
-        saveApiConfig({ buddyUrl, provider, endpoint, apiKey, model });
-        window.closeAppAiSettings();
-        showToast('บันทึกการตั้งค่า APP AI / Buddy Connect แล้วค่ะ');
-        if (lastQuery) {
-            renderPanel(lastQuery, lastResults, true);
-        }
-    };
 
     // Public entry point called from index.html
     window.runAppAiSearch = function (query, triggerLiveApi) {

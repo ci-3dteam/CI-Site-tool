@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Exact official PicPick 4 cascading diagonal color bars -->
+  <polygon points="8,14 33,14 91,186 66,186" fill="#D85A3F"/>
+  <polygon points="53,14 78,14 125,151 100,151" fill="#EC9043"/>
+  <polygon points="99,14 124,14 159,115 134,115" fill="#6B9E8E"/>
+  <polygon points="144,14 169,14 192,80 167,80" fill="#447FBD"/>
+</svg>
