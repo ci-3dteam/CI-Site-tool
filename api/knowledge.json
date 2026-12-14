@@ -156,350 +156,350 @@
       "resources": {
         "install": [
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 29 Professional",
             "description": "Installer v29.0.0 INT",
             "label": "macOS",
             "url": "https://app-service.synology.me:8080/sharing/VtFoCJs76"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 29 Professional (Windows)",
             "description": "Installer v29.0.0 INT",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/JMJBwHaed"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 29 Tech Preview",
             "description": "Installer v29.0.0 INT (รุ่นทดสอบล่าสุด)",
             "label": "Windows",
             "url": "https://dl.graphisoft.com/tech-preview/29/INT/Archicad-29.0.0-Technology-Preview-INT.exe"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 28 Tech Preview",
             "description": "Installer v28.0.0 INT (รุ่นทดสอบ)",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/xI7GUibRE"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 28 Professional",
             "description": "Full Version รองรับ Teamwork",
             "label": "macOS",
             "url": "https://app-service.synology.me:8080/sharing/1ezzsu7Gj"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 28 Professional (Windows)",
             "description": "Full Version รองรับ Teamwork",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/oq3fVARkP"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 28 Solo",
             "description": "Standalone สำหรับใช้งานเดี่ยว",
             "label": "macOS",
             "url": "https://app-service.synology.me:8080/sharing/gxqOhIIRU"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 28 Solo (Windows)",
             "description": "Standalone สำหรับใช้งานเดี่ยว",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/Q75wUNyau"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 27 Professional (Build 3001)",
             "description": "ตัวติดตั้งหลัก Full Version รองรับ Teamwork",
             "label": "macOS",
             "url": "https://app-service.synology.me:8080/sharing/UOCInrfNn"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 27 Professional (Build 3001) (Windows)",
             "description": "ตัวติดตั้งหลัก Full Version รองรับ Teamwork",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/Kq0W2rTLF"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC27 Pro Update 27.2.1 Hotfix",
             "description": "แพตช์ล่าสุดสำหรับ Archicad 27 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/t0CVeFHaA"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC27 Pro Update 27.2.0",
             "description": "แพตช์อัปเดตสำหรับ Archicad 27 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/A6Nh8Exkc"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC27 Pro Update 27.2.0 (Build 5003)",
             "description": "แพตช์ Archicad 27 Pro Build 5003",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/snwUtjlKP"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 27 Solo (Build 3002)",
             "description": "ตัวติดตั้งหลัก Standalone สำหรับใช้งานเดี่ยว",
             "label": "macOS",
             "url": "https://app-service.synology.me:8080/sharing/z1cDM3g9o"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 27 Solo (Build 3002) (Windows)",
             "description": "ตัวติดตั้งหลัก Standalone สำหรับใช้งานเดี่ยว",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/g46fAcsiC"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC27 Solo Update 27.2.1 Hotfix",
             "description": "แพตช์ล่าสุดสำหรับ Archicad 27 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/lLBeXqRRg"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC27 Solo Update 27.2.0 (Build 5004)",
             "description": "แพตช์ Archicad 27 Solo Build 5004",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/dBTxTsKDs"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC27 Solo Update 27.1.2 Hotfix",
             "description": "แพตช์แก้บั๊ก Archicad 27 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/Fv9JpT7i9"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC27 Solo Update 27.1.0",
             "description": "แพตช์อัปเดต Archicad 27 Solo 27.1.0",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/F7vjfTLiQ"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 26 Professional (Build 3001)",
             "description": "ตัวติดตั้งหลัก Archicad 26 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/WB3ZzGtTi"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC26 Pro Update 7004",
             "description": "แพตช์ล่าสุดสำหรับ Archicad 26 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/Pf4UOqva1"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC26 Pro Update 5002",
             "description": "แพตช์อัปเดต Archicad 26 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/9ucHypJQg"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC26 Pro Update 4019",
             "description": "แพตช์อัปเดต Archicad 26 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/1tz5Frqsn"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 26 Solo (Build 3003)",
             "description": "ตัวติดตั้งหลัก Archicad 26 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/45BpQZMPW"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC26 Solo Update 7006",
             "description": "แพตช์ล่าสุดสำหรับ Archicad 26 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/E5VohOyBJ"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC26 Solo Update 5004",
             "description": "แพตช์อัปเดต Archicad 26 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/MmFhuIEDn"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC26 Solo Update 4020",
             "description": "แพตช์อัปเดต Archicad 26 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/3XKcWpn9P"
           },
           {
-            "group": "โปรแกรมหลัก (Archicad)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "BIMcloud Server (2023–2024)",
             "description": "ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/3PJPP1eSi"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 25 Professional (Build 4013)",
             "description": "ตัวติดตั้งหลัก Archicad 25 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/dqpFKr8Oi"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC25 Pro Update 7000",
             "description": "แพตช์อัปเดตสำหรับ Archicad 25 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/zAU0XoacS"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 25 Solo (Build 4014)",
             "description": "ตัวติดตั้งหลัก Archicad 25 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/YSTW0KHxK"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC25 Solo Update 7001",
             "description": "แพตช์อัปเดตสำหรับ Archicad 25 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/pQEZGI7MD"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 24 Professional (Build 3008)",
             "description": "ตัวติดตั้งหลัก Archicad 24 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/soxIv5zj4"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC24 Pro Update 7000",
             "description": "แพตช์อัปเดตสำหรับ Archicad 24 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/Glu7XOLBy"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 24 Solo (Build 3010)",
             "description": "ตัวติดตั้งหลัก Archicad 24 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/CFzANSS8u"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC24 Solo Update 7001",
             "description": "แพตช์อัปเดตสำหรับ Archicad 24 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/TU40G5Cdn"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 23 Professional (Build 3003)",
             "description": "ตัวติดตั้งหลัก Archicad 23 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/Lx1XWPLmX"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC23 Pro Update 7000",
             "description": "แพตช์อัปเดตสำหรับ Archicad 23 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/hUSLQpFZ3"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 23 Solo (Build 3005)",
             "description": "ตัวติดตั้งหลัก Archicad 23 Solo (Win / macOS)",
             "label": "macOS",
             "url": "https://app-service.synology.me:8080/sharing/Bn7jRn6uY"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 23 Solo (Build 3005) (Windows)",
             "description": "ตัวติดตั้งหลัก Archicad 23 Solo (Win / macOS)",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/9BeU9m90V"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC23 Solo Update 7001",
             "description": "แพตช์อัปเดตสำหรับ Archicad 23 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/wWH0wG7hJ"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 22 Professional (Build 3006)",
             "description": "ตัวติดตั้งหลัก Archicad 22 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/psucj8Io5"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 21 Professional (Build 3005)",
             "description": "ตัวติดตั้งหลัก Archicad 21 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/Ns17WUVQE"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 20 Professional",
             "description": "ตัวติดตั้งหลัก Win Build 3012 / macOS 3016",
             "label": "macOS",
             "url": "https://app-service.synology.me:8080/sharing/jxu3g3bzE"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 20 Professional (Windows)",
             "description": "ตัวติดตั้งหลัก Win Build 3012 / macOS 3016",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/t6A2OTS7o"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 19 Professional (Build 3003)",
             "description": "ตัวติดตั้งหลัก Archicad 19 Professional",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/utei41nRh"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 19 Solo (Build 3009)",
             "description": "ตัวติดตั้งหลัก Archicad 19 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/jYH5t1BJx"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "AC19 Solo Update 9008",
             "description": "แพตช์อัปเดตสำหรับ Archicad 19 Solo",
             "label": "Windows",
             "url": "https://app-service.synology.me:8080/sharing/XeoYyvOgV"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 18 · ขอตัวติดตั้ง",
             "description": "แจ้งรุ่น 18 ภาษา และระบบปฏิบัติการกับ Graphisoft เพื่อขอลิงก์หากยังมีไฟล์",
             "label": "วิธีขอลิงก์",
             "url": "https://support.graphisoft.com/hc/en-us/articles/33248861383569-Where-can-I-download-Archicad-and-Archicad-Updates"
           },
           {
-            "group": "Archicad รุ่นเดิม (v17–v25)",
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 17 Solo (Folder)",
             "description": "โฟลเดอร์ตัวติดตั้งหลัก Archicad 17 Solo",
             "label": "เปิดโฟลเดอร์",

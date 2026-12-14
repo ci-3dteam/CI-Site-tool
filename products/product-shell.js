@@ -357,7 +357,10 @@
                 </header>
 
                 <div class="layout-grid">
-                    <aside class="sidebar">
+                    <aside class="sidebar hscroll-shell">
+                        <button type="button" class="sidebar-scroll-btn left" aria-label="เลื่อนซ้าย" onclick="document.getElementById('sidebarMenu')?.scrollBy({left:-180,behavior:'smooth'})">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
                         <ul class="sidebar-menu" id="sidebarMenu">
                             <li>
                                 <a href="#tab-details" class="active" data-tab="tab-details">
@@ -401,6 +404,9 @@
                                 </a>
                             </li>
                         </ul>
+                        <button type="button" class="sidebar-scroll-btn right" aria-label="เลื่อนขวา" onclick="document.getElementById('sidebarMenu')?.scrollBy({left:180,behavior:'smooth'})">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
                     </aside>
 
                     <main class="content-area">
@@ -581,17 +587,37 @@
         return [];
     }
 
+    function buildCopyPayload(entry, defaultBtnLabel) {
+        const title = String(entry.title || '').trim();
+        const url1 = String(entry.url || '').trim();
+        const url2 = String(entry.url2 || '').trim();
+        const label1 = String(entry.btnLabel || defaultBtnLabel || '').trim();
+        const label2 = String(entry.btnLabel2 || '').trim();
+        const lines = [];
+        if (title) lines.push(title);
+        if (url2) {
+            lines.push(label2 ? `${label2} : ${url2}` : url2);
+            if (url1) lines.push(label1 ? `${label1} : ${url1}` : url1);
+        } else if (url1) {
+            const genericRe = /^(ดาวน์โหลด|ดาวน์โหลดไฟล์|ดาวน์โหลด pdf|เปิดลิงก์|เปิดคู่มือ|เปิดเอกสาร|เปิดไฟล์|เปิด pdf|เปิดเว็บ|เปิดดู|ดูเพิ่มเติม|ดูคู่มือ|เข้าชมเว็บไซต์|เข้าใช้งาน|download|download file|open|open link|open pdf|open guide|open manual|open document|view|visit)$/i;
+            if (entry.btnLabel && !genericRe.test(label1)) {
+                lines.push(`${label1} : ${url1}`);
+            } else {
+                lines.push(url1);
+            }
+        }
+        return lines.join('\n');
+    }
+
     function renderSubItemRow(sub, defaultBtnLabel, copyLabel) {
         const btn1Label = sub.btnLabel || defaultBtnLabel;
         const btn1Cls = sub.btnPrimary ? 'dl-mini-btn primary' : 'dl-mini-btn';
         const btn2Html = sub.url2
             ? `<a href="${escapeHtml(sub.url2)}" target="_blank" rel="noopener" class="${sub.btn2Primary ? 'dl-mini-btn primary' : 'dl-mini-btn'}">${escapeHtml(sub.btnLabel2)}</a>`
             : '';
-        const copyPayload = sub.url2
-            ? `${sub.title}\n${sub.btnLabel2} : ${sub.url2}\n${btn1Label} : ${sub.url}`
-            : sub.url;
+        const copyPayload = buildCopyPayload(sub, defaultBtnLabel);
         return `
-            <div class="dl-ver-item" data-subsearch="${escapeAttr((sub.title + ' ' + (sub.sub || '') + ' ' + btn1Label + ' ' + (sub.btnLabel2 || '')).toLowerCase())}">
+            <div class="dl-ver-item" data-subsearch="${escapeHtml((sub.title + ' ' + (sub.sub || '') + ' ' + btn1Label + ' ' + (sub.btnLabel2 || '')).toLowerCase())}">
                 <div class="dl-ver-info">
                     <div class="dl-ver-title">${sub.latest ? '<span class="dl-latest-dot" aria-hidden="true"></span>' : ''}<span>${escapeHtml(sub.title)}</span></div>
                     ${sub.sub ? `<div class="dl-ver-sub">${escapeHtml(sub.sub)}</div>` : ''}
@@ -599,7 +625,7 @@
                 <div class="dl-ver-actions">
                     <a href="${escapeHtml(sub.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
                     ${btn2Html}
-                    <button type="button" class="dl-mini-copy" title="${escapeAttr(copyLabel)}" aria-label="${escapeAttr(copyLabel)}" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">${COPY_ICON}</button>
+                    <button type="button" class="dl-mini-copy" title="${escapeAttr(copyLabel)}" aria-label="${escapeAttr(copyLabel)}" data-copy="${escapeHtml(copyPayload)}" onclick="copyToClipboard(event, this.dataset.copy)">${COPY_ICON}</button>
                 </div>
             </div>
         `;
@@ -612,15 +638,21 @@
         const btn2Html = item.url2
             ? `<a href="${escapeHtml(item.url2)}" target="_blank" rel="noopener" class="${item.btn2Primary ? 'btn-pill btn-os-primary' : 'btn-pill'}">${escapeHtml(item.btnLabel2)}</a>`
             : '';
-        const copyPayload = item.url2
-            ? `${item.title}\n${item.btnLabel2} : ${item.url2}\n${btn1Label} : ${item.url}`
-            : item.url;
+        const copyPayload = buildCopyPayload(item, defaultBtnLabel);
         const hasDrawer = Array.isArray(item.subItems) && item.subItems.length > 0;
-        const actionsHtml = hasDrawer ? '' : `
+        const isCollapsible = hasDrawer && Boolean(item.collapsible);
+        const isDefaultOpen = hasDrawer ? (isCollapsible ? Boolean(item.defaultOpen) : true) : false;
+        const toggleText = item.drawerLabel
+            || (currentLang === 'th' ? `${item.subItems?.length || 0} รายการ` : `${item.subItems?.length || 0} ${item.subItems?.length === 1 ? 'item' : 'items'}`);
+        const actionsHtml = isCollapsible ? `
+                <button type="button" class="dl-drawer-toggle" aria-expanded="${isDefaultOpen ? 'true' : 'false'}" onclick="toggleInstallDrawer(this)">
+                    <span>${escapeHtml(toggleText)}</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </button>` : hasDrawer ? '' : `
                 <div class="row-actions">
                     <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
                     ${btn2Html}
-                    <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">
+                    <button type="button" class="copy-btn" data-copy="${escapeHtml(copyPayload)}" onclick="copyToClipboard(event, this.dataset.copy)">
                         ${COPY_ICON}
                         <span>${escapeHtml(copyLabel)}</span>
                     </button>
@@ -654,8 +686,12 @@
             `
             : '';
 
+        const wrapCls = ['dl-card-wrap'];
+        if (isCollapsible) wrapCls.push('dl-collapsible');
+        if (isDefaultOpen) wrapCls.push('open');
+
         return `
-            <div class="dl-card-wrap open" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
+            <div class="${wrapCls.join(' ')}" data-has-drawer="1" data-default-open="${isDefaultOpen ? 'true' : 'false'}" data-expanded="${isDefaultOpen ? 'true' : 'false'}" data-card-id="${escapeAttr(item.id || '')}">
                 ${rowHtml}
                 <div class="dl-drawer">
                     <div class="dl-ver-grid">
@@ -665,6 +701,85 @@
                 </div>
             </div>
         `;
+    }
+
+    function groupVersionedInstallCards(tabKey, group) {
+        const items = group.items || [];
+        if (tabKey !== 'install' || items.length < 2) return items;
+        const isTh = currentLang === 'th';
+
+        if (group.id === 'legacy' && items.length >= 4 && !items.some(i => i.subItems?.length)) {
+            const subItems = items.map((it, idx) => ({ ...it, sub: it.desc || it.sub, latest: idx === 0 }));
+            return [{
+                id: 'legacy_box_' + (CFG.slug || 'prod'),
+                title: group.title || (isTh ? 'รุ่นเดิม (Legacy)' : 'Legacy Versions'),
+                desc: isTh ? `รวมตัวติดตั้งรุ่นเดิม ${subItems.length} เวอร์ชัน` : `${subItems.length} legacy versions`,
+                img: items[0].img,
+                logoType: items[0].logoType,
+                drawerLabel: isTh ? `${subItems.length} เวอร์ชัน` : `${subItems.length} versions`,
+                collapsible: true,
+                defaultOpen: true,
+                subItems
+            }];
+        }
+
+        const matchFamily = (title) => {
+            const t = String(title || '').trim();
+            let m;
+            if ((m = /^(GstarCAD\s+20\d{2})\b/i.exec(t))) return { key: m[1].toLowerCase(), title: m[1] };
+            if (/^CADprofi\s+20\d{2}\b/i.test(t)) return { key: 'cadprofi', title: 'CADprofi', isVerList: true };
+            if (/^Prota\s+Steel\s+Viewer\s+20\d{2}\b/i.test(t)) return { key: 'prota-steel-viewer', title: 'Prota Steel Viewer', isVerList: true };
+            if (/^ProtaBIM\s+for\s+Revit\s+20\d{2}\b/i.test(t)) return { key: 'protabim-revit', title: 'ProtaBIM for Revit', isVerList: true };
+            if (/^D5\s+Render\b/i.test(t)) return { key: 'd5-render', title: 'D5 Render', isVerList: true };
+            if (/^(?:Chaos\s+)?Enscape\b/i.test(t)) return { key: 'enscape', title: 'Chaos Enscape', isVerList: true };
+            if (/^Artlantis\s+2021\b/i.test(t)) return { key: 'artlantis-2021', title: 'Artlantis 2021' };
+            if (/^SketchUp\s+(?:Pro|Studio)\s+2024\b/i.test(t)) return { key: 'sketchup-2024', title: 'SketchUp Pro 2024' };
+            if (/^SketchUp\s+(?:Pro|Studio)\s+2023\b/i.test(t)) return { key: 'sketchup-2023', title: 'SketchUp 2023' };
+            return null;
+        };
+
+        const buckets = new Map();
+        const order = [];
+        for (const item of items) {
+            if (item.subItems?.length || item.subResources?.length) {
+                order.push({ single: item });
+                continue;
+            }
+            const fam = matchFamily(item.title);
+            if (!fam) {
+                order.push({ single: item });
+                continue;
+            }
+            if (!buckets.has(fam.key)) {
+                buckets.set(fam.key, { fam, list: [] });
+                order.push({ key: fam.key });
+            }
+            buckets.get(fam.key).list.push(item);
+        }
+
+        const cards = [];
+        let firstBoxDone = false;
+        for (const entry of order) {
+            if (entry.single) { cards.push(entry.single); continue; }
+            const { fam, list } = buckets.get(entry.key);
+            if (list.length < 2) { cards.push(list[0]); continue; }
+            const subItems = list.map((it, idx) => ({ ...it, sub: it.desc || it.sub, latest: idx === 0 }));
+            const unit = fam.isVerList ? (isTh ? 'เวอร์ชัน' : 'versions') : (isTh ? 'รายการ' : 'items');
+            const openNow = !firstBoxDone || !!fam.isVerList;
+            firstBoxDone = true;
+            cards.push({
+                id: 'verbox_' + fam.key,
+                title: fam.title,
+                desc: isTh ? `รวม ${subItems.length} ${unit}` : `${subItems.length} ${unit}`,
+                img: list[0].img,
+                logoType: list[0].logoType,
+                drawerLabel: `${subItems.length} ${unit}`,
+                collapsible: true,
+                defaultOpen: openNow,
+                subItems
+            });
+        }
+        return cards;
     }
 
     function renderGroupedTabSection(tabKey, sectionId, dataObj, fallbackHeading, defaultBtnLabel, copyLabel) {
@@ -714,7 +829,7 @@
                                 <span class="dl-group-pill ${escapeHtml(col)}">${(group.items || []).length} ${escapeHtml(unitLabel)}</span>
                             </div>
                             <div class="list-wrapper">
-                                ${(group.items || []).map(item => renderGroupedCard(item, defaultBtnLabel, copyLabel)).join('')}
+                                ${groupVersionedInstallCards(tabKey, group).map(item => renderGroupedCard(item, defaultBtnLabel, copyLabel)).join('')}
                             </div>
                         </div>
                     `;
@@ -729,6 +844,7 @@
         const wrap = btn.closest('.dl-card-wrap');
         if (!wrap) return;
         const isOpen = wrap.classList.toggle('open');
+        wrap.dataset.expanded = String(isOpen);
         btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
@@ -855,7 +971,13 @@
                 if (!filter) {
                     wrap.style.display = 'block';
                     subEls.forEach(se => { se.style.display = 'flex'; });
-                    if (hasDrawer) wrap.classList.add('open');
+                    if (hasDrawer) {
+                        const toggle = wrap.querySelector('.dl-drawer-toggle');
+                        const fallback = wrap.dataset.defaultOpen !== 'false';
+                        const expanded = !toggle || (wrap.dataset.expanded ? wrap.dataset.expanded === 'true' : fallback);
+                        wrap.classList.toggle('open', expanded);
+                        toggle?.setAttribute('aria-expanded', String(expanded));
+                    }
                     visibleCount++;
                 } else {
                     const mainMatch = mainText.indexOf(filter) > -1;
@@ -887,6 +1009,91 @@
         target.classList.remove('jump-highlight');
         void target.offsetWidth;
         target.classList.add('jump-highlight');
+    }
+
+
+    function enableHorizontalDragScroll(el) {
+        if (!el || el.dataset.hdragBound === '1') return;
+        el.dataset.hdragBound = '1';
+        let isDown = false, startX = 0, startScroll = 0, dragged = false;
+
+        const syncOverflow = () => {
+            const overflows = el.scrollWidth > el.clientWidth + 2;
+            el.classList.toggle('is-hscroll', overflows);
+            const canL = overflows && el.scrollLeft > 4;
+            const canR = overflows && (el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+            el.classList.toggle('can-scroll-left', canL);
+            el.classList.toggle('can-scroll-right', canR);
+            const shell = el.closest('.hscroll-shell');
+            if (shell) {
+                shell.classList.toggle('can-scroll-left', canL);
+                shell.classList.toggle('can-scroll-right', canR);
+            }
+        };
+
+        el.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch' || e.button !== 0) return;
+            if (el.scrollWidth <= el.clientWidth + 2) return;
+            isDown = true;
+            dragged = false;
+            startX = e.clientX;
+            startScroll = el.scrollLeft;
+            el.classList.add('is-dragging');
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!isDown) return;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 4) dragged = true;
+            if (dragged) {
+                el.scrollLeft = startScroll - dx;
+                syncOverflow();
+            }
+        });
+
+        const endDrag = () => {
+            if (!isDown) return;
+            isDown = false;
+            el.classList.remove('is-dragging');
+            if (dragged) {
+                el.dataset.justDragged = '1';
+                setTimeout(() => { delete el.dataset.justDragged; }, 90);
+            }
+        };
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+        el.addEventListener('click', (e) => {
+            if (el.dataset.justDragged === '1') {
+                e.preventDefault();
+                e.stopPropagation();
+                delete el.dataset.justDragged;
+            }
+        }, true);
+
+        el.addEventListener('wheel', (e) => {
+            if (el.scrollWidth <= el.clientWidth + 2) return;
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                const prev = el.scrollLeft;
+                el.scrollLeft += e.deltaY;
+                if (el.scrollLeft !== prev) {
+                    e.preventDefault();
+                    syncOverflow();
+                }
+            }
+        }, { passive: false });
+
+        el.addEventListener('scroll', syncOverflow, { passive: true });
+        if (window.ResizeObserver) {
+            new ResizeObserver(syncOverflow).observe(el);
+        }
+        el._syncHScroll = syncOverflow;
+        requestAnimationFrame(syncOverflow);
+    }
+
+    function bindAllHorizontalScrollers(scope) {
+        const rootEl = scope || document;
+        rootEl.querySelectorAll('.sidebar-menu, .dl-sub-tabs, .compare-table-wrap, .link-cat-tabs').forEach(enableHorizontalDragScroll);
     }
 
     function renderPage() {
@@ -1013,6 +1220,7 @@
         const cntTrial = renderGroupedTabSection('trial', 'tab-trial', d.trial, ui.nav.navTrial, ui.downloadBtnLabel, ui.copyLinkBtn);
         const cntDocs = renderGroupedTabSection('docs', 'tab-docs', d.docs, ui.nav.navDocs, ui.downloadBtnLabel, ui.copyLinkBtn);
         const cntSales = renderGroupedTabSection('sales', 'tab-sales', d.sales, ui.nav.navSales, ui.downloadBtnLabel, ui.copyLinkBtn);
+        bindAllHorizontalScrollers(document);
 
         // 6. FAQ Tab
         const faq = d.faq || { heading: ui.nav.navFaq, filterPlaceholder: '', items: [] };

@@ -763,9 +763,12 @@
                 `;
             }
 
+            const genericLabelRe = /^(ดาวน์โหลด|ดาวน์โหลดไฟล์|ดาวน์โหลด pdf|เปิดลิงก์|เปิดคู่มือ|เปิดเอกสาร|เปิดไฟล์|เปิด pdf|เปิดเว็บ|เปิดดู|ดูเพิ่มเติม|ดูคู่มือ|เข้าชมเว็บไซต์|เข้าใช้งาน|download|download file|open|open link|open pdf|open guide|open manual|open document|view|visit)$/i;
             const copyPayload = entry.url2
                 ? `${entry.title}\n${entry.btnLabel2} : ${entry.url2}\n${entry.btnLabel} : ${entry.url}`
-                : entry.url;
+                : (entry.btnLabel && !genericLabelRe.test(String(entry.btnLabel).trim())
+                    ? `${entry.title}\n${entry.btnLabel} : ${entry.url}`
+                    : `${entry.title}\n${entry.url}`);
             const btn2Html = entry.url2
                 ? `<a href="${esc(entry.url2)}" target="_blank" rel="noopener" class="ai-act-link primary">${esc(entry.btnLabel2)}</a>`
                 : '';
@@ -786,7 +789,7 @@
                     <div class="ai-res-actions">
                         <a href="${esc(entry.url)}" target="_blank" rel="noopener" class="ai-act-link ${!entry.url2 ? 'primary' : ''}">${esc(entry.btnLabel)}</a>
                         ${btn2Html}
-                        <button type="button" class="ai-act-copy" onclick="window.appAiCopy(event, '${escAttr(copyPayload)}', 'คัดลอกลิงก์แล้ว')">คัดลอก</button>
+                        <button type="button" class="ai-act-copy" data-copy="${esc(copyPayload)}" onclick="window.appAiCopy(event, this.dataset.copy, 'คัดลอกลิงก์แล้ว')">คัดลอก</button>
                     </div>
                 </div>
             `;

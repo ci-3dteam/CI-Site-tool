@@ -404,9 +404,9 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            overflow-y: hidden;
+            flex-wrap: wrap;
+            overflow-x: visible;
+            overflow-y: visible;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
             background: transparent;
@@ -414,6 +414,13 @@
             border-radius: 0;
             padding: 2px 2px 6px;
             margin-bottom: 14px;
+        }
+        @media (max-width: 640px) {
+            .dl-sub-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
         }
 
         .dl-sub-tabs::-webkit-scrollbar {
@@ -626,10 +633,13 @@
             display: block;
         }
 
-        .legacy-version:not(.open) .dl-drawer { display:none }
-        .legacy-version .dl-ver-item, .legacy-version .dl-ver-actions { flex-wrap:wrap }
-        .legacy-version .dl-ver-info { min-width:0; overflow-wrap:anywhere }
-        .legacy-version .dl-ver-title, .legacy-version .dl-ver-sub { white-space:normal }
+        .legacy-version:not(.open) .dl-drawer,
+        .dl-collapsible:not(.open) .dl-drawer { display: none; }
+        .legacy-version .dl-ver-item, .legacy-version .dl-ver-actions,
+        .dl-collapsible .dl-ver-item, .dl-collapsible .dl-ver-actions { flex-wrap: wrap; }
+        .legacy-version .dl-ver-info, .dl-collapsible .dl-ver-info { min-width: 0; overflow-wrap: anywhere; }
+        .legacy-version .dl-ver-title, .legacy-version .dl-ver-sub,
+        .dl-collapsible .dl-ver-title, .dl-collapsible .dl-ver-sub { white-space: normal; }
         .dl-ver-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3033,6 +3043,68 @@
                 gap: 8px;
             }
         }
+
+        /* Smooth Horizontal Drag-Scroll & Wrap Fix */
+        .is-hscroll {
+            cursor: grab;
+        }
+        .is-hscroll.is-dragging,
+        .is-hscroll.is-dragging * {
+            cursor: grabbing !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+        }
+        .compare-table-wrap {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+        }
+        .sidebar {
+            position: sticky;
+        }
+        .sidebar-scroll-btn {
+            display: none;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 4;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .sidebar-scroll-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        .sidebar-scroll-btn.left { left: 6px; }
+        .sidebar-scroll-btn.right { right: 6px; }
+        @media (max-width: 960px) {
+            .sidebar.hscroll-shell {
+                position: relative;
+                top: auto;
+            }
+            .sidebar.hscroll-shell.can-scroll-left .sidebar-scroll-btn.left,
+            .sidebar.hscroll-shell.can-scroll-right .sidebar-scroll-btn.right {
+                display: inline-flex;
+            }
+            .sidebar-menu {
+                scroll-behavior: auto;
+                padding: 2px 4px;
+            }
+            .sidebar-menu a {
+                flex-shrink: 0;
+                padding: 7px 11px;
+                font-size: 13px;
+            }
+        }
+
     </style>
 </head>
 
@@ -3063,7 +3135,10 @@
         </header>
 
         <div class="layout-grid">
-            <aside class="sidebar">
+            <aside class="sidebar hscroll-shell">
+                <button type="button" class="sidebar-scroll-btn left" aria-label="เลื่อนซ้าย" onclick="document.getElementById('sidebarMenu')?.scrollBy({left:-180,behavior:'smooth'})">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
                 <ul class="sidebar-menu" id="sidebarMenu">
                     <li>
                         <a href="#tab-details" class="active" data-tab="tab-details">
@@ -3107,6 +3182,9 @@
                         </a>
                     </li>
                 </ul>
+                <button type="button" class="sidebar-scroll-btn right" aria-label="เลื่อนขวา" onclick="document.getElementById('sidebarMenu')?.scrollBy({left:180,behavior:'smooth'})">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
             </aside>
 
             <main class="content-area">
@@ -3293,7 +3371,7 @@
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
-    <script src="../cms-overrides.js?v=20261214_v17"></script>
+    <script src="../cms-overrides.js?v=20261214_v18"></script>
     <script src="../ai-client.js?v=20261214_v17"></script>
     <script src="../navbar.js?v=20261214_v18"></script>
     <script>
@@ -3638,7 +3716,7 @@
                             id: 'core',
                             color: 'blue',
                             tabLabel: 'โปรแกรมหลัก',
-                            title: 'Archicad (v26–v29)',
+                            title: 'โปรแกรมหลัก (Archicad v17–v29)',
                             items: [
                                 {"title":"Archicad 29 Professional","desc":"Installer v29.0.0 INT","url":"https://app-service.synology.me:8080/sharing/VtFoCJs76","btnLabel":"macOS","url2":"https://app-service.synology.me:8080/sharing/JMJBwHaed","btnLabel2":"Windows","img":"../images/Product logo/Archicad new logo.png"},
                                 {
@@ -3801,21 +3879,7 @@
                                     btnLabel: 'Windows',
                                     url: 'https://app-service.synology.me:8080/sharing/3XKcWpn9P'
                                 },
-                                {
-                                    img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'BIMcloud Server (2023–2024)',
-                                    desc: 'ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork',
-                                    btnLabel: 'Windows',
-                                    url: 'https://app-service.synology.me:8080/sharing/3PJPP1eSi'
-                                }
-                            ]
-                        },
-                        {
-                            id: 'legacy',
-                            color: 'slate',
-                            tabLabel: 'รุ่นเดิม (v17–25)',
-                            title: 'Archicad รุ่นเดิม (v17–v25)',
-                            items: [
+
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 25 Professional (Build 4013)',
@@ -3953,6 +4017,13 @@
                                     desc: 'โฟลเดอร์ตัวติดตั้งหลัก Archicad 17 Solo',
                                     btnLabel: 'เปิดโฟลเดอร์',
                                     url: 'https://app-service.synology.me:8080/sharing/vXJurISfM'
+                                },
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'BIMcloud Server (2023–2024)',
+                                    desc: 'ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork',
+                                    btnLabel: 'Windows',
+                                    url: 'https://app-service.synology.me:8080/sharing/3PJPP1eSi'
                                 }
                             ]
                         },
@@ -4865,7 +4936,7 @@
                             id: 'core',
                             color: 'blue',
                             tabLabel: 'Installers',
-                            title: 'Archicad Installers (v26–v29)',
+                            title: 'Archicad Installers (v17–v29)',
                             items: [
                                 {"title":"Archicad 29 Professional","desc":"Installer v29.0.0 INT","url":"https://app-service.synology.me:8080/sharing/VtFoCJs76","btnLabel":"macOS","url2":"https://app-service.synology.me:8080/sharing/JMJBwHaed","btnLabel2":"Windows","img":"../images/Product logo/Archicad new logo.png"},
                                 {
@@ -5028,21 +5099,7 @@
                                     btnLabel: 'Windows',
                                     url: 'https://app-service.synology.me:8080/sharing/3XKcWpn9P'
                                 },
-                                {
-                                    img: '../images/Product logo/Archicad new logo.png',
-                                    title: 'BIMcloud Server (2023–2024)',
-                                    desc: 'On-premise BIMcloud Server installer for Teamwork',
-                                    btnLabel: 'Windows',
-                                    url: 'https://app-service.synology.me:8080/sharing/3PJPP1eSi'
-                                }
-                            ]
-                        },
-                        {
-                            id: 'legacy',
-                            color: 'slate',
-                            tabLabel: 'Legacy (v17–25)',
-                            title: 'Legacy Archicad (v17–v25)',
-                            items: [
+
                                 {
                                     img: '../images/Product logo/Archicad new logo.png',
                                     title: 'Archicad 25 Professional (Build 4013)',
@@ -5180,6 +5237,13 @@
                                     desc: 'Legacy v17 installer folder',
                                     btnLabel: 'Open Folder',
                                     url: 'https://app-service.synology.me:8080/sharing/vXJurISfM'
+                                },
+                                {
+                                    img: '../images/Product logo/Archicad new logo.png',
+                                    title: 'BIMcloud Server (2023–2024)',
+                                    desc: 'On-premise BIMcloud Server installer for Teamwork',
+                                    btnLabel: 'Windows',
+                                    url: 'https://app-service.synology.me:8080/sharing/3PJPP1eSi'
                                 }
                             ]
                         },
@@ -5836,15 +5900,35 @@
             return escapeHtml(val);
         }
 
+        function buildCopyPayload(entry, defaultBtnLabel) {
+            const title = String(entry.title || '').trim();
+            const url1 = String(entry.url || '').trim();
+            const url2 = String(entry.url2 || '').trim();
+            const label1 = String(entry.btnLabel || defaultBtnLabel || '').trim();
+            const label2 = String(entry.btnLabel2 || '').trim();
+            const lines = [];
+            if (title) lines.push(title);
+            if (url2) {
+                lines.push(label2 ? `${label2} : ${url2}` : url2);
+                if (url1) lines.push(label1 ? `${label1} : ${url1}` : url1);
+            } else if (url1) {
+                const genericRe = /^(ดาวน์โหลด|ดาวน์โหลดไฟล์|ดาวน์โหลด pdf|เปิดลิงก์|เปิดคู่มือ|เปิดเอกสาร|เปิดไฟล์|เปิด pdf|เปิดเว็บ|เปิดดู|ดูเพิ่มเติม|ดูคู่มือ|เข้าชมเว็บไซต์|เข้าใช้งาน|download|download file|open|open link|open pdf|open guide|open manual|open document|view|visit)$/i;
+                if (entry.btnLabel && !genericRe.test(label1)) {
+                    lines.push(`${label1} : ${url1}`);
+                } else {
+                    lines.push(url1);
+                }
+            }
+            return lines.join('\n');
+        }
+
         function renderSubItemRow(sub, defaultBtnLabel, copyLabel) {
             const btn1Label = sub.btnLabel || defaultBtnLabel;
             const btn1Cls = sub.btnPrimary ? 'dl-mini-btn primary' : 'dl-mini-btn';
             const btn2Html = sub.url2
                 ? `<a href="${escapeHtml(sub.url2)}" target="_blank" rel="noopener" class="${sub.btn2Primary ? 'dl-mini-btn primary' : 'dl-mini-btn'}">${escapeHtml(sub.btnLabel2)}</a>`
                 : '';
-            const copyPayload = sub.url2
-                ? `${sub.title}\n${sub.btnLabel2} : ${sub.url2}\n${btn1Label} : ${sub.url}`
-                : sub.url;
+            const copyPayload = buildCopyPayload(sub, defaultBtnLabel);
             return `
                 <div class="dl-ver-item" data-subsearch="${escapeHtml((sub.title + ' ' + (sub.sub || '') + ' ' + btn1Label + ' ' + (sub.btnLabel2 || '')).toLowerCase())}">
                     <div class="dl-ver-info">
@@ -5867,19 +5951,23 @@
             const btn2Html = item.url2
                 ? `<a href="${escapeHtml(item.url2)}" target="_blank" rel="noopener" class="${item.btn2Primary ? 'btn-pill btn-os-primary' : 'btn-pill'}">${escapeHtml(item.btnLabel2)}</a>`
                 : '';
-            const copyPayload = item.url2
-                ? `${item.title}\n${item.btnLabel2} : ${item.url2}\n${btn1Label} : ${item.url}`
-                : item.url;
+            const copyPayload = buildCopyPayload(item, defaultBtnLabel);
             const hasDrawer = Array.isArray(item.subItems) && item.subItems.length > 0;
-            const actionsHtml = item.legacy ? `
-                    <button type="button" class="dl-drawer-toggle" aria-expanded="false" onclick="toggleInstallDrawer(this)">
-                        ${item.id==='legacy-18' ? (currentLang==='th'?'วิธีขอลิงก์':'Request guide') : (currentLang==='th'?'รายการดาวน์โหลด':'Downloads')}
+            const isCollapsible = hasDrawer && (item.collapsible || item.legacy);
+            const isDefaultOpen = hasDrawer ? (isCollapsible ? Boolean(item.defaultOpen) : true) : false;
+            const toggleText = item.drawerLabel
+                || (item.id === 'legacy-18'
+                    ? (currentLang === 'th' ? 'วิธีขอลิงก์' : 'Request guide')
+                    : (currentLang === 'th' ? `${item.subItems?.length || 0} รายการ` : `${item.subItems?.length || 0} ${item.subItems?.length === 1 ? 'item' : 'items'}`));
+            const actionsHtml = isCollapsible ? `
+                    <button type="button" class="dl-drawer-toggle" aria-expanded="${isDefaultOpen ? 'true' : 'false'}" onclick="toggleInstallDrawer(this)">
+                        <span>${escapeHtml(toggleText)}</span>
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
                     </button>` : hasDrawer ? '' : `
                     <div class="row-actions">
                         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="${btn1Cls}">${escapeHtml(btn1Label)}</a>
                         ${btn2Html}
-                        <button type="button" class="copy-btn" onclick="copyToClipboard(event, '${escapeAttr(copyPayload)}')">
+                        <button type="button" class="copy-btn" data-copy="${escapeHtml(copyPayload)}" onclick="copyToClipboard(event, this.dataset.copy)">
                             ${COPY_ICON}
                             <span>${escapeHtml(copyLabel)}</span>
                         </button>
@@ -5913,8 +6001,13 @@
                 `
                 : '';
 
+            const wrapCls = ['dl-card-wrap'];
+            if (isCollapsible) wrapCls.push('dl-collapsible');
+            if (item.legacy) wrapCls.push('legacy-version');
+            if (isDefaultOpen) wrapCls.push('open');
+
             return `
-                <div class="dl-card-wrap ${item.legacy?'legacy-version':'open'}" data-has-drawer="1" data-card-id="${escapeAttr(item.id || '')}">
+                <div class="${wrapCls.join(' ')}" data-has-drawer="1" data-default-open="${isDefaultOpen ? 'true' : 'false'}" data-expanded="${isDefaultOpen ? 'true' : 'false'}" data-card-id="${escapeAttr(item.id || '')}">
                     ${rowHtml}
                     <div class="dl-drawer">
                         <div class="dl-ver-grid">
@@ -5926,27 +6019,140 @@
             `;
         }
 
-        function archicadDownloadCards(tabKey,group) {
-            if (tabKey !== 'install' || group.id !== 'legacy') return group.items;
-            // Keep individual files in the CMS, search data and email picker.
-            const versions = new Map(), cards = [];
-            for (const item of group.items) {
-                const match = /(?:Archicad|AC)\s*(1[7-9]|2[0-5])\b/i.exec(item.title);
-                if (!match || item.subItems?.length || item.subResources?.length) {
-                    cards.push(item);
-                    continue;
+        function archicadDownloadCards(tabKey, group) {
+            if (tabKey !== 'install') return group.items;
+            const isTh = currentLang === 'th';
+
+            // Template & ThaiBIM: display as classic compact sub-items ("ข้อมูลย่อย แบบเดิม")
+            if (group.id === 'template') {
+                const tplSubs = [], tbSubs = [], others = [];
+                for (const item of group.items) {
+                    if (item.subItems?.length || item.subResources?.length) { others.push(item); continue; }
+                    if (/^Template\b/i.test(item.title || '')) {
+                        tplSubs.push({ ...item, sub: item.desc || item.sub });
+                    } else if (/^ThaiBIM\b/i.test(item.title || '')) {
+                        tbSubs.push({ ...item, sub: item.desc || item.sub });
+                    } else {
+                        others.push(item);
+                    }
                 }
-                const version = match[1];
-                if (!versions.has(version)) {
-                    const card = {id:'legacy-'+version, title:'Archicad '+version, img:item.img, logoType:item.logoType, subItems:[], legacy:true};
-                    versions.set(version,card);
-                    cards.push(card);
+                const cards = [];
+                if (tplSubs.length) {
+                    tplSubs[0].latest = true;
+                    cards.push({
+                        id: 'tpl_thai',
+                        img: tplSubs[0].img || '../images/new Template.png',
+                        title: isTh ? 'Template งานไทย' : 'Thai Standard Template',
+                        desc: isTh ? `Standard Template (Archicad 19–27) · ${tplSubs.length} เวอร์ชัน` : `Standard Template (Archicad 19–27) · ${tplSubs.length} versions`,
+                        drawerLabel: isTh ? `${tplSubs.length} เวอร์ชัน` : `${tplSubs.length} versions`,
+                        collapsible: true,
+                        defaultOpen: true,
+                        subItems: tplSubs
+                    });
                 }
-                const card = versions.get(version);
-                card.subItems.push({...item, sub:item.desc || item.sub});
-                card.desc = card.subItems.length + (currentLang==='th' ? ' รายการ' : card.subItems.length===1 ? ' item' : ' items');
+                if (tbSubs.length) {
+                    tbSubs[0].latest = true;
+                    cards.push({
+                        id: 'thaibim_pkg',
+                        img: tbSubs[0].img || '../images/ThaiBIM 2.png',
+                        title: 'ThaiBIM Installer',
+                        desc: isTh ? `Object & Add-On ถอด BOQ ไทย (Archicad 22–26) · ${tbSubs.length} เวอร์ชัน` : `Thai BOQ Objects & Add-On (Archicad 22–26) · ${tbSubs.length} versions`,
+                        drawerLabel: isTh ? `${tbSubs.length} เวอร์ชัน` : `${tbSubs.length} versions`,
+                        collapsible: true,
+                        defaultOpen: true,
+                        subItems: tbSubs
+                    });
+                }
+                return cards.concat(others);
             }
-            return cards;
+
+            // Eptar Reinforcement: display as classic compact sub-items ("ข้อมูลย่อย แบบเดิม")
+            if (group.id === 'eptar') {
+                const epSubs = [], others = [];
+                for (const item of group.items) {
+                    if (item.subItems?.length || item.subResources?.length) { others.push(item); continue; }
+                    if (/^Eptar\b/i.test(item.title || '')) {
+                        epSubs.push({ ...item, sub: item.desc || item.sub });
+                    } else {
+                        others.push(item);
+                    }
+                }
+                const cards = [];
+                if (epSubs.length) {
+                    epSubs[0].latest = true;
+                    cards.push({
+                        id: 'eptar_pkg',
+                        img: epSubs[0].img || '../images/Logo BIM/Eptar.jpg',
+                        title: 'Eptar Reinforcement',
+                        desc: isTh ? `Add-On เสริมเหล็ก Rebar 3D (Archicad 20–28) · ${epSubs.length} เวอร์ชัน` : `3D Rebar Detailing Add-On (Archicad 20–28) · ${epSubs.length} versions`,
+                        drawerLabel: isTh ? `${epSubs.length} เวอร์ชัน` : `${epSubs.length} versions`,
+                        collapsible: true,
+                        defaultOpen: true,
+                        subItems: epSubs
+                    });
+                }
+                return cards.concat(others);
+            }
+
+            // Core (Archicad v17-v29) and any legacy group: group multi-item versions into collapsible sub-boxes ("กล่องย่อย")
+            if (group.id === 'core' || group.id === 'legacy') {
+                const buckets = new Map();
+                const order = [];
+                for (const item of group.items) {
+                    const match = /(?:Archicad|AC)\s*(1[7-9]|2[0-9]|3[0-9])\b/i.exec(item.title || '');
+                    if (!match || item.subItems?.length || item.subResources?.length) {
+                        order.push({ single: item });
+                        continue;
+                    }
+                    const ver = match[1];
+                    if (!buckets.has(ver)) {
+                        buckets.set(ver, []);
+                        order.push({ ver });
+                    }
+                    buckets.get(ver).push(item);
+                }
+                const numericVersions = [...buckets.keys()].map(Number).filter(n => !isNaN(n));
+                const latestVer = numericVersions.length ? String(Math.max(...numericVersions)) : '';
+                const cards = [];
+                for (const entry of order) {
+                    if (entry.single) {
+                        cards.push(entry.single);
+                        continue;
+                    }
+                    const ver = entry.ver;
+                    const list = buckets.get(ver);
+                    if (list.length === 1) {
+                        cards.push(list[0]);
+                        continue;
+                    }
+                    const sorted = [...list].sort((a, b) => {
+                        const rank = t => /Professional/i.test(t) ? 0 : (/Solo/i.test(t) && !/Update/i.test(t) ? 1 : (/Tech Preview/i.test(t) ? 2 : 3));
+                        return rank(a.title || '') - rank(b.title || '');
+                    });
+                    const subItems = sorted.map((it, idx) => ({
+                        ...it,
+                        sub: it.desc || it.sub,
+                        latest: ver === latestVer && idx === 0
+                    }));
+                    const isLatest = ver === latestVer;
+                    cards.push({
+                        id: 'ac-ver-' + ver,
+                        title: 'Archicad ' + ver,
+                        desc: isTh
+                            ? `${subItems.length} รายการ${Number(ver) <= 25 ? ' · รุ่นเดิม' : (isLatest ? ' · เวอร์ชันล่าสุด' : '')}`
+                            : `${subItems.length} items${Number(ver) <= 25 ? ' · Legacy' : (isLatest ? ' · Latest' : '')}`,
+                        img: sorted[0].img,
+                        logoType: sorted[0].logoType,
+                        drawerLabel: isTh ? `${subItems.length} รายการ` : `${subItems.length} items`,
+                        collapsible: true,
+                        defaultOpen: isLatest,
+                        subItems
+                    });
+                }
+                return cards;
+            }
+
+            return group.items;
         }
 
         function renderGroupedTabSection(tabKey, sectionId, dataObj, defaultBtnLabel, copyLabel) {
@@ -6010,6 +6216,91 @@
             target.classList.remove('jump-highlight');
             void target.offsetWidth;
             target.classList.add('jump-highlight');
+        }
+
+
+        function enableHorizontalDragScroll(el) {
+            if (!el || el.dataset.hdragBound === '1') return;
+            el.dataset.hdragBound = '1';
+            let isDown = false, startX = 0, startScroll = 0, dragged = false;
+
+            const syncOverflow = () => {
+                const overflows = el.scrollWidth > el.clientWidth + 2;
+                el.classList.toggle('is-hscroll', overflows);
+                const canL = overflows && el.scrollLeft > 4;
+                const canR = overflows && (el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+                el.classList.toggle('can-scroll-left', canL);
+                el.classList.toggle('can-scroll-right', canR);
+                const shell = el.closest('.hscroll-shell');
+                if (shell) {
+                    shell.classList.toggle('can-scroll-left', canL);
+                    shell.classList.toggle('can-scroll-right', canR);
+                }
+            };
+
+            el.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'touch' || e.button !== 0) return;
+                if (el.scrollWidth <= el.clientWidth + 2) return;
+                isDown = true;
+                dragged = false;
+                startX = e.clientX;
+                startScroll = el.scrollLeft;
+                el.classList.add('is-dragging');
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDown) return;
+                const dx = e.clientX - startX;
+                if (Math.abs(dx) > 4) dragged = true;
+                if (dragged) {
+                    el.scrollLeft = startScroll - dx;
+                    syncOverflow();
+                }
+            });
+
+            const endDrag = () => {
+                if (!isDown) return;
+                isDown = false;
+                el.classList.remove('is-dragging');
+                if (dragged) {
+                    el.dataset.justDragged = '1';
+                    setTimeout(() => { delete el.dataset.justDragged; }, 90);
+                }
+            };
+            window.addEventListener('pointerup', endDrag);
+            window.addEventListener('pointercancel', endDrag);
+
+            el.addEventListener('click', (e) => {
+                if (el.dataset.justDragged === '1') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    delete el.dataset.justDragged;
+                }
+            }, true);
+
+            el.addEventListener('wheel', (e) => {
+                if (el.scrollWidth <= el.clientWidth + 2) return;
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    const prev = el.scrollLeft;
+                    el.scrollLeft += e.deltaY;
+                    if (el.scrollLeft !== prev) {
+                        e.preventDefault();
+                        syncOverflow();
+                    }
+                }
+            }, { passive: false });
+
+            el.addEventListener('scroll', syncOverflow, { passive: true });
+            if (window.ResizeObserver) {
+                new ResizeObserver(syncOverflow).observe(el);
+            }
+            el._syncHScroll = syncOverflow;
+            requestAnimationFrame(syncOverflow);
+        }
+
+        function bindAllHorizontalScrollers(scope) {
+            const rootEl = scope || document;
+            rootEl.querySelectorAll('.sidebar-menu, .dl-sub-tabs, .compare-table-wrap, .link-cat-tabs').forEach(enableHorizontalDragScroll);
         }
 
         function renderPage() {
@@ -6126,6 +6417,7 @@
             renderGroupedTabSection('trial', 'tab-trial', d.trial, d.email.downloadBtnLabel, d.copyLinkBtn);
             renderGroupedTabSection('docs', 'tab-docs', d.docs, d.email.downloadBtnLabel, d.copyLinkBtn);
             renderGroupedTabSection('sales', 'tab-sales', d.sales, d.email.downloadBtnLabel, d.copyLinkBtn);
+            bindAllHorizontalScrollers(document);
 
             // 6. FAQ Tab
             document.getElementById('tab-faq').innerHTML = `
@@ -6415,10 +6707,11 @@
                         wrap.style.display = 'block';
                         subEls.forEach(se => { se.style.display = 'flex'; });
                         if (hasDrawer) {
-                            const toggle=wrap.querySelector('.dl-drawer-toggle');
-                            const expanded=!toggle || wrap.dataset.expanded==='true';
-                            wrap.classList.toggle('open',expanded);
-                            toggle?.setAttribute('aria-expanded',String(expanded));
+                            const toggle = wrap.querySelector('.dl-drawer-toggle');
+                            const fallback = wrap.dataset.defaultOpen !== 'false';
+                            const expanded = !toggle || (wrap.dataset.expanded ? wrap.dataset.expanded === 'true' : fallback);
+                            wrap.classList.toggle('open', expanded);
+                            toggle?.setAttribute('aria-expanded', String(expanded));
                         }
                         visibleCount++;
                     } else {
@@ -8101,6 +8394,7 @@
         }
         applyAdminOverridesToArchicad();
         renderPage();
+        bindAllHorizontalScrollers(document);
     </script>
 
     <script src="../cms-data.js?v=20261213_v3"></script>

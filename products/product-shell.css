@@ -393,9 +393,9 @@ html {
             display: flex;
             align-items: center;
             gap: 6px;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            overflow-y: hidden;
+            flex-wrap: wrap;
+            overflow-x: visible;
+            overflow-y: visible;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
             background: transparent;
@@ -403,6 +403,13 @@ html {
             border-radius: 0;
             padding: 2px 2px 6px;
             margin-bottom: 14px;
+        }
+        @media (max-width: 640px) {
+            .dl-sub-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
         }
 
         .dl-sub-tabs::-webkit-scrollbar {
@@ -602,6 +609,22 @@ html {
         .dl-card-wrap.open .dl-drawer,
         .dl-card-wrap[data-has-drawer="1"] .dl-drawer {
             display: block;
+        }
+
+        .dl-collapsible:not(.open) .dl-drawer {
+            display: none;
+        }
+        .dl-collapsible .dl-ver-item,
+        .dl-collapsible .dl-ver-actions {
+            flex-wrap: wrap;
+        }
+        .dl-collapsible .dl-ver-info {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        .dl-collapsible .dl-ver-title,
+        .dl-collapsible .dl-ver-sub {
+            white-space: normal;
         }
 
         .dl-ver-grid {
@@ -2997,3 +3020,65 @@ html {
                 gap: 8px;
             }
         }
+
+        /* Smooth Horizontal Drag-Scroll & Wrap Fix */
+        .is-hscroll {
+            cursor: grab;
+        }
+        .is-hscroll.is-dragging,
+        .is-hscroll.is-dragging * {
+            cursor: grabbing !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+        }
+        .compare-table-wrap {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+        }
+        .sidebar {
+            position: sticky;
+        }
+        .sidebar-scroll-btn {
+            display: none;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 4;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .sidebar-scroll-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        .sidebar-scroll-btn.left { left: 6px; }
+        .sidebar-scroll-btn.right { right: 6px; }
+        @media (max-width: 960px) {
+            .sidebar.hscroll-shell {
+                position: relative;
+                top: auto;
+            }
+            .sidebar.hscroll-shell.can-scroll-left .sidebar-scroll-btn.left,
+            .sidebar.hscroll-shell.can-scroll-right .sidebar-scroll-btn.right {
+                display: inline-flex;
+            }
+            .sidebar-menu {
+                scroll-behavior: auto;
+                padding: 2px 4px;
+            }
+            .sidebar-menu a {
+                flex-shrink: 0;
+                padding: 7px 11px;
+                font-size: 13px;
+            }
+        }
+

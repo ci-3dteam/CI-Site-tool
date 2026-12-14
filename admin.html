@@ -477,30 +477,69 @@
         .mobile-tabs-bar::-webkit-scrollbar { display: none; }
         .mobile-tabs-bar .top-nav-tabs { width: max-content; }
 
+        .top-tabs-shell {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            flex: 1;
+        }
+        .top-tabs-scroll-btn {
+            display: none;
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            z-index: 3;
+        }
+        .top-tabs-scroll-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .top-tabs-shell.can-scroll-left .top-tabs-scroll-btn.left,
+        .top-tabs-shell.can-scroll-right .top-tabs-scroll-btn.right {
+            display: inline-flex;
+        }
         .top-nav-tabs {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             overflow-x: auto;
             scrollbar-width: none;
             min-width: 0;
             flex: 1;
+            scroll-behavior: auto;
         }
         .top-nav-tabs::-webkit-scrollbar { display: none; }
+        .is-hscroll { cursor: grab; }
+        .is-hscroll.is-dragging, .is-hscroll.is-dragging * {
+            cursor: grabbing !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+        }
 
         .tab-btn {
             border: 1px solid transparent;
             background: transparent;
             color: var(--text-muted);
-            padding: 7px 12px;
+            padding: 6px 10px;
             border-radius: 9px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 400;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             white-space: nowrap;
+            flex-shrink: 0;
             transition: all 0.16s ease;
         }
         .tab-btn:hover { background: rgba(15, 23, 42, 0.05); color: var(--text-main); }
@@ -2157,31 +2196,20 @@
     <!-- AUTH GATE -->
     <div id="adminAuthGate" class="admin-auth-gate">
         <div class="admin-auth-card">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
                 <div style="width:40px;height:40px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;">
                     <i data-lucide="shield-check"></i>
                 </div>
                 <div>
                     <h2 style="font-size:17px;font-weight:600;">CI-3D Admin Studio</h2>
-                    <p style="font-size:12px;color:var(--text-muted);">เข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์เผยแพร่</p>
+                    <p style="font-size:12px;color:var(--text-muted);">กรุณากรอกรหัสผ่านผู้ดูแลเพื่อเข้าสู่ระบบ</p>
                 </div>
             </div>
-            <form id="publisherLogin" style="margin-bottom:16px">
-                <div class="field">
-                    <label for="publisherKey">GitHub Token ส่วนตัว</label>
-                    <input type="password" id="publisherKey" required autocomplete="off" placeholder="วาง Token ของผู้ดูแล">
-                </div>
-                <p style="font-size:12px;color:var(--text-muted);margin:8px 0 12px">ใช้บัญชีที่มีสิทธิ์เขียน CI-Site-tool และเลือก Contents: Read and write เก็บ Token เฉพาะแท็บนี้</p>
-                <div id="publisherError" role="alert" class="gate-err"></div>
-                <button type="submit" class="btn btn-primary" style="width:100%">เข้าสู่ระบบและเชื่อมต่อ GitHub</button>
-            </form>
-            <div style="display:flex;justify-content:space-between;font-size:13px;margin:12px 0"><a href="index.html">กลับหน้าหลัก</a><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">สร้าง Token ส่วนตัว ↗</a></div>
-            <details><summary style="cursor:pointer;font-size:13px">ใช้รหัสผ่านผู้ดูแลเดิมเพื่อแก้ร่าง</summary>
-            <form id="adminGateForm" style="margin-top:10px">
-                <div class="field" style="margin-bottom:12px;">
+            <form id="adminGateForm">
+                <div class="field" style="margin-bottom:14px;">
                     <label for="adminGatePassInput">รหัสผ่านผู้ดูแล</label>
                     <div style="position:relative;">
-                        <input type="password" id="adminGatePassInput" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" style="padding-right:40px;">
+                        <input type="password" id="adminGatePassInput" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" style="padding-right:40px;" required>
                         <button type="button" id="adminGateEyeBtn" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;" aria-label="Show password">
                             <i data-lucide="eye" style="width:16px;height:16px;"></i>
                         </button>
@@ -2192,7 +2220,7 @@
                     <a href="index.html" class="btn btn-outline btn-sm">กลับหน้าหลัก</a>
                     <button type="submit" class="btn btn-primary btn-sm">เข้าสู่ระบบ Admin</button>
                 </div>
-            </form></details>
+            </form>
         </div>
     </div>
 
@@ -2270,7 +2298,15 @@
                         <span class="c1-sub">TOOLS</span>
                     </a>
                 </div>
-                <div class="top-nav-tabs" id="productTopTabs"></div>
+                <div class="top-tabs-shell hscroll-shell" id="productTopTabsShell">
+                    <button type="button" class="top-tabs-scroll-btn left" aria-label="เลื่อนซ้าย" onclick="document.getElementById('productTopTabs')?.scrollBy({left:-180,behavior:'smooth'})">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div class="top-nav-tabs" id="productTopTabs"></div>
+                    <button type="button" class="top-tabs-scroll-btn right" aria-label="เลื่อนขวา" onclick="document.getElementById('productTopTabs')?.scrollBy({left:180,behavior:'smooth'})">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
                 <div class="header-actions">
                     <div class="theme-toggle-wrapper" title="สลับโหมดสว่าง/มืด">
                         <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -2999,9 +3035,9 @@
     <div class="toast-wrap" id="toastWrap"></div>
 
     <script src="ai-client.js?v=20261214_v17"></script>
-    <script src="cms-catalog.js?v=20261214_v17"></script>
+    <script src="cms-catalog.js?v=20261214_v18"></script>
     <script src="cms-data.js?v=20261213_v3"></script>
-    <script src="cms-overrides.js?v=20261214_v17"></script>
+    <script src="cms-overrides.js?v=20261214_v18"></script>
     <script>
         let OVERRIDES_KEY;
 
@@ -3185,7 +3221,7 @@
             baselineCatalog=window.CI3D_LIVE_CATALOG.revision;
             state.overrides=deepClone(publishBase);
             // Recover only the known incomplete upload, never reinsert intentionally deleted groups.
-            if (live && incompleteUploads.has(live) && window.CI3D_ADMIN_OVERRIDES?.products?.archicad?.th?.install?.groups?.some(g=>g.id==='legacy')) {
+            if (live && incompleteUploads.has(live) && (window.CI3D_ADMIN_OVERRIDES?.products?.archicad?.th?.install?.groups || []).some(g=>g.id==='legacy' || (g.items||[]).some(i=>/(?:Archicad|AC)\s*(1[7-9]|2[0-5])\b/i.test(i.title||'')))) {
                 state.overrides.products.archicad.th.install=deepClone(window.CI3D_ADMIN_OVERRIDES.products.archicad.th.install);
                 showToast('โหลดรายการ Archicad ที่กู้คืนเป็นร่างแล้ว ตรวจสอบก่อนกด Publish');
             }
@@ -3387,7 +3423,7 @@
             ['view-product', 'view-logo-studio', 'view-home-cards', 'view-backup'].forEach(id => {
                 document.getElementById(id).style.display = (id === 'view-' + v) ? 'block' : 'none';
             });
-            document.getElementById('productTopTabs').style.visibility = v === 'product' ? 'visible' : 'hidden';
+            const shell = document.getElementById('productTopTabsShell') || document.getElementById('productTopTabs'); if (shell) shell.style.visibility = v === 'product' ? 'visible' : 'hidden';
             const mobBar = document.getElementById('mobileProductTabsBar');
             if (mobBar) mobBar.classList.toggle('has-tabs', v === 'product');
             document.getElementById('btnBackToItemForm').style.display = (v === 'logo-studio' && state.studioReturnToItem) ? 'inline-flex' : 'none';
@@ -3505,6 +3541,91 @@
             switchAdminLang(state.lang === 'th' ? 'en' : 'th', true);
         }
 
+
+    function enableHorizontalDragScroll(el) {
+        if (!el || el.dataset.hdragBound === '1') return;
+        el.dataset.hdragBound = '1';
+        let isDown = false, startX = 0, startScroll = 0, dragged = false;
+
+        const syncOverflow = () => {
+            const overflows = el.scrollWidth > el.clientWidth + 2;
+            el.classList.toggle('is-hscroll', overflows);
+            const canL = overflows && el.scrollLeft > 4;
+            const canR = overflows && (el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+            el.classList.toggle('can-scroll-left', canL);
+            el.classList.toggle('can-scroll-right', canR);
+            const shell = el.closest('.hscroll-shell');
+            if (shell) {
+                shell.classList.toggle('can-scroll-left', canL);
+                shell.classList.toggle('can-scroll-right', canR);
+            }
+        };
+
+        el.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch' || e.button !== 0) return;
+            if (el.scrollWidth <= el.clientWidth + 2) return;
+            isDown = true;
+            dragged = false;
+            startX = e.clientX;
+            startScroll = el.scrollLeft;
+            el.classList.add('is-dragging');
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!isDown) return;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 4) dragged = true;
+            if (dragged) {
+                el.scrollLeft = startScroll - dx;
+                syncOverflow();
+            }
+        });
+
+        const endDrag = () => {
+            if (!isDown) return;
+            isDown = false;
+            el.classList.remove('is-dragging');
+            if (dragged) {
+                el.dataset.justDragged = '1';
+                setTimeout(() => { delete el.dataset.justDragged; }, 90);
+            }
+        };
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+        el.addEventListener('click', (e) => {
+            if (el.dataset.justDragged === '1') {
+                e.preventDefault();
+                e.stopPropagation();
+                delete el.dataset.justDragged;
+            }
+        }, true);
+
+        el.addEventListener('wheel', (e) => {
+            if (el.scrollWidth <= el.clientWidth + 2) return;
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                const prev = el.scrollLeft;
+                el.scrollLeft += e.deltaY;
+                if (el.scrollLeft !== prev) {
+                    e.preventDefault();
+                    syncOverflow();
+                }
+            }
+        }, { passive: false });
+
+        el.addEventListener('scroll', syncOverflow, { passive: true });
+        if (window.ResizeObserver) {
+            new ResizeObserver(syncOverflow).observe(el);
+        }
+        el._syncHScroll = syncOverflow;
+        requestAnimationFrame(syncOverflow);
+    }
+
+    function bindAllHorizontalScrollers(scope) {
+        const rootEl = scope || document;
+        rootEl.querySelectorAll('.top-nav-tabs, .mobile-tabs-bar, .dl-sub-tabs, .studio-tabs, .pub-table-wrap').forEach(enableHorizontalDragScroll);
+    }
+
         function renderProductWorkspace() {
             const p = getLiveProduct(state.slug);
             if (!p) return;
@@ -3531,6 +3652,8 @@
                 `;
             }).join('');
             document.getElementById('productTopTabs').innerHTML = tabsHtml;
+            bindAllHorizontalScrollers(document);
+            document.getElementById('productTopTabs')._syncHScroll?.();
             const mobTabs = document.getElementById('mobileProductTopTabs');
             if (mobTabs) mobTabs.innerHTML = tabsHtml;
 
@@ -4284,16 +4407,18 @@
         }
 
         function renderAdminRows(group, filtered, renderRow, query) {
-            if (state.slug !== 'archicad' || state.tab !== 'install' || group.id !== 'legacy')
+            if (state.slug !== 'archicad' || state.tab !== 'install' || (group.id !== 'core' && group.id !== 'legacy'))
                 return filtered.map(renderRow).join('');
             const byVersion = new Map();
-            filtered.forEach(row=>{
-                const version=/(?:Archicad|AC)\s*(1[7-9]|2[0-5])\b/i.exec(row.item.title)?.[1] || '';
-                if(!byVersion.has(version))byVersion.set(version,[]);
+            filtered.forEach(row => {
+                const version = /(?:Archicad|AC)\s*(1[7-9]|2[0-9]|3[0-9])\b/i.exec(row.item.title || '')?.[1] || '';
+                if (!byVersion.has(version)) byVersion.set(version, []);
                 byVersion.get(version).push(row);
             });
-            return Array.from(byVersion, ([version,items])=>version
-                ? `<details class="cms-version" ${query?'open':''}><summary>Archicad ${version} <span class="g-pill">${items.length} รายการ</span></summary>
+            const nums = [...byVersion.keys()].filter(Boolean).map(Number).filter(n => !isNaN(n));
+            const latestVer = nums.length ? String(Math.max(...nums)) : '';
+            return Array.from(byVersion, ([version, items]) => (version && items.length > 1)
+                ? `<details class="cms-version" ${(query || version === latestVer) ? 'open' : ''}><summary>Archicad ${version} <span class="g-pill">${items.length} รายการ</span></summary>
                     <div class="admin-list">${items.map(renderRow).join('')}</div></details>`
                 : items.map(renderRow).join('')).join('');
         }
@@ -5772,8 +5897,8 @@
             if(sameData(publishBase,state.overrides))return showToast('ไม่มีการแก้ไขใหม่ที่ต้องเผยแพร่');
             if(baselineCatalog!==window.CI3D_LIVE_CATALOG.revision)
                 return showToast('แคตตาล็อกเปลี่ยนแล้ว กรุณาสำรองร่างและดึงข้อมูลล่าสุด','error');
-            const legacyCount=ov=>(ov.products?.archicad?.th?.install || getBaseProduct('archicad').th.install).groups
-                .find(g=>g.id==='legacy')?.items?.length || 0;
+            const legacyCount=ov=>((ov.products?.archicad?.th?.install || getBaseProduct('archicad').th.install).groups || [])
+                .flatMap(g=>g.items || []).filter(i=>/(?:Archicad|AC)\s*(1[7-9]|2[0-5])\b/i.test(i.title || '')).length;
             const before=legacyCount(publishBase), after=legacyCount(state.overrides);
             if(before>after && !confirm('รายการ Archicad รุ่นเดิมจะลดจาก '+before+' เหลือ '+after+' รายการ ยืนยันเผยแพร่หรือไม่?'))return;
             const btn=document.getElementById('btnHeaderPublish');
@@ -6025,55 +6150,24 @@
             const input = document.getElementById('adminGatePassInput');
             const err = document.getElementById('adminGateErr');
             const eyeBtn = document.getElementById('adminGateEyeBtn');
+            const submitBtn = form?.querySelector('button[type=submit]');
             if (sessionStorage.getItem(ADMIN_AUTH_KEY) === ADMIN_SHA256) {
-                const cfg=loadGhCfg();
+                const cfg = loadGhCfg();
                 let live;
-                if(cfg.token){
-                    const submit=document.querySelector('#publisherLogin button');
-                    submit.disabled=true;
-                    submit.textContent='กำลังดึงข้อมูลล่าสุด…';
-                    form.querySelector('button[type=submit]').disabled=true;
+                if (cfg.token) {
+                    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'กำลังดึงข้อมูลล่าสุด…'; }
                     try {
-                        const rev=await readRevision(cfg);
-                        live=await readOverridesAt(cfg,rev.sha);
-                    } catch(e) {
-                        showToast(e.message+' · ใช้ชุดข้อมูลในหน้าเว็บชั่วคราว','error');
+                        const rev = await readRevision(cfg);
+                        live = await readOverridesAt(cfg, rev.sha);
+                    } catch (e) {
+                        showToast(e.message + ' · ใช้ชุดข้อมูลในหน้าเว็บชั่วคราว', 'error');
                     }
-                    submit.disabled=false;
-                    form.querySelector('button[type=submit]').disabled=false;
+                    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'เข้าสู่ระบบ Admin'; }
                 }
                 bootAdminWorkspace(live);
                 gate.classList.add('unlocked');
                 return;
             }
-            const pub=document.getElementById('publisherLogin');
-            pub.addEventListener('submit',async event=>{
-                event.preventDefault();
-                const button=pub.querySelector('button');
-                if(button.disabled) return;
-                const field=document.getElementById('publisherKey');
-                const warning=document.getElementById('publisherError');
-                warning.classList.remove('show');
-                button.disabled=true;
-                button.textContent='กำลังตรวจสิทธิ์…';
-                try {
-                    const cfg={owner:'ci-3dteam',repo:'CI-Site-tool',branch:'main',token:field.value.trim()};
-                    const rev=await verifyPublisher(cfg);
-                    const live=await readOverridesAt(cfg,rev.sha);
-                    saveGhCfg(cfg);
-                    sessionStorage.setItem(ADMIN_AUTH_KEY,ADMIN_SHA256);
-                    field.value='';
-                    bootAdminWorkspace(live);
-                    gate.classList.add('unlocked');
-                    showToast('เชื่อมต่อ @'+cfg.user+' แล้ว');
-                } catch(e) {
-                    warning.textContent=e.message;
-                    warning.classList.add('show');
-                } finally {
-                    button.disabled=false;
-                    button.textContent='เข้าสู่ระบบและเชื่อมต่อ GitHub';
-                }
-            });
             if (eyeBtn && input) {
                 eyeBtn.addEventListener('click', () => {
                     input.type = input.type === 'password' ? 'text' : 'password';
@@ -6093,6 +6187,7 @@
                         input.select();
                     }
                 });
+                setTimeout(() => input.focus(), 80);
             }
             window.lucide?.createIcons();
         }

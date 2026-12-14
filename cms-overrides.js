@@ -9,7 +9,7 @@ window.CI3D_ADMIN_OVERRIDES = {
               "id": "core",
               "color": "blue",
               "tabLabel": "โปรแกรมหลัก",
-              "title": "โปรแกรมหลัก (Archicad)",
+              "title": "โปรแกรมหลัก (Archicad v17–v29)",
               "items": [
                 {
                   "title": "Archicad 29 Professional",
@@ -182,21 +182,6 @@ window.CI3D_ADMIN_OVERRIDES = {
                 },
                 {
                   "img": "../images/Product logo/Archicad new logo.png",
-                  "title": "BIMcloud Server (2023–2024)",
-                  "desc": "ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork",
-                  "btnLabel": "Windows",
-                  "url": "https://app-service.synology.me:8080/sharing/3PJPP1eSi"
-                }
-              ]
-            },
-            {
-              "id": "legacy",
-              "color": "slate",
-              "tabLabel": "รุ่นเดิม (v17–25)",
-              "title": "Archicad รุ่นเดิม (v17–v25)",
-              "items": [
-                {
-                  "img": "../images/Product logo/Archicad new logo.png",
                   "title": "Archicad 25 Professional (Build 4013)",
                   "desc": "ตัวติดตั้งหลัก Archicad 25 Professional",
                   "btnLabel": "Windows",
@@ -338,6 +323,13 @@ window.CI3D_ADMIN_OVERRIDES = {
                   "desc": "โฟลเดอร์ตัวติดตั้งหลัก Archicad 17 Solo",
                   "btnLabel": "เปิดโฟลเดอร์",
                   "url": "https://app-service.synology.me:8080/sharing/vXJurISfM"
+                },
+                {
+                  "img": "../images/Product logo/Archicad new logo.png",
+                  "title": "BIMcloud Server (2023–2024)",
+                  "desc": "ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork",
+                  "btnLabel": "Windows",
+                  "url": "https://app-service.synology.me:8080/sharing/3PJPP1eSi"
                 }
               ]
             },
