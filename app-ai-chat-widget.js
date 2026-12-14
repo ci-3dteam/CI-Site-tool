@@ -383,7 +383,7 @@
         return result.text;
     }
 
-    async function callGemini(cfg, query, kb) {
+    async function callGemini({ cfg, query, kb }) {
         const ragContext = buildRagPromptContext(kb, query);
         const isEn = getLang() === 'en';
         const sysPrompt = [
@@ -1687,7 +1687,7 @@
                     let reply, note = '';
                     if (isModelReady(cfg, model)) {
                         try {
-                            reply = await callGemini(model, cfg, query, kb);
+                            reply = await callGemini({ cfg, query, kb });
                         } catch (error) {
                             if (!kb || ![408, 429, 500, 502, 503, 504].includes(error.status)) throw error;
                             note = error.status === 429
@@ -1713,12 +1713,21 @@
                 if (errStatus === 408) {
                     friendlyTh = 'หมดเวลารอคำตอบ กรุณาลองอีกครั้งค่ะ';
                     friendlyEn = 'Response timed out. Please try again.';
-                } else if (errStatus === 429 || /quota|rate|resource_exhausted/i.test(errMsg)) {
+                } else if (errStatus === 429 || /quota|rate.limit|resource_exhausted/i.test(errMsg)) {
                     friendlyTh = 'โควต้าการใช้งานเต็มชั่วคราว กรุณารอสักครู่แล้วลองใหม่อีกครั้งค่ะ';
                     friendlyEn = 'Usage quota reached temporarily. Please wait a moment and try again.';
-                } else if (errStatus === 400 || errStatus === 401 || errStatus === 403 || /key not valid|permission|referrer|unauthorized|forbidden/i.test(errMsg)) {
-                    friendlyTh = 'สิทธิ์การเชื่อมต่อไม่ถูกต้องหรือถูกจำกัด กรุณาตรวจสอบการตั้งค่าระบบอีกครั้งค่ะ';
-                    friendlyEn = 'Connection credentials are invalid or restricted. Please verify the configuration.';
+                } else if (errStatus === 403 && /referrer|referer|origin/i.test(errMsg)) {
+                    friendlyTh = 'Gemini ไม่อนุญาตให้เชื่อมต่อจากเว็บไซต์นี้ (403)';
+                    friendlyEn = 'Gemini does not allow requests from this website (403).';
+                } else if (errStatus === 401 || (errStatus === 400 && /api.?key|invalid credential/i.test(errMsg))) {
+                    friendlyTh = 'Gemini ไม่ยอมรับข้อมูลยืนยันตัวตน กรุณาแจ้งผู้ดูแลระบบ';
+                    friendlyEn = 'Gemini rejected the credentials. Please contact your administrator.';
+                } else if (errStatus === 403) {
+                    friendlyTh = 'Gemini ปฏิเสธการเข้าถึง (403) กรุณาแจ้งผู้ดูแลระบบ';
+                    friendlyEn = 'Access to Gemini was denied (403). Please contact your administrator.';
+                } else if (errStatus === 400) {
+                    friendlyTh = 'คำขอไปยัง Gemini ไม่ถูกต้อง (400) กรุณาเริ่มแชตใหม่แล้วลองอีกครั้ง';
+                    friendlyEn = 'Invalid Gemini request (400). Start a new chat and try again.';
                 } else if (errStatus === 404) {
                     friendlyTh = 'ไม่พบรุ่นโมเดลที่พร้อมใช้งาน กรุณาตรวจสอบการตั้งค่าระบบอีกครั้งค่ะ';
                     friendlyEn = 'No active model is available for this setup. Please verify the configuration.';

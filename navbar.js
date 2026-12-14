@@ -1765,7 +1765,7 @@ function renderNavbar(basePath) {
     if (!document.getElementById('ci3d-ai-chat-widget-loader')) {
         const wScript = document.createElement('script');
         wScript.id = 'ci3d-ai-chat-widget-loader';
-        wScript.src = basePath + 'app-ai-chat-widget.js?v=20261214_v17';
+        wScript.src = basePath + 'app-ai-chat-widget.js?v=20261214_v18';
         wScript.defer = true;
         document.body.appendChild(wScript);
     }
