@@ -1,7 +1,7 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-14 15:41+07:00
+Updated: 2026-12-17 00:43+07:00
 Totals: 13 Products · 450 Links & Resources · 143 FAQs
 
 ---
@@ -75,7 +75,6 @@ https://www.graphisoft.com/en-th/pricing/
 - [โปรแกรมหลัก (Archicad v17–v29)] AC26 Solo Update 7006 — แพตช์ล่าสุดสำหรับ Archicad 26 Solo (https://app-service.synology.me:8080/sharing/E5VohOyBJ)
 - [โปรแกรมหลัก (Archicad v17–v29)] AC26 Solo Update 5004 — แพตช์อัปเดต Archicad 26 Solo (https://app-service.synology.me:8080/sharing/MmFhuIEDn)
 - [โปรแกรมหลัก (Archicad v17–v29)] AC26 Solo Update 4020 — แพตช์อัปเดต Archicad 26 Solo (https://app-service.synology.me:8080/sharing/3XKcWpn9P)
-- [โปรแกรมหลัก (Archicad v17–v29)] BIMcloud Server (2023–2024) — ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork (https://app-service.synology.me:8080/sharing/3PJPP1eSi)
 - [โปรแกรมหลัก (Archicad v17–v29)] Archicad 25 Professional (Build 4013) — ตัวติดตั้งหลัก Archicad 25 Professional (https://app-service.synology.me:8080/sharing/dqpFKr8Oi)
 - [โปรแกรมหลัก (Archicad v17–v29)] AC25 Pro Update 7000 — แพตช์อัปเดตสำหรับ Archicad 25 Professional (https://app-service.synology.me:8080/sharing/zAU0XoacS)
 - [โปรแกรมหลัก (Archicad v17–v29)] Archicad 25 Solo (Build 4014) — ตัวติดตั้งหลัก Archicad 25 Solo (https://app-service.synology.me:8080/sharing/YSTW0KHxK)
@@ -98,6 +97,7 @@ https://www.graphisoft.com/en-th/pricing/
 - [โปรแกรมหลัก (Archicad v17–v29)] AC19 Solo Update 9008 — แพตช์อัปเดตสำหรับ Archicad 19 Solo (https://app-service.synology.me:8080/sharing/XeoYyvOgV)
 - [โปรแกรมหลัก (Archicad v17–v29)] Archicad 18 · ขอตัวติดตั้ง — แจ้งรุ่น 18 ภาษา และระบบปฏิบัติการกับ Graphisoft เพื่อขอลิงก์หากยังมีไฟล์ (https://support.graphisoft.com/hc/en-us/articles/33248861383569-Where-can-I-download-Archicad-and-Archicad-Updates)
 - [โปรแกรมหลัก (Archicad v17–v29)] Archicad 17 Solo (Folder) — โฟลเดอร์ตัวติดตั้งหลัก Archicad 17 Solo (https://app-service.synology.me:8080/sharing/vXJurISfM)
+- [โปรแกรมหลัก (Archicad v17–v29)] BIMcloud Server (2023–2024) — ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork (https://app-service.synology.me:8080/sharing/3PJPP1eSi)
 - [Template & ThaiBIM] Template Archicad 27 — Standard Template งานไทย (เวอร์ชันล่าสุด) (https://app-service.synology.me:8080/sharing/YbxYm3NJj)
 - [Template & ThaiBIM] Template Archicad 26 — Standard Template งานไทย สำหรับ AC26 (https://app-service.synology.me:8080/sharing/3LQ9V1qGR)
 - [Template & ThaiBIM] Template Archicad 25 — Standard Template งานไทย สำหรับ AC25 (https://app-service.synology.me:8080/sharing/C3mb5EQNy)

@@ -2,7 +2,7 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-14 15:41+07:00",
+  "updatedAt": "2026-12-17 00:43+07:00",
   "productCount": 13,
   "linkCount": 450,
   "faqCount": 143,
@@ -346,13 +346,6 @@
           },
           {
             "group": "โปรแกรมหลัก (Archicad v17–v29)",
-            "title": "BIMcloud Server (2023–2024)",
-            "description": "ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork",
-            "label": "Windows",
-            "url": "https://app-service.synology.me:8080/sharing/3PJPP1eSi"
-          },
-          {
-            "group": "โปรแกรมหลัก (Archicad v17–v29)",
             "title": "Archicad 25 Professional (Build 4013)",
             "description": "ตัวติดตั้งหลัก Archicad 25 Professional",
             "label": "Windows",
@@ -504,6 +497,13 @@
             "description": "โฟลเดอร์ตัวติดตั้งหลัก Archicad 17 Solo",
             "label": "เปิดโฟลเดอร์",
             "url": "https://app-service.synology.me:8080/sharing/vXJurISfM"
+          },
+          {
+            "group": "โปรแกรมหลัก (Archicad v17–v29)",
+            "title": "BIMcloud Server (2023–2024)",
+            "description": "ตัวติดตั้ง BIMcloud Server สำหรับระบบ Teamwork",
+            "label": "Windows",
+            "url": "https://app-service.synology.me:8080/sharing/3PJPP1eSi"
           },
           {
             "group": "Template & ThaiBIM",

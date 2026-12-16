@@ -1,4 +1,4 @@
-// CI-3D TOOLS | Published content
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-17 00:43+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -671,6 +671,13 @@ window.CI3D_ADMIN_OVERRIDES = {
                   "url": "https://www.graphisoft.com/en-th/downloads/protection_key/"
                 }
               ]
+            },
+            {
+              "id": "custom_1797442978753",
+              "color": "blue",
+              "items": [],
+              "tabLabel": "ทดสอบ",
+              "title": "ทดสอบ"
             }
           ],
           "allTabLabel": "ทั้งหมด",
