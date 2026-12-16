@@ -114,17 +114,12 @@
         const messages = [...history, { role: 'user', content: query }];
         if (proxy) {
             const turns = system ? [{ role: 'system', content: system }, ...messages] : messages;
-            for (const model of [primary, 'gemini-flash-latest']) {
-                try {
-                    const { data } = await post(proxy, { model, temperature, max_tokens: maxTokens, messages: turns }, {}, remaining());
-                    const { text } = extractAiReplyFromJson(data);
-                    if (!text) throw failure(502, 'Proxy ไม่ส่งข้อความตอบกลับ');
-                    return { text, model };
-                } catch (e) {
-                    if (key) break;
-                    if (blocked(e) || model !== primary || ![400,404,408,429,500,502,503,504].includes(e.status)) throw e;
-                }
-            }
+            // Team Proxy handles model discovery and multi-model fallback server-side;
+            // give it enough budget (up to 18s) so the browser never cancels mid-fallback.
+            const { data } = await post(proxy, { model: primary, temperature, max_tokens: maxTokens, messages: turns }, {}, 18000);
+            const { text } = extractAiReplyFromJson(data);
+            if (!text) throw failure(502, 'Proxy ไม่ส่งข้อความตอบกลับ');
+            return { text, model: data.model || primary };
         }
         if (!key) throw failure(400, 'ยังไม่ได้ตั้งค่า Gemini');
         const discovered = await discover(key);
