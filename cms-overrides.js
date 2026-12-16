@@ -700,5 +700,13 @@ window.CI3D_ADMIN_OVERRIDES = {
       "updatedAt": "2026-12-14 15:06+07:00",
       "link": "products/archicad.html#tab-install"
     }
-  ]
+  ],
+  "appAiConfig": {
+    "buddyUrl": "https://ai.applicad.app/chat/agent/229",
+    "defaultModel": "gemini-2.5-flash",
+    "proxyUrl": "https://ci3d-gemini-proxy.applicadaec3dteam.workers.dev",
+    "appAiEndpoint": "",
+    "appAiAgentId": "229",
+    "appAiFormat": "auto"
+  }
 };
