@@ -2824,15 +2824,8 @@
                 </button>
             </div>
             <div class="gh-modal-body">
-                <div class="form-group" style="margin-bottom:12px;">
-                    <label for="ghTokenInput">GitHub Token ส่วนตัว</label>
-                    <div class="gh-token-wrap">
-                        <input type="password" id="ghTokenInput" placeholder="github_pat_... หรือ ghp_..." autocomplete="off">
-                        <button type="button" class="gh-token-eye" onclick="toggleGhTokenVisibility()" aria-label="แสดง/ซ่อน Token">
-                            <i data-lucide="eye" style="width:16px;height:16px;"></i>
-                        </button>
-                    </div>
-                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">ใช้เฉพาะแท็บนี้จนกว่าจะออกจากระบบ ต้องมีสิทธิ์เขียน Contents</div>
+                <div id="ghTeamStatusBox" style="padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--bg-soft);font-size:12.5px;line-height:1.55;margin-bottom:12px;">
+                    กำลังตรวจสถานะระบบ Team Publish กลาง...
                 </div>
 
                 <div class="form-group" style="margin-bottom:12px;">
@@ -2840,9 +2833,19 @@
                     <input type="text" id="ghCommitMsg" placeholder="ปล่อยว่างเพื่อให้ระบบตั้งชื่อให้อัตโนมัติ">
                 </div>
 
-                <details class="gh-guide">
-                    <summary><i data-lucide="help-circle" style="width:14px;height:14px;color:var(--accent);"></i> วิธีสร้าง GitHub Token แบบปลอดภัย (5 ขั้นตอน)</summary>
-                    <ol>
+                <details class="gh-guide" id="ghPersonalTokenDetails">
+                    <summary><i data-lucide="key-round" style="width:14px;height:14px;color:var(--accent);"></i> ใช้ GitHub Token ส่วนตัวแทนตัวกลาง (ตัวเลือกสำรอง/ขั้นสูง)</summary>
+                    <div class="form-group" style="margin:10px 0 10px;">
+                        <label for="ghTokenInput">GitHub Token ส่วนตัว</label>
+                        <div class="gh-token-wrap">
+                            <input type="password" id="ghTokenInput" placeholder="github_pat_... หรือ ghp_..." autocomplete="off">
+                            <button type="button" class="gh-token-eye" onclick="toggleGhTokenVisibility()" aria-label="แสดง/ซ่อน Token">
+                                <i data-lucide="eye" style="width:16px;height:16px;"></i>
+                            </button>
+                        </div>
+                        <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">ใช้เฉพาะแท็บนี้จนกว่าจะออกจากระบบ ต้องมีสิทธิ์เขียน Contents (ไม่จำเป็นต้องกรอกเมื่อ Team Publish กลางทำงานอยู่)</div>
+                    </div>
+                    <ol style="margin-top:6px;">
                         <li>เปิดหน้า <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Token ↗</a></li>
                         <li>ตั้งชื่อ Token เช่น <code>CI3D-Admin-Publish</code></li>
                         <li>เลือก <strong>Only select repositories</strong> → <code>ci-3dteam/CI-Site-tool</code></li>
@@ -3209,7 +3212,8 @@
         let baselineCatalog;
         const sameData=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
         function workspaceKey(cfg) {
-            return ['ci3d_draft_v4',cfg.owner,cfg.repo,cfg.branch,cfg.user||'local'].map(encodeURIComponent).join(':');
+            const actor = cfg.user || (teamPublishReady ? 'team' : 'local');
+            return ['ci3d_draft_v4',cfg.owner,cfg.repo,cfg.branch,actor].map(encodeURIComponent).join(':');
         }
         function saveDraft(data) {
             localStorage.setItem(OVERRIDES_KEY,JSON.stringify({base:publishBase,catalog:baselineCatalog,data}));
@@ -5131,6 +5135,103 @@
             if (cfg.token) localStorage.removeItem(GH_CFG_KEY);
         }
 
+        // Team Publish Proxy (Cloudflare Worker) — allows all Admins to Sync, Rollback & Publish without entering a GitHub Token
+        const TEAM_SESSION_KEY = 'ci3d_admin_team_session_v1';
+        const DEFAULT_TEAM_PROXY_URL = 'https://ci3d-gemini-proxy.applicadaec3dteam.workers.dev';
+        let teamPublishReady = false;
+        let teamPublishRepo = 'ci-3dteam/CI-Site-tool';
+        let teamPublishBranch = 'main';
+
+        function getTeamProxyUrl() {
+            return String(
+                window.CI3DAi?.config?.()?.customEndpoint ||
+                window.CI3D_ADMIN_OVERRIDES?.appAiConfig?.proxyUrl ||
+                DEFAULT_TEAM_PROXY_URL
+            ).trim().replace(/\/+$/, '');
+        }
+        function loadTeamSession() {
+            try {
+                const raw = JSON.parse(sessionStorage.getItem(TEAM_SESSION_KEY) || 'null');
+                if (raw && raw.token && (!raw.expiresAt || raw.expiresAt > Date.now())) return raw;
+            } catch {}
+            sessionStorage.removeItem(TEAM_SESSION_KEY);
+            return null;
+        }
+        function saveTeamSession(data) {
+            if (!data?.token) return;
+            sessionStorage.setItem(TEAM_SESSION_KEY, JSON.stringify({
+                token: data.token,
+                expiresAt: data.expiresAt || (Date.now() + 12 * 60 * 60 * 1000),
+                publishConfigured: Boolean(data.publishConfigured),
+                repo: data.repo || 'ci-3dteam/CI-Site-tool',
+                branch: data.branch || 'main'
+            }));
+        }
+        function clearTeamSession() {
+            sessionStorage.removeItem(TEAM_SESSION_KEY);
+        }
+        function useTeamProxy(cfg) {
+            return !cfg?.token && Boolean(getTeamProxyUrl() && loadTeamSession()?.token && teamPublishReady);
+        }
+        function isPublisherReady(cfg) {
+            return Boolean(cfg?.token || useTeamProxy(cfg));
+        }
+        async function teamProxyRequest(path, options = {}) {
+            const base = getTeamProxyUrl();
+            if (!base) throw new Error('ยังไม่ได้ตั้งค่าลิงก์ Team Proxy');
+            const sess = loadTeamSession();
+            const headers = { ...(options.headers || {}) };
+            if (sess?.token && !headers['X-Admin-Session']) headers['X-Admin-Session'] = sess.token;
+            if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), options.timeoutMs || 30000);
+            let res, data;
+            try {
+                res = await fetch(base + path, {
+                    method: options.method || 'GET',
+                    headers,
+                    body: options.body,
+                    cache: 'no-store',
+                    signal: ctrl.signal
+                });
+                data = await res.json().catch(() => null);
+            } catch {
+                throw Object.assign(new Error('เชื่อมต่อตัวกลาง Team Publish ไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่'), { network: true });
+            } finally {
+                clearTimeout(timer);
+            }
+            if (res.ok && data) return data;
+            const msg = data?.error?.message || ('ตัวกลาง Team Publish ตอบกลับ ' + res.status);
+            if (res.status === 401 && path !== '/admin/auth') {
+                clearTeamSession();
+                updatePublishIndicators();
+            }
+            throw Object.assign(new Error(msg), { status: res.status });
+        }
+        async function authenticateTeamSession(rawPass) {
+            const data = await teamProxyRequest('/admin/auth', {
+                method: 'POST',
+                body: JSON.stringify({ password: String(rawPass || '').trim() }),
+                timeoutMs: 8000
+            });
+            saveTeamSession(data);
+            teamPublishReady = Boolean(data.publishConfigured);
+            if (data.repo) teamPublishRepo = data.repo;
+            if (data.branch) teamPublishBranch = data.branch;
+            return data;
+        }
+        async function checkTeamPublishStatus() {
+            try {
+                const st = await teamProxyRequest('/admin/status', { timeoutMs: 5000 });
+                teamPublishReady = Boolean(st.publishConfigured);
+                if (st.repo) teamPublishRepo = st.repo;
+                if (st.branch) teamPublishBranch = st.branch;
+                return st;
+            } catch {
+                return null;
+            }
+        }
+
         function repoPath(cfg) {
             if (!/^[\w.-]+$/.test(cfg.owner) || !/^[\w.-]+$/.test(cfg.repo) ||
                 !/^[\w./-]+$/.test(cfg.branch) || [cfg.owner,cfg.repo,cfg.branch].some(x=>x.includes('..')))
@@ -5282,7 +5383,7 @@
                     if (j && Array.isArray(j.products)) return j;
                 }
             } catch (e) {}
-            // 2) Try GitHub Contents API if token is available
+            // 2) Try GitHub Contents API if personal token is available, or Team Publish Proxy
             if (cfg && cfg.token) {
                 try {
                     const f = await ghApiRequest(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/api/knowledge.json?ref=${encodeURIComponent(cfg.branch)}`);
@@ -5290,6 +5391,11 @@
                         const j = JSON.parse(decodeBase64Utf8(f.content));
                         if (j && Array.isArray(j.products)) return j;
                     }
+                } catch (e) {}
+            } else if (useTeamProxy(cfg)) {
+                try {
+                    const d = await teamProxyRequest('/admin/live?includeKnowledge=1', { timeoutMs: 12000 });
+                    if (d && d.knowledge && Array.isArray(d.knowledge.products)) return d.knowledge;
                 } catch (e) {}
             }
             // 3) Try public live URL
@@ -5381,6 +5487,7 @@
 
         function updatePublishIndicators() {
             const cfg = loadGhCfg();
+            const connected = isPublisherReady(cfg);
             const editedSlugs = getEditedSlugs();
             const hasPending = publishBase && !sameData(state.overrides,publishBase);
 
@@ -5389,7 +5496,7 @@
             const badge = document.getElementById('sidebarPublishBadge');
 
             if (dot) {
-                dot.className = 'pub-dot ' + (hasPending ? 'pending' : (cfg.token ? 'connected' : ''));
+                dot.className = 'pub-dot ' + (hasPending ? 'pending' : (connected ? 'connected' : ''));
             }
             if (text) {
                 const suffix = hasPending && editedSlugs.length ? ` (${editedSlugs.length})` : '';
@@ -5400,7 +5507,7 @@
                     badge.textContent = editedSlugs.length ? `${editedSlugs.length} รอส่ง` : `รอส่ง`;
                     badge.style.background = 'rgba(245,158,11,0.16)';
                     badge.style.color = '#d97706';
-                } else if (cfg.token) {
+                } else if (connected) {
                     badge.textContent = 'LIVE';
                     badge.style.background = 'rgba(16,185,129,0.14)';
                     badge.style.color = '#059669';
@@ -5721,7 +5828,7 @@
             renderPublishPanel();
             document.getElementById('ghConfigModal')?.classList.add('open');
             window.lucide?.createIcons();
-            setTimeout(() => document.getElementById('ghTokenInput')?.focus(), 60);
+            checkTeamPublishStatus().then(() => renderPublishPanel());
         }
 
         function closeGhConfigModal() {
@@ -5736,9 +5843,14 @@
                 return;
             }
             const cfg = loadGhCfg();
-            if (!cfg.token) {
+            if (!isPublisherReady(cfg)) {
+                if (teamPublishReady && !loadTeamSession()?.token) {
+                    showToast('เซสชัน Team Publish หมดอายุ กรุณาเข้าสู่ระบบด้วยรหัสผ่าน Admin ใหม่ค่ะ', 'error');
+                    adminLogout();
+                    return;
+                }
                 openGhConfigModal();
-                showToast('กรุณาใส่ GitHub Token ครั้งแรกก่อน Publish ค่ะ', 'error');
+                showToast('ระบบ Team Publish ยังไม่พร้อมใช้งาน (รอตั้งค่า GITHUB_TOKEN บน Cloudflare) หรือใส่ Token ส่วนตัวแทนได้ค่ะ', 'error');
                 return;
             }
             return publishToGitHub(cfg);
@@ -5746,6 +5858,7 @@
 
         function renderPublishPanel() {
             const cfg = loadGhCfg();
+            const teamActive = useTeamProxy(cfg);
             const editedSlugs = getEditedSlugs();
             const totals = computeLiveKnowledgeTotals();
             const catalog = (window.CI3D_LIVE_CATALOG && window.CI3D_LIVE_CATALOG.products) || {};
@@ -5757,16 +5870,43 @@
             if (ownerEl) ownerEl.value = cfg.owner || 'ci-3dteam';
             if (repoEl) repoEl.value = cfg.repo || 'CI-Site-tool';
             if (branchEl) branchEl.value = cfg.branch || 'main';
-            if (tokenEl && document.activeElement !== tokenEl) { tokenEl.value=''; tokenEl.placeholder=cfg.token?'เชื่อมต่อแล้ว · วาง Token ใหม่เพื่อเปลี่ยน':'วาง Token ส่วนตัว'; }
+            if (tokenEl && document.activeElement !== tokenEl) { tokenEl.value=''; tokenEl.placeholder=cfg.token?'เชื่อมต่อแล้ว · วาง Token ใหม่เพื่อเปลี่ยน':'วาง Token ส่วนตัว (ไม่จำเป็นเมื่อใช้ Team Publish)'; }
 
             const pill = document.getElementById('ghConnPill');
             if (pill) {
                 if (cfg.token) {
                     pill.className = 'gh-status-pill connected';
                     pill.textContent = cfg.user ? `พร้อมใช้งาน (@${cfg.user})` : 'เชื่อมต่อแล้ว';
+                } else if (teamActive) {
+                    pill.className = 'gh-status-pill connected';
+                    pill.textContent = 'พร้อมใช้งาน (Team Publish กลาง)';
+                } else if (teamPublishReady) {
+                    pill.className = 'gh-status-pill pending';
+                    pill.textContent = 'ต้องยืนยันรหัสผ่าน Admin ใหม่';
                 } else {
                     pill.className = 'gh-status-pill pending';
-                    pill.textContent = 'ยังไม่ได้ตั้งค่า GitHub';
+                    pill.textContent = 'รอตั้งค่าตัวกลาง Publish';
+                }
+            }
+
+            const statusBox = document.getElementById('ghTeamStatusBox');
+            if (statusBox) {
+                if (cfg.token) {
+                    statusBox.style.borderColor = 'rgba(16,185,129,0.35)';
+                    statusBox.style.background = 'rgba(16,185,129,0.08)';
+                    statusBox.innerHTML = `<strong style="color:#059669;">✓ กำลังใช้ GitHub Token ส่วนตัว (@${esc(cfg.user || 'GitHub')})</strong><br>สามารถกด Publish และดึงข้อมูลล่าสุดได้ตามปกติค่ะ`;
+                } else if (teamActive) {
+                    statusBox.style.borderColor = 'rgba(16,185,129,0.35)';
+                    statusBox.style.background = 'rgba(16,185,129,0.08)';
+                    statusBox.innerHTML = `<strong style="color:#059669;">✓ เชื่อมต่อระบบ Team Publish กลางแล้ว</strong><br>Admin ทุกคนสามารถแก้ไข ดึงข้อมูลล่าสุด ย้อนกลับ 1 เวอร์ชัน และกด <strong>Publish</strong> ได้ทันทีโดยไม่ต้องกรอก Key หรือ GitHub Token ค่ะ`;
+                } else if (teamPublishReady) {
+                    statusBox.style.borderColor = 'rgba(245,158,11,0.4)';
+                    statusBox.style.background = 'rgba(245,158,11,0.08)';
+                    statusBox.innerHTML = `<strong style="color:#d97706;">⚠ ระบบ Team Publish กลางพร้อมใช้งาน แต่เซสชันแท็บนี้หมดอายุ</strong><br>กดออกจากระบบแล้วเข้าสู่ระบบด้วยรหัสผ่าน Admin อีกครั้งเพื่อเปิดใช้งานอัตโนมัติค่ะ`;
+                } else {
+                    statusBox.style.borderColor = 'rgba(245,158,11,0.4)';
+                    statusBox.style.background = 'rgba(245,158,11,0.08)';
+                    statusBox.innerHTML = `<strong style="color:#d97706;">○ ตัวกลาง Team Publish ยังไม่ได้เพิ่ม Secret <code>GITHUB_TOKEN</code></strong><br>เพิ่ม Secret ชื่อ <code>GITHUB_TOKEN</code> บน Cloudflare Worker ครั้งเดียวเพื่อให้ Admin ทุกคนกด Publish ได้โดยไม่ต้องใส่ Key ค่ะ`;
                 }
             }
 
@@ -5893,7 +6033,7 @@
         }
 
         async function publishToGitHub(cfg) {
-            if(publishing || !cfg?.token) return;
+            if(publishing || !isPublisherReady(cfg)) return;
             if(sameData(publishBase,state.overrides))return showToast('ไม่มีการแก้ไขใหม่ที่ต้องเผยแพร่');
             if(baselineCatalog!==window.CI3D_LIVE_CATALOG.revision)
                 return showToast('แคตตาล็อกเปลี่ยนแล้ว กรุณาสำรองร่างและดึงข้อมูลล่าสุด','error');
@@ -5923,7 +6063,13 @@
                     'api/ci3d-knowledge-base.txt':md
                 }).map(([path,content])=>({path,mode:'100644',type:'blob',content}));
                 const message=document.getElementById('ghCommitMsg').value.trim() || 'Update CI-3D website and AI knowledge';
-                const result=await sendPublication(cfg,files,base,proposed,message);
+                const result = useTeamProxy(cfg)
+                    ? await teamProxyRequest('/admin/publish', {
+                        method: 'POST',
+                        body: JSON.stringify({ files, baseOverrides: base, message }),
+                        timeoutMs: 45000
+                    })
+                    : await sendPublication(cfg,files,base,proposed,message);
                 publishBase=proposed;
                 window.CI3DAi.previewPortal(null);
                 window.CI3D_ADMIN_OVERRIDES=deepClone(proposed);
@@ -5953,19 +6099,34 @@
         async function syncFromGitHub(previous=false) {
             if(publishing) return;
             const cfg=loadGhCfg();
-            if(!cfg.token)return openGhConfigModal();
+            if(!isPublisherReady(cfg)) {
+                if (teamPublishReady && !loadTeamSession()?.token) {
+                    showToast('เซสชัน Team Publish หมดอายุ กรุณาเข้าสู่ระบบด้วยรหัสผ่าน Admin ใหม่ค่ะ', 'error');
+                    adminLogout();
+                    return;
+                }
+                return openGhConfigModal();
+            }
             const start=JSON.stringify(state.overrides);
             const btn=document.getElementById(previous?'btnPrevious':'btnSyncFromGh');
             btn.disabled=true;
             try{
-                const {sha}=await readRevision(cfg);
-                const live=await readOverridesAt(cfg,sha);
-                let next=live;
-                if(previous){
-                    const changes=await ghApiRequest(cfg,repoPath(cfg)+'/commits?path=cms-overrides.js&per_page=1&sha='+sha);
-                    const parent=changes[0]?.parents?.[0]?.sha;
-                    if(!parent) throw new Error('ไม่พบข้อมูลเวอร์ชันก่อนหน้า');
-                    next=await readOverridesAt(cfg,parent);
+                let live, next;
+                if (useTeamProxy(cfg)) {
+                    const data = await teamProxyRequest('/admin/live' + (previous ? '?previous=1' : ''), { timeoutMs: 25000 });
+                    live = data.overrides;
+                    next = previous ? data.previousOverrides : live;
+                    if (!live?.products || !next?.products) throw new Error('อ่านข้อมูลจากตัวกลางไม่สำเร็จ');
+                } else {
+                    const {sha}=await readRevision(cfg);
+                    live=await readOverridesAt(cfg,sha);
+                    next=live;
+                    if(previous){
+                        const changes=await ghApiRequest(cfg,repoPath(cfg)+'/commits?path=cms-overrides.js&per_page=1&sha='+sha);
+                        const parent=changes[0]?.parents?.[0]?.sha;
+                        if(!parent) throw new Error('ไม่พบข้อมูลเวอร์ชันก่อนหน้า');
+                        next=await readOverridesAt(cfg,parent);
+                    }
                 }
                 if(publishing || start!==JSON.stringify(state.overrides)) throw new Error('ข้อมูลในเครื่องเปลี่ยนระหว่างดึง กรุณาลองใหม่');
                 if(previous || !sameData(state.overrides,publishBase)){
@@ -6154,6 +6315,7 @@
             if (sessionStorage.getItem(ADMIN_AUTH_KEY) === ADMIN_SHA256) {
                 const cfg = loadGhCfg();
                 let live;
+                let needReauthForTeam = false;
                 if (cfg.token) {
                     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'กำลังดึงข้อมูลล่าสุด…'; }
                     try {
@@ -6163,10 +6325,36 @@
                         showToast(e.message + ' · ใช้ชุดข้อมูลในหน้าเว็บชั่วคราว', 'error');
                     }
                     if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'เข้าสู่ระบบ Admin'; }
+                } else {
+                    const sess = loadTeamSession();
+                    if (sess?.token) {
+                        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'กำลังซิงก์ข้อมูลล่าสุด…'; }
+                        try {
+                            const st = await checkTeamPublishStatus();
+                            if (st?.publishConfigured) {
+                                const data = await teamProxyRequest('/admin/live', { timeoutMs: 12000 });
+                                if (data?.overrides?.products) live = data.overrides;
+                            }
+                        } catch (e) {
+                            if (e.status === 401) {
+                                needReauthForTeam = true;
+                            } else {
+                                showToast(e.message + ' · ใช้ชุดข้อมูลในหน้าเว็บชั่วคราว', 'error');
+                            }
+                        }
+                        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'เข้าสู่ระบบ Admin'; }
+                    } else {
+                        const st = await checkTeamPublishStatus();
+                        if (st?.publishConfigured) needReauthForTeam = true;
+                    }
                 }
-                bootAdminWorkspace(live);
-                gate.classList.add('unlocked');
-                return;
+                if (!needReauthForTeam) {
+                    bootAdminWorkspace(live);
+                    gate.classList.add('unlocked');
+                    return;
+                }
+                const subEl = gate.querySelector('.admin-auth-sub');
+                if (subEl) subEl.textContent = 'กรุณากรอกรหัสผ่าน Admin เพื่อเปิดใช้งาน Team Publish อัตโนมัติ';
             }
             if (eyeBtn && input) {
                 eyeBtn.addEventListener('click', () => {
@@ -6177,11 +6365,22 @@
             if (form && input) {
                 form.addEventListener('submit', async e => {
                     e.preventDefault();
-                    if (await verifyAdminPass(input.value)) {
+                    const rawPass = input.value;
+                    if (await verifyAdminPass(rawPass)) {
+                        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'กำลังเชื่อมต่อระบบ…'; }
                         sessionStorage.setItem(ADMIN_AUTH_KEY, ADMIN_SHA256);
                         err.classList.remove('show');
+                        let live;
+                        try {
+                            const authRes = await authenticateTeamSession(rawPass);
+                            if (authRes?.publishConfigured) {
+                                const data = await teamProxyRequest('/admin/live', { timeoutMs: 12000 });
+                                if (data?.overrides?.products) live = data.overrides;
+                            }
+                        } catch {}
+                        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'เข้าสู่ระบบ Admin'; }
                         gate.classList.add('unlocked');
-                        bootAdminWorkspace();
+                        bootAdminWorkspace(live);
                     } else {
                         err.classList.add('show');
                         input.select();
@@ -6195,6 +6394,7 @@
         function adminLogout() {
             if(publishing) return showToast('รอการเผยแพร่เสร็จก่อนออกจากระบบ','error');
             sessionStorage.removeItem(GH_SESSION_KEY);
+            clearTeamSession();
             localStorage.removeItem(GH_CFG_KEY);
             sessionStorage.removeItem(ADMIN_AUTH_KEY);
             window.CI3DAi.previewPortal(null);

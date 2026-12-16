@@ -1380,7 +1380,6 @@ function renderNavbar(basePath) {
                 </div>
                 <button type="button" class="ci3d-admin-close" id="ci3dAdminCloseBtn" aria-label="ปิดหน้าต่าง">&times;</button>
             </div>
-            <a href="${basePath}admin.html" class="ci3d-admin-btn ci3d-admin-btn-submit" style="display:block;text-align:center;margin-bottom:14px;text-decoration:none">เข้าสู่ระบบด้วย GitHub Token</a>
             <form id="ci3dAdminForm" autocomplete="off">
                 <div class="ci3d-admin-field">
                     <input type="password" id="ci3dAdminPassInput" class="ci3d-admin-input" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" required />
@@ -1606,12 +1605,54 @@ function renderNavbar(basePath) {
             adminInput.focus();
         });
     }
+    const ADMIN_TEAM_SESSION_KEY = 'ci3d_admin_team_session_v1';
+    const DEFAULT_TEAM_PROXY_URL = 'https://ci3d-gemini-proxy.applicadaec3dteam.workers.dev';
+
+    async function mintTeamAdminSession(rawPassword) {
+        try {
+            const proxyUrl = String(
+                window.CI3DAi?.config?.()?.customEndpoint ||
+                window.CI3D_ADMIN_OVERRIDES?.appAiConfig?.proxyUrl ||
+                DEFAULT_TEAM_PROXY_URL
+            ).trim().replace(/\/+$/, '');
+            if (!proxyUrl) return;
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 5000);
+            try {
+                const res = await fetch(`${proxyUrl}/admin/auth`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: String(rawPassword || '').trim() }),
+                    signal: ctrl.signal,
+                    cache: 'no-store'
+                });
+                const data = await res.json().catch(() => null);
+                if (res.ok && data?.ok && data?.token) {
+                    sessionStorage.setItem(ADMIN_TEAM_SESSION_KEY, JSON.stringify({
+                        token: data.token,
+                        expiresAt: data.expiresAt || (Date.now() + 12 * 60 * 60 * 1000),
+                        publishConfigured: Boolean(data.publishConfigured),
+                        repo: data.repo || 'ci-3dteam/CI-Site-tool',
+                        branch: data.branch || 'main'
+                    }));
+                }
+            } finally {
+                clearTimeout(timer);
+            }
+        } catch {}
+    }
+
     if (adminForm && adminInput) {
         adminForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const ok = await verifyAdminPass(adminInput.value);
+            const submitBtn = adminForm.querySelector('button[type="submit"]');
+            const rawPass = adminInput.value;
+            const ok = await verifyAdminPass(rawPass);
             if (ok) {
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'กำลังเข้าสู่ระบบ...'; }
                 sessionStorage.setItem(ADMIN_AUTH_KEY, ADMIN_SHA256);
+                await mintTeamAdminSession(rawPass);
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'เข้าสู่ระบบ'; }
                 closeAdminModal();
                 window.location.href = `${basePath}admin.html`;
             } else {

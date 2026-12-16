@@ -1,22 +1,25 @@
-# ตั้งค่า Team Proxy (Cloudflare Worker) ให้ทุกคนใช้ Gemini ได้โดยไม่ต้องใส่ API Key
+# CI-3D TOOLS — Cloudflare Worker Team Proxy Setup
 
-เว็บไซต์ CI-3D TOOLS โฮสต์บน GitHub Pages (สาธารณะ) จึงไม่สามารถฝัง Gemini API Key ลงในไฟล์เว็บโดยตรงได้ เพราะ Google จะตรวจพบและยกเลิกคีย์ทันที การใช้ **Cloudflare Worker (ฟรี 100,000 คำขอ/วัน)** จะช่วยเก็บคีย์ไว้ฝั่งเซิร์ฟเวอร์อย่างปลอดภัย และอนุญาตเฉพาะเว็บ `https://ci-3dteam.github.io` เรียกใช้งาน
+ตัวกลาง Cloudflare Worker (`gemini-proxy.js`) ทำหน้าที่ 2 อย่างร่วมกันอย่างปลอดภัยบนเซิร์ฟเวอร์ Cloudflare:
+1. **Gemini AI Proxy:** เก็บ `GEMINI_API_KEY` เป็น Secret เพื่อให้ผู้ใช้ทุกคนใช้งานแชตและช่องค้นหา AI ได้ทันทีโดยไม่ต้องกรอก API Key
+2. **Admin Team Publish Proxy:** เก็บ `GITHUB_TOKEN` เป็น Secret เพื่อให้ Admin ทุกคนเข้าสู่ระบบด้วยรหัสผ่าน Admin แล้วแก้ไข ดึงข้อมูลล่าสุด ย้อนกลับ 1 เวอร์ชัน และกด **Publish** ได้ทันทีโดยไม่ต้องกรอก GitHub Token เองในแต่ละเครื่อง
 
-## ขั้นตอนตั้งค่าครั้งเดียว (ประมาณ 3 นาที)
+## Secrets ที่ต้องตั้งค่าบน Cloudflare Worker (`Settings → Variables and secrets`)
 
-1. เข้า [Cloudflare Workers](https://dash.cloudflare.com/) (สมัครฟรีด้วย Google/Email ได้เลย)
-2. ไปที่เมนู **Compute (Workers) → Workers & Pages → Create → Start with Hello World!**
-3. ตั้งชื่อ Worker เช่น `ci3d-gemini-proxy` แล้วกด **Deploy**
-4. กด **Edit code** → ลบโค้ดเดิมทั้งหมด → คัดลอกโค้ดทั้งหมดจากไฟล์ `gemini-proxy.js` มาวาง → กด **Deploy**
-5. กลับไปที่หน้า Worker → แท็บ **Settings → Variables and Secrets → Add**
-   - Type: เลือก **Secret** (เข้ารหัสซ่อนค่า)
-   - Variable name: `GEMINI_API_KEY`
-   - Value: วาง **Gemini API Key** (`AIza...`) ของคุณ → กด **Deploy / Save**
-6. คัดลอก URL ของ Worker (เช่น `https://ci3d-gemini-proxy.<ชื่อบัญชี>.workers.dev`)
-7. เปิดหน้า **Admin เว็บออนไลน์** (`https://ci-3dteam.github.io/CI-Site-tool/admin.html#gemini-api`)
-   - **โมเดลเริ่มต้น:** เลือก `Gemini Flash` (หากต้องการให้ทุกคนเปิดมาเจอ Gemini ทันที)
-   - แท็บ **Gemini** → ช่อง **Team Proxy URL:** วาง URL ของ Worker (ไม่ต้องกรอกช่อง Gemini API Key)
-   - กด **ทดสอบเชื่อมต่อ** ให้ขึ้น `✓ เชื่อมต่อ Proxy สำเร็จ`
-   - กด **บันทึก** → แล้วกด **Publish** ขึ้น GitHub
+| ชื่อตัวแปร (Variable name) | ประเภท (Type) | ค่าที่ใส่ (Value) | หน้าที่ |
+| :--- | :--- | :--- | :--- |
+| `GEMINI_API_KEY` | **Secret** | คีย์ Gemini API (`AIza...`) | เปิดใช้งาน Gemini Flash ให้ผู้ใช้ทุกคน |
+| `GITHUB_TOKEN` | **Secret** | GitHub Fine-grained PAT (สิทธิ์เฉพาะคลัง `ci-3dteam/CI-Site-tool`, `Contents: Read and write`) | เปิดใช้งาน Team Publish ให้ Admin ทุกคนโดยไม่ต้องใส่ Key |
 
-หลัง Publish เสร็จ ผู้ใช้ทุกคนที่เปิดเว็บ CI-3D TOOLS จากเครื่องไหนหรือเบราว์เซอร์ไหนก็ใช้งาน Gemini Flash ได้ทันทีโดยไม่ต้องกรอก API Key ค่ะ
+### วิธีสร้าง `GITHUB_TOKEN` แบบปลอดภัย (1 ครั้ง)
+1. เข้า [GitHub Fine-grained Personal Access Tokens](https://github.com/settings/personal-access-tokens/new)
+2. ตั้งชื่อเช่น `CI3D-Team-Publish-Worker` และเลือกอายุการใช้งานที่ต้องการ
+3. เลือก **Only select repositories** → `ci-3dteam/CI-Site-tool`
+4. ใน **Repository permissions** เปิด **Contents** = `Read and write`
+5. กด **Generate token** แล้วนำค่าไปวางในช่อง **Value** ของ Secret `GITHUB_TOKEN` บน Cloudflare Worker → กด **Deploy**
+
+## ความปลอดภัยของระบบ Team Publish
+- อนุญาตเฉพาะ Origin ของเว็บ CI-3D (`https://ci-3dteam.github.io`, `http://localhost:8765`, `http://127.0.0.1:8765`)
+- ต้องยืนยันรหัสผ่าน Admin ก่อนออกเซสชันแบบลงลายเซ็น HMAC-SHA256 (อายุ 12 ชั่วโมง)
+- จำกัดสิทธิ์แก้ไขได้เฉพาะ 4 ไฟล์ข้อมูลเท่านั้น (`cms-overrides.js`, `api/knowledge.json`, `api/ci3d-knowledge-base.md`, `api/ci3d-knowledge-base.txt`)
+- ตรวจสอบข้อมูลซ้ำซ้อน (Conflict Check) และใช้ Fast-forward commit เท่านั้น (`force: false`)
