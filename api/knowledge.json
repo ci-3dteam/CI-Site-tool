@@ -2,13 +2,13 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-17 17:16+07:00",
+  "updatedAt": "2026-12-17 17:17+07:00",
   "productCount": 13,
   "linkCount": 458,
-  "faqCount": 146,
+  "faqCount": 145,
   "totals": {
     "linksAndResources": 458,
-    "faqs": 146
+    "faqs": 145
   },
   "products": [
     {
@@ -1736,10 +1736,6 @@
         ]
       },
       "faq": [
-        {
-          "question": "xczxc",
-          "answer": "zxczxc"
-        },
         {
           "question": "GstarCAD Standard, Professional และ GstarBIM แตกต่างกันอย่างไร?",
           "answer": "GstarCAD Standard เหมาะสำหรับงานเขียนแบบ 2D มาตรฐาน ส่วน GstarCAD Professional เพิ่มเครื่องมือขึ้นรูป 3D ACIS, การนำเข้า STEP/IGES และรองรับ API (.NET/GRX) สำหรับปลั๊กอินเสริม ส่วน GstarBIM เป็นซอฟต์แวร์ BIM สำหรับสร้างโมเดลอาคาร ถอดแบบ และทำตาราง BOQ จากโมเดลเดียวค่ะ"

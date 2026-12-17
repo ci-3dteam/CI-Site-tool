@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-17 17:16+07:00)
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-17 17:17+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -681,10 +681,6 @@ window.CI3D_ADMIN_OVERRIDES = {
     "gstarcad": {
       "th": {
         "faq": [
-          {
-            "q": "xczxc",
-            "a": "zxczxc"
-          },
           {
             "q": "GstarCAD Standard, Professional และ GstarBIM แตกต่างกันอย่างไร?",
             "a": "GstarCAD Standard เหมาะสำหรับงานเขียนแบบ 2D มาตรฐาน ส่วน GstarCAD Professional เพิ่มเครื่องมือขึ้นรูป 3D ACIS, การนำเข้า STEP/IGES และรองรับ API (.NET/GRX) สำหรับปลั๊กอินเสริม ส่วน GstarBIM เป็นซอฟต์แวร์ BIM สำหรับสร้างโมเดลอาคาร ถอดแบบ และทำตาราง BOQ จากโมเดลเดียวค่ะ"
