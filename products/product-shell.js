@@ -1121,8 +1121,103 @@
         const det = d.details;
         const cols = det.compareCols || [];
         const rows = det.compareRows || [];
+        const comp = det.competitorCompare || null;
         const supInfo = getSupportInfo(currentLang);
         const phone = supInfo.phone;
+
+        const competitorJumpHtml = comp ? `
+                    <a href="#card-competitor-compare" class="shortcut-chip compare-jump-chip" onclick="event.preventDefault(); jumpToSection('card-competitor-compare')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                        <span>${escapeHtml(comp.shortcutLabel || (currentLang === 'en' ? 'Market Compare' : 'เทียบคู่แข่ง'))}</span>
+                    </a>` : '';
+
+        const competitorCardHtml = comp ? `
+            <div id="card-competitor-compare" class="compare-card competitor-compare-card">
+                <div class="compare-head">
+                    <div class="competitor-head-left">
+                        <h3>${escapeHtml(comp.title || '')}</h3>
+                        ${comp.subtitle ? `<span class="competitor-subtitle">${escapeHtml(comp.subtitle)}</span>` : ''}
+                    </div>
+                    ${comp.copyText ? `
+                        <button type="button" class="copy-btn" onclick="copyScript(event, 'competitorCopyText')">
+                            ${COPY_ICON}
+                            <span>${escapeHtml(comp.copyBtnLabel || ui.copyBtn)}</span>
+                        </button>
+                    ` : ''}
+                </div>
+                ${Array.isArray(comp.benefitRows) && comp.benefitRows.length ? `
+                    ${comp.benefitTitle ? `<div class="competitor-subhead first">${escapeHtml(comp.benefitTitle)}</div>` : ''}
+                    <div class="compare-table-wrap">
+                        <table class="compare-table competitor-benefit-table">
+                            <thead>
+                                <tr>
+                                    ${(comp.benefitHeaders || []).map(h => `<th>${escapeHtml(h)}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${comp.benefitRows.map(r => `
+                                    <tr class="${r.featured ? 'row-featured' : ''}">
+                                        <td>
+                                            <div class="competitor-sw-name">
+                                                <span>${escapeHtml(r.name)}</span>
+                                                ${r.badge ? `<span class="tier-tag">${escapeHtml(r.badge)}</span>` : ''}
+                                            </div>
+                                        </td>
+                                        <td>${escapeHtml(r.benefit)}</td>
+                                        <td>${escapeHtml(r.note)}</td>
+                                        <td>${escapeHtml(r.bestFor)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                ` : ''}
+                ${Array.isArray(comp.matrixRows) && comp.matrixRows.length ? `
+                    ${comp.matrixTitle ? `<div class="competitor-subhead">${escapeHtml(comp.matrixTitle)}</div>` : ''}
+                    <div class="compare-table-wrap">
+                        <table class="compare-table competitor-matrix-table">
+                            <thead>
+                                <tr>
+                                    <th>${escapeHtml(comp.matrixFeatureCol || (currentLang === 'en' ? 'Capability' : 'ความสามารถสำคัญ'))}</th>
+                                    ${(comp.matrixCols || []).map(c => `
+                                        <th class="center ${c.featured ? 'col-featured' : ''}">${escapeHtml(c.label)}${c.tag ? `<span class="tier-tag">${escapeHtml(c.tag)}</span>` : ''}</th>
+                                    `).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${comp.matrixRows.map(r => `
+                                    <tr>
+                                        <td>${escapeHtml(r.feature)}</td>
+                                        ${(r.values || []).map((val, idx) => `
+                                            <td class="center ${comp.matrixCols && comp.matrixCols[idx] && comp.matrixCols[idx].featured ? 'col-featured' : ''}">${renderCompareCell(val)}</td>
+                                        `).join('')}
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ${comp.matrixNote ? `<div class="competitor-matrix-note">${escapeHtml(comp.matrixNote)}</div>` : ''}
+                ` : ''}
+                ${Array.isArray(comp.sellingPoints) && comp.sellingPoints.length ? `
+                    <div class="competitor-points-wrap">
+                        ${comp.sellingPointsTitle ? `<h4 class="competitor-points-title">${escapeHtml(comp.sellingPointsTitle)}</h4>` : ''}
+                        <div class="competitor-points-grid">
+                            ${comp.sellingPoints.map(pt => `
+                                <div class="competitor-point-card">
+                                    <strong>${escapeHtml(pt.title)}</strong>
+                                    <p>${escapeHtml(pt.desc)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+                ${comp.footnote ? `
+                    <div class="compare-foot">
+                        <span>${escapeHtml(comp.footnote)}</span>
+                    </div>
+                ` : ''}
+            </div>
+        ` : '';
 
         document.getElementById('tab-details').innerHTML = `
             <div class="details-top-bar">
@@ -1132,6 +1227,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                         <span>${escapeHtml(ui.shortcuts.compare)}</span>
                     </a>
+                    ${competitorJumpHtml}
                     <button type="button" class="shortcut-chip mail-chip" id="openEmailShortcutBtn" onclick="openEmailModal()">
                         ${MAIL_ICON}
                         <span class="mail-label-full">${escapeHtml(ui.shortcuts.email)}</span>
@@ -1200,6 +1296,8 @@
                     <a href="${escapeHtml(det.compareRefUrl || CFG.officialUrl)}" target="_blank" rel="noopener">${escapeHtml(det.compareRefLinkText || (currentLang === 'en' ? 'View Official Site' : 'ดูข้อมูลทางการ'))} ↗</a>
                 </div>
             </div>
+
+            ${competitorCardHtml}
 
             <div id="card-support" class="support-strip">
                 <div>
@@ -1305,7 +1403,7 @@
         event.preventDefault();
         event.stopPropagation();
         const d = getLangData(currentLang);
-        const text = (key === 'salesCopyText' ? d.glass?.salesCopyText : d.details?.[key]) || '';
+        const text = (key === 'salesCopyText' ? d.glass?.salesCopyText : (key === 'competitorCopyText' ? d.details?.competitorCompare?.copyText : d.details?.[key])) || '';
         if (text) writeTextSafe(text, getUi(currentLang).toastScriptCopied);
     }
 

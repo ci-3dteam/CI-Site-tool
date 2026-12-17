@@ -554,6 +554,23 @@ https://protasoftware.com/products/product-comparison-table/
 
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
+### Competitor Key Benefit Comparison (ProtaStructure 2027 vs Market Leaders)
+- ProtaStructure 2027 (All-in-One): ขึ้นโมเดล 3D Physical BIM, วิเคราะห์เร็วขึ้น 4 เท่า, ออกแบบ คสล./เหล็ก/เหล็กขึ้นรูปเย็น (CFS), ออกแบบฐานรากในตัว, สร้างแบบขยาย .dwg + ตารางเหล็ก + BOQ อัตโนมัติ (ProtaDetails), จุดต่อเหล็ก/Shop Drawing (ProtaSteel ในรุ่น Enterprise) และรองรับมาตรฐานไทย มยผ. 1301/1302-61 สำเร็จรูปในตัว (เหมาะกับงานอาคารพักอาศัย พาณิชย์ และอาคารสูงที่ต้องการลดเวลาเขียนแบบและทำงานครบชุด)
+- ETABS (CSI): มาตรฐานสากลด้านวิเคราะห์อาคารสูง/แรงแผ่นดินไหว/Nonlinear/Time-History แต่ไม่มีระบบทำแบบขยายก่อสร้างครบวงจรในตัว (ต้องต่อ CSiDetail/Revit/AutoCAD), ฐานรากซับซ้อนมักแยกซื้อ CSI SAFE และต้องตั้งค่ามาตรฐาน มยผ. เอง
+- midas Gen (MIDAS IT): วิเคราะห์ FEA ขั้นสูงแบบอเนกประสงค์ (อาคารสูง, โครงสร้างพิเศษ, สนามกีฬา, โรงงาน, Construction Stage) รองรับ มยผ. 1301/1302-61 ในตัว แต่แบบขยายก่อสร้าง/Shop Drawing มักต้องส่งต่อไป AutoCAD หรือ Tekla Structures
+- Tekla Structural Designer: Physical BIM แนบแน่นกับ Tekla Structures เด่นงานโครงสร้างเหล็กและพื้นคอมโพสิต แต่ต้องซื้อ Tekla Structures แยกสำหรับ Shop Drawing ระดับผลิต และไม่มี Preset มาตรฐาน มยผ. ไทยในตัว
+- STAAD.Pro (Bentley): ครอบคลุมงานอุตสาหกรรม Pipe Rack หอคอย โครงถัก และโครงสร้างพื้นฐาน แต่แยกหลายโมดูล (STAAD.Foundation, RAM Connection, STAAD.RCDC) และขึ้นโมเดล/ทำแบบขยายอาคารช้ากว่า
+- Autodesk Robot Structural Analysis: เชื่อมต่อ Autodesk Revit ได้ตรงที่สุดในชุด AEC Collection แต่ไม่จบแบบขยายในตัว ต้องส่งกลับไปทำแบบใน Revit หรือ Advance Steel และไม่มี Preset มยผ. ในตัว
+- Feature Matrix (✓/—) [Prota 2027 | ETABS | midas Gen | Tekla SD | STAAD.Pro | Robot]:
+  - Physical BIM Object Modeling: ✓ | — | — | ✓ | — | —
+  - Native Thailand DPT 1301/1302-61: ✓ | — | ✓ | — | — | —
+  - Auto RC .dwg Details + Rebar Schedule + BOQ in Suite: ✓ | — | — | — | — | —
+  - Steel Connections & Shop Drawing in Suite (Prota Enterprise): ✓ | — | — | — | — | —
+  - Integrated Foundation Design: ✓ | — | ✓ | ✓ | — | ✓
+  - Advanced Seismic (Nonlinear/Time-History/Pushover; Prota Pro+): ✓ | ✓ | ✓ | — | ✓ | ✓
+  - Specialized Non-Building Focus (Pipe Rack / Infrastructure): — | — | ✓ | — | ✓ | ✓
+- Key Selling Points of ProtaStructure 2027: (1) All-in-One Workflow ลดจำนวนซอฟต์แวร์และเวลาทำแบบขยาย/BOQ, (2) พร้อมใช้มาตรฐานไทย มยผ. 1301/1302-61 + Cold-Formed Steel + บันไดวนในตัว, (3) ทำงานร่วมกับเจ้าตลาดเดิมได้ทันทีด้วยระบบ ETABS Import/Export สองทางโฉมใหม่ พร้อม Revit/Archicad/Tekla/IFC4/IDEA StatiCa
+
 ### Install / Download
 - [ProtaStructure Suite] ProtaStructure Suite 2027 (Windows v10.0.184) — ตัวติดตั้งรุ่นล่าสุด 2027 (Official Direct) รวม ProtaStructure, Details และ Steel (https://d3pst2yxio0t6w.cloudfront.net/ProtaStructure2027_10.0.184_Release.exe)
 - [ProtaStructure Suite] ProtaStructure 2026 (Windows v9.0.250) — ตัวติดตั้ง ProtaStructure 2026 สำหรับ Windows (https://app-service.synology.me:8080/sharing/Y2N2SguOQ)
