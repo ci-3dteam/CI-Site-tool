@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-17 00:43+07:00)
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-17 17:16+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -677,10 +677,111 @@ window.CI3D_ADMIN_OVERRIDES = {
           "hideAll": false
         }
       }
+    },
+    "gstarcad": {
+      "th": {
+        "faq": [
+          {
+            "q": "xczxc",
+            "a": "zxczxc"
+          },
+          {
+            "q": "GstarCAD Standard, Professional และ GstarBIM แตกต่างกันอย่างไร?",
+            "a": "GstarCAD Standard เหมาะสำหรับงานเขียนแบบ 2D มาตรฐาน ส่วน GstarCAD Professional เพิ่มเครื่องมือขึ้นรูป 3D ACIS, การนำเข้า STEP/IGES และรองรับ API (.NET/GRX) สำหรับปลั๊กอินเสริม ส่วน GstarBIM เป็นซอฟต์แวร์ BIM สำหรับสร้างโมเดลอาคาร ถอดแบบ และทำตาราง BOQ จากโมเดลเดียวค่ะ"
+          },
+          {
+            "q": "GstarADC (GstarAEC Design Collection) คืออะไร และลงทะเบียนอย่างไร?",
+            "a": "GstarADC คือแพ็กเกจรวม GstarCAD + GstarBIM LT ในตัวติดตั้งเดียว มี 2 รุ่นคือ GstarADC Standard และ GstarADC Professional โดยสามารถ Activate ด้วย Serial Number เดียวร่วมกันได้ทั้ง 2 โปรแกรมค่ะ"
+          },
+          {
+            "q": "ปลั๊กอิน APP AI+ GstarCAD รองรับเวอร์ชันไหน และปลอดภัยอย่างไร?",
+            "a": "APP AI+ รองรับ GstarCAD 2026, GstarCAD 2027 และ GstarADC 2027 เป็น AI เฉพาะทางที่เข้าใจโครงสร้าง Drawing และทำงานร่วมกับ GstarCAD โดยตรง พร้อมควบคุมไม่ให้ข้อมูลแบบก่อสร้างรั่วไหลออกนอกองค์กรค่ะ"
+          },
+          {
+            "q": "GstarCAD มีรูปแบบ License แบบไหนบ้าง และติดต่อซัพพอร์ตได้ที่ช่องทางใด?",
+            "a": "เลือกได้ทั้งแบบซื้อขาด (Perpetual) และเช่าใช้ (Subscription) ทั้งเครื่องเดี่ยว (Standalone) และแชร์ในเครือข่าย (Network Floating ผ่าน GNLM) ติดต่อฝ่ายสนับสนุนได้ที่ Line Official : @gstarcadhotline, โทร. 02-744-9669 หรือ supportgstarcad@applicadthai.com ค่ะ"
+          },
+          {
+            "q": "เปิดไฟล์ DWG, ฟอนต์ไทย, CTB และ LISP จาก AutoCAD ได้ไหม?",
+            "a": "รองรับไฟล์ DWG/DXF แท้โดยไม่ต้องแปลงไฟล์ ใช้คำสั่ง คีย์ลัด รูปแบบหน้าจอ Ribbon/Classic, ไฟล์น้ำหนักเส้น CTB/STB, ฟอนต์ภาษาไทย รวมถึงรันสคริปต์ AutoLISP, Visual LISP, VBA, .NET และ GRX เดิมขององค์กรได้ทันทีค่ะ"
+          },
+          {
+            "q": "Network License (GNLM) ยืมสิทธิ์ไปใช้นอกออฟฟิศได้ไหม?",
+            "a": "ทำได้ค่ะ ผู้ใช้สามารถใช้ฟังก์ชัน Borrow License ขณะต่อเครือข่ายออฟฟิศหรือ VPN เพื่อยืมสิทธิ์ออกมาใช้งานแบบออฟไลน์ตามจำนวนวันที่กำหนด เมื่อครบกำหนดหรือกดคืนสิทธิ์ License จะกลับเข้าเซิร์ฟเวอร์กลางอัตโนมัติค่ะ"
+          },
+          {
+            "q": "GstarCAD 2027 รองรับเครื่อง Mac (Apple Silicon M1-M4) และ Linux หรือไม่?",
+            "a": "รองรับทั้ง 3 ระบบปฏิบัติการค่ะ ได้แก่ Windows 64-bit, macOS (รองรับชิป Apple M1 ขึ้นไปบน macOS 14-15) และ Linux 64-bit โดยดาวน์โหลดตัวติดตั้งแยกตามระบบได้จากแท็บดาวน์โหลดค่ะ"
+          },
+          {
+            "q": "ซื้อขาด (Perpetual) ต้องจ่ายรายปีไหม อัปเกรดอย่างไร?",
+            "a": "แบบซื้อขาดสามารถใช้งานเวอร์ชันที่ซื้อได้ตลอดชีพโดยไม่บังคับต่อรายปีค่ะ หากในอนาคตต้องการอัปเกรดเป็นเวอร์ชันใหม่ (เช่น 2027) สามารถชำระเฉพาะค่าอัปเกรด (Upgrade Fee) ซึ่งประหยัดกว่าซื้อใหม่ทั้งชุดค่ะ"
+          },
+          {
+            "q": "GstarCAD Mechanical ต่างจากรุ่น Professional อย่างไร ใครควรใช้?",
+            "a": "รุ่น Mechanical เพิ่มเครื่องมือเฉพาะทางงานผลิตและโรงงาน เช่น เปิดไฟล์ AutoCAD Mechanical (ACM) แบบสองทาง, คลังชิ้นส่วนมาตรฐานสากล (น็อต เฟือง แบริ่ง), ใส่ Balloon และสร้างตาราง Auto BOM อัตโนมัติค่ะ"
+          },
+          {
+            "q": "เมื่อเปิดไฟล์งานขนาดใหญ่หรือ Xref ซับซ้อน GstarCAD ทำงานเร็วแค่ไหน?",
+            "a": "GstarCAD 2027 ปรับปรุงเอ็นจินจัดการหน่วยความจำและการเร่งความเร็ว GPU ให้เปิดไฟล์ DWG ขนาดใหญ่ แพน ซูม และจัดการ Xref/PDF Underlay ได้ลื่นไหลกว่าเดิมมาก โดยใช้สเปกเครื่องประหยัดกว่า CAD ค่ายหลักค่ะ"
+          },
+          {
+            "q": "เปิดแบบแล้วฟอนต์ไทย (SHX) เพี้ยนหรือสระลอย แก้ไขอย่างไร?",
+            "a": "สามารถดาวน์โหลดชุดฟอนต์ไทยมาตรฐาน (Thai SHX Font Pack) จากแท็บดาวน์โหลดไปวางในโฟลเดอร์ Fonts ของ GstarCAD และตั้งค่า FONTALT ให้ตรงกับชุดฟอนต์ที่องค์กรใช้งาน จะแสดงผลภาษาไทยได้ถูกต้องไม่เพี้ยนค่ะ"
+          },
+          {
+            "q": "USB Dongle กับ Softkey (Standalone / Network) ต่างกันอย่างไร?",
+            "a": "USB Dongle เป็นคีย์ฮาร์ดแวร์เสียบย้ายเครื่องแบบออฟไลน์ได้ทันที เหมาะกับหน้างานที่ไม่มีเน็ต, Softkey Standalone ผูกสิทธิ์ด้วยรหัสกับเครื่องเดียว (ย้ายเครื่องผ่านระบบคืนสิทธิ์), ส่วน Network (GNLM) แชร์สิทธิ์ใช้ร่วมกันทั้งองค์กรผ่าน LAN/VPN ค่ะ"
+          },
+          {
+            "q": "ย้ายจาก AutoCAD มาใช้ GstarCAD ต้องเรียนรู้ใหม่นานไหม?",
+            "a": "ปรับตัวได้ภายในไม่กี่ชั่วโมงค่ะ เพราะหน้าตา Ribbon/Classic, คำสั่งย่อ (Command Alias), ไฟล์ตั้งค่าพิมพ์ .ctb/.stb, เทมเพลต .dwt และสคริปต์ AutoLISP/VLX ใช้รูปแบบเดียวกับ AutoCAD แทบทั้งหมดค่ะ"
+          }
+        ]
+      }
     }
   },
-  "recentUpdates": [],
+  "recentUpdates": [
+    {
+      "id": "gstarcad:faq:1797502607395",
+      "slug": "gstarcad",
+      "productName": "GstarCAD",
+      "logo": "images/Product logo/GSTARCAD.png",
+      "tab": "faq",
+      "tabLabel": "คำถามที่พบบ่อย",
+      "tabEn": "FAQ",
+      "title": "xczxc",
+      "desc": "zxczxc",
+      "url": "",
+      "groupTitle": "",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "17 Dec 2026",
+      "isoDate": "2026-12-17T10:16:47.395Z",
+      "updatedAt": "2026-12-17 17:16+07:00",
+      "link": "products/gstarcad.html#tab-faq"
+    }
+  ],
   "releaseHistory": [
+    {
+      "id": "gstarcad:faq:1797502607395",
+      "slug": "gstarcad",
+      "productName": "GstarCAD",
+      "logo": "images/Product logo/GSTARCAD.png",
+      "tab": "faq",
+      "tabLabel": "คำถามที่พบบ่อย",
+      "tabEn": "FAQ",
+      "title": "xczxc",
+      "desc": "zxczxc",
+      "url": "",
+      "groupTitle": "",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "17 Dec 2026",
+      "isoDate": "2026-12-17T10:16:47.395Z",
+      "updatedAt": "2026-12-17 17:16+07:00",
+      "link": "products/gstarcad.html#tab-faq"
+    },
     {
       "id": "archicad:install:1797235568406",
       "slug": "archicad",

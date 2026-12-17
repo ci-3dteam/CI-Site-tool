@@ -1,8 +1,8 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-17 14:13+07:00
-Totals: 13 Products · 458 Links & Resources · 145 FAQs
+Updated: 2026-12-17 17:16+07:00
+Totals: 13 Products · 458 Links & Resources · 146 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
@@ -321,32 +321,34 @@ https://www.gstarcad.net/cad/compare/
 - [Compare รุ่น & AutoCAD] Gstarsoft Official Compare — ตาราง Compare ฟีเจอร์บน Official Site (https://www.gstarcad.net/cad/compare/)
 - [อื่นๆ (Sales Script)] 5 คำถามลดข้อโต้แย้ง APP AI+ — สคริปต์ตอบคำถามลูกค้าสำหรับทีมขาย (https://drive.google.com/file/d/15Na24UxzeCIKQ8yzY4JGpT1sJ4NjoJg9/view?usp=sharing)
 
-### FAQ (13)
-1. **Q:** GstarCAD Standard, Professional และ GstarBIM แตกต่างกันอย่างไร?
+### FAQ (14)
+1. **Q:** xczxc
+   **A:** zxczxc
+2. **Q:** GstarCAD Standard, Professional และ GstarBIM แตกต่างกันอย่างไร?
    **A:** GstarCAD Standard เหมาะสำหรับงานเขียนแบบ 2D มาตรฐาน ส่วน GstarCAD Professional เพิ่มเครื่องมือขึ้นรูป 3D ACIS, การนำเข้า STEP/IGES และรองรับ API (.NET/GRX) สำหรับปลั๊กอินเสริม ส่วน GstarBIM เป็นซอฟต์แวร์ BIM สำหรับสร้างโมเดลอาคาร ถอดแบบ และทำตาราง BOQ จากโมเดลเดียวค่ะ
-2. **Q:** GstarADC (GstarAEC Design Collection) คืออะไร และลงทะเบียนอย่างไร?
+3. **Q:** GstarADC (GstarAEC Design Collection) คืออะไร และลงทะเบียนอย่างไร?
    **A:** GstarADC คือแพ็กเกจรวม GstarCAD + GstarBIM LT ในตัวติดตั้งเดียว มี 2 รุ่นคือ GstarADC Standard และ GstarADC Professional โดยสามารถ Activate ด้วย Serial Number เดียวร่วมกันได้ทั้ง 2 โปรแกรมค่ะ
-3. **Q:** ปลั๊กอิน APP AI+ GstarCAD รองรับเวอร์ชันไหน และปลอดภัยอย่างไร?
+4. **Q:** ปลั๊กอิน APP AI+ GstarCAD รองรับเวอร์ชันไหน และปลอดภัยอย่างไร?
    **A:** APP AI+ รองรับ GstarCAD 2026, GstarCAD 2027 และ GstarADC 2027 เป็น AI เฉพาะทางที่เข้าใจโครงสร้าง Drawing และทำงานร่วมกับ GstarCAD โดยตรง พร้อมควบคุมไม่ให้ข้อมูลแบบก่อสร้างรั่วไหลออกนอกองค์กรค่ะ
-4. **Q:** GstarCAD มีรูปแบบ License แบบไหนบ้าง และติดต่อซัพพอร์ตได้ที่ช่องทางใด?
+5. **Q:** GstarCAD มีรูปแบบ License แบบไหนบ้าง และติดต่อซัพพอร์ตได้ที่ช่องทางใด?
    **A:** เลือกได้ทั้งแบบซื้อขาด (Perpetual) และเช่าใช้ (Subscription) ทั้งเครื่องเดี่ยว (Standalone) และแชร์ในเครือข่าย (Network Floating ผ่าน GNLM) ติดต่อฝ่ายสนับสนุนได้ที่ Line Official : @gstarcadhotline, โทร. 02-744-9669 หรือ supportgstarcad@applicadthai.com ค่ะ
-5. **Q:** เปิดไฟล์ DWG, ฟอนต์ไทย, CTB และ LISP จาก AutoCAD ได้ไหม?
+6. **Q:** เปิดไฟล์ DWG, ฟอนต์ไทย, CTB และ LISP จาก AutoCAD ได้ไหม?
    **A:** รองรับไฟล์ DWG/DXF แท้โดยไม่ต้องแปลงไฟล์ ใช้คำสั่ง คีย์ลัด รูปแบบหน้าจอ Ribbon/Classic, ไฟล์น้ำหนักเส้น CTB/STB, ฟอนต์ภาษาไทย รวมถึงรันสคริปต์ AutoLISP, Visual LISP, VBA, .NET และ GRX เดิมขององค์กรได้ทันทีค่ะ
-6. **Q:** Network License (GNLM) ยืมสิทธิ์ไปใช้นอกออฟฟิศได้ไหม?
+7. **Q:** Network License (GNLM) ยืมสิทธิ์ไปใช้นอกออฟฟิศได้ไหม?
    **A:** ทำได้ค่ะ ผู้ใช้สามารถใช้ฟังก์ชัน Borrow License ขณะต่อเครือข่ายออฟฟิศหรือ VPN เพื่อยืมสิทธิ์ออกมาใช้งานแบบออฟไลน์ตามจำนวนวันที่กำหนด เมื่อครบกำหนดหรือกดคืนสิทธิ์ License จะกลับเข้าเซิร์ฟเวอร์กลางอัตโนมัติค่ะ
-7. **Q:** GstarCAD 2027 รองรับเครื่อง Mac (Apple Silicon M1-M4) และ Linux หรือไม่?
+8. **Q:** GstarCAD 2027 รองรับเครื่อง Mac (Apple Silicon M1-M4) และ Linux หรือไม่?
    **A:** รองรับทั้ง 3 ระบบปฏิบัติการค่ะ ได้แก่ Windows 64-bit, macOS (รองรับชิป Apple M1 ขึ้นไปบน macOS 14-15) และ Linux 64-bit โดยดาวน์โหลดตัวติดตั้งแยกตามระบบได้จากแท็บดาวน์โหลดค่ะ
-8. **Q:** ซื้อขาด (Perpetual) ต้องจ่ายรายปีไหม อัปเกรดอย่างไร?
+9. **Q:** ซื้อขาด (Perpetual) ต้องจ่ายรายปีไหม อัปเกรดอย่างไร?
    **A:** แบบซื้อขาดสามารถใช้งานเวอร์ชันที่ซื้อได้ตลอดชีพโดยไม่บังคับต่อรายปีค่ะ หากในอนาคตต้องการอัปเกรดเป็นเวอร์ชันใหม่ (เช่น 2027) สามารถชำระเฉพาะค่าอัปเกรด (Upgrade Fee) ซึ่งประหยัดกว่าซื้อใหม่ทั้งชุดค่ะ
-9. **Q:** GstarCAD Mechanical ต่างจากรุ่น Professional อย่างไร ใครควรใช้?
+10. **Q:** GstarCAD Mechanical ต่างจากรุ่น Professional อย่างไร ใครควรใช้?
    **A:** รุ่น Mechanical เพิ่มเครื่องมือเฉพาะทางงานผลิตและโรงงาน เช่น เปิดไฟล์ AutoCAD Mechanical (ACM) แบบสองทาง, คลังชิ้นส่วนมาตรฐานสากล (น็อต เฟือง แบริ่ง), ใส่ Balloon และสร้างตาราง Auto BOM อัตโนมัติค่ะ
-10. **Q:** เมื่อเปิดไฟล์งานขนาดใหญ่หรือ Xref ซับซ้อน GstarCAD ทำงานเร็วแค่ไหน?
+11. **Q:** เมื่อเปิดไฟล์งานขนาดใหญ่หรือ Xref ซับซ้อน GstarCAD ทำงานเร็วแค่ไหน?
    **A:** GstarCAD 2027 ปรับปรุงเอ็นจินจัดการหน่วยความจำและการเร่งความเร็ว GPU ให้เปิดไฟล์ DWG ขนาดใหญ่ แพน ซูม และจัดการ Xref/PDF Underlay ได้ลื่นไหลกว่าเดิมมาก โดยใช้สเปกเครื่องประหยัดกว่า CAD ค่ายหลักค่ะ
-11. **Q:** เปิดแบบแล้วฟอนต์ไทย (SHX) เพี้ยนหรือสระลอย แก้ไขอย่างไร?
+12. **Q:** เปิดแบบแล้วฟอนต์ไทย (SHX) เพี้ยนหรือสระลอย แก้ไขอย่างไร?
    **A:** สามารถดาวน์โหลดชุดฟอนต์ไทยมาตรฐาน (Thai SHX Font Pack) จากแท็บดาวน์โหลดไปวางในโฟลเดอร์ Fonts ของ GstarCAD และตั้งค่า FONTALT ให้ตรงกับชุดฟอนต์ที่องค์กรใช้งาน จะแสดงผลภาษาไทยได้ถูกต้องไม่เพี้ยนค่ะ
-12. **Q:** USB Dongle กับ Softkey (Standalone / Network) ต่างกันอย่างไร?
+13. **Q:** USB Dongle กับ Softkey (Standalone / Network) ต่างกันอย่างไร?
    **A:** USB Dongle เป็นคีย์ฮาร์ดแวร์เสียบย้ายเครื่องแบบออฟไลน์ได้ทันที เหมาะกับหน้างานที่ไม่มีเน็ต, Softkey Standalone ผูกสิทธิ์ด้วยรหัสกับเครื่องเดียว (ย้ายเครื่องผ่านระบบคืนสิทธิ์), ส่วน Network (GNLM) แชร์สิทธิ์ใช้ร่วมกันทั้งองค์กรผ่าน LAN/VPN ค่ะ
-13. **Q:** ย้ายจาก AutoCAD มาใช้ GstarCAD ต้องเรียนรู้ใหม่นานไหม?
+14. **Q:** ย้ายจาก AutoCAD มาใช้ GstarCAD ต้องเรียนรู้ใหม่นานไหม?
    **A:** ปรับตัวได้ภายในไม่กี่ชั่วโมงค่ะ เพราะหน้าตา Ribbon/Classic, คำสั่งย่อ (Command Alias), ไฟล์ตั้งค่าพิมพ์ .ctb/.stb, เทมเพลต .dwt และสคริปต์ AutoLISP/VLX ใช้รูปแบบเดียวกับ AutoCAD แทบทั้งหมดค่ะ
 
 ---
@@ -553,23 +555,6 @@ ProtaBIM (Rebuilt ETABS Sync / Revit / Tekla / IFC4 / IDEA StatiCa) | ✓ | ✓ 
 https://protasoftware.com/products/product-comparison-table/
 
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
-
-### Competitor Key Benefit Comparison (ProtaStructure 2027 vs Market Leaders)
-- ProtaStructure 2027 (All-in-One): ขึ้นโมเดล 3D Physical BIM, วิเคราะห์เร็วขึ้น 4 เท่า, ออกแบบ คสล./เหล็ก/เหล็กขึ้นรูปเย็น (CFS), ออกแบบฐานรากในตัว, สร้างแบบขยาย .dwg + ตารางเหล็ก + BOQ อัตโนมัติ (ProtaDetails), จุดต่อเหล็ก/Shop Drawing (ProtaSteel ในรุ่น Enterprise) และรองรับมาตรฐานไทย มยผ. 1301/1302-61 สำเร็จรูปในตัว (เหมาะกับงานอาคารพักอาศัย พาณิชย์ และอาคารสูงที่ต้องการลดเวลาเขียนแบบและทำงานครบชุด)
-- ETABS (CSI): มาตรฐานสากลด้านวิเคราะห์อาคารสูง/แรงแผ่นดินไหว/Nonlinear/Time-History แต่ไม่มีระบบทำแบบขยายก่อสร้างครบวงจรในตัว (ต้องต่อ CSiDetail/Revit/AutoCAD), ฐานรากซับซ้อนมักแยกซื้อ CSI SAFE และต้องตั้งค่ามาตรฐาน มยผ. เอง
-- midas Gen (MIDAS IT): วิเคราะห์ FEA ขั้นสูงแบบอเนกประสงค์ (อาคารสูง, โครงสร้างพิเศษ, สนามกีฬา, โรงงาน, Construction Stage) รองรับ มยผ. 1301/1302-61 ในตัว แต่แบบขยายก่อสร้าง/Shop Drawing มักต้องส่งต่อไป AutoCAD หรือ Tekla Structures
-- Tekla Structural Designer: Physical BIM แนบแน่นกับ Tekla Structures เด่นงานโครงสร้างเหล็กและพื้นคอมโพสิต แต่ต้องซื้อ Tekla Structures แยกสำหรับ Shop Drawing ระดับผลิต และไม่มี Preset มาตรฐาน มยผ. ไทยในตัว
-- STAAD.Pro (Bentley): ครอบคลุมงานอุตสาหกรรม Pipe Rack หอคอย โครงถัก และโครงสร้างพื้นฐาน แต่แยกหลายโมดูล (STAAD.Foundation, RAM Connection, STAAD.RCDC) และขึ้นโมเดล/ทำแบบขยายอาคารช้ากว่า
-- Autodesk Robot Structural Analysis: เชื่อมต่อ Autodesk Revit ได้ตรงที่สุดในชุด AEC Collection แต่ไม่จบแบบขยายในตัว ต้องส่งกลับไปทำแบบใน Revit หรือ Advance Steel และไม่มี Preset มยผ. ในตัว
-- Feature Matrix (✓/—) [Prota 2027 | ETABS | midas Gen | Tekla SD | STAAD.Pro | Robot]:
-  - Physical BIM Object Modeling: ✓ | — | — | ✓ | — | —
-  - Native Thailand DPT 1301/1302-61: ✓ | — | ✓ | — | — | —
-  - Auto RC .dwg Details + Rebar Schedule + BOQ in Suite: ✓ | — | — | — | — | —
-  - Steel Connections & Shop Drawing in Suite (Prota Enterprise): ✓ | — | — | — | — | —
-  - Integrated Foundation Design: ✓ | — | ✓ | ✓ | — | ✓
-  - Advanced Seismic (Nonlinear/Time-History/Pushover; Prota Pro+): ✓ | ✓ | ✓ | — | ✓ | ✓
-  - Specialized Non-Building Focus (Pipe Rack / Infrastructure): — | — | ✓ | — | ✓ | ✓
-- Key Selling Points of ProtaStructure 2027: (1) All-in-One Workflow ลดจำนวนซอฟต์แวร์และเวลาทำแบบขยาย/BOQ, (2) พร้อมใช้มาตรฐานไทย มยผ. 1301/1302-61 + Cold-Formed Steel + บันไดวนในตัว, (3) ทำงานร่วมกับเจ้าตลาดเดิมได้ทันทีด้วยระบบ ETABS Import/Export สองทางโฉมใหม่ พร้อม Revit/Archicad/Tekla/IFC4/IDEA StatiCa
 
 ### Install / Download
 - [ProtaStructure Suite] ProtaStructure Suite 2027 (Windows v10.0.184) — ตัวติดตั้งรุ่นล่าสุด 2027 (Official Direct) รวม ProtaStructure, Details และ Steel (https://d3pst2yxio0t6w.cloudfront.net/ProtaStructure2027_10.0.184_Release.exe)
