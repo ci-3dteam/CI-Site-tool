@@ -12,7 +12,7 @@
 - [GstarCAD (2027)](https://ci-3dteam.github.io/CI-Site-tool/products/gstarcad.html): ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP AI+
 - [Bluebeam Revu (2026)](https://ci-3dteam.github.io/CI-Site-tool/products/bluebeam.html): ซอฟต์แวร์ PDF สำหรับงานก่อสร้าง ตรวจแบบ Markup เทียบแบบ Overlay ถอดปริมาณ Takeoff และประสานงานผ่าน Bluebeam Studio
 - [Solibri (v26.9)](https://ci-3dteam.github.io/CI-Site-tool/products/solibri.html): ซอฟต์แวร์ตรวจสอบคุณภาพโมเดล BIM (Rule-based Checking, Clash Detection และ ITO) มาตรฐาน OpenBIM พร้อมระบบอัตโนมัติ Superrun
-- [ProtaStructure (2026)](https://ci-3dteam.github.io/CI-Site-tool/products/prota.html): ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์ ออกแบบ คสล. และเหล็ก พร้อมแบบขยายและถอดปริมาณ BOQ อัตโนมัติ
+- [ProtaStructure (2027)](https://ci-3dteam.github.io/CI-Site-tool/products/prota.html): ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์เร็วขึ้น 4 เท่า รองรับ คสล. มาตรฐานไทย มยผ. 1302-61, เหล็กขึ้นรูปเย็น (Cold-Formed Steel), บันไดวน พร้อมแบบขยายและรายงาน PDF เร็วขึ้น 10 เท่า
 - [IDEA StatiCa (v26.1)](https://ci-3dteam.github.io/CI-Site-tool/products/idea-statica.html): ซอฟต์แวร์ออกแบบจุดต่อโครงสร้างเหล็ก (CBFEM) และคอนกรีตเสริมเหล็ก 2D/3D (CSFM) เชื่อมต่อ BIM Links กว่า 20 โปรแกรม
 - [Primavera P6 (R25.12)](https://ci-3dteam.github.io/CI-Site-tool/products/primavera-p6.html): ซอฟต์แวร์วางแผนและควบคุมตารางเวลาโครงการระดับองค์กร (PPM, EPPM, P6 Cloud & OPC) มาตรฐานสากลสำหรับงานก่อสร้างและ EPC
 - [RENDER Suite (2026)](https://ci-3dteam.github.io/CI-Site-tool/products/render.html): ชุดซอฟต์แวร์เรนเดอร์ Real-time, ภาพนิ่ง, แอนิเมชัน และ VR ครบทั้ง Twinmotion, D5, Lumion, Chaos และ Artlantis

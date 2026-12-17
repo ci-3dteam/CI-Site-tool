@@ -148,7 +148,7 @@
         if (knowledgeCache) return knowledgeCache;
         if (knowledgePromise) return knowledgePromise;
         const base = getBasePath();
-        const url = base + 'api/knowledge.json?v=20261214_v17';
+        const url = base + 'api/knowledge.json?v=20261217_v20';
         knowledgePromise = fetch(url, { cache: 'no-cache' })
             .then(r => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);

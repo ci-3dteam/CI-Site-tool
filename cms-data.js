@@ -1157,7 +1157,7 @@ window.CI3D_DEFAULT_DATA = {
           "subsection": "ตัวติดตั้ง ProtaStructure Suite & ปลั๊กอินเชื่อมโยง BIM",
           "subsectionLink": "",
           "subsectionLinkText": "ดูหน้ารวมบน Google Site",
-          "title": "ProtaStructure 2026 / 2025",
+          "title": "ProtaStructure 2027 / 2026 / 2025",
           "desc": "Build 8.0.295 (เวอร์ชันล่าสุด) | รวม Structure, Details, Steel",
           "meta": "Synology NAS (Win)",
           "url": "https://app-service.synology.me:8080/sharing/FEfgzgq4M",

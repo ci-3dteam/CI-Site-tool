@@ -1,8 +1,8 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-17 00:43+07:00
-Totals: 13 Products · 450 Links & Resources · 143 FAQs
+Updated: 2026-12-17 14:13+07:00
+Totals: 13 Products · 458 Links & Resources · 145 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
@@ -520,42 +520,44 @@ https://www.solibri.com/our-offerings
    **A:** ใช้ BCF Live Connector เชื่อมต่อตรงกับแพลตฟอร์มประสานงานอย่าง BIMcollab, Autodesk Construction Cloud (ACC) หรือ BIMcloud รวมถึงส่งออกไฟล์ .bcfzip เพื่อให้ทีมสถาปนิก/วิศวกรใน Archicad และ Revit กดเด้งไปยังมุมกล้องและชิ้นงานที่มีปัญหาได้ทันทีค่ะ
 
 ---
-## 5. ProtaStructure (2026)
+## 5. ProtaStructure (2027)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/prota.html
-- Summary: ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์ ออกแบบ คสล. และเหล็ก พร้อมแบบขยายและถอดปริมาณ BOQ อัตโนมัติ
+- Summary: ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์เร็วขึ้น 4 เท่า รองรับ คสล. มาตรฐานไทย มยผ. 1302-61, เหล็กขึ้นรูปเย็น (Cold-Formed Steel), บันไดวน พร้อมแบบขยายและรายงาน PDF เร็วขึ้น 10 เท่า
 - ผู้พัฒนา · Prota Software (ประเทศตุรกี)
-- เวอร์ชันล่าสุด · ProtaStructure 2026 (v9.0)
-- มาตรฐานและไฟล์หลัก · ACI / Eurocode / มยผ., IFC4, Revit, Tekla
+- เวอร์ชันล่าสุด · ProtaStructure 2027 (v10.0.184)
+- มาตรฐานและไฟล์หลัก · มยผ. 1302-61 / ACI / Eurocode / AISI S100, ETABS, IFC4, Revit, Tekla
 - รูปแบบสิทธิ์ · Standalone / Network (Standard, Pro, Enterprise)
 
-สรุปความแตกต่างของ ProtaStructure 2026 ทั้ง 3 รุ่นค่ะ
-• Standard : เหมาะกับอาคาร คสล. ขนาดเล็กถึงกลาง (สูงสุด 6 ชั้น / 50 เสาและผนังต่อชั้น) รวม ProtaDetails และ ProtaBIM
-• Professional : ไม่จำกัดจำนวนชั้นและชิ้นส่วน รองรับวิเคราะห์ขั้นสูง เช่น Pushover, Time History, Nonlinear และ P-Delta เหมาะกับอาคารสูงและโครงการขนาดใหญ่
-• Enterprise (แนะนำ) : ครบทุกความสามารถของรุ่น Professional พร้อม ProtaSteel สำหรับออกแบบจุดต่อโครงสร้างเหล็กและสร้าง Steel Shop Drawing อัตโนมัติค่ะ
+สรุปความแตกต่างของ ProtaStructure 2027 ทั้ง 3 รุ่นค่ะ
+• Standard : เหมาะกับอาคาร คสล. ขนาดเล็กถึงกลาง (สูงสุด 6 ชั้น / 50 เสาและผนังต่อชั้น) รองรับ มยผ. 1302-61, เอนจินวิเคราะห์เร็วขึ้น 4 เท่า, ProtaDetails และ ProtaBIM
+• Professional : ไม่จำกัดจำนวนชั้นและชิ้นส่วน เพิ่มโมดูลใหม่ Cold-Formed Steel (AISI S100 / EN 1993-1-3) และวิเคราะห์ขั้นสูง Pushover, Time History, Nonlinear, P-Delta
+• Enterprise (แนะนำ) : ครบทุกความสามารถของรุ่น Professional พร้อม ProtaSteel 2027 สำหรับออกแบบจุดต่อเหล็ก มาโครท่อกลวง และ Steel Shop Drawing อัตโนมัติแบบคงงานแก้เดิมเมื่ออัปเดตโมเดลค่ะ
 • ตรวจสอบตารางฉบับทางการ : https://protasoftware.com/products/product-comparison-table/
 
-2026
-All-in-one structural BIM platform for 3D modeling, finite element analysis, RC and steel design, automated detailing, and quantity takeoff.
+2027
+All-in-one structural BIM suite with a 4x faster analysis engine, Cold-Formed Steel design, Thailand DPT 1302-61 RC code, spiral staircase design, and 10x faster PDF reporting.
 - Developer · Prota Software (Turkey)
-- Latest Version · ProtaStructure 2026 (v9.0)
-- Codes & BIM Formats · ACI / Eurocode / BS, IFC4, Revit, Tekla
+- Latest Version · ProtaStructure 2027 (v10.0.184)
+- Codes & BIM Formats · DPT 1302-61 / ACI / Eurocode / AISI S100, ETABS, IFC4, Revit, Tekla
 - Licensing · Standalone / Network (Standard, Pro, Enterprise)
-ProtaStructure 2026 Edition Comparison
-Capability | Standard (Small RC Projects) | Professional (High-Rise & Seismic) | Enterprise (Recommended)
+ProtaStructure 2027 Edition Comparison
+Capability | Standard (Small RC Projects) | Professional (High-Rise, CFS & Seismic) | Enterprise (Recommended)
 Maximum Storeys | Up to 6 Storeys | Unlimited | Unlimited
 Max Columns & Walls per Storey | Up to 50 | Unlimited | Unlimited
-3D FE Analysis & RC/Steel Design | ✓ | ✓ | ✓
+4x Faster 3D FE Analysis & RC (incl. DPT 1302-61) / Steel Design | ✓ | ✓ | ✓
+Cold-Formed Steel Design (AISI S100 / EN 1993-1-3) [New 2027] | — | ✓ | ✓
 Advanced Seismic (Pushover / Nonlinear / P-Delta) | — | ✓ | ✓
-ProtaDetails (RC Detailing & Auto BOQ) | ✓ | ✓ | ✓
-ProtaSteel (Steel Connections & Shop Drawings) | — | — | ✓
-ProtaBIM (Revit / Tekla / IFC4 / IDEA StatiCa) | ✓ | ✓ | ✓
+ProtaDetails (RC Detailing, Spiral Stairs, Footing Stability & 10x PDF Reports) | ✓ | ✓ | ✓
+ProtaSteel 2027 (Steel Connections, Hollow Macros & Persistent Drawings) | — | — | ✓
+ProtaBIM (Rebuilt ETABS Sync / Revit / Tekla / IFC4 / IDEA StatiCa) | ✓ | ✓ | ✓
 https://protasoftware.com/products/product-comparison-table/
 
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Install / Download
+- [ProtaStructure Suite] ProtaStructure Suite 2027 (Windows v10.0.184) — ตัวติดตั้งรุ่นล่าสุด 2027 (Official Direct) รวม ProtaStructure, Details และ Steel (https://d3pst2yxio0t6w.cloudfront.net/ProtaStructure2027_10.0.184_Release.exe)
 - [ProtaStructure Suite] ProtaStructure 2026 (Windows v9.0.250) — ตัวติดตั้ง ProtaStructure 2026 สำหรับ Windows (https://app-service.synology.me:8080/sharing/Y2N2SguOQ)
-- [ProtaStructure Suite] ProtaSoftware Downloads (Official) — หน้าดาวน์โหลดอย่างเป็นทางการจากผู้พัฒนา Prota (https://protasoftware.com/downloads/)
+- [ProtaStructure Suite] ProtaSoftware Downloads (Official) — หน้าดาวน์โหลดอย่างเป็นทางการจากผู้พัฒนา Prota (รวม v2027 ล่าสุด) (https://protasoftware.com/support/downloads/)
 - [ProtaStructure Suite] ProtaStructure 2025 Suite — Build 8.0.295 รวม Structure, Details และ Steel (https://app-service.synology.me:8080/sharing/FEfgzgq4M)
 - [ProtaStructure Suite] ProtaStructure 2024 (V7.0) — ตัวติดตั้งเวอร์ชัน 2024 สำหรับไฟล์โครงการเดิม (https://app-service.synology.me:8080/sharing/Kq0W2rTLF)
 - [Prota Steel Viewer] Prota Steel Viewer 2024 — โปรแกรมเปิดตรวจดูโมเดลเหล็ก 3D ฟรี (รุ่น 2024) (https://app-service.synology.me:8080/sharing/sXlgpDiTT)
@@ -572,6 +574,9 @@ https://protasoftware.com/products/product-comparison-table/
 - [Install, Spec & License] วิธี Activate License Prota — ขั้นตอนลงทะเบียนเปิดใช้งานสิทธิ์ ProtaStructure (https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License)
 - [Install, Spec & License] ตั้งค่า Run as Administrator — วิธีตั้งค่าสิทธิ์ผู้ดูแลระบบก่อนใช้งาน (https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator)
 - [Install, Spec & License] System Spec ProtaStructure — System Spec ที่แนะนำสำหรับโมเดลขนาดใหญ่ (https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models)
+- [Install, Spec & License] ProtaStructure 2027 Release Notes (Official) — บันทึกรายการอัปเดตและแก้บั๊กเวอร์ชัน 2027 จากผู้พัฒนา Prota (https://iris.protasoftware.com/en/release-notes)
+- [Install, Spec & License] มาตรฐานการออกแบบที่รองรับ (มยผ. 1302-61 & CFS) — รายการ Design Code สากลและมาตรฐานไทยที่รองรับใน ProtaStructure 2027 (https://protasoftware.com/products/design-code-support-across-international-standards/)
+- [คู่มือใช้งาน & Hands-on] Prota Technical Manuals & Training Guides (Official) — คลังคู่มือเทคนิคและคู่มืออบรมอย่างเป็นทางการ (Structure / Details / Steel) (https://protasoftware.com/support/technical-manuals/)
 - [คู่มือใช้งาน & Hands-on] เอกสารเรียนรู้ ProtaStructure — รวมไฟล์เอกสารและโมเดลตัวอย่างประกอบการเรียน (https://app-service.synology.me:8080/sharing/sHL4VhENH)
 - [คู่มือใช้งาน & Hands-on] คู่มือ Hands-on Prota — แบบฝึกหัดปฏิบัติจริงสำหรับการวิเคราะห์ออกแบบ (https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view)
 - [คู่มือใช้งาน & Hands-on] คู่มือ ProtaStructure (TH) — คู่มือออกแบบโครงสร้างและเขียนแบบรายละเอียด คสล. (https://app-service.synology.me:8080/sharing/uD0JdJcOf)
@@ -582,46 +587,54 @@ https://protasoftware.com/products/product-comparison-table/
 - [อื่นๆ (วิดีโอ & Support)] Prota Training - งานบ้านพักอาศัย — วิดีโออบรมออกแบบโครงสร้างบ้านพักอาศัยครบขั้นตอน (https://youtu.be/XxWsYsmkICc?si=vXcV78NS6XAehatO)
 
 ### Sales Documents
+- [Slide & Brochure Prota] PROTA Brochure 2027 (Official PDF) — โบรชัวร์ ProtaStructure Suite 2027 ฉบับทางการล่าสุดจาก Prota Software (https://protasoftware.com/wp-content/uploads/brochure/ProtaStructure_Brochure_2027.pdf)
 - [Slide & Brochure Prota] Slide นำเสนอ ProtaStructure — ชุด Slide นำเสนอลูกค้าและจุดเด่นผลิตภัณฑ์ (https://app-service.synology.me:8080/sharing/VflQrV8iQ)
 - [Slide & Brochure Prota] เอกสาร Seminar 2025 — Slide และเอกสารประกอบงานสัมมนาปี 2025 (https://app-service.synology.me:8080/sharing/LBC7suIut)
 - [Slide & Brochure Prota] PROTA Brochure 2025 (ชุดที่ 1) — Brochure แนะนำโซลูชันโครงสร้างชุดหลัก (https://app-service.synology.me:8080/sharing/tIHYYXce7)
 - [Slide & Brochure Prota] PROTA Brochure 2025 (ชุดที่ 2) — Brochure รายละเอียดผลิตภัณฑ์เพิ่มเติม (https://app-service.synology.me:8080/sharing/Yc7HhVpVl)
 - [Compare รุ่น & Training] PROTA Compare Table — ตาราง Compare รุ่นบน Official Site (https://protasoftware.com/products/product-comparison-table/)
-- [Compare รุ่น & Training] ProtaStructure 2026 Comparison — เวอร์ชันล่าสุด 2026 (https://app-service.synology.me:8080/sharing/P4iPnZmNj)
+- [Compare รุ่น & Training] ProtaStructure Suite 2027 What's New (Official PDF) — เอกสารสรุปฟีเจอร์ใหม่ 2027 ฉบับทางการ (72 หน้า: CFS, 4x Analysis, มยผ. 1302-61) (https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure-Suite-2027_Whats_New.pdf)
+- [Compare รุ่น & Training] ProtaStructure 2027 Version Comparison (Official PDF) — ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่น 2019–2027 ฉบับทางการจาก Prota Software (https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure_2027_Version_Comparison.pdf)
+- [Compare รุ่น & Training] ProtaStructure 2026 Comparison — เวอร์ชัน 2026 (https://app-service.synology.me:8080/sharing/P4iPnZmNj)
 - [Compare รุ่น & Training] ProtaStructure 2025 Comparison — เวอร์ชัน 2025 (https://app-service.synology.me:8080/sharing/pj5C74cef)
 - [Compare รุ่น & Training] ProtaStructure 2024 Comparison — เวอร์ชัน 2024 (https://app-service.synology.me:8080/sharing/7tlmaV4Il)
-- [Compare รุ่น & Training] ProtaStructure Suite 2026 What's New — เวอร์ชันล่าสุด 2026 (https://app-service.synology.me:8080/sharing/9YaT8IOfv)
+- [Compare รุ่น & Training] ProtaStructure Suite 2026 What's New — เวอร์ชัน 2026 (https://app-service.synology.me:8080/sharing/9YaT8IOfv)
 - [Compare รุ่น & Training] ProtaStructure Suite 2025 What's New — เวอร์ชัน 2025 (https://app-service.synology.me:8080/sharing/BhgDyV9dz)
 - [Compare รุ่น & Training] ProtaStructure Suite 2024 What's New — เวอร์ชัน 2024 (Synology) (https://app-service.synology.me:8080/sharing/ioXgK5bkb)
 - [Compare รุ่น & Training] ProtaStructure Training — Course Outline สำหรับลูกค้าและทีมวิศวกร (https://workdrive.zoho.com/folder/u03w6dc7593b3e00b49ee8fbc57c8f6dff4bc)
+- [อื่นๆ (ผลงาน & Official Site)] สรุปฟีเจอร์ใหม่ ProtaStructure 2027 (Official Blog) — บทความทางการสรุปความสามารถใหม่ทั้งหมดของ ProtaStructure Suite 2027 (https://protasoftware.com/community/blog/prota-structure-suite-2027-new-features/)
 - [อื่นๆ (ผลงาน & Official Site)] Prota Projects Gallery — คลังผลงานอาคารและโครงสร้างอ้างอิงทั่วโลก (https://protasoftware.com/community/projects-gallery/)
 - [อื่นๆ (ผลงาน & Official Site)] หน้าผลิตภัณฑ์ ProtaStructure — ข้อมูลความสามารถหลักบน Official Site (https://protasoftware.com/products/protastructure/)
 
-### FAQ (12)
-1. **Q:** ซื้อ ProtaStructure 1 สิทธิ์ ได้โปรแกรมอะไรบ้าง?
-   **A:** ชุดซอฟต์แวร์มาในรูปแบบ Suite ประกอบด้วย 1. ProtaStructure (วิเคราะห์และออกแบบโครงสร้าง 3 มิติ) 2. ProtaDetails (เขียนแบบขยาย คสล. และถอดปริมาณ BOQ อัตโนมัติ) 3. ProtaBIM (เชื่อมโยงไฟล์ BIM) และในรุ่น Enterprise จะรวม ProtaSteel สำหรับออกแบบจุดต่อโครงสร้างเหล็กและสร้าง Shop Drawing ครบชุดค่ะ
-2. **Q:** รุ่น Standard, Professional และ Enterprise ต่างกันอย่างไร?
-   **A:** รุ่น Standard รองรับอาคาร คสล. สูงสุด 6 ชั้น (50 เสาและผนังต่อชั้น) รุ่น Professional ไม่จำกัดจำนวนชั้นและเพิ่มการวิเคราะห์ขั้นสูง เช่น Pushover, Time History, Nonlinear และ P-Delta ส่วนรุ่น Enterprise ได้ครบทุกฟีเจอร์ของรุ่น Professional พร้อม ProtaSteel สำหรับงานจุดต่อโครงสร้างเหล็กค่ะ
-3. **Q:** License ของ ProtaStructure สามารถย้ายเครื่องคอมพิวเตอร์ได้หรือไม่?
+### FAQ (14)
+1. **Q:** ProtaStructure Suite 2027 (v10.0) มีฟีเจอร์ใหม่อะไรบ้าง?
+   **A:** ไฮไลต์สำคัญในรุ่น 2027 ได้แก่ 1) เอนจินวิเคราะห์โครงสร้างเร็วขึ้นสูงสุด 4 เท่า 2) ระบบสร้างรายงาน PDF ศูนย์รวมใหม่เร็วขึ้นสูงสุด 10 เท่า (Drag-and-Drop, หน้าปก/โลโก้/QR Code, แนะนำรายงานที่ขาด และ Export Excel ครบชุด) 3) โมดูลใหม่ Cold-Formed Steel Design ใช้ Direct Strength Method (DSM) รองรับ AISI S100, EN 1993-1-3, หน้าตัดเปิด (C/Z/Hat) และปิด (RHS/SHS/Pipe) 4) รองรับออกแบบเสา-คาน คสล. ตามมาตรฐานไทย มยผ. 1302-61 และ IS 1893-2025 5) บันไดวน (Spiral Staircase), เหล็กปลอกคานกว้างสูงสุด 7 ขา, ตรวจเสถียรภาพฐานราก (Overturning/Sliding) และตรวจกำแพงรับแรงเฉือน ACI 318-19 อัตโนมัติ 6) ยกเครื่อง ETABS Import/Export สองทางใหม่ 7) เครื่องมือเพิ่มความเร็ว เช่น จัดกลุ่มเลือกชิ้นส่วน (Ctrl+G), Wind Columns, Match Properties แบบใหม่ และถอดปริมาณไม้แบบนั่งร้าน 8) ProtaSteel 2027 คงงานแก้ไขมือใน Shop Drawing เมื่ออัปเดตโมเดล, เพิ่ม Undo/Redo, สัญลักษณ์รอยเชื่อมหลายขา และหน้าตัดพาราเมตริกใหม่ (Unsymmetrical I, Sigma, Stiffened Z) ค่ะ
+2. **Q:** ProtaStructure 2027 รองรับมาตรฐานไทย มยผ. 1302-61 และเหล็กขึ้นรูปเย็น (Cold-Formed Steel) ไหม?
+   **A:** รองรับในตัวแล้วค่ะ เวอร์ชัน 2027 เพิ่มข้อกำหนดมาตรฐานออกแบบเสาและคาน คสล. ของไทย มยผ. 1302-61 (DPT 1302-61) ครบทั้งขีดจำกัดเหล็กเสริมตามยาว, ขนาดหน้าตัดเสา, ช่วงพลาสติกฮินจ์, ระยะเหล็กปลอก และแรงเฉือน รวมถึงเพิ่มโมดูลออกแบบเหล็กขึ้นรูปเย็น (Cold-Formed Steel) ตาม AISI S100 และ Eurocode EN 1993-1-3 ในรุ่น Professional และ Enterprise ค่ะ
+3. **Q:** ซื้อ ProtaStructure 1 สิทธิ์ ได้โปรแกรมอะไรบ้าง?
+   **A:** ชุดซอฟต์แวร์มาในรูปแบบ Suite ประกอบด้วย 1. ProtaStructure (วิเคราะห์และออกแบบโครงสร้าง 3 มิติ) 2. ProtaDetails (เขียนแบบขยาย คสล. และถอดปริมาณ BOQ อัตโนมัติ) 3. ProtaBIM (เชื่อมโยงไฟล์ BIM) และในรุ่น Enterprise จะรวม ProtaSteel 2027 สำหรับออกแบบจุดต่อโครงสร้างเหล็กและสร้าง Shop Drawing ครบชุดค่ะ
+4. **Q:** รุ่น Standard, Professional และ Enterprise ต่างกันอย่างไร?
+   **A:** รุ่น Standard รองรับอาคาร คสล. สูงสุด 6 ชั้น (50 เสาและผนังต่อชั้น) รุ่น Professional ไม่จำกัดจำนวนชั้น พร้อมโมดูล Cold-Formed Steel และวิเคราะห์แผ่นดินไหวขั้นสูง (Pushover, Time History, Nonlinear, P-Delta) ส่วนรุ่น Enterprise ได้ครบทุกฟีเจอร์ของรุ่น Professional พร้อม ProtaSteel 2027 สำหรับงานจุดต่อเหล็กและส่งแรงเข้า IDEA StatiCa ค่ะ
+5. **Q:** License ของ ProtaStructure สามารถย้ายเครื่องคอมพิวเตอร์ได้หรือไม่?
    **A:** สามารถย้ายเครื่องใช้งานได้ค่ะ โดยใช้ระบบ Serial Number ที่ผูกกับบัญชีอีเมลในลักษณะเปิดก่อนใช้ก่อน เมื่อปิดโปรแกรมบนเครื่องแรกแล้วสามารถเปิดใช้งานต่อบนอีกเครื่องหนึ่งได้ทันทีค่ะ
-4. **Q:** ทำไมต้องตั้งค่าให้ ProtaStructure รันแบบ Run as Administrator?
+6. **Q:** ทำไมต้องตั้งค่าให้ ProtaStructure รันแบบ Run as Administrator?
    **A:** เพื่อให้โปรแกรมมีสิทธิ์อ่านและเขียนฐานข้อมูลโครงการรวมถึงตรวจสอบสิทธิ์ License บนระบบ Windows ได้อย่างสมบูรณ์โดยไม่ติดข้อจำกัดสิทธิ์ผู้ใช้ สามารถดูขั้นตอนการตั้งค่าได้ในแท็บคู่มือและวิธีการติดตั้งค่ะ
-5. **Q:** ProtaStructure เชื่อมต่อกับซอฟต์แวร์ BIM หรือออกแบบจุดต่อใดได้บ้าง?
-   **A:** รองรับการแลกเปลี่ยนโมเดล BIM แบบสองทางกับ Autodesk Revit, Archicad และ Tekla Structures ผ่าน ProtaBIM และไฟล์ IFC4 รวมถึงส่งต่อจุดต่อโครงสร้างเหล็กไปยัง IDEA StatiCa ได้โดยตรงค่ะ
-6. **Q:** ProtaStructure 2026 ต่างจาก ETABS หรือ SAP2000 อย่างไร?
-   **A:** ETABS เด่นด้านการวิเคราะห์แรงขั้นสูงแต่ต้องนำผลมาทำแบบขยายและถอดปริมาณแยกภายนอก ส่วน ProtaStructure เป็นระบบ Structural BIM ครบวงจรที่รวมวิเคราะห์ 3D FE, ออกแบบ, สร้างแบบขยาย DWG อัตโนมัติ (ProtaDetails) และทำตาราง Rebar BOQ จบในชุดเดียวค่ะ
-7. **Q:** รองรับมาตรฐานแผ่นดินไหวไทย (มยผ.) และ ACI / Eurocode ไหม?
-   **A:** รองรับมาตรฐานสากลครบทั้ง ACI 318, Eurocode 2/3/8, BS และมีเครื่องมือตั้งค่าสเปกตรัมแรงแผ่นดินไหว (Response Spectrum) รวมถึงมาตรฐาน DPT (มยผ.) และระบบ Seismic Isolation (Friction Pendulum / Lead Rubber Bearing) ในเวอร์ชัน 2026 ค่ะ
-8. **Q:** รองรับพื้นไร้คาน (Flat Slab), ฐานรากแผ่ และบันได คสล. ไหม?
-   **A:** รองรับครบถ้วนค่ะ ทั้งการวิเคราะห์พื้นไร้คาน ตรวจแรงเฉือนทะลุ (Punching Shear), คำนวณการแอ่นตัวระยะยาว (Creep & Shrinkage), ฐานรากแผ่/เสาเข็ม รวมถึงโมดูลใหม่ Interactive RC Stair และเครื่องมือตัดรูปตัดอาคาร (Building Section) ในเวอร์ชัน 2026 ค่ะ
-9. **Q:** ใช้งาน ProtaStructure แบบออฟไลน์ที่ไซต์งานหรือขณะไม่มีอินเทอร์เน็ตได้หรือไม่?
+7. **Q:** ProtaStructure เชื่อมต่อกับซอฟต์แวร์ BIM หรือออกแบบจุดต่อใดได้บ้าง?
+   **A:** รองรับการแลกเปลี่ยนโมเดล BIM แบบสองทางกับ ETABS (ยกเครื่อง Import/Export ใหม่ใน v2027), Autodesk Revit, Archicad และ Tekla Structures ผ่าน ProtaBIM และไฟล์ IFC4 รวมถึงส่งต่อจุดต่อโครงสร้างเหล็กพร้อมแรงภายในไปยัง IDEA StatiCa ได้โดยตรงค่ะ
+8. **Q:** ProtaStructure 2027 ต่างจาก ETABS หรือ SAP2000 อย่างไร?
+   **A:** ETABS เด่นด้านการวิเคราะห์แรงขั้นสูงแต่ต้องนำผลมาทำแบบขยายและถอดปริมาณแยกภายนอก ส่วน ProtaStructure 2027 เป็นระบบ Structural BIM ครบวงจรที่วิเคราะห์ 3D FE เร็วขึ้น 4 เท่า, ออกแบบ คสล./เหล็ก/Cold-Formed Steel, สร้างแบบขยาย DWG อัตโนมัติ (ProtaDetails) และรายงาน PDF เร็วขึ้น 10 เท่า พร้อมเชื่อม Import/Export กับ ETABS แบบสองทางได้ด้วยค่ะ
+9. **Q:** รองรับมาตรฐานแผ่นดินไหวไทย (มยผ.) และ ACI / Eurocode ไหม?
+   **A:** รองรับครบถ้วนค่ะ ทั้ง ACI 318-19 (รวมตรวจกำแพงรับแรงเฉือน SBE อัตโนมัติใน v2027), Eurocode 2/3/8, BS, AISI S100, IS 1893-2025 รวมถึงมาตรฐานออกแบบเสา-คาน คสล. ของไทย มยผ. 1302-61 (DPT 1302-61) ในเวอร์ชัน 2027 และระบบ Seismic Isolation (Friction Pendulum / Lead Rubber Bearing) ค่ะ
+10. **Q:** รองรับพื้นไร้คาน (Flat Slab), ฐานรากแผ่ และบันได คสล. (รวมบันไดวน) ไหม?
+   **A:** รองรับครบถ้วนค่ะ ทั้งพื้นไร้คานตรวจแรงเฉือนทะลุ (Punching Shear) พร้อมแบบเหล็กเสริมรับแรงเฉือนทะลุ, คำนวณการแอ่นตัวระยะยาว (Creep & Shrinkage), ฐานรากแผ่/เสาเข็มพร้อมตรวจเสถียรภาพ Overturning & Sliding และในเวอร์ชัน 2027 เพิ่มการขึ้นโมเดล วิเคราะห์ ออกแบบ และเขียนแบบบันไดวน (Spiral Staircase) ค่ะ
+11. **Q:** ใช้งาน ProtaStructure แบบออฟไลน์ที่ไซต์งานหรือขณะไม่มีอินเทอร์เน็ตได้หรือไม่?
    **A:** ได้ค่ะ ระบบ Cloud License ยุคใหม่ผ่าน Prota User Portal รองรับการ Check-out สิทธิ์ลงเครื่องโน้ตบุ๊กเพื่อใช้งานแบบออฟไลน์ชั่วคราว และสลับเครื่องใช้งานระหว่างออฟฟิศกับที่บ้านได้สะดวกค่ะ
-10. **Q:** ProtaSteel กับ IDEA StatiCa ทำงานเสริมกันอย่างไร?
-   **A:** ProtaSteel (รวมในรุ่น Enterprise) ใช้สร้างโมเดลเหล็ก ออกแบบจุดต่อมาตรฐาน และออก Steel Shop Drawing / NC Files ส่วนจุดต่อเหล็กที่รูปทรงซับซ้อนหรือต้องตรวจวิเคราะห์เฉพาะทางแบบ CBFEM สามารถส่งโมเดลและแรงเข้า IDEA StatiCa Checkbot ได้โดยตรงค่ะ
-11. **Q:** ProtaDetails สร้างแบบขยายและรายการคำนวณอัตโนมัติได้แค่ไหน?
-   **A:** สร้างแบบขยายโครงสร้าง คสล. (คาน เสา พื้น ฐานราก บันได กำแพงรับแรงเฉือน) เป็นไฟล์ .dwg พร้อมตารางเหล็กเสริม (Rebar Schedule), ถอดปริมาณ BOQ และรายการคำนวณครบชุด ช่วยลดเวลาเขียนแบบขยายได้หลายเท่าค่ะ
-12. **Q:** System Spec คอมพิวเตอร์ที่แนะนำสำหรับ ProtaStructure 2026?
-   **A:** แนะนำ Windows 10/11 64-bit, ซีพียู Intel Core i7 / AMD Ryzen 7 ขึ้นไป, RAM 16–32 GB (อาคารขนาดใหญ่แนะนำ 32 GB+), SSD และการ์ดจอแยกที่รองรับ OpenGL เพื่อให้การวิเคราะห์ไฟไนต์เอลิเมนต์ (FE) และงาน 3D ลื่นไหลค่ะ
+12. **Q:** ProtaSteel 2027 กับ IDEA StatiCa ทำงานเสริมกันอย่างไร?
+   **A:** ProtaSteel 2027 (รวมในรุ่น Enterprise) ใช้สร้างโมเดลเหล็ก ออกแบบจุดต่อมาตรฐาน (เพิ่มมาโครท่อกลวง RHS/SHS/CHS, แป/คานข้าง และคงงานแก้ไขมือใน Shop Drawing อัตโนมัติ) ส่วนจุดต่อเหล็กที่รูปทรงซับซ้อนหรือต้องตรวจวิเคราะห์เฉพาะทางแบบ CBFEM สามารถส่งโมเดลและแรงเข้า IDEA StatiCa Checkbot ได้โดยตรงค่ะ
+13. **Q:** ProtaDetails 2027 สร้างแบบขยายและรายการคำนวณอัตโนมัติได้แค่ไหน?
+   **A:** สร้างแบบขยายโครงสร้าง คสล. (คาน เสา พื้น ฐานราก บันไดตรง/บันไดวน กำแพงรับแรงเฉือน) เป็นไฟล์ .dwg พร้อมตารางเหล็กเสริม (Rebar Schedule), ถอดปริมาณ BOQ, ถอดปริมาณไม้แบบนั่งร้าน (Formwork Scaffold QTO) และสร้างรายงาน PDF ผ่านระบบศูนย์รวมใหม่เร็วขึ้น 10 เท่าค่ะ
+14. **Q:** System Spec คอมพิวเตอร์ที่แนะนำสำหรับ ProtaStructure 2027?
+   **A:** แนะนำ Windows 11 (64-bit) หรือ Windows 10 (64-bit), ซีพียู Intel Core i7 / AMD Ryzen 7 ขึ้นไป, RAM 16–32 GB (ขั้นต่ำ 8 GB), SSD, การ์ดจอแยกที่รองรับ OpenGL / DirectX (VRAM 2–4 GB ขึ้นไป ไม่แนะนำการ์ดจอออนบอร์ด) และ .NET Framework 4.7 ขึ้นไปค่ะ
 
 ---
 ## 6. IDEA StatiCa (v26.1)
