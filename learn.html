@@ -5,77 +5,187 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-    <title>ศูนย์การเรียนรู้ & อบรม (Learn & Training) — CI-3D TOOLS</title>
+    <title>สื่อการเรียนรู้ & คอร์สออนไลน์ — CI-3D TOOLS</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20261214_v7">
     <style>
-        body {
+        html {
+            scroll-behavior: smooth;
+            scrollbar-gutter: stable;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden !important;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             background-color: var(--primary-bg);
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
-            margin: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
         }
 
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* =========================================
+           HERO SECTION (OVERVIEW)
+           ========================================= */
         .hero-section {
-            background-color: var(--header-bg);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #132238 100%);
             color: #ffffff;
-            padding: 36px 20px 28px;
+            padding: 32px 20px 28px;
             text-align: center;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        [data-theme="dark"] .hero-section {
+            background: linear-gradient(135deg, #070c16 0%, #0b1120 55%, #0e192d 100%);
+            border-bottom-color: rgba(51, 65, 85, 0.55);
         }
 
         .hero-section h1 {
-            font-size: 28px;
+            font-size: 27px;
             font-weight: 600;
             margin: 0 0 8px;
             color: #ffffff;
+            letter-spacing: -0.2px;
         }
 
         .hero-section p {
             font-size: 14px;
-            color: #94a3b8;
+            color: #cbd5e1;
             max-width: 680px;
-            margin: 0 auto;
+            margin: 0 auto 18px;
             line-height: 1.6;
             font-weight: 300;
         }
 
-        .content-container {
-            max-width: 1180px;
+        .hero-search-wrap {
+            max-width: 520px;
             margin: 0 auto;
-            padding: 32px 20px 60px;
+            position: relative;
+        }
+
+        .hero-search-wrap svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .hero-search-input {
             width: 100%;
-            box-sizing: border-box;
+            height: 42px;
+            padding: 0 38px 0 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            background: rgba(255, 255, 255, 0.96);
+            color: #0f172a;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            outline: none;
+            box-shadow: 0 8px 24px rgba(2, 6, 23, 0.25);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .hero-search-input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+        }
+
+        [data-theme="dark"] .hero-search-input {
+            background: rgba(15, 23, 42, 0.92);
+            color: #f8fafc;
+            border-color: rgba(148, 163, 184, 0.35);
+        }
+
+        .hero-search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(148, 163, 184, 0.22);
+            color: #475569;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-search-clear.visible {
+            display: inline-flex;
+        }
+
+        [data-theme="dark"] .hero-search-clear {
+            color: #e2e8f0;
+        }
+
+        /* =========================================
+           MAIN CONTAINER & SECTIONS
+           ========================================= */
+        .content-container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 28px 20px 56px;
+            width: 100%;
+            flex: 1;
         }
 
         .section-block {
-            margin-bottom: 40px;
+            margin-bottom: 42px;
+            scroll-margin-top: 76px;
+        }
+
+        .section-block:last-child {
+            margin-bottom: 0;
         }
 
         .section-heading {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
+            flex-wrap: wrap;
             margin-bottom: 18px;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
             border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-heading-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .section-heading h2 {
             font-size: 20px;
-            font-weight: 500;
+            font-weight: 600;
             margin: 0;
             color: var(--text-main);
         }
 
         .section-badge {
             font-size: 11px;
-            font-weight: 400;
-            padding: 3px 8px;
-            border-radius: 6px;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 999px;
             background: rgba(37, 99, 235, 0.1);
             color: var(--accent-color);
         }
@@ -85,40 +195,183 @@
             color: #38bdf8;
         }
 
-        .cards-grid {
+        .section-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* =========================================
+           PRODUCT COURSE GRID (MATCHES INDEX.HTML)
+           ========================================= */
+        .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            width: 100%;
+        }
+
+        a.product-card {
+            background-color: var(--card-bg);
+            border-radius: 18px;
+            padding: 24px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            width: 100%;
+            min-width: 0;
+            min-height: 248px;
+            position: relative;
+        }
+
+        a.product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.09);
+            border-color: var(--accent-color);
+        }
+
+        a.product-card:active {
+            transform: translateY(0);
+        }
+
+        .icon-wrapper {
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        a.product-card:hover .icon-wrapper {
+            transform: scale(1.07);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .icon-wrapper img {
+            width: 118%;
+            height: 118%;
+            object-fit: contain;
+        }
+
+        .product-card h3 {
+            font-size: 16.5px;
+            font-weight: 500;
+            margin: 0 0 6px;
+            color: var(--text-main);
+            transition: color 0.22s ease;
+            line-height: 1.3;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        a.product-card:hover h3 {
+            color: var(--accent-color);
+        }
+
+        .product-card p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0 0 12px;
+            flex-grow: 1;
+            width: 100%;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .meta-pill {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.09);
+            color: var(--accent-color);
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .meta-pill {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+        }
+
+        .meta-pill.muted {
+            background: var(--search-bg);
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* =========================================
+           2-COLUMN RESOURCE CARDS (BALANCED DESKTOP)
+           ========================================= */
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
-        .info-card {
+        a.info-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 22px;
             display: flex;
             flex-direction: column;
-            transition: all 0.25s ease;
+            transition: all 0.22s ease;
             text-decoration: none;
             color: inherit;
             position: relative;
         }
 
-        .info-card:hover {
+        a.info-card:hover {
             transform: translateY(-4px);
             border-color: var(--accent-color);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
         }
 
         .card-tag {
             align-self: flex-start;
             font-size: 11px;
             font-weight: 500;
-            padding: 3px 8px;
+            padding: 3px 9px;
             border-radius: 6px;
-            margin-bottom: 12px;
-            background: rgba(37, 99, 235, 0.08);
+            margin-bottom: 11px;
+            background: rgba(37, 99, 235, 0.09);
             color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .card-tag {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
         }
 
         .info-card h3 {
@@ -137,13 +390,577 @@
         }
 
         .card-action {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
             font-size: 13px;
-            font-weight: 400;
+            font-weight: 500;
             color: var(--accent-color);
             margin-top: auto;
+        }
+
+        /* =========================================
+           PRODUCT LEARNING DETAIL VIEW
+           (MATCHES products/*.html DESIGN)
+           ========================================= */
+        .detail-view {
+            display: none;
+            max-width: 1180px;
+            margin: 22px auto 52px;
+            padding: 0 24px;
+            width: 100%;
+            flex: 1;
+        }
+
+        .detail-view.active {
+            display: block;
+        }
+
+        .overview-view.hidden {
+            display: none;
+        }
+
+        .top-crumb-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 13.5px;
+            padding: 6px 12px 6px 8px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            transition: all 0.18s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-color);
+            background: var(--card-bg);
+            transform: translateX(-2px);
+        }
+
+        .crumb-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .product-switch-select {
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 12.5px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .product-switch-select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .shortcut-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 400;
+            color: var(--text-muted);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+        }
+
+        .shortcut-chip:hover {
+            color: var(--accent-color);
+            border-color: rgba(37, 99, 235, 0.45);
+            background: rgba(37, 99, 235, 0.06);
+        }
+
+        .product-hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+        }
+
+        .hero-identity {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .hero-logo-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .hero-logo-box img {
+            width: 112%;
+            height: 112%;
+            object-fit: contain;
+        }
+
+        .hero-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .version-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 500;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .version-pill {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+        }
+
+        .page-desc {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Sidebar + Content Layout */
+        .layout-grid {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        .sidebar {
+            width: 262px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 78px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-menu button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 400;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .sidebar-menu button svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            opacity: 0.78;
+        }
+
+        .sidebar-menu button:hover {
+            color: var(--text-main);
+            background-color: var(--dropdown-hover);
+        }
+
+        .sidebar-menu button.active {
+            color: var(--accent-color);
+            background-color: rgba(37, 99, 235, 0.09);
+            font-weight: 500;
+        }
+
+        .sidebar-menu button.active svg {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .sidebar-menu button.active {
+            background-color: rgba(59, 130, 246, 0.16);
+            color: #60a5fa;
+        }
+
+        [data-theme="dark"] .sidebar-menu button.active svg {
+            color: #60a5fa;
+        }
+
+        .nav-count {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--search-bg);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .sidebar-menu button.active .nav-count {
+            background: rgba(37, 99, 235, 0.14);
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .sidebar-menu button.active .nav-count {
+            background: rgba(59, 130, 246, 0.24);
+            color: #93c5fd;
+        }
+
+        .content-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .panel-title-wrap h2 {
+            font-size: 19px;
+            font-weight: 600;
+            margin: 0 0 2px;
+            color: var(--text-main);
+        }
+
+        .panel-title-wrap p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .panel-filter-input {
+            width: 240px;
+            max-width: 100%;
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .panel-filter-input:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* Resource Item List */
+        .resource-group {
+            margin-bottom: 22px;
+        }
+
+        .resource-group-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .resource-row {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .resource-row:hover {
+            border-color: rgba(37, 99, 235, 0.45);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .resource-main {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .resource-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .resource-title {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .res-badge {
+            font-size: 10.5px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.09);
+            color: var(--accent-color);
+            white-space: nowrap;
+        }
+
+        .res-badge.media-yt {
+            background: rgba(239, 68, 68, 0.11);
+            color: #dc2626;
+        }
+
+        .res-badge.media-fb {
+            background: rgba(24, 119, 242, 0.12);
+            color: #1877f2;
+        }
+
+        .res-badge.media-line {
+            background: rgba(6, 199, 85, 0.12);
+            color: #059669;
+        }
+
+        .res-badge.tor-spec {
+            background: rgba(124, 58, 237, 0.11);
+            color: #7c3aed;
+        }
+
+        [data-theme="dark"] .res-badge {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+        }
+
+        [data-theme="dark"] .res-badge.media-yt {
+            background: rgba(248, 113, 113, 0.18);
+            color: #fca5a5;
+        }
+
+        [data-theme="dark"] .res-badge.media-fb {
+            background: rgba(96, 165, 250, 0.2);
+            color: #93c5fd;
+        }
+
+        [data-theme="dark"] .res-badge.media-line {
+            background: rgba(52, 211, 153, 0.18);
+            color: #6ee7b7;
+        }
+
+        [data-theme="dark"] .res-badge.tor-spec {
+            background: rgba(167, 139, 250, 0.2);
+            color: #c4b5fd;
+        }
+
+        .resource-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .resource-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--accent-color);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: filter 0.16s ease, transform 0.16s ease;
+        }
+
+        .btn-open:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-copy {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--search-bg);
+            color: var(--text-muted);
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.16s ease;
+        }
+
+        .btn-copy:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-copy.copied {
+            border-color: #10b981;
+            color: #059669;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        /* Empty State */
+        .empty-state-card {
+            background: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 34px 22px;
+            text-align: center;
+        }
+
+        .empty-state-card h3 {
+            font-size: 15.5px;
+            font-weight: 500;
+            margin: 0 0 6px;
+            color: var(--text-main);
+        }
+
+        .empty-state-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0 auto 16px;
+            max-width: 480px;
+            line-height: 1.55;
+        }
+
+        .empty-state-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Toast */
+        .learn-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 13px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            max-width: calc(100vw - 32px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.2s ease;
+        }
+
+        .learn-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         footer {
@@ -157,95 +974,289 @@
             margin-top: auto;
         }
 
+        /* =========================================
+           RESPONSIVE BREAKPOINTS
+           ========================================= */
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 16px;
+            }
+            .layout-grid {
+                flex-direction: column;
+                gap: 18px;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+                padding: 8px;
+            }
+            .sidebar-menu {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 6px;
+                scrollbar-width: thin;
+            }
+            .sidebar-menu button {
+                width: auto;
+                white-space: nowrap;
+                padding: 8px 12px;
+                flex-shrink: 0;
+            }
+        }
+
         @media (max-width: 640px) {
-            .hero-section { padding: 22px 16px 18px; }
-            .hero-section h1 { font-size: 22px; }
-            .content-container { padding: 20px 14px 40px; }
-            .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+            .hero-section {
+                padding: 22px 14px 20px;
+            }
+            .hero-section h1 {
+                font-size: 21px;
+            }
+            .content-container {
+                padding: 20px 12px 42px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            a.product-card {
+                padding: 16px 10px 14px;
+                min-height: 186px;
+                border-radius: 14px;
+            }
+            .icon-wrapper {
+                width: 56px;
+                height: 56px;
+                border-radius: 14px;
+                margin-bottom: 10px;
+            }
+            .product-card h3 {
+                font-size: 13.5px;
+            }
+            .product-card p {
+                font-size: 11px;
+                margin-bottom: 8px;
+            }
+            .cards-grid-2 {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .detail-view {
+                padding: 0 12px;
+                margin-top: 14px;
+            }
+            .product-hero-card {
+                padding: 16px;
+            }
+            .page-title {
+                font-size: 20px;
+            }
+            .resource-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .resource-actions {
+                width: 100%;
+            }
+            .panel-filter-input {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
     <div id="navbar-placeholder"></div>
 
-    <div class="hero-section">
-        <h1>ศูนย์การเรียนรู้ & อบรม (Learn & Training)</h1>
-        <p>ยกระดับทักษะการทำงานด้วยคลังความรู้ คอร์สอบรมสัมมนา และวิดีโอสอนเทคนิค BIM & CAD จาก AppliCAD และช่องทาง BIM การช่าง</p>
-    </div>
-
-    <div class="content-container">
-        <!-- Section: AppliCAD Training Center -->
-        <div class="section-block" id="applicad-training">
-            <div class="section-heading">
-                <h2>ศูนย์อบรมและสัมมนา AppliCAD AEC</h2>
-                <span class="section-badge">AppliCAD Official</span>
-            </div>
-            <div class="cards-grid">
-                <a href="https://www.applicadthai.com/seminar/" target="_blank" rel="noopener" class="info-card">
-                    <span class="card-tag">Seminar & Workshop</span>
-                    <h3>ปฏิทินงานสัมมนาและเวิร์กช็อป</h3>
-                    <p>อัปเดตกำหนดการอบรมสัมมนาทั้งแบบ On-site และ Online เกี่ยวกับ Archicad, GstarCAD, Prota และนวัตกรรม BIM ก่อสร้างประจำเดือน</p>
-                    <div class="card-action">ดูตารางอบรม &gt;</div>
-                </a>
-                <a href="https://www.applicadthai.com/construction/" target="_blank" rel="noopener" class="info-card">
-                    <span class="card-tag">AEC Solutions</span>
-                    <h3>โซลูชันด้านการก่อสร้างและสถาปัตย์</h3>
-                    <p>ศึกษาแนวทางการประยุกต์ใช้ซอฟต์แวร์ BIM สำหรับฝ่ายออกแบบ ฝ่ายวิศวกรรมโครงสร้าง และฝ่ายบริหารโครงการอย่างมีประสิทธิภาพ</p>
-                    <div class="card-action">เข้าชมเว็บไซต์ &gt;</div>
-                </a>
+    <!-- =====================================
+         OVERVIEW VIEW (learn.html)
+         ===================================== -->
+    <div id="overviewView" class="overview-view">
+        <div class="hero-section">
+            <h1 id="heroTitle">ศูนย์สื่อการเรียนรู้และคอร์สออนไลน์</h1>
+            <p id="heroSub">รวมคอร์ส Outline, เอกสาร TOR/สเปก, คู่มือการใช้งาน และวิดีโอสื่อออนไลน์แยกตามแต่ละซอฟต์แวร์ พร้อมศูนย์อบรม AppliCAD และช่อง BIM การช่าง</p>
+            <div class="hero-search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="learnSearchInput" class="hero-search-input" placeholder="ค้นหาซอฟต์แวร์ คอร์ส Outline, TOR, คู่มือ หรือวิดีโอ..." autocomplete="off">
+                <button type="button" id="learnSearchClear" class="hero-search-clear" aria-label="ล้างคำค้นหา">&times;</button>
             </div>
         </div>
 
-        <!-- Section: BIM Karnchang Channel -->
-        <div class="section-block" id="bim-karnchang-channel">
-            <div class="section-heading">
-                <h2>วิดีโอสอนและเคล็ดลับจาก BIM การช่าง</h2>
-                <span class="section-badge">YouTube & Tutorials</span>
-            </div>
-            <div class="cards-grid">
-                <a href="https://www.youtube.com/@BIMinfo" target="_blank" rel="noopener" class="info-card">
-                    <span class="card-tag">YouTube Channel</span>
-                    <h3>ช่อง YouTube BIM การช่าง</h3>
-                    <p>รวมคลิปสอนการขึ้นโมเดล Archicad เทคนิคงานเขียนแบบก่อสร้าง เทคนิคงานโครงสร้าง และการถอดปริมาณ BOQ ฉบับคนทำงานจริง</p>
-                    <div class="card-action">ไปยังช่อง YouTube &gt;</div>
-                </a>
-                <a href="https://www.facebook.com/BIMkarnchang/" target="_blank" rel="noopener" class="info-card">
-                    <span class="card-tag">Live & Clip</span>
-                    <h3>วิดีโอสัมมนาย้อนหลัง & Live เจาะลึก</h3>
-                    <p>รับชมบันทึก Live ถาม-ตอบสด เผยเทคนิคการแก้ปัญหาไฟล์งาน การจัดตารางแบบ และวิธีจัดการโมเดลขนาดใหญ่</p>
-                    <div class="card-action">รับชมวิดีโอ &gt;</div>
-                </a>
-            </div>
-        </div>
-
-        <!-- Section: Online Courses & Certifications -->
-        <div class="section-block" id="online-courses">
-            <div class="section-heading">
-                <h2>คอร์สเรียนออนไลน์ & มาตรฐานวิชาชีพ</h2>
-                <span class="section-badge">Certification</span>
-            </div>
-            <div class="cards-grid">
-                <div class="info-card" id="certifications">
-                    <span class="card-tag">e-Learning</span>
-                    <h3>คอร์สอบรม Archicad & BIM ก่อสร้าง</h3>
-                    <p>หลักสูตรตั้งแต่ระดับพื้นฐานไปจนถึงขั้นสูง เรียนรู้กระบวนการสร้างแบบขออนุญาต แบบก่อสร้าง และเอกสารประกวดราคา</p>
-                    <div class="card-action">ดูรายละเอียดหลักสูตร &gt;</div>
+        <div class="content-container">
+            <!-- Section 1: Online Courses by Product (Matches Product Grid) -->
+            <div class="section-block" id="online-courses">
+                <div class="section-heading">
+                    <div class="section-heading-left">
+                        <h2 id="secCoursesTitle">คอร์สเรียนออนไลน์และสื่อเรียนรู้รายซอฟต์แวร์</h2>
+                        <span class="section-badge" id="secCoursesBadge">13 ซอฟต์แวร์</span>
+                    </div>
+                    <span class="section-sub" id="secCoursesSub">คลิกเลือกซอฟต์แวร์เพื่อดู คอร์ส Outline · TOR · คู่มือ · วิดีโอสื่อออนไลน์</span>
                 </div>
-                <div class="info-card">
-                    <span class="card-tag">Certified Exam</span>
-                    <h3>การสอบวัดระดับและใบรับรอง</h3>
-                    <p>วัดผลทักษะการใช้งานซอฟต์แวร์ BIM และ CAD เพื่อรับใบรับรองมาตรฐานวิชาชีพ เพิ่มความน่าเชื่อถือในสายงานออกแบบก่อสร้าง</p>
-                    <div class="card-action">ข้อมูลการสอบ &gt;</div>
+                <div class="product-grid" id="learnProductGrid"></div>
+            </div>
+
+            <!-- Section 2: AppliCAD Training Center -->
+            <div class="section-block" id="applicad-training">
+                <div class="section-heading">
+                    <div class="section-heading-left">
+                        <h2 id="secApplicadTitle">ศูนย์อบรมและสัมมนา AppliCAD AEC</h2>
+                        <span class="section-badge">AppliCAD Official</span>
+                    </div>
+                </div>
+                <div class="cards-grid-2">
+                    <a href="https://www.applicadthai.com/event/" target="_blank" rel="noopener" class="info-card">
+                        <span class="card-tag" data-i18n="card_event_tag">สัมมนา & เวิร์กช็อป</span>
+                        <h3 data-i18n="card_event_title">ปฏิทินงานสัมมนาและเวิร์กช็อป</h3>
+                        <p data-i18n="card_event_desc">อัปเดตกำหนดการอบรมสัมมนาทั้งแบบ On-site และ Online เกี่ยวกับ Archicad, GstarCAD, Prota และนวัตกรรม BIM ก่อสร้างประจำเดือน</p>
+                        <div class="card-action" data-i18n="card_event_cta">ดูตารางอบรม &gt;</div>
+                    </a>
+                    <a href="https://www.applicadthai.com/construction/" target="_blank" rel="noopener" class="info-card">
+                        <span class="card-tag" data-i18n="card_aec_tag">โซลูชันก่อสร้าง</span>
+                        <h3 data-i18n="card_aec_title">โซลูชันด้านการก่อสร้างและสถาปัตย์</h3>
+                        <p data-i18n="card_aec_desc">ศึกษาแนวทางการประยุกต์ใช้ซอฟต์แวร์ BIM สำหรับฝ่ายออกแบบ ฝ่ายวิศวกรรมโครงสร้าง และฝ่ายบริหารโครงการอย่างมีประสิทธิภาพ</p>
+                        <div class="card-action" data-i18n="card_aec_cta">เข้าชมเว็บไซต์ &gt;</div>
+                    </a>
                 </div>
             </div>
+
+            <!-- Section 3: BIM Karnchang Channel -->
+            <div class="section-block" id="bim-karnchang-channel">
+                <div class="section-heading">
+                    <div class="section-heading-left">
+                        <h2 id="secBimTitle">วิดีโอสอนและเคล็ดลับจาก BIM การช่าง</h2>
+                        <span class="section-badge">YouTube &amp; Tutorials</span>
+                    </div>
+                </div>
+                <div class="cards-grid-2">
+                    <a href="https://www.youtube.com/@BIMinfo" target="_blank" rel="noopener" class="info-card">
+                        <span class="card-tag">YouTube Channel</span>
+                        <h3 data-i18n="card_yt_title">ช่อง YouTube BIM การช่าง</h3>
+                        <p data-i18n="card_yt_desc">รวมคลิปสอนการขึ้นโมเดล Archicad เทคนิคงานเขียนแบบก่อสร้าง งานโครงสร้าง และการถอดปริมาณ BOQ ฉบับคนทำงานจริง</p>
+                        <div class="card-action" data-i18n="card_yt_cta">ไปยังช่อง YouTube &gt;</div>
+                    </a>
+                    <a href="https://www.youtube.com/@BIMinfo/videos" target="_blank" rel="noopener" class="info-card">
+                        <span class="card-tag" data-i18n="card_clip_tag">คลังวิดีโอล่าสุด</span>
+                        <h3 data-i18n="card_clip_title">วิดีโอสอนย้อนหลังและคลิปรวมเทคนิค</h3>
+                        <p data-i18n="card_clip_desc">รับชมวิดีโอบันทึกการสอนและเทคนิคการแก้ปัญหาไฟล์งาน การจัดตารางแบบ และวิธีจัดการโมเดลขนาดใหญ่ย้อนหลังได้ทุกตอน</p>
+                        <div class="card-action" data-i18n="card_clip_cta">รับชมวิดีโอทั้งหมด &gt;</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Section 4: e-Learning Portal & Certifications -->
+            <div class="section-block" id="certifications">
+                <div class="section-heading">
+                    <div class="section-heading-left">
+                        <h2 id="secCertTitle">ระบบเรียนออนไลน์และการรับรองมาตรฐาน</h2>
+                        <span class="section-badge">e-Learning &amp; Certification</span>
+                    </div>
+                </div>
+                <div class="cards-grid-2">
+                    <a href="https://www.applicadthai.com/online-training/e-learning/" target="_blank" rel="noopener" class="info-card">
+                        <span class="card-tag">e-Learning Portal</span>
+                        <h3 data-i18n="card_el_title">คลังบทเรียนออนไลน์ AppliCAD e-Learning</h3>
+                        <p data-i18n="card_el_desc">เข้าเรียนคอร์สออนไลน์ได้ทุกที่ทุกเวลา ตั้งแต่พื้นฐานถึงขั้นสูง พร้อมแบบฝึกหัดและใบประกาศนียบัตรหลังจบหลักสูตร</p>
+                        <div class="card-action" data-i18n="card_el_cta">เข้าสู่ระบบ e-Learning &gt;</div>
+                    </a>
+                    <a href="about.html#contact" class="info-card">
+                        <span class="card-tag" data-i18n="card_cert_tag">สอบวัดระดับ & อบรมองค์กร</span>
+                        <h3 data-i18n="card_cert_title">การสอบวัดระดับ ใบรับรอง และจัดอบรมองค์กร</h3>
+                        <p data-i18n="card_cert_desc">สอบถามรายละเอียดการสอบวัดระดับทักษะ BIM/CAD ขอเอกสาร Course Outline สำหรับจัดซื้อ หรือนัดหมายหลักสูตรอบรมเฉพาะองค์กร</p>
+                        <div class="card-action" data-i18n="card_cert_cta">ติดต่อฝ่ายอบรมและสนับสนุน &gt;</div>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
+
+    <!-- =====================================
+         PRODUCT LEARNING DETAIL VIEW
+         (learn.html?product=<slug>)
+         ===================================== -->
+    <div id="detailView" class="detail-view">
+        <div class="top-crumb-bar">
+            <button type="button" class="back-btn" id="btnBackToLearn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <span id="backBtnLabel">กลับไปหน้ารวมคอร์สเรียนออนไลน์</span>
+            </button>
+            <div class="crumb-right-actions">
+                <select id="detailProductSwitch" class="product-switch-select" aria-label="สลับซอฟต์แวร์"></select>
+                <a id="detailOpenProductLink" href="#" class="shortcut-chip">
+                    <span id="openProdBtnLabel">เปิดหน้าสินค้า</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="product-hero-card">
+            <div class="hero-identity">
+                <div class="hero-logo-box"><img id="detailLogo" src="" alt=""></div>
+                <div>
+                    <div class="hero-title-row">
+                        <h1 class="page-title" id="detailTitle">Archicad</h1>
+                        <span class="version-pill" id="detailCoursePill">สื่อการเรียนรู้</span>
+                        <span class="version-pill" id="detailVersionPill" style="display:none"></span>
+                    </div>
+                    <p class="page-desc" id="detailDesc"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-grid">
+            <aside class="sidebar">
+                <ul class="sidebar-menu" id="detailSidebarMenu">
+                    <li>
+                        <button type="button" data-tab="outline" class="active">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            <span data-tab-label="outline">คอร์ส Outline</span>
+                            <span class="nav-count" id="count-outline">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" data-tab="tor">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            <span data-tab-label="tor">TOR / เอกสารรายการ</span>
+                            <span class="nav-count" id="count-tor">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" data-tab="manuals">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <span data-tab-label="manuals">คู่มือการใช้งาน</span>
+                            <span class="nav-count" id="count-manuals">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" data-tab="media">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                            <span data-tab-label="media">วิดีโอ &amp; สื่อออนไลน์</span>
+                            <span class="nav-count" id="count-media">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="content-area">
+                <div class="panel-header">
+                    <div class="panel-title-wrap">
+                        <h2 id="panelHeading">คอร์ส Outline</h2>
+                        <p id="panelSub"></p>
+                    </div>
+                    <input type="text" id="detailFilterInput" class="panel-filter-input" placeholder="กรองรายการในหมวดนี้..." autocomplete="off">
+                </div>
+                <div id="detailResourceContainer"></div>
+            </main>
+        </div>
+    </div>
+
+    <div id="learnToast" class="learn-toast" role="status" aria-live="polite"></div>
 
     <footer>
         Copyright &copy; 2026 CI3D Support. All rights reserved.
     </footer>
 
     <script src="ai-client.js?v=20261216_v19"></script>
+    <script src="cms-catalog.js?v=20261214_v18"></script>
     <script src="cms-overrides.js?v=20261216_v19"></script>
     <script src="navbar.js?v=20261216_v19"></script>
     <script>
@@ -253,40 +1264,668 @@
     </script>
 
     <script>
-        (function() {
-            const MAP = {
-                en: {
-                    h1: 'Learn & Training Center',
-                    sub: 'Official AppliCAD AEC training, BIM Kanchang video tutorials, and online certification courses.',
-                    s1: 'AppliCAD AEC Training & Seminars',
-                    s2: 'Video Tutorials & Tips from BIM Kanchang',
-                    s3: 'Online Courses & Professional Standards'
+    (function() {
+        const PRODUCT_ORDER = [
+            'archicad', 'solibri', 'prota', 'primavera-p6',
+            'render', 'gstarcad', 'idea-statica', 'site-around',
+            'bluebeam', 'foxit-tools', 'sketchup', 'matterport', 'utilities'
+        ];
+
+        const I18N = {
+            th: {
+                pageTitle: 'สื่อการเรียนรู้ & คอร์สออนไลน์ — CI-3D TOOLS',
+                heroTitle: 'ศูนย์สื่อการเรียนรู้และคอร์สออนไลน์',
+                heroSub: 'รวมคอร์ส Outline, เอกสาร TOR/สเปก, คู่มือการใช้งาน และวิดีโอสื่อออนไลน์แยกตามแต่ละซอฟต์แวร์ พร้อมศูนย์อบรม AppliCAD และช่อง BIM การช่าง',
+                searchPlaceholder: 'ค้นหาซอฟต์แวร์ คอร์ส Outline, TOR, คู่มือ หรือวิดีโอ...',
+                secCoursesTitle: 'คอร์สเรียนออนไลน์และสื่อเรียนรู้รายซอฟต์แวร์',
+                secCoursesBadge: (n) => `${n} ซอฟต์แวร์`,
+                secCoursesSub: 'คลิกเลือกซอฟต์แวร์เพื่อดู คอร์ส Outline · TOR · คู่มือ · วิดีโอสื่อออนไลน์',
+                secApplicadTitle: 'ศูนย์อบรมและสัมมนา AppliCAD AEC',
+                secBimTitle: 'วิดีโอสอนและเคล็ดลับจาก BIM การช่าง',
+                secCertTitle: 'ระบบเรียนออนไลน์และการรับรองมาตรฐาน',
+                card_event_tag: 'สัมมนา & เวิร์กช็อป',
+                card_event_title: 'ปฏิทินงานสัมมนาและเวิร์กช็อป',
+                card_event_desc: 'อัปเดตกำหนดการอบรมสัมมนาทั้งแบบ On-site และ Online เกี่ยวกับ Archicad, GstarCAD, Prota และนวัตกรรม BIM ก่อสร้างประจำเดือน',
+                card_event_cta: 'ดูตารางอบรม >',
+                card_aec_tag: 'โซลูชันก่อสร้าง',
+                card_aec_title: 'โซลูชันด้านการก่อสร้างและสถาปัตย์',
+                card_aec_desc: 'ศึกษาแนวทางการประยุกต์ใช้ซอฟต์แวร์ BIM สำหรับฝ่ายออกแบบ ฝ่ายวิศวกรรมโครงสร้าง และฝ่ายบริหารโครงการอย่างมีประสิทธิภาพ',
+                card_aec_cta: 'เข้าชมเว็บไซต์ >',
+                card_yt_title: 'ช่อง YouTube BIM การช่าง',
+                card_yt_desc: 'รวมคลิปสอนการขึ้นโมเดล Archicad เทคนิคงานเขียนแบบก่อสร้าง งานโครงสร้าง และการถอดปริมาณ BOQ ฉบับคนทำงานจริง',
+                card_yt_cta: 'ไปยังช่อง YouTube >',
+                card_clip_tag: 'คลังวิดีโอล่าสุด',
+                card_clip_title: 'วิดีโอสอนย้อนหลังและคลิปรวมเทคนิค',
+                card_clip_desc: 'รับชมวิดีโอบันทึกการสอนและเทคนิคการแก้ปัญหาไฟล์งาน การจัดตารางแบบ และวิธีจัดการโมเดลขนาดใหญ่ย้อนหลังได้ทุกตอน',
+                card_clip_cta: 'รับชมวิดีโอทั้งหมด >',
+                card_el_title: 'คลังบทเรียนออนไลน์ AppliCAD e-Learning',
+                card_el_desc: 'เข้าเรียนคอร์สออนไลน์ได้ทุกที่ทุกเวลา ตั้งแต่พื้นฐานถึงขั้นสูง พร้อมแบบฝึกหัดและใบประกาศนียบัตรหลังจบหลักสูตร',
+                card_el_cta: 'เข้าสู่ระบบ e-Learning >',
+                card_cert_tag: 'สอบวัดระดับ & อบรมองค์กร',
+                card_cert_title: 'การสอบวัดระดับ ใบรับรอง และจัดอบรมองค์กร',
+                card_cert_desc: 'สอบถามรายละเอียดการสอบวัดระดับทักษะ BIM/CAD ขอเอกสาร Course Outline สำหรับจัดซื้อ หรือนัดหมายหลักสูตรอบรมเฉพาะองค์กร',
+                card_cert_cta: 'ติดต่อฝ่ายอบรมและสนับสนุน >',
+                backBtn: 'กลับไปหน้ารวมคอร์สเรียนออนไลน์',
+                openProdBtn: (name) => `เปิดหน้าสินค้า ${name}`,
+                coursePill: 'สื่อการเรียนรู้ & คอร์สออนไลน์',
+                itemsUnit: (n) => `${n} รายการ`,
+                filterPlaceholder: 'กรองรายการในหมวดนี้...',
+                openBtn: 'เปิดลิงก์',
+                copyBtn: 'คัดลอกลิงก์',
+                copiedBtn: 'คัดลอกแล้ว',
+                copiedToast: (t) => `คัดลอกลิงก์ "${t}" แล้ว`,
+                noMatchProducts: 'ไม่พบซอฟต์แวร์หรือสื่อที่ตรงกับคำค้นหา',
+                noMatchFilter: 'ไม่พบรายการที่ตรงกับคำกรองในหมวดนี้',
+                emptyTitle: (tabLabel, prodName) => `ยังไม่มีข้อมูลในหมวด "${tabLabel}" สำหรับ ${prodName}`,
+                emptyDesc: 'สามารถแจ้งส่งลิงก์คอร์ส Outline, เอกสาร TOR หรือช่องวิดีโอให้ทีมอัปเดตเพิ่มได้ หรือดูข้อมูลทั้งหมดในหน้าสินค้าและพอร์ทัล e-Learning ค่ะ',
+                emptyOpenProd: 'ดูหน้าสินค้าทั้งหมด',
+                emptyOpenEL: 'เปิด AppliCAD e-Learning',
+                tabs: {
+                    outline: { label: 'คอร์ส Outline', sub: 'โครงสร้างหลักสูตรการอบรม แบบฝึกหัด Hands-on และบทเรียน e-Learning' },
+                    tor: { label: 'TOR / เอกสารรายการ', sub: 'สเปกเครื่องที่แนะนำ Datasheet ตารางเปรียบเทียบ และเอกสารประกอบการจัดทำ TOR' },
+                    manuals: { label: 'คู่มือการใช้งาน', sub: 'คู่มือติดตั้งโปรแกรม การจัดการ License คู่มือใช้งาน และศูนย์ช่วยเหลือทางการ' },
+                    media: { label: 'วิดีโอ & สื่อออนไลน์', sub: 'ช่อง YouTube, Playlist สอนใช้งาน, เพจ/กลุ่ม Facebook และช่องทางออนไลน์ของซอฟต์แวร์' }
                 },
-                th: {
-                    h1: 'ศูนย์การเรียนรู้ & อบรม (Learn & Training)',
-                    sub: null,
-                    s1: 'ศูนย์อบรมและสัมมนา AppliCAD AEC',
-                    s2: 'วิดีโอสอนและเคล็ดลับจาก BIM การช่าง',
-                    s3: 'คอร์สเรียนออนไลน์ & มาตรฐานวิชาชีพ'
+                torGroups: {
+                    spec: 'เอกสาร TOR / สเปกเครื่อง & Datasheet',
+                    compare: 'ตารางเปรียบเทียบและข้อมูลแผนการใช้งาน (ประกอบ TOR)',
+                    brochure: 'โบรชัวร์และสไลด์ภาพรวมผลิตภัณฑ์'
                 }
-            };
-            const subEl = document.querySelector('.hero-section p');
-            if (subEl) MAP.th.sub = subEl.textContent;
-            function applyLearnLang(lang) {
-                const l = String(lang || localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
-                document.documentElement.lang = l;
-                const h1 = document.querySelector('.hero-section h1');
-                if (h1) h1.textContent = MAP[l].h1;
-                if (subEl && MAP[l].sub) subEl.textContent = MAP[l].sub;
-                const h2s = document.querySelectorAll('h2');
-                if (h2s[0]) h2s[0].textContent = MAP[l].s1;
-                if (h2s[1]) h2s[1].textContent = MAP[l].s2;
-                if (h2s[2]) h2s[2].textContent = MAP[l].s3;
+            },
+            en: {
+                pageTitle: 'Learn & Online Courses — CI-3D TOOLS',
+                heroTitle: 'Learn & Online Courses Center',
+                heroSub: 'Browse Course Outlines, TOR & Spec documents, software manuals, and official online videos organized by product, plus AppliCAD seminars and BIM Kanchang tutorials.',
+                searchPlaceholder: 'Search products, Course Outline, TOR, manuals, or videos...',
+                secCoursesTitle: 'Online Courses & Resources by Product',
+                secCoursesBadge: (n) => `${n} Products`,
+                secCoursesSub: 'Select a product to view Course Outline · TOR · Manuals · Online Videos',
+                secApplicadTitle: 'AppliCAD AEC Training & Seminars',
+                secBimTitle: 'Video Tutorials & Tips from BIM Kanchang',
+                secCertTitle: 'e-Learning Portal & Certifications',
+                card_event_tag: 'Seminar & Workshop',
+                card_event_title: 'Seminars & Workshops Calendar',
+                card_event_desc: 'Monthly on-site and online seminars covering Archicad, GstarCAD, ProtaStructure, and construction BIM workflows.',
+                card_event_cta: 'View Schedule >',
+                card_aec_tag: 'AEC Solutions',
+                card_aec_title: 'Construction & Architecture Solutions',
+                card_aec_desc: 'Explore practical BIM workflows for architectural design, structural engineering, and construction project management.',
+                card_aec_cta: 'Visit Website >',
+                card_yt_title: 'BIM Kanchang YouTube Channel',
+                card_yt_desc: 'Hands-on Archicad modeling lessons, construction documentation techniques, structural workflows, and BOQ quantity takeoffs.',
+                card_yt_cta: 'Open YouTube Channel >',
+                card_clip_tag: 'Latest Videos',
+                card_clip_title: 'Recorded Tutorials & Practical Tips',
+                card_clip_desc: 'Watch recorded sessions covering troubleshooting, schedule layouts, and managing large BIM models.',
+                card_clip_cta: 'Browse All Videos >',
+                card_el_title: 'AppliCAD e-Learning Portal',
+                card_el_desc: 'Learn online anytime from beginner to advanced levels with hands-on exercises and completion certificates.',
+                card_el_cta: 'Open e-Learning Portal >',
+                card_cert_tag: 'Certification & Corporate Training',
+                card_cert_title: 'Skill Certification & Custom Team Training',
+                card_cert_desc: 'Inquire about BIM/CAD skill exams, official Course Outlines for procurement, or tailored corporate training programs.',
+                card_cert_cta: 'Contact Training & Support >',
+                backBtn: 'Back to Online Courses',
+                openProdBtn: (name) => `Open ${name} Product Page`,
+                coursePill: 'Learning & Courses',
+                itemsUnit: (n) => `${n} items`,
+                filterPlaceholder: 'Filter items in this tab...',
+                openBtn: 'Open Link',
+                copyBtn: 'Copy Link',
+                copiedBtn: 'Copied',
+                copiedToast: (t) => `Copied link for "${t}"`,
+                noMatchProducts: 'No products or learning resources match your search.',
+                noMatchFilter: 'No items match your filter in this section.',
+                emptyTitle: (tabLabel, prodName) => `No "${tabLabel}" items yet for ${prodName}`,
+                emptyDesc: 'You can share a Course Outline, TOR document, or video channel link with the team to add here, or explore the full product page and e-Learning portal.',
+                emptyOpenProd: 'Open Full Product Page',
+                emptyOpenEL: 'Open AppliCAD e-Learning',
+                tabs: {
+                    outline: { label: 'Course Outline', sub: 'Training course outlines, hands-on labs, and e-Learning modules' },
+                    tor: { label: 'TOR & Spec Docs', sub: 'Recommended system specs, datasheets, feature comparisons, and TOR references' },
+                    manuals: { label: 'Software Manuals', sub: 'Installation guides, license management manuals, and official help centers' },
+                    media: { label: 'Videos & Media', sub: 'YouTube channels, tutorial playlists, Facebook communities, and official blogs' }
+                },
+                torGroups: {
+                    spec: 'TOR / System Specs & Datasheets',
+                    compare: 'Feature Comparisons & Licensing Plans (TOR Ref)',
+                    brochure: 'Brochures & Product Presentations'
+                }
             }
-            window.setLanguage = applyLearnLang;
-            window.addEventListener('ci3d:langchange', e => applyLearnLang(e && e.detail && e.detail.lang));
-            applyLearnLang();
-        })();
+        };
+
+        let currentLang = (localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
+        let activeSlug = null;
+        let activeTab = 'outline';
+        let toastTimer = null;
+
+        function getCatalogProducts() {
+            const baseMap = (window.CI3D_LIVE_CATALOG && window.CI3D_LIVE_CATALOG.products) || {};
+            const ovMap = (window.CI3D_ADMIN_OVERRIDES && window.CI3D_ADMIN_OVERRIDES.products) || {};
+            const ordered = [];
+            const seen = new Set();
+            PRODUCT_ORDER.forEach(slug => {
+                if (baseMap[slug]) { ordered.push(slug); seen.add(slug); }
+            });
+            Object.keys(baseMap).forEach(slug => {
+                if (!seen.has(slug)) ordered.push(slug);
+            });
+            return { baseMap, ovMap, ordered };
+        }
+
+        function escHtml(s) {
+            return String(s || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('learnToast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        async function copyWithTitle(title, url, btnEl) {
+            const text = `${String(title || '').trim()}\n${String(url || '').trim()}`;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                const tr = I18N[currentLang];
+                showToast(tr.copiedToast(title));
+                if (btnEl) {
+                    const old = btnEl.dataset.origLabel || tr.copyBtn;
+                    btnEl.dataset.origLabel = old;
+                    btnEl.classList.add('copied');
+                    btnEl.textContent = tr.copiedBtn;
+                    setTimeout(() => {
+                        btnEl.classList.remove('copied');
+                        btnEl.textContent = I18N[currentLang].copyBtn;
+                    }, 1600);
+                }
+            } catch {
+                showToast(url);
+            }
+        }
+
+        function classifyProductResources(slug, lang) {
+            const { baseMap, ovMap } = getCatalogProducts();
+            const pdata = baseMap[slug] || {};
+            const ovp = ovMap[slug] || {};
+            const baseL = pdata[lang] || pdata.th || {};
+            const ovL = ovp[lang] || ovp.th || {};
+
+            const docsGroups = (ovL.docs && ovL.docs.groups) || (baseL.docs && baseL.docs.groups) || [];
+            const salesGroups = (ovL.sales && ovL.sales.groups) || (baseL.sales && baseL.sales.groups) || [];
+
+            const outline = [];
+            const tor = [];
+            const manuals = [];
+            const media = [];
+            const seen = new Set();
+
+            function addUnique(bucket, item, badge, badgeClass, subGroup) {
+                const url = String(item.url || '').trim();
+                const title = String(item.title || '').trim();
+                if (!url || !title) return;
+                const key = title.toLowerCase() + '|' + url;
+                if (seen.has(key)) return;
+                seen.add(key);
+                bucket.push({
+                    title,
+                    desc: String(item.desc || '').trim(),
+                    url,
+                    badge: badge || '',
+                    badgeClass: badgeClass || '',
+                    subGroup: subGroup || ''
+                });
+            }
+
+            // Optional explicit learn overrides from Admin/CMS if added later
+            const learnOv = (window.CI3D_ADMIN_OVERRIDES && window.CI3D_ADMIN_OVERRIDES.learn && window.CI3D_ADMIN_OVERRIDES.learn[slug]) || null;
+            if (learnOv) {
+                const lObj = learnOv[lang] || learnOv.th || learnOv;
+                (lObj.outline || []).forEach(it => addUnique(outline, it, 'Course Outline', ''));
+                (lObj.tor || []).forEach(it => addUnique(tor, it, 'TOR / Spec', 'tor-spec', 'spec'));
+                (lObj.manuals || []).forEach(it => addUnique(manuals, it, 'Manual', ''));
+                (lObj.media || []).forEach(it => addUnique(media, it, it.badge || 'Media', it.badgeClass || ''));
+            }
+
+            function isMediaItem(it) {
+                const u = String(it.url || '').toLowerCase();
+                const t = (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase();
+                if (/youtube\.com|youtu\.be|facebook\.com|lin\.ee|community\.|society\.solibri\.com|\/blog|training-videos|lumion-videos/.test(u)) return true;
+                if (/youtube|playlist|วิดีโอ|video|facebook|community|ชุมชน|blog|line support/.test(t)) return true;
+                return false;
+            }
+
+            function isOutlineItem(it) {
+                const u = String(it.url || '').toLowerCase();
+                const t = (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase();
+                if (/youtube\.com|youtu\.be|facebook\.com/.test(u)) return false;
+                if (/e-learning|\/learn\/tutorials/.test(u)) return true;
+                return /course outline|training|e-learning|hands-on|หลักสูตร|บทเรียน|ประกอบการเรียน|เอกสารเรียนรู้|seminar|tutorials|แบบฝึกหัด/.test(t);
+            }
+
+            function isQuickRefManual(it) {
+                const t = (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase();
+                return /quick reference|คีย์ลัด/.test(t);
+            }
+
+            // 1. Process sales groups -> Course Outline / TOR & Spec / Quick Reference
+            salesGroups.forEach(g => {
+                (g.items || []).forEach(it => {
+                    if (isQuickRefManual(it)) {
+                        addUnique(manuals, it, lang === 'en' ? 'Quick Reference' : 'คีย์ลัด & คู่มือ', '');
+                    } else if (isOutlineItem(it)) {
+                        addUnique(outline, it, 'Course Outline', '');
+                    } else {
+                        const t = (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase();
+                        if (/tor|spec|hardware|requirements|datasheet|data sheet|product sheet|license terms/.test(t)) {
+                            addUnique(tor, it, 'TOR / Spec', 'tor-spec', 'spec');
+                        } else if (/compare|เปรียบเทียบ|what's new|plans|pricing|subscription/.test(t)) {
+                            addUnique(tor, it, 'Compare & Plans', '', 'compare');
+                        } else {
+                            addUnique(tor, it, 'Brochure & Slide', '', 'brochure');
+                        }
+                    }
+                });
+            });
+
+            // 2. Process docs groups -> Media / Course & Lab / System Spec / Manuals
+            docsGroups.forEach(g => {
+                const gLabel = g.tabLabel || g.title || (lang === 'en' ? 'Manual' : 'คู่มือ');
+                (g.items || []).forEach(it => {
+                    const u = String(it.url || '').toLowerCase();
+                    const t = (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase();
+                    if (isMediaItem(it)) {
+                        let mBadge = 'Video / Media';
+                        let mCls = '';
+                        if (u.includes('playlist')) { mBadge = 'YouTube Playlist'; mCls = 'media-yt'; }
+                        else if (u.includes('youtube.com') || u.includes('youtu.be')) { mBadge = 'YouTube'; mCls = 'media-yt'; }
+                        else if (u.includes('facebook.com')) { mBadge = 'Facebook'; mCls = 'media-fb'; }
+                        else if (u.includes('lin.ee')) { mBadge = 'LINE'; mCls = 'media-line'; }
+                        else if (u.includes('community') || u.includes('society')) { mBadge = 'Community'; }
+                        else if (u.includes('/blog')) { mBadge = 'Blog'; }
+                        addUnique(media, it, mBadge, mCls);
+                    } else if (isOutlineItem(it)) {
+                        addUnique(outline, it, lang === 'en' ? 'Course & Lab' : 'คอร์ส & แบบฝึกหัด', '');
+                    } else if (/system spec|system requirements|สเปกเครื่อง/.test(t) && !/คู่มือ|guide|docs|help center|support center/.test(t)) {
+                        addUnique(tor, it, 'System Spec', 'tor-spec', 'spec');
+                    } else {
+                        addUnique(manuals, it, gLabel, '');
+                    }
+                });
+            });
+
+            return { outline, tor, manuals, media };
+        }
+
+        function getProductMeta(slug, lang) {
+            const { baseMap, ovMap } = getCatalogProducts();
+            const pdata = baseMap[slug] || {};
+            const ovp = ovMap[slug] || {};
+            const baseL = pdata[lang] || pdata.th || {};
+            const ovL = ovp[lang] || ovp.th || {};
+            const logo = pdata.homeLogo || String(pdata.logo || '').replace(/^\.\.\//, '');
+            return {
+                slug,
+                name: pdata.name || slug,
+                logo,
+                pageUrl: pdata.pageUrl || `products/${slug}.html`,
+                versionPill: ovL.versionPill || baseL.versionPill || pdata.versionPill || '',
+                heroDesc: ovL.heroDesc || baseL.heroDesc || pdata.heroDesc || ''
+            };
+        }
+
+        function renderProductGrid(searchQuery) {
+            const grid = document.getElementById('learnProductGrid');
+            const badge = document.getElementById('secCoursesBadge');
+            if (!grid) return;
+
+            const q = String(searchQuery || '').trim().toLowerCase();
+            const { ordered } = getCatalogProducts();
+            const tr = I18N[currentLang];
+            const cardsHtml = [];
+            let shownCount = 0;
+
+            ordered.forEach(slug => {
+                const meta = getProductMeta(slug, currentLang);
+                const res = classifyProductResources(slug, currentLang);
+                const total = res.outline.length + res.tor.length + res.manuals.length + res.media.length;
+
+                if (q) {
+                    const hay = [
+                        slug, meta.name, meta.heroDesc, meta.versionPill,
+                        ...res.outline.map(i => i.title + ' ' + i.desc),
+                        ...res.tor.map(i => i.title + ' ' + i.desc),
+                        ...res.manuals.map(i => i.title + ' ' + i.desc),
+                        ...res.media.map(i => i.title + ' ' + i.desc)
+                    ].join(' ').toLowerCase();
+                    if (!hay.includes(q)) return;
+                }
+
+                shownCount++;
+                const activeCats = [res.outline.length, res.tor.length, res.manuals.length, res.media.length].filter(n => n > 0).length;
+                cardsHtml.push(`
+                    <a href="?product=${encodeURIComponent(slug)}" class="product-card" data-product-slug="${escHtml(slug)}">
+                        <div class="icon-wrapper">
+                            <img src="${escHtml(meta.logo)}" alt="${escHtml(meta.name)}" loading="lazy">
+                        </div>
+                        <h3>${escHtml(meta.name)}</h3>
+                        <p>${escHtml(meta.heroDesc)}</p>
+                        <div class="product-meta-row">
+                            <span class="meta-pill">${escHtml(tr.itemsUnit(total))}</span>
+                            <span class="meta-pill muted">${activeCats}/4 ${currentLang === 'en' ? 'tabs' : 'หมวด'}</span>
+                        </div>
+                    </a>
+                `);
+            });
+
+            if (badge) badge.textContent = tr.secCoursesBadge(shownCount);
+
+            if (!cardsHtml.length) {
+                grid.innerHTML = `<div class="empty-state-card" style="grid-column:1/-1"><h3>${escHtml(tr.noMatchProducts)}</h3></div>`;
+            } else {
+                grid.innerHTML = cardsHtml.join('');
+            }
+        }
+
+        function renderResourceRows(items, tr) {
+            return items.map(it => `
+                <div class="resource-row">
+                    <div class="resource-main">
+                        <div class="resource-top">
+                            <h3 class="resource-title">${escHtml(it.title)}</h3>
+                            ${it.badge ? `<span class="res-badge ${escHtml(it.badgeClass)}">${escHtml(it.badge)}</span>` : ''}
+                        </div>
+                        ${it.desc ? `<p class="resource-desc">${escHtml(it.desc)}</p>` : ''}
+                    </div>
+                    <div class="resource-actions">
+                        <a href="${escHtml(it.url)}" target="_blank" rel="noopener" class="btn-open">${escHtml(tr.openBtn)}</a>
+                        <button type="button" class="btn-copy" data-copy-title="${escHtml(it.title)}" data-copy-url="${escHtml(it.url)}">${escHtml(tr.copyBtn)}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderDetailTab(tabKey) {
+            if (!activeSlug) return;
+            activeTab = ['outline', 'tor', 'manuals', 'media'].includes(tabKey) ? tabKey : 'outline';
+            const tr = I18N[currentLang];
+            const meta = getProductMeta(activeSlug, currentLang);
+            const res = classifyProductResources(activeSlug, currentLang);
+            const filterEl = document.getElementById('detailFilterInput');
+            const filterQ = String(filterEl ? filterEl.value : '').trim().toLowerCase();
+
+            // Update sidebar active state & counts
+            ['outline', 'tor', 'manuals', 'media'].forEach(k => {
+                const cntEl = document.getElementById(`count-${k}`);
+                if (cntEl) cntEl.textContent = String(res[k].length);
+                const btn = document.querySelector(`#detailSidebarMenu button[data-tab="${k}"]`);
+                if (btn) {
+                    btn.classList.toggle('active', k === activeTab);
+                    const lbl = btn.querySelector('[data-tab-label]');
+                    if (lbl) lbl.textContent = tr.tabs[k].label;
+                }
+            });
+
+            const headEl = document.getElementById('panelHeading');
+            const subEl = document.getElementById('panelSub');
+            if (headEl) headEl.textContent = tr.tabs[activeTab].label;
+            if (subEl) subEl.textContent = tr.tabs[activeTab].sub;
+            if (filterEl) filterEl.placeholder = tr.filterPlaceholder;
+
+            const container = document.getElementById('detailResourceContainer');
+            if (!container) return;
+
+            let list = res[activeTab] || [];
+            if (filterQ) {
+                list = list.filter(it => (it.title + ' ' + it.desc + ' ' + it.badge).toLowerCase().includes(filterQ));
+            }
+
+            if (!list.length) {
+                if (filterQ) {
+                    container.innerHTML = `<div class="empty-state-card"><h3>${escHtml(tr.noMatchFilter)}</h3></div>`;
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state-card">
+                            <h3>${escHtml(tr.emptyTitle(tr.tabs[activeTab].label, meta.name))}</h3>
+                            <p>${escHtml(tr.emptyDesc)}</p>
+                            <div class="empty-state-actions">
+                                <a href="${escHtml(meta.pageUrl)}" class="btn-open">${escHtml(tr.emptyOpenProd)}</a>
+                                <a href="https://www.applicadthai.com/online-training/e-learning/" target="_blank" rel="noopener" class="btn-copy" style="text-decoration:none">${escHtml(tr.emptyOpenEL)}</a>
+                            </div>
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            if (activeTab === 'tor') {
+                const buckets = { spec: [], compare: [], brochure: [] };
+                list.forEach(it => {
+                    if (it.subGroup === 'spec') buckets.spec.push(it);
+                    else if (it.subGroup === 'compare') buckets.compare.push(it);
+                    else buckets.brochure.push(it);
+                });
+                const sections = [];
+                ['spec', 'compare', 'brochure'].forEach(gk => {
+                    if (!buckets[gk].length) return;
+                    sections.push(`
+                        <div class="resource-group">
+                            <h3 class="resource-group-title">${escHtml(tr.torGroups[gk])} (${buckets[gk].length})</h3>
+                            <div class="resource-list">${renderResourceRows(buckets[gk], tr)}</div>
+                        </div>
+                    `);
+                });
+                container.innerHTML = sections.join('');
+            } else {
+                container.innerHTML = `<div class="resource-list">${renderResourceRows(list, tr)}</div>`;
+            }
+        }
+
+        function openProductDetail(slug, tabKey, pushHistory) {
+            const { baseMap, ordered } = getCatalogProducts();
+            if (!baseMap[slug]) {
+                showOverview(pushHistory);
+                return;
+            }
+            activeSlug = slug;
+            const tr = I18N[currentLang];
+            const meta = getProductMeta(slug, currentLang);
+
+            document.getElementById('overviewView').classList.add('hidden');
+            document.getElementById('detailView').classList.add('active');
+
+            document.title = `${meta.name} — ${tr.pageTitle}`;
+            document.getElementById('backBtnLabel').textContent = tr.backBtn;
+            document.getElementById('openProdBtnLabel').textContent = tr.openProdBtn(meta.name);
+            document.getElementById('detailOpenProductLink').setAttribute('href', meta.pageUrl);
+            document.getElementById('detailLogo').src = meta.logo;
+            document.getElementById('detailLogo').alt = meta.name;
+            document.getElementById('detailTitle').textContent = meta.name;
+            document.getElementById('detailCoursePill').textContent = tr.coursePill;
+
+            const verPill = document.getElementById('detailVersionPill');
+            if (meta.versionPill) {
+                verPill.textContent = meta.versionPill;
+                verPill.style.display = 'inline-flex';
+            } else {
+                verPill.style.display = 'none';
+            }
+            document.getElementById('detailDesc').textContent = meta.heroDesc;
+
+            const sel = document.getElementById('detailProductSwitch');
+            if (sel) {
+                sel.innerHTML = ordered.map(s => {
+                    const m = getProductMeta(s, currentLang);
+                    return `<option value="${escHtml(s)}"${s === slug ? ' selected' : ''}>${escHtml(m.name)}</option>`;
+                }).join('');
+            }
+
+            const filterEl = document.getElementById('detailFilterInput');
+            if (filterEl) filterEl.value = '';
+
+            // Default to requested tab, or outline (always starting on #1 Course Outline as requested)
+            renderDetailTab(tabKey || 'outline');
+
+            if (pushHistory) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('product', slug);
+                if (activeTab && activeTab !== 'outline') url.searchParams.set('tab', activeTab);
+                else url.searchParams.delete('tab');
+                url.hash = '';
+                history.pushState({ product: slug, tab: activeTab }, '', url.toString());
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showOverview(pushHistory, scrollHash) {
+            activeSlug = null;
+            document.getElementById('detailView').classList.remove('active');
+            document.getElementById('overviewView').classList.remove('hidden');
+            applyLanguage(currentLang, true);
+            if (pushHistory) {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('product');
+                url.searchParams.delete('tab');
+                url.hash = scrollHash || '';
+                history.pushState({ product: null }, '', url.toString());
+            }
+            if (scrollHash) {
+                const target = document.getElementById(scrollHash.replace(/^#/, ''));
+                if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function applyLanguage(lang, skipDetailRefresh) {
+            currentLang = String(lang || localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
+            document.documentElement.lang = currentLang;
+            const tr = I18N[currentLang];
+
+            if (!activeSlug) {
+                document.title = tr.pageTitle;
+            }
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setText('heroTitle', tr.heroTitle);
+            setText('heroSub', tr.heroSub);
+            setText('secCoursesTitle', tr.secCoursesTitle);
+            setText('secCoursesSub', tr.secCoursesSub);
+            setText('secApplicadTitle', tr.secApplicadTitle);
+            setText('secBimTitle', tr.secBimTitle);
+            setText('secCertTitle', tr.secCertTitle);
+
+            const searchEl = document.getElementById('learnSearchInput');
+            if (searchEl) searchEl.placeholder = tr.searchPlaceholder;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key && tr[key]) el.textContent = tr[key];
+            });
+
+            renderProductGrid(searchEl ? searchEl.value : '');
+
+            if (activeSlug && !skipDetailRefresh) {
+                openProductDetail(activeSlug, activeTab, false);
+            }
+        }
+
+        // Event wiring
+        document.getElementById('learnProductGrid').addEventListener('click', (e) => {
+            const card = e.target.closest('a.product-card[data-product-slug]');
+            if (!card || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            openProductDetail(card.getAttribute('data-product-slug'), 'outline', true);
+        });
+
+        document.getElementById('btnBackToLearn').addEventListener('click', () => {
+            showOverview(true, '#online-courses');
+        });
+
+        document.getElementById('detailProductSwitch').addEventListener('change', (e) => {
+            if (e.target.value) openProductDetail(e.target.value, activeTab, true);
+        });
+
+        document.getElementById('detailSidebarMenu').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-tab]');
+            if (!btn) return;
+            const tab = btn.getAttribute('data-tab');
+            const filterEl = document.getElementById('detailFilterInput');
+            if (filterEl) filterEl.value = '';
+            renderDetailTab(tab);
+            const url = new URL(window.location.href);
+            if (tab === 'outline') url.searchParams.delete('tab');
+            else url.searchParams.set('tab', tab);
+            history.replaceState({ product: activeSlug, tab }, '', url.toString());
+        });
+
+        document.getElementById('detailFilterInput').addEventListener('input', () => {
+            renderDetailTab(activeTab);
+        });
+
+        document.getElementById('detailResourceContainer').addEventListener('click', (e) => {
+            const copyBtn = e.target.closest('button.btn-copy[data-copy-url]');
+            if (!copyBtn) return;
+            copyWithTitle(copyBtn.getAttribute('data-copy-title'), copyBtn.getAttribute('data-copy-url'), copyBtn);
+        });
+
+        const searchInput = document.getElementById('learnSearchInput');
+        const searchClear = document.getElementById('learnSearchClear');
+        if (searchInput && searchClear) {
+            searchInput.addEventListener('input', () => {
+                searchClear.classList.toggle('visible', searchInput.value.trim().length > 0);
+                renderProductGrid(searchInput.value);
+            });
+            searchClear.addEventListener('click', () => {
+                searchInput.value = '';
+                searchClear.classList.remove('visible');
+                renderProductGrid('');
+                searchInput.focus();
+            });
+        }
+
+        function syncFromLocation() {
+            const params = new URLSearchParams(window.location.search);
+            const prod = params.get('product');
+            const tab = params.get('tab') || 'outline';
+            if (prod) {
+                openProductDetail(prod, tab, false);
+            } else {
+                showOverview(false, window.location.hash || '');
+            }
+        }
+
+        window.addEventListener('popstate', syncFromLocation);
+        window.addEventListener('hashchange', () => {
+            if (activeSlug && window.location.hash) {
+                showOverview(true, window.location.hash);
+            }
+        });
+
+        window.setLanguage = (lang) => applyLanguage(lang, false);
+        window.addEventListener('ci3d:langchange', e => applyLanguage(e && e.detail && e.detail.lang, false));
+
+        // Initial render
+        applyLanguage(currentLang, true);
+        syncFromLocation();
+    })();
     </script>
 </body>
 </html>
