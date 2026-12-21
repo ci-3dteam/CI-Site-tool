@@ -2,12 +2,12 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-17 17:17+07:00",
+  "updatedAt": "2026-12-21 10:06+07:00",
   "productCount": 13,
-  "linkCount": 458,
+  "linkCount": 459,
   "faqCount": 145,
   "totals": {
-    "linksAndResources": 458,
+    "linksAndResources": 459,
     "faqs": 145
   },
   "products": [
@@ -1523,6 +1523,13 @@
             "description": "ปลั๊กอิน AI ช่วยงานออกแบบและเรนเดอร์บน GstarCAD",
             "label": "",
             "url": "https://drive.google.com/file/d/19yIJtFBClvRDzi3Z32e6T9hi-EHa2zLj/view?usp=sharing"
+          },
+          {
+            "group": "GstarCAD 2D HUB",
+            "title": "GstarCAD 2D HUB",
+            "description": "ลิงก์เดิมของทางทีม CI2D",
+            "label": "เปิดลิงก์",
+            "url": "https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0"
           }
         ],
         "trial": [

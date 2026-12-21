@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-17 17:17+07:00)
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-21 10:06+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -733,11 +733,311 @@ window.CI3D_ADMIN_OVERRIDES = {
             "q": "ย้ายจาก AutoCAD มาใช้ GstarCAD ต้องเรียนรู้ใหม่นานไหม?",
             "a": "ปรับตัวได้ภายในไม่กี่ชั่วโมงค่ะ เพราะหน้าตา Ribbon/Classic, คำสั่งย่อ (Command Alias), ไฟล์ตั้งค่าพิมพ์ .ctb/.stb, เทมเพลต .dwt และสคริปต์ AutoLISP/VLX ใช้รูปแบบเดียวกับ AutoCAD แทบทั้งหมดค่ะ"
           }
-        ]
+        ],
+        "install": {
+          "allTabLabel": "ทั้งหมด",
+          "hideAll": false,
+          "groups": [
+            {
+              "id": "core",
+              "color": "blue",
+              "tabLabel": "โปรแกรมหลัก",
+              "title": "GstarCAD (2027–2026)",
+              "items": [
+                {
+                  "title": "GstarCAD 2027 (Windows 64-bit)",
+                  "desc": "SP1 : BU260627",
+                  "url": "https://load.applicadglobal.com/sharing/h2CXwawX5",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "Windows",
+                  "btnPrimary": true
+                },
+                {
+                  "title": "GstarCAD 2027 (macOS)",
+                  "desc": "Apple Silicon M1+ (macOS 14–15)",
+                  "url": "https://load.applicadglobal.com/sharing/VfPZ5Rm9v",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "macOS"
+                },
+                {
+                  "title": "GstarCAD 2027 (Linux)",
+                  "desc": "สำหรับระบบปฏิบัติการ Linux",
+                  "url": "https://load.applicadglobal.com/sharing/r8bfQrvca",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "Linux"
+                },
+                {
+                  "title": "GstarCAD 2026 (Windows 64-bit)",
+                  "desc": "SP4 : BU26.4",
+                  "url": "https://load.applicadglobal.com/sharing/y3ecjIbWx",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "Windows",
+                  "btnPrimary": true
+                },
+                {
+                  "title": "GstarCAD 2026 (macOS)",
+                  "desc": "SP1 : BU26.1.3 (M1+)",
+                  "url": "https://load.applicadglobal.com/sharing/UVi1llr2d",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "macOS"
+                },
+                {
+                  "title": "GstarCAD 2026 (Linux)",
+                  "desc": "สำหรับระบบปฏิบัติการ Linux",
+                  "url": "https://load.applicadglobal.com/sharing/apv0bCDOJ",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "Linux"
+                }
+              ]
+            },
+            {
+              "id": "legacy",
+              "color": "slate",
+              "tabLabel": "รุ่นเดิม (2025–2015)",
+              "title": "GstarCAD รุ่นเดิม (2025–2015)",
+              "items": [
+                {
+                  "title": "GstarCAD 2025 (Windows)",
+                  "desc": "SP3 : Bu250424 (64-bit)",
+                  "url": "https://load.applicadglobal.com/sharing/tZot83KDe",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2025 Chinese",
+                  "desc": "SP3 : Bu240424 (64-bit)",
+                  "url": "https://load.applicadglobal.com/sharing/GHfY8C04c",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2024",
+                  "desc": "SP2 : 2024EN (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/BnfYeOtWy",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2023",
+                  "desc": "SP2 : 20240112 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/19lTFGsZi",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2022",
+                  "desc": "SP2 : Bu220715 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/kRAfrJQCz",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2021",
+                  "desc": "SP2 : Bu20211101 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/8q6f7BriK",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2020",
+                  "desc": "SP2 : Bu200701 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/amQoHPmCy",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2019",
+                  "desc": "SP2 : Bu190714 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/9ttk9R4ah",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2018",
+                  "desc": "SP2 : Bu180703 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/eIALpDYCf",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2017",
+                  "desc": "SP2 : Bu20170822 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/KXGmJJfdt",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2016",
+                  "desc": "SP2 : Bu161130 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/g5HatL7M6",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2015 (64-bit)",
+                  "desc": "SP2 : Bu151130 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/dxZpETGee",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2015 (32-bit)",
+                  "desc": "SP2 : Bu151130 (32-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/L1L1QRTOa",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                }
+              ]
+            },
+            {
+              "id": "suite",
+              "color": "green",
+              "tabLabel": "ADC / BIM / Mech",
+              "title": "ADC, BIM & Mechanical",
+              "items": [
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarADC 2027 Professional",
+                  "desc": "ชุด CAD Pro + BIM LT สำหรับงานก่อสร้าง",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://load.applicadglobal.com/sharing/zA1EnFEBm"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarADC 2027 Standard",
+                  "desc": "ชุด CAD Standard + BIM LT สำหรับงาน 2D",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://load.applicadglobal.com/sharing/46IiQaEST"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarBIM 2027 PRO",
+                  "desc": "ซอฟต์แวร์ BIM 3D รุ่นเต็มพร้อม D5 Plugin",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/TZRFbZAQm"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarBIM 2027 LT",
+                  "desc": "ซอฟต์แวร์ BIM รุ่นเริ่มต้นใช้งานคู่ GstarCAD",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/y0X3Q8a1b"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarCAD Mechanical 2026",
+                  "desc": "ชุดเครื่องมือเขียนแบบเครื่องกลและชิ้นส่วนมาตรฐาน",
+                  "url": "https://app-service.synology.me:8080/sharing/a6fJ4cS8x"
+                }
+              ]
+            },
+            {
+              "id": "addons",
+              "color": "purple",
+              "tabLabel": "CADprofi & AI+",
+              "title": "CADprofi & Plugins",
+              "items": [
+                {
+                  "title": "CADprofi 2027",
+                  "desc": "SP : 2026.03 (ล่าสุด)",
+                  "url": "https://load.applicadglobal.com/sharing/dyFNBUBPm",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true
+                },
+                {
+                  "title": "CADprofi 2025",
+                  "desc": "SP : 2025.11b (Support GstarCAD 2026)",
+                  "url": "https://app-service.synology.me:8080/sharing/Y3aA7ROz8",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2024",
+                  "desc": "SP : 2024.09",
+                  "url": "https://app-service.synology.me:8080/sharing/ohVVCaeAN",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2023",
+                  "desc": "SP : 2023.12 (Support GstarCAD 2024)",
+                  "url": "https://app-service.synology.me:8080/sharing/mQ40pWfbg",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2022",
+                  "desc": "SP : 2022.11",
+                  "url": "https://app-service.synology.me:8080/sharing/ZqVVd9zDD",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2021",
+                  "desc": "SP : 2021.09",
+                  "url": "https://app-service.synology.me:8080/sharing/V396A2m1h",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2020",
+                  "desc": "SP : 2020.15",
+                  "url": "https://app-service.synology.me:8080/sharing/Repq6kG5v",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "APP AI+ GstarCAD (v1.7.4.0)",
+                  "desc": "ปลั๊กอิน AI ช่วยงานออกแบบและเรนเดอร์บน GstarCAD",
+                  "url": "https://drive.google.com/file/d/19yIJtFBClvRDzi3Z32e6T9hi-EHa2zLj/view?usp=sharing"
+                }
+              ]
+            },
+            {
+              "id": "custom_1797822306909",
+              "color": "blue",
+              "items": [
+                {
+                  "title": "GstarCAD 2D HUB",
+                  "desc": "ลิงก์เดิมของทางทีม CI2D",
+                  "url": "https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0",
+                  "btnLabel": "เปิดลิงก์",
+                  "btnPrimary": true,
+                  "img": "../images/Product logo/GSTARCAD.png"
+                }
+              ],
+              "tabLabel": "GstarCAD 2D HUB",
+              "title": "GstarCAD 2D HUB"
+            }
+          ]
+        }
       }
     }
   },
   "recentUpdates": [
+    {
+      "id": "gstarcad:install:1797822407586",
+      "slug": "gstarcad",
+      "productName": "GstarCAD",
+      "logo": "images/Product logo/GSTARCAD.png",
+      "tab": "install",
+      "tabLabel": "ดาวน์โหลด",
+      "tabEn": "Downloads",
+      "title": "GstarCAD 2D HUB",
+      "desc": "ลิงก์เดิมของทางทีม CI2D",
+      "url": "https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0",
+      "groupTitle": "GstarCAD 2D HUB",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "21 Dec 2026",
+      "isoDate": "2026-12-21T03:06:47.586Z",
+      "updatedAt": "2026-12-21 10:06+07:00",
+      "link": "products/gstarcad.html#tab-install"
+    },
     {
       "id": "gstarcad:faq:1797502607395",
       "slug": "gstarcad",
@@ -759,6 +1059,25 @@ window.CI3D_ADMIN_OVERRIDES = {
     }
   ],
   "releaseHistory": [
+    {
+      "id": "gstarcad:install:1797822407586",
+      "slug": "gstarcad",
+      "productName": "GstarCAD",
+      "logo": "images/Product logo/GSTARCAD.png",
+      "tab": "install",
+      "tabLabel": "ดาวน์โหลด",
+      "tabEn": "Downloads",
+      "title": "GstarCAD 2D HUB",
+      "desc": "ลิงก์เดิมของทางทีม CI2D",
+      "url": "https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0",
+      "groupTitle": "GstarCAD 2D HUB",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "21 Dec 2026",
+      "isoDate": "2026-12-21T03:06:47.586Z",
+      "updatedAt": "2026-12-21 10:06+07:00",
+      "link": "products/gstarcad.html#tab-install"
+    },
     {
       "id": "gstarcad:faq:1797502607395",
       "slug": "gstarcad",
