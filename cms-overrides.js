@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-21 10:06+07:00)
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-21 10:08+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -1060,6 +1060,25 @@ window.CI3D_ADMIN_OVERRIDES = {
   ],
   "releaseHistory": [
     {
+      "id": "home:home:1797822519984",
+      "slug": "home",
+      "productName": "Home Page",
+      "logo": "",
+      "tab": "home",
+      "tabLabel": "การ์ดหน้าแรก",
+      "tabEn": "Home Page",
+      "title": "8Baht Tools",
+      "desc": "เว็บไซน์ข้อมูล สำหรับสินค้า 8 บาท",
+      "url": "https://8bahtapp.github.io/th/",
+      "groupTitle": "",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "21 Dec 2026",
+      "isoDate": "2026-12-21T03:08:39.984Z",
+      "updatedAt": "2026-12-21 10:08+07:00",
+      "link": "https://8bahtapp.github.io/th/"
+    },
+    {
       "id": "gstarcad:install:1797822407586",
       "slug": "gstarcad",
       "productName": "GstarCAD",
@@ -1124,5 +1143,133 @@ window.CI3D_ADMIN_OVERRIDES = {
     "appAiEndpoint": "",
     "appAiAgentId": "229",
     "appAiFormat": "auto"
-  }
+  },
+  "homeCards": [
+    {
+      "id": "home_archicad",
+      "slug": "archicad",
+      "title": "ARCHICAD",
+      "img": "images/Product logo/ARCHICAD.png",
+      "link": "products/archicad.html",
+      "desc": "ซอฟต์แวร์ BIM สำหรับออกแบบและเขียนแบบสถาปัตยกรรม",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_solibri",
+      "slug": "solibri",
+      "title": "SOLIBRI",
+      "img": "images/Product logo/SOLIBRI.jpg",
+      "link": "products/solibri.html",
+      "desc": "ระบบตรวจสอบคุณภาพและความถูกต้องของโมเดล BIM",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_prota",
+      "slug": "prota",
+      "title": "PROTA",
+      "img": "images/Product logo/PROTA.png",
+      "link": "products/prota.html",
+      "desc": "ซอฟต์แวร์ BIM วิเคราะห์และออกแบบโครงสร้างครบวงจร",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_primavera-p6",
+      "slug": "primavera-p6",
+      "title": "PRIMAVERA P6",
+      "img": "images/Product logo/PRIMAVARA P6.png",
+      "link": "products/primavera-p6.html",
+      "desc": "ซอฟต์แวร์วางแผนและบริหารจัดการโครงการก่อสร้าง",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_render",
+      "slug": "render",
+      "title": "RENDER",
+      "img": "images/Product logo/RENDER.jpg",
+      "link": "products/render.html",
+      "desc": "ซอฟต์แวร์เรนเดอร์ภาพนิ่ง แอนิเมชัน และ VR เสมือนจริง",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_gstarcad",
+      "slug": "gstarcad",
+      "title": "GSTARCAD",
+      "img": "images/Product logo/GSTARCAD.png",
+      "link": "products/gstarcad.html",
+      "desc": "ซอฟต์แวร์เขียนแบบ 2D/3D CAD และ BIM ประสิทธิภาพสูง",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_idea-statica",
+      "slug": "idea-statica",
+      "title": "IDEA STATICA",
+      "img": "images/Product logo/IDEA STATICA.jpg",
+      "link": "products/idea-statica.html",
+      "desc": "ซอฟต์แวร์วิเคราะห์และออกแบบจุดต่อโครงสร้างเหล็ก",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_site-around",
+      "slug": "site-around",
+      "title": "SITE AROUND",
+      "img": "images/Product logo/SITE AROUND.jpg",
+      "link": "products/site-around.html",
+      "desc": "แพลตฟอร์มบริหารและควบคุมงานก่อสร้างบนคลาวด์",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_bluebeam",
+      "slug": "bluebeam",
+      "title": "BLUEBEAM",
+      "img": "images/Product logo/BLUEBEAM.png",
+      "link": "products/bluebeam.html",
+      "desc": "โซลูชันตรวจแบบ ถอดปริมาณ และประสานงานผ่าน PDF",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_foxit-tools",
+      "slug": "foxit-tools",
+      "title": "Foxit Tools",
+      "img": "images/Product logo/Foxit Tools.png",
+      "link": "products/foxit-tools.html",
+      "desc": "โปรแกรมจัดการและแก้ไขเอกสาร PDF สำหรับองค์กร",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_sketchup",
+      "slug": "sketchup",
+      "title": "SKETCHUP",
+      "img": "images/Logo BIM/SKP.png",
+      "link": "products/sketchup.html",
+      "desc": "ซอฟต์แวร์ขึ้นโมเดล 3 มิติสำหรับงานสถาปัตยกรรมและออกแบบภายใน",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_matterport",
+      "slug": "matterport",
+      "title": "MATTERPORT",
+      "img": "images/Product logo/MATTERPORT.svg",
+      "link": "products/matterport.html",
+      "desc": "โซลูชันสแกนพื้นที่ 3 มิติ Digital Twin & AppliCAD Capture Service",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_utilities",
+      "slug": "utilities",
+      "title": "UTILITY TOOLS",
+      "img": "images/Product logo/UTILITIES.svg",
+      "link": "products/utilities.html",
+      "desc": "โปรแกรมช่วยงานทั่วไป (Camtasia 2019, TeamViewer, PicPick)",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_1797822519982",
+      "slug": "8baht-tools",
+      "title": "8Baht Tools",
+      "link": "https://8bahtapp.github.io/th/",
+      "img": "https://i.postimg.cc/2yHRG9Yy/8.jpg",
+      "desc": "เว็บไซน์ข้อมูล สำหรับสินค้า 8 บาท",
+      "isCustomIcon": false
+    }
+  ]
 };
