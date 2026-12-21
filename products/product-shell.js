@@ -587,10 +587,25 @@
         return [];
     }
 
+    function resolveShareUrl(rawUrl) {
+        const u = String(rawUrl || '').trim();
+        if (!u || /^(https?:|mailto:|tel:|#)/i.test(u)) return u;
+        try {
+            const abs = new URL(u, window.location.href).href;
+            if (/^(file:|http:\/\/(localhost|127\.0\.0\.1))/i.test(abs)) {
+                const m = abs.match(/\/(docs|products|api|images)\/.+$/i);
+                if (m) return 'https://ci-3dteam.github.io/CI-Site-tool' + m[0];
+            }
+            return abs;
+        } catch (e) {
+            return u;
+        }
+    }
+
     function buildCopyPayload(entry, defaultBtnLabel) {
         const title = String(entry.title || '').trim();
-        const url1 = String(entry.url || '').trim();
-        const url2 = String(entry.url2 || '').trim();
+        const url1 = resolveShareUrl(entry.url);
+        const url2 = resolveShareUrl(entry.url2);
         const label1 = String(entry.btnLabel || defaultBtnLabel || '').trim();
         const label2 = String(entry.btnLabel2 || '').trim();
         const lines = [];
@@ -1122,14 +1137,19 @@
         const cols = det.compareCols || [];
         const rows = det.compareRows || [];
         const comp = det.competitorCompare || null;
+        const compPdf = (det.competitorPdf && det.competitorPdf.url) ? det.competitorPdf : null;
         const supInfo = getSupportInfo(currentLang);
         const phone = supInfo.phone;
 
-        const competitorJumpHtml = comp ? `
+        const competitorJumpHtml = compPdf ? `
+                    <a href="${escapeHtml(compPdf.url)}" target="_blank" rel="noopener" class="shortcut-chip competitor-pdf-chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>${escapeHtml(compPdf.label || (currentLang === 'en' ? 'Competitor Compare (PDF)' : 'เทียบคู่แข่ง (PDF)'))}</span>
+                    </a>` : (comp ? `
                     <a href="#card-competitor-compare" class="shortcut-chip compare-jump-chip" onclick="event.preventDefault(); jumpToSection('card-competitor-compare')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
                         <span>${escapeHtml(comp.shortcutLabel || (currentLang === 'en' ? 'Market Compare' : 'เทียบคู่แข่ง'))}</span>
-                    </a>` : '';
+                    </a>` : '');
 
         const competitorCardHtml = comp ? `
             <div id="card-competitor-compare" class="compare-card competitor-compare-card">
@@ -1612,13 +1632,15 @@
             groups.forEach((g, gi) => {
                 (g.items || []).forEach((item, ii) => {
                     const baseId = useGroupIdx ? `${cat}_${gi}_${ii}` : `${cat}_${flatIdx}`;
+                    const shareUrl1 = resolveShareUrl(item.url);
+                    const shareUrl2 = item.url2 ? resolveShareUrl(item.url2) : '';
                     if (item.url2 && item.btn2Primary) {
-                        list.push({ id: `${baseId}_2`, cat, label: `${item.title} (${item.btnLabel2})`, url: item.url2 });
-                        list.push({ id: baseId, cat, label: `${item.title} (${item.btnLabel})`, url: item.url });
+                        list.push({ id: `${baseId}_2`, cat, label: `${item.title} (${item.btnLabel2})`, url: shareUrl2 });
+                        list.push({ id: baseId, cat, label: `${item.title} (${item.btnLabel})`, url: shareUrl1 });
                     } else {
-                        list.push({ id: baseId, cat, label: item.url2 ? `${item.title} (${item.btnLabel})` : item.title, url: item.url });
+                        list.push({ id: baseId, cat, label: item.url2 ? `${item.title} (${item.btnLabel})` : item.title, url: shareUrl1 });
                         if (item.url2) {
-                            list.push({ id: `${baseId}_2`, cat, label: `${item.title} (${item.btnLabel2})`, url: item.url2 });
+                            list.push({ id: `${baseId}_2`, cat, label: `${item.title} (${item.btnLabel2})`, url: shareUrl2 });
                         }
                     }
                     flatIdx++;

@@ -2,12 +2,12 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-17 14:13+07:00",
+  "updatedAt": "2026-12-21 14:15+07:00",
   "productCount": 13,
-  "linkCount": 458,
+  "linkCount": 459,
   "faqCount": 145,
   "totals": {
-    "linksAndResources": 458,
+    "linksAndResources": 459,
     "faqs": 145
   },
   "products": [
@@ -2825,6 +2825,13 @@
           },
           {
             "group": "Compare รุ่น & Training",
+            "title": "ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 6 หน้าเทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (ฟอร์มทางการ)",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf"
+          },
+          {
+            "group": "Compare รุ่น & Training",
             "title": "PROTA Compare Table",
             "description": "ตาราง Compare รุ่นบน Official Site",
             "label": "Official Site",
@@ -3274,7 +3281,8 @@
           }
         ],
         "noteTh": "*หมายเหตุ: ใน ProtaStructure 2027 โมดูลวิเคราะห์ขั้นสูงและเหล็กขึ้นรูปเย็น (Cold-Formed Steel) อยู่ในรุ่น Professional ขึ้นไป ส่วน ProtaSteel 2027 สำหรับออกแบบจุดต่อเหล็กและ Steel Shop Drawing รวมอยู่ในรุ่น Enterprise",
-        "noteEn": "*Note: In ProtaStructure 2027, advanced seismic analysis and Cold-Formed Steel (CFS) design are included from Professional upward; ProtaSteel 2027 for steel connections and fabrication shop drawings is included in Enterprise."
+        "noteEn": "*Note: In ProtaStructure 2027, advanced seismic analysis and Cold-Formed Steel (CFS) design are included from Professional upward; ProtaSteel 2027 for steel connections and fabrication shop drawings is included in Enterprise.",
+        "pdfUrl": "https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf"
       }
     },
     {

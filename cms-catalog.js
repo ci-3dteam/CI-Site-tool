@@ -1,6 +1,6 @@
 // CI-3D TOOLS — Live 13-Product Catalog (Auto-Synced with User Pages)
 window.CI3D_LIVE_CATALOG = {
-  "revision": "20261217.18",
+  "revision": "20261221.19",
   "products": {
     "archicad": {
       "slug": "archicad",
@@ -5802,6 +5802,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Compare รุ่น & Training",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 6 หน้าเทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (ฟอร์มทางการ)",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/ProtaStructure_2027_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "web",
                   "title": "PROTA Compare Table",
                   "desc": "ตาราง Compare รุ่นบน Official Site",
@@ -6415,6 +6423,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Comparisons & Training",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "ProtaStructure 2027 vs Market Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "6-page official-format comparison vs ETABS, midas Gen, Tekla, STAAD.Pro & Autodesk Robot",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/ProtaStructure_2027_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "web",
                   "title": "PROTA Compare Table",
                   "desc": "Official online edition comparison table",
@@ -6457,13 +6473,6 @@ window.CI3D_LIVE_CATALOG = {
                   "url": "https://app-service.synology.me:8080/sharing/7tlmaV4Il",
                   "logoType": "excel",
                   "btnLabel": "Download"
-                },
-                {
-                  "logoType": "pdf",
-                  "title": "Prota 2025 Compare (PDF)",
-                  "desc": "2025 edition comparison document",
-                  "btnLabel": "Open PDF",
-                  "url": "https://protasoftware.com/products/product-comparison-table/"
                 },
                 {
                   "title": "ProtaStructure Suite 2026 What's New",

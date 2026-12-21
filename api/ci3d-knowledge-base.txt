@@ -1,8 +1,8 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-17 14:13+07:00
-Totals: 13 Products · 458 Links & Resources · 145 FAQs
+Updated: 2026-12-21 14:15+07:00
+Totals: 13 Products · 459 Links & Resources · 145 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
@@ -555,6 +555,7 @@ https://protasoftware.com/products/product-comparison-table/
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Competitor Key Benefit Comparison (ProtaStructure 2027 vs Market Leaders)
+- Official Comparison PDF (6 pages, TH Sarabun New): https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf
 - ProtaStructure 2027 (All-in-One): ขึ้นโมเดล 3D Physical BIM, วิเคราะห์เร็วขึ้น 4 เท่า, ออกแบบ คสล./เหล็ก/เหล็กขึ้นรูปเย็น (CFS), ออกแบบฐานรากในตัว, สร้างแบบขยาย .dwg + ตารางเหล็ก + BOQ อัตโนมัติ (ProtaDetails), จุดต่อเหล็ก/Shop Drawing (ProtaSteel ในรุ่น Enterprise) และรองรับมาตรฐานไทย มยผ. 1301/1302-61 สำเร็จรูปในตัว (เหมาะกับงานอาคารพักอาศัย พาณิชย์ และอาคารสูงที่ต้องการลดเวลาเขียนแบบและทำงานครบชุด)
 - ETABS (CSI): มาตรฐานสากลด้านวิเคราะห์อาคารสูง/แรงแผ่นดินไหว/Nonlinear/Time-History แต่ไม่มีระบบทำแบบขยายก่อสร้างครบวงจรในตัว (ต้องต่อ CSiDetail/Revit/AutoCAD), ฐานรากซับซ้อนมักแยกซื้อ CSI SAFE และต้องตั้งค่ามาตรฐาน มยผ. เอง
 - midas Gen (MIDAS IT): วิเคราะห์ FEA ขั้นสูงแบบอเนกประสงค์ (อาคารสูง, โครงสร้างพิเศษ, สนามกีฬา, โรงงาน, Construction Stage) รองรับ มยผ. 1301/1302-61 ในตัว แต่แบบขยายก่อสร้าง/Shop Drawing มักต้องส่งต่อไป AutoCAD หรือ Tekla Structures
@@ -609,6 +610,7 @@ https://protasoftware.com/products/product-comparison-table/
 - [Slide & Brochure Prota] เอกสาร Seminar 2025 — Slide และเอกสารประกอบงานสัมมนาปี 2025 (https://app-service.synology.me:8080/sharing/LBC7suIut)
 - [Slide & Brochure Prota] PROTA Brochure 2025 (ชุดที่ 1) — Brochure แนะนำโซลูชันโครงสร้างชุดหลัก (https://app-service.synology.me:8080/sharing/tIHYYXce7)
 - [Slide & Brochure Prota] PROTA Brochure 2025 (ชุดที่ 2) — Brochure รายละเอียดผลิตภัณฑ์เพิ่มเติม (https://app-service.synology.me:8080/sharing/Yc7HhVpVl)
+- [Compare รุ่น & Training] ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF) — เอกสาร 6 หน้าเทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (ฟอร์มทางการ) (https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf)
 - [Compare รุ่น & Training] PROTA Compare Table — ตาราง Compare รุ่นบน Official Site (https://protasoftware.com/products/product-comparison-table/)
 - [Compare รุ่น & Training] ProtaStructure Suite 2027 What's New (Official PDF) — เอกสารสรุปฟีเจอร์ใหม่ 2027 ฉบับทางการ (72 หน้า: CFS, 4x Analysis, มยผ. 1302-61) (https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure-Suite-2027_Whats_New.pdf)
 - [Compare รุ่น & Training] ProtaStructure 2027 Version Comparison (Official PDF) — ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่น 2019–2027 ฉบับทางการจาก Prota Software (https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure_2027_Version_Comparison.pdf)

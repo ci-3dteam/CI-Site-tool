@@ -2,7 +2,7 @@
 > ศูนย์รวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง BIM/CAD และโปรแกรมช่วยงาน สำหรับทีมขายและ Technical Support ครบ 13 Product
 
 ## Machine-Readable Knowledge Endpoints
-- [Full Structured JSON API](https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json): Complete catalog of all 13 products, download links, trials, manuals, sales brochures, comparison summaries, and 143 FAQs.
+- [Full Structured JSON API](https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json): Complete catalog of all 13 products, 459 links / 145 FAQs (download links, trials, manuals, sales brochures, and comparison summaries).
 - [Full Markdown Knowledge Base](https://ci-3dteam.github.io/CI-Site-tool/api/ci3d-knowledge-base.md): RAG-ready document of all 13 products for AI assistants (APP AI).
 - [Plain-Text Knowledge Base](https://ci-3dteam.github.io/CI-Site-tool/api/ci3d-knowledge-base.txt): Plain-text copy of the full knowledge base for AI Training file uploaders.
 - [APP AI Chat (CI-3D Tools Helper)](https://ai.applicad.app/chat/agent/229): Direct AI assistant chat for CI-3D team.
@@ -12,7 +12,7 @@
 - [GstarCAD (2027)](https://ci-3dteam.github.io/CI-Site-tool/products/gstarcad.html): ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP AI+
 - [Bluebeam Revu (2026)](https://ci-3dteam.github.io/CI-Site-tool/products/bluebeam.html): ซอฟต์แวร์ PDF สำหรับงานก่อสร้าง ตรวจแบบ Markup เทียบแบบ Overlay ถอดปริมาณ Takeoff และประสานงานผ่าน Bluebeam Studio
 - [Solibri (v26.9)](https://ci-3dteam.github.io/CI-Site-tool/products/solibri.html): ซอฟต์แวร์ตรวจสอบคุณภาพโมเดล BIM (Rule-based Checking, Clash Detection และ ITO) มาตรฐาน OpenBIM พร้อมระบบอัตโนมัติ Superrun
-- [ProtaStructure (2027)](https://ci-3dteam.github.io/CI-Site-tool/products/prota.html): ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์เร็วขึ้น 4 เท่า รองรับ คสล. มาตรฐานไทย มยผ. 1302-61, เหล็กขึ้นรูปเย็น (Cold-Formed Steel), บันไดวน พร้อมแบบขยายและรายงาน PDF เร็วขึ้น 10 เท่า
+- [ProtaStructure (2027)](https://ci-3dteam.github.io/CI-Site-tool/products/prota.html): ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์เร็วขึ้น 4 เท่า รองรับ คสล. มาตรฐานไทย มยผ. 1302-61, เหล็กขึ้นรูปเย็น (Cold-Formed Steel), บันไดวน พร้อมแบบขยายและรายงาน PDF เร็วขึ้น 10 เท่า · [Competitor Comparison PDF (6 pages)](https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf)
 - [IDEA StatiCa (v26.1)](https://ci-3dteam.github.io/CI-Site-tool/products/idea-statica.html): ซอฟต์แวร์ออกแบบจุดต่อโครงสร้างเหล็ก (CBFEM) และคอนกรีตเสริมเหล็ก 2D/3D (CSFM) เชื่อมต่อ BIM Links กว่า 20 โปรแกรม
 - [Primavera P6 (R25.12)](https://ci-3dteam.github.io/CI-Site-tool/products/primavera-p6.html): ซอฟต์แวร์วางแผนและควบคุมตารางเวลาโครงการระดับองค์กร (PPM, EPPM, P6 Cloud & OPC) มาตรฐานสากลสำหรับงานก่อสร้างและ EPC
 - [RENDER Suite (2026)](https://ci-3dteam.github.io/CI-Site-tool/products/render.html): ชุดซอฟต์แวร์เรนเดอร์ Real-time, ภาพนิ่ง, แอนิเมชัน และ VR ครบทั้ง Twinmotion, D5, Lumion, Chaos และ Artlantis
