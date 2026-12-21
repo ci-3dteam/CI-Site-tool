@@ -2,7 +2,7 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-21 10:08+07:00",
+  "updatedAt": "2026-12-21 10:32+07:00",
   "productCount": 13,
   "linkCount": 459,
   "faqCount": 145,
@@ -1525,7 +1525,7 @@
             "url": "https://drive.google.com/file/d/19yIJtFBClvRDzi3Z32e6T9hi-EHa2zLj/view?usp=sharing"
           },
           {
-            "group": "GstarCAD 2D HUB",
+            "group": "2D HUB",
             "title": "GstarCAD 2D HUB",
             "description": "ลิงก์เดิมของทางทีม CI2D",
             "label": "เปิดลิงก์",

@@ -1,7 +1,7 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-21 10:08+07:00
+Updated: 2026-12-21 10:32+07:00
 Totals: 13 Products · 459 Links & Resources · 145 FAQs
 
 ---
@@ -285,7 +285,7 @@ https://www.gstarcad.net/cad/compare/
 - [CADprofi & Plugins] CADprofi 2021 — SP : 2021.09 (https://app-service.synology.me:8080/sharing/V396A2m1h)
 - [CADprofi & Plugins] CADprofi 2020 — SP : 2020.15 (https://app-service.synology.me:8080/sharing/Repq6kG5v)
 - [CADprofi & Plugins] APP AI+ GstarCAD (v1.7.4.0) — ปลั๊กอิน AI ช่วยงานออกแบบและเรนเดอร์บน GstarCAD (https://drive.google.com/file/d/19yIJtFBClvRDzi3Z32e6T9hi-EHa2zLj/view?usp=sharing)
-- [GstarCAD 2D HUB] GstarCAD 2D HUB — ลิงก์เดิมของทางทีม CI2D (https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0)
+- [2D HUB] GstarCAD 2D HUB — ลิงก์เดิมของทางทีม CI2D (https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0)
 
 ### Trial
 - [ทดลองใช้ GstarCAD] GstarCAD 2027 Free Trial 30 วัน — ติดตั้งและใช้งานเต็มความสามารถได้ทันที 30 วัน (https://load.applicadglobal.com/sharing/h2CXwawX5)

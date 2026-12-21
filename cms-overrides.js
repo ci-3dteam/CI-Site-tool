@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-21 10:08+07:00)
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-21 10:32+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -1010,8 +1010,8 @@ window.CI3D_ADMIN_OVERRIDES = {
                   "img": "../images/Product logo/GSTARCAD.png"
                 }
               ],
-              "tabLabel": "GstarCAD 2D HUB",
-              "title": "GstarCAD 2D HUB"
+              "tabLabel": "2D HUB",
+              "title": "2D HUB"
             }
           ]
         }
