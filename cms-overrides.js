@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-17 00:43+07:00)
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-21 10:32+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -677,10 +677,445 @@ window.CI3D_ADMIN_OVERRIDES = {
           "hideAll": false
         }
       }
+    },
+    "gstarcad": {
+      "th": {
+        "faq": [
+          {
+            "q": "GstarCAD Standard, Professional และ GstarBIM แตกต่างกันอย่างไร?",
+            "a": "GstarCAD Standard เหมาะสำหรับงานเขียนแบบ 2D มาตรฐาน ส่วน GstarCAD Professional เพิ่มเครื่องมือขึ้นรูป 3D ACIS, การนำเข้า STEP/IGES และรองรับ API (.NET/GRX) สำหรับปลั๊กอินเสริม ส่วน GstarBIM เป็นซอฟต์แวร์ BIM สำหรับสร้างโมเดลอาคาร ถอดแบบ และทำตาราง BOQ จากโมเดลเดียวค่ะ"
+          },
+          {
+            "q": "GstarADC (GstarAEC Design Collection) คืออะไร และลงทะเบียนอย่างไร?",
+            "a": "GstarADC คือแพ็กเกจรวม GstarCAD + GstarBIM LT ในตัวติดตั้งเดียว มี 2 รุ่นคือ GstarADC Standard และ GstarADC Professional โดยสามารถ Activate ด้วย Serial Number เดียวร่วมกันได้ทั้ง 2 โปรแกรมค่ะ"
+          },
+          {
+            "q": "ปลั๊กอิน APP AI+ GstarCAD รองรับเวอร์ชันไหน และปลอดภัยอย่างไร?",
+            "a": "APP AI+ รองรับ GstarCAD 2026, GstarCAD 2027 และ GstarADC 2027 เป็น AI เฉพาะทางที่เข้าใจโครงสร้าง Drawing และทำงานร่วมกับ GstarCAD โดยตรง พร้อมควบคุมไม่ให้ข้อมูลแบบก่อสร้างรั่วไหลออกนอกองค์กรค่ะ"
+          },
+          {
+            "q": "GstarCAD มีรูปแบบ License แบบไหนบ้าง และติดต่อซัพพอร์ตได้ที่ช่องทางใด?",
+            "a": "เลือกได้ทั้งแบบซื้อขาด (Perpetual) และเช่าใช้ (Subscription) ทั้งเครื่องเดี่ยว (Standalone) และแชร์ในเครือข่าย (Network Floating ผ่าน GNLM) ติดต่อฝ่ายสนับสนุนได้ที่ Line Official : @gstarcadhotline, โทร. 02-744-9669 หรือ supportgstarcad@applicadthai.com ค่ะ"
+          },
+          {
+            "q": "เปิดไฟล์ DWG, ฟอนต์ไทย, CTB และ LISP จาก AutoCAD ได้ไหม?",
+            "a": "รองรับไฟล์ DWG/DXF แท้โดยไม่ต้องแปลงไฟล์ ใช้คำสั่ง คีย์ลัด รูปแบบหน้าจอ Ribbon/Classic, ไฟล์น้ำหนักเส้น CTB/STB, ฟอนต์ภาษาไทย รวมถึงรันสคริปต์ AutoLISP, Visual LISP, VBA, .NET และ GRX เดิมขององค์กรได้ทันทีค่ะ"
+          },
+          {
+            "q": "Network License (GNLM) ยืมสิทธิ์ไปใช้นอกออฟฟิศได้ไหม?",
+            "a": "ทำได้ค่ะ ผู้ใช้สามารถใช้ฟังก์ชัน Borrow License ขณะต่อเครือข่ายออฟฟิศหรือ VPN เพื่อยืมสิทธิ์ออกมาใช้งานแบบออฟไลน์ตามจำนวนวันที่กำหนด เมื่อครบกำหนดหรือกดคืนสิทธิ์ License จะกลับเข้าเซิร์ฟเวอร์กลางอัตโนมัติค่ะ"
+          },
+          {
+            "q": "GstarCAD 2027 รองรับเครื่อง Mac (Apple Silicon M1-M4) และ Linux หรือไม่?",
+            "a": "รองรับทั้ง 3 ระบบปฏิบัติการค่ะ ได้แก่ Windows 64-bit, macOS (รองรับชิป Apple M1 ขึ้นไปบน macOS 14-15) และ Linux 64-bit โดยดาวน์โหลดตัวติดตั้งแยกตามระบบได้จากแท็บดาวน์โหลดค่ะ"
+          },
+          {
+            "q": "ซื้อขาด (Perpetual) ต้องจ่ายรายปีไหม อัปเกรดอย่างไร?",
+            "a": "แบบซื้อขาดสามารถใช้งานเวอร์ชันที่ซื้อได้ตลอดชีพโดยไม่บังคับต่อรายปีค่ะ หากในอนาคตต้องการอัปเกรดเป็นเวอร์ชันใหม่ (เช่น 2027) สามารถชำระเฉพาะค่าอัปเกรด (Upgrade Fee) ซึ่งประหยัดกว่าซื้อใหม่ทั้งชุดค่ะ"
+          },
+          {
+            "q": "GstarCAD Mechanical ต่างจากรุ่น Professional อย่างไร ใครควรใช้?",
+            "a": "รุ่น Mechanical เพิ่มเครื่องมือเฉพาะทางงานผลิตและโรงงาน เช่น เปิดไฟล์ AutoCAD Mechanical (ACM) แบบสองทาง, คลังชิ้นส่วนมาตรฐานสากล (น็อต เฟือง แบริ่ง), ใส่ Balloon และสร้างตาราง Auto BOM อัตโนมัติค่ะ"
+          },
+          {
+            "q": "เมื่อเปิดไฟล์งานขนาดใหญ่หรือ Xref ซับซ้อน GstarCAD ทำงานเร็วแค่ไหน?",
+            "a": "GstarCAD 2027 ปรับปรุงเอ็นจินจัดการหน่วยความจำและการเร่งความเร็ว GPU ให้เปิดไฟล์ DWG ขนาดใหญ่ แพน ซูม และจัดการ Xref/PDF Underlay ได้ลื่นไหลกว่าเดิมมาก โดยใช้สเปกเครื่องประหยัดกว่า CAD ค่ายหลักค่ะ"
+          },
+          {
+            "q": "เปิดแบบแล้วฟอนต์ไทย (SHX) เพี้ยนหรือสระลอย แก้ไขอย่างไร?",
+            "a": "สามารถดาวน์โหลดชุดฟอนต์ไทยมาตรฐาน (Thai SHX Font Pack) จากแท็บดาวน์โหลดไปวางในโฟลเดอร์ Fonts ของ GstarCAD และตั้งค่า FONTALT ให้ตรงกับชุดฟอนต์ที่องค์กรใช้งาน จะแสดงผลภาษาไทยได้ถูกต้องไม่เพี้ยนค่ะ"
+          },
+          {
+            "q": "USB Dongle กับ Softkey (Standalone / Network) ต่างกันอย่างไร?",
+            "a": "USB Dongle เป็นคีย์ฮาร์ดแวร์เสียบย้ายเครื่องแบบออฟไลน์ได้ทันที เหมาะกับหน้างานที่ไม่มีเน็ต, Softkey Standalone ผูกสิทธิ์ด้วยรหัสกับเครื่องเดียว (ย้ายเครื่องผ่านระบบคืนสิทธิ์), ส่วน Network (GNLM) แชร์สิทธิ์ใช้ร่วมกันทั้งองค์กรผ่าน LAN/VPN ค่ะ"
+          },
+          {
+            "q": "ย้ายจาก AutoCAD มาใช้ GstarCAD ต้องเรียนรู้ใหม่นานไหม?",
+            "a": "ปรับตัวได้ภายในไม่กี่ชั่วโมงค่ะ เพราะหน้าตา Ribbon/Classic, คำสั่งย่อ (Command Alias), ไฟล์ตั้งค่าพิมพ์ .ctb/.stb, เทมเพลต .dwt และสคริปต์ AutoLISP/VLX ใช้รูปแบบเดียวกับ AutoCAD แทบทั้งหมดค่ะ"
+          }
+        ],
+        "install": {
+          "allTabLabel": "ทั้งหมด",
+          "hideAll": false,
+          "groups": [
+            {
+              "id": "core",
+              "color": "blue",
+              "tabLabel": "โปรแกรมหลัก",
+              "title": "GstarCAD (2027–2026)",
+              "items": [
+                {
+                  "title": "GstarCAD 2027 (Windows 64-bit)",
+                  "desc": "SP1 : BU260627",
+                  "url": "https://load.applicadglobal.com/sharing/h2CXwawX5",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "Windows",
+                  "btnPrimary": true
+                },
+                {
+                  "title": "GstarCAD 2027 (macOS)",
+                  "desc": "Apple Silicon M1+ (macOS 14–15)",
+                  "url": "https://load.applicadglobal.com/sharing/VfPZ5Rm9v",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "macOS"
+                },
+                {
+                  "title": "GstarCAD 2027 (Linux)",
+                  "desc": "สำหรับระบบปฏิบัติการ Linux",
+                  "url": "https://load.applicadglobal.com/sharing/r8bfQrvca",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "Linux"
+                },
+                {
+                  "title": "GstarCAD 2026 (Windows 64-bit)",
+                  "desc": "SP4 : BU26.4",
+                  "url": "https://load.applicadglobal.com/sharing/y3ecjIbWx",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "Windows",
+                  "btnPrimary": true
+                },
+                {
+                  "title": "GstarCAD 2026 (macOS)",
+                  "desc": "SP1 : BU26.1.3 (M1+)",
+                  "url": "https://load.applicadglobal.com/sharing/UVi1llr2d",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "macOS"
+                },
+                {
+                  "title": "GstarCAD 2026 (Linux)",
+                  "desc": "สำหรับระบบปฏิบัติการ Linux",
+                  "url": "https://load.applicadglobal.com/sharing/apv0bCDOJ",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "Linux"
+                }
+              ]
+            },
+            {
+              "id": "legacy",
+              "color": "slate",
+              "tabLabel": "รุ่นเดิม (2025–2015)",
+              "title": "GstarCAD รุ่นเดิม (2025–2015)",
+              "items": [
+                {
+                  "title": "GstarCAD 2025 (Windows)",
+                  "desc": "SP3 : Bu250424 (64-bit)",
+                  "url": "https://load.applicadglobal.com/sharing/tZot83KDe",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2025 Chinese",
+                  "desc": "SP3 : Bu240424 (64-bit)",
+                  "url": "https://load.applicadglobal.com/sharing/GHfY8C04c",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2024",
+                  "desc": "SP2 : 2024EN (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/BnfYeOtWy",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2023",
+                  "desc": "SP2 : 20240112 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/19lTFGsZi",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2022",
+                  "desc": "SP2 : Bu220715 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/kRAfrJQCz",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2021",
+                  "desc": "SP2 : Bu20211101 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/8q6f7BriK",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2020",
+                  "desc": "SP2 : Bu200701 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/amQoHPmCy",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2019",
+                  "desc": "SP2 : Bu190714 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/9ttk9R4ah",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2018",
+                  "desc": "SP2 : Bu180703 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/eIALpDYCf",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2017",
+                  "desc": "SP2 : Bu20170822 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/KXGmJJfdt",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2016",
+                  "desc": "SP2 : Bu161130 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/g5HatL7M6",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2015 (64-bit)",
+                  "desc": "SP2 : Bu151130 (64-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/dxZpETGee",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "GstarCAD 2015 (32-bit)",
+                  "desc": "SP2 : Bu151130 (32-bit)",
+                  "url": "https://app-service.synology.me:8080/sharing/L1L1QRTOa",
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "btnLabel": "ดาวน์โหลด"
+                }
+              ]
+            },
+            {
+              "id": "suite",
+              "color": "green",
+              "tabLabel": "ADC / BIM / Mech",
+              "title": "ADC, BIM & Mechanical",
+              "items": [
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarADC 2027 Professional",
+                  "desc": "ชุด CAD Pro + BIM LT สำหรับงานก่อสร้าง",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://load.applicadglobal.com/sharing/zA1EnFEBm"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarADC 2027 Standard",
+                  "desc": "ชุด CAD Standard + BIM LT สำหรับงาน 2D",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://load.applicadglobal.com/sharing/46IiQaEST"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarBIM 2027 PRO",
+                  "desc": "ซอฟต์แวร์ BIM 3D รุ่นเต็มพร้อม D5 Plugin",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true,
+                  "url": "https://app-service.synology.me:8080/sharing/TZRFbZAQm"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarBIM 2027 LT",
+                  "desc": "ซอฟต์แวร์ BIM รุ่นเริ่มต้นใช้งานคู่ GstarCAD",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/y0X3Q8a1b"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "GstarCAD Mechanical 2026",
+                  "desc": "ชุดเครื่องมือเขียนแบบเครื่องกลและชิ้นส่วนมาตรฐาน",
+                  "url": "https://app-service.synology.me:8080/sharing/a6fJ4cS8x"
+                }
+              ]
+            },
+            {
+              "id": "addons",
+              "color": "purple",
+              "tabLabel": "CADprofi & AI+",
+              "title": "CADprofi & Plugins",
+              "items": [
+                {
+                  "title": "CADprofi 2027",
+                  "desc": "SP : 2026.03 (ล่าสุด)",
+                  "url": "https://load.applicadglobal.com/sharing/dyFNBUBPm",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด",
+                  "btnPrimary": true
+                },
+                {
+                  "title": "CADprofi 2025",
+                  "desc": "SP : 2025.11b (Support GstarCAD 2026)",
+                  "url": "https://app-service.synology.me:8080/sharing/Y3aA7ROz8",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2024",
+                  "desc": "SP : 2024.09",
+                  "url": "https://app-service.synology.me:8080/sharing/ohVVCaeAN",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2023",
+                  "desc": "SP : 2023.12 (Support GstarCAD 2024)",
+                  "url": "https://app-service.synology.me:8080/sharing/mQ40pWfbg",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2022",
+                  "desc": "SP : 2022.11",
+                  "url": "https://app-service.synology.me:8080/sharing/ZqVVd9zDD",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2021",
+                  "desc": "SP : 2021.09",
+                  "url": "https://app-service.synology.me:8080/sharing/V396A2m1h",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "CADprofi 2020",
+                  "desc": "SP : 2020.15",
+                  "url": "https://app-service.synology.me:8080/sharing/Repq6kG5v",
+                  "img": "../images/Logo BIM/Profi.png",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "img": "../images/Product logo/GSTARCAD.png",
+                  "title": "APP AI+ GstarCAD (v1.7.4.0)",
+                  "desc": "ปลั๊กอิน AI ช่วยงานออกแบบและเรนเดอร์บน GstarCAD",
+                  "url": "https://drive.google.com/file/d/19yIJtFBClvRDzi3Z32e6T9hi-EHa2zLj/view?usp=sharing"
+                }
+              ]
+            },
+            {
+              "id": "custom_1797822306909",
+              "color": "blue",
+              "items": [
+                {
+                  "title": "GstarCAD 2D HUB",
+                  "desc": "ลิงก์เดิมของทางทีม CI2D",
+                  "url": "https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0",
+                  "btnLabel": "เปิดลิงก์",
+                  "btnPrimary": true,
+                  "img": "../images/Product logo/GSTARCAD.png"
+                }
+              ],
+              "tabLabel": "2D HUB",
+              "title": "2D HUB"
+            }
+          ]
+        }
+      }
     }
   },
-  "recentUpdates": [],
+  "recentUpdates": [
+    {
+      "id": "gstarcad:install:1797822407586",
+      "slug": "gstarcad",
+      "productName": "GstarCAD",
+      "logo": "images/Product logo/GSTARCAD.png",
+      "tab": "install",
+      "tabLabel": "ดาวน์โหลด",
+      "tabEn": "Downloads",
+      "title": "GstarCAD 2D HUB",
+      "desc": "ลิงก์เดิมของทางทีม CI2D",
+      "url": "https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0",
+      "groupTitle": "GstarCAD 2D HUB",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "21 Dec 2026",
+      "isoDate": "2026-12-21T03:06:47.586Z",
+      "updatedAt": "2026-12-21 10:06+07:00",
+      "link": "products/gstarcad.html#tab-install"
+    },
+    {
+      "id": "gstarcad:faq:1797502607395",
+      "slug": "gstarcad",
+      "productName": "GstarCAD",
+      "logo": "images/Product logo/GSTARCAD.png",
+      "tab": "faq",
+      "tabLabel": "คำถามที่พบบ่อย",
+      "tabEn": "FAQ",
+      "title": "xczxc",
+      "desc": "zxczxc",
+      "url": "",
+      "groupTitle": "",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "17 Dec 2026",
+      "isoDate": "2026-12-17T10:16:47.395Z",
+      "updatedAt": "2026-12-17 17:16+07:00",
+      "link": "products/gstarcad.html#tab-faq"
+    }
+  ],
   "releaseHistory": [
+    {
+      "id": "home:home:1797822519984",
+      "slug": "home",
+      "productName": "Home Page",
+      "logo": "",
+      "tab": "home",
+      "tabLabel": "การ์ดหน้าแรก",
+      "tabEn": "Home Page",
+      "title": "8Baht Tools",
+      "desc": "เว็บไซน์ข้อมูล สำหรับสินค้า 8 บาท",
+      "url": "https://8bahtapp.github.io/th/",
+      "groupTitle": "",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "21 Dec 2026",
+      "isoDate": "2026-12-21T03:08:39.984Z",
+      "updatedAt": "2026-12-21 10:08+07:00",
+      "link": "https://8bahtapp.github.io/th/"
+    },
+    {
+      "id": "gstarcad:install:1797822407586",
+      "slug": "gstarcad",
+      "productName": "GstarCAD",
+      "logo": "images/Product logo/GSTARCAD.png",
+      "tab": "install",
+      "tabLabel": "ดาวน์โหลด",
+      "tabEn": "Downloads",
+      "title": "GstarCAD 2D HUB",
+      "desc": "ลิงก์เดิมของทางทีม CI2D",
+      "url": "https://sites.google.com/view/thaigstarcadtools/gstarcad-home?authuser=0",
+      "groupTitle": "GstarCAD 2D HUB",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "21 Dec 2026",
+      "isoDate": "2026-12-21T03:06:47.586Z",
+      "updatedAt": "2026-12-21 10:06+07:00",
+      "link": "products/gstarcad.html#tab-install"
+    },
+    {
+      "id": "gstarcad:faq:1797502607395",
+      "slug": "gstarcad",
+      "productName": "GstarCAD",
+      "logo": "images/Product logo/GSTARCAD.png",
+      "tab": "faq",
+      "tabLabel": "คำถามที่พบบ่อย",
+      "tabEn": "FAQ",
+      "title": "xczxc",
+      "desc": "zxczxc",
+      "url": "",
+      "groupTitle": "",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "17 Dec 2026",
+      "isoDate": "2026-12-17T10:16:47.395Z",
+      "updatedAt": "2026-12-17 17:16+07:00",
+      "link": "products/gstarcad.html#tab-faq"
+    },
     {
       "id": "archicad:install:1797235568406",
       "slug": "archicad",
@@ -708,5 +1143,133 @@ window.CI3D_ADMIN_OVERRIDES = {
     "appAiEndpoint": "",
     "appAiAgentId": "229",
     "appAiFormat": "auto"
-  }
+  },
+  "homeCards": [
+    {
+      "id": "home_archicad",
+      "slug": "archicad",
+      "title": "ARCHICAD",
+      "img": "images/Product logo/ARCHICAD.png",
+      "link": "products/archicad.html",
+      "desc": "ซอฟต์แวร์ BIM สำหรับออกแบบและเขียนแบบสถาปัตยกรรม",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_solibri",
+      "slug": "solibri",
+      "title": "SOLIBRI",
+      "img": "images/Product logo/SOLIBRI.jpg",
+      "link": "products/solibri.html",
+      "desc": "ระบบตรวจสอบคุณภาพและความถูกต้องของโมเดล BIM",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_prota",
+      "slug": "prota",
+      "title": "PROTA",
+      "img": "images/Product logo/PROTA.png",
+      "link": "products/prota.html",
+      "desc": "ซอฟต์แวร์ BIM วิเคราะห์และออกแบบโครงสร้างครบวงจร",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_primavera-p6",
+      "slug": "primavera-p6",
+      "title": "PRIMAVERA P6",
+      "img": "images/Product logo/PRIMAVARA P6.png",
+      "link": "products/primavera-p6.html",
+      "desc": "ซอฟต์แวร์วางแผนและบริหารจัดการโครงการก่อสร้าง",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_render",
+      "slug": "render",
+      "title": "RENDER",
+      "img": "images/Product logo/RENDER.jpg",
+      "link": "products/render.html",
+      "desc": "ซอฟต์แวร์เรนเดอร์ภาพนิ่ง แอนิเมชัน และ VR เสมือนจริง",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_gstarcad",
+      "slug": "gstarcad",
+      "title": "GSTARCAD",
+      "img": "images/Product logo/GSTARCAD.png",
+      "link": "products/gstarcad.html",
+      "desc": "ซอฟต์แวร์เขียนแบบ 2D/3D CAD และ BIM ประสิทธิภาพสูง",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_idea-statica",
+      "slug": "idea-statica",
+      "title": "IDEA STATICA",
+      "img": "images/Product logo/IDEA STATICA.jpg",
+      "link": "products/idea-statica.html",
+      "desc": "ซอฟต์แวร์วิเคราะห์และออกแบบจุดต่อโครงสร้างเหล็ก",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_site-around",
+      "slug": "site-around",
+      "title": "SITE AROUND",
+      "img": "images/Product logo/SITE AROUND.jpg",
+      "link": "products/site-around.html",
+      "desc": "แพลตฟอร์มบริหารและควบคุมงานก่อสร้างบนคลาวด์",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_bluebeam",
+      "slug": "bluebeam",
+      "title": "BLUEBEAM",
+      "img": "images/Product logo/BLUEBEAM.png",
+      "link": "products/bluebeam.html",
+      "desc": "โซลูชันตรวจแบบ ถอดปริมาณ และประสานงานผ่าน PDF",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_foxit-tools",
+      "slug": "foxit-tools",
+      "title": "Foxit Tools",
+      "img": "images/Product logo/Foxit Tools.png",
+      "link": "products/foxit-tools.html",
+      "desc": "โปรแกรมจัดการและแก้ไขเอกสาร PDF สำหรับองค์กร",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_sketchup",
+      "slug": "sketchup",
+      "title": "SKETCHUP",
+      "img": "images/Logo BIM/SKP.png",
+      "link": "products/sketchup.html",
+      "desc": "ซอฟต์แวร์ขึ้นโมเดล 3 มิติสำหรับงานสถาปัตยกรรมและออกแบบภายใน",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_matterport",
+      "slug": "matterport",
+      "title": "MATTERPORT",
+      "img": "images/Product logo/MATTERPORT.svg",
+      "link": "products/matterport.html",
+      "desc": "โซลูชันสแกนพื้นที่ 3 มิติ Digital Twin & AppliCAD Capture Service",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_utilities",
+      "slug": "utilities",
+      "title": "UTILITY TOOLS",
+      "img": "images/Product logo/UTILITIES.svg",
+      "link": "products/utilities.html",
+      "desc": "โปรแกรมช่วยงานทั่วไป (Camtasia 2019, TeamViewer, PicPick)",
+      "isCustomIcon": false
+    },
+    {
+      "id": "home_1797822519982",
+      "slug": "8baht-tools",
+      "title": "8Baht Tools",
+      "link": "https://8bahtapp.github.io/th/",
+      "img": "https://i.postimg.cc/2yHRG9Yy/8.jpg",
+      "desc": "เว็บไซน์ข้อมูล สำหรับสินค้า 8 บาท",
+      "isCustomIcon": false
+    }
+  ]
 };
