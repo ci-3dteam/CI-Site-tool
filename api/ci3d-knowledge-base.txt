@@ -2,7 +2,7 @@
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
 Updated: 2026-12-21 14:35+07:00
-Totals: 13 Products · 460 Links & Resources · 145 FAQs
+Totals: 13 Products · 472 Links & Resources · 145 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)

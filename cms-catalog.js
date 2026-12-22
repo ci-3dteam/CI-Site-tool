@@ -1,6 +1,6 @@
 // CI-3D TOOLS — Live 13-Product Catalog (Auto-Synced with User Pages)
 window.CI3D_LIVE_CATALOG = {
-  "revision": "20261223.01",
+  "revision": "20261223.02",
   "products": {
     "archicad": {
       "slug": "archicad",
@@ -905,8 +905,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Archicad 30 เทียบคู่แข่งกลุ่ม BIM (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Archicad 30 กับ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp Pro",
+                  "title": "Archicad 30 เทียบคู่แข่ง BIM (PDF)",
+                  "desc": "เทียบ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/Archicad_30_Competitor_Comparison.pdf"
@@ -2108,8 +2108,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Archicad 30 vs BIM Market Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs Revit, Allplan, Vectorworks, BricsCAD BIM & SketchUp Pro",
+                  "title": "Archicad 30 vs BIM Leaders (PDF)",
+                  "desc": "4-page comparison vs Revit, Allplan, Vectorworks, BricsCAD BIM & SketchUp",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/Archicad_30_Competitor_Comparison.pdf"
@@ -2891,8 +2891,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "GstarCAD 2027 เทียบคู่แข่งกลุ่ม 2D/3D CAD (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ GstarCAD 2027 กับ AutoCAD, ZWCAD, BricsCAD, DraftSight และ ARES Commander",
+                  "title": "GstarCAD 2027 เทียบคู่แข่ง CAD (PDF)",
+                  "desc": "เทียบ AutoCAD, ZWCAD, BricsCAD, DraftSight และ ARES (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/GstarCAD_2027_Competitor_Comparison.pdf"
@@ -3663,8 +3663,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "GstarCAD 2027 vs 2D/3D CAD Market Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs AutoCAD, ZWCAD, BricsCAD, DraftSight & ARES Commander",
+                  "title": "GstarCAD 2027 vs CAD Leaders (PDF)",
+                  "desc": "4-page comparison vs AutoCAD, ZWCAD, BricsCAD, DraftSight & ARES",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/GstarCAD_2027_Competitor_Comparison.pdf"
@@ -4086,8 +4086,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Bluebeam Revu 21 เทียบคู่แข่งกลุ่ม PDF งานก่อสร้าง (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Bluebeam Revu 21 กับ Adobe Acrobat Pro, Foxit PDF Editor, PDF-XChange, PlanSwift และ Nitro PDF",
+                  "title": "Bluebeam Revu 21 เทียบคู่แข่ง PDF (PDF)",
+                  "desc": "เทียบ Acrobat Pro, Foxit, PDF-XChange, PlanSwift และ Nitro (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/Bluebeam_Revu_21_Competitor_Comparison.pdf"
@@ -4435,8 +4435,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Bluebeam Revu 21 vs Construction PDF Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs Adobe Acrobat Pro, Foxit PDF Editor, PDF-XChange, PlanSwift & Nitro PDF",
+                  "title": "Bluebeam Revu 21 vs PDF Leaders (PDF)",
+                  "desc": "4-page comparison vs Acrobat Pro, Foxit, PDF-XChange, PlanSwift & Nitro",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/Bluebeam_Revu_21_Competitor_Comparison.pdf"
@@ -4893,16 +4893,16 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Solibri ภาพรวมผลิตภัณฑ์และตารางแพ็กเกจ (Product Overview & Packages PDF)",
-                  "desc": "เอกสาร 3 หน้า (ฟอร์มมาตรฐาน AppliCAD) สรุปจุดเด่น Solibri, WHY สถาปนิกเลือกใช้, ตารางเทียบแพ็กเกจ Starter/Essential/Advanced/Premium และวิดีโอ Intro",
+                  "title": "Solibri ภาพรวมและตารางแพ็กเกจ (PDF)",
+                  "desc": "สรุปจุดเด่น, เทียบ Starter / Essential / Advanced / Premium (3 หน้า)",
                   "btnLabel": "เปิด PDF แนะนำ & แพ็กเกจ",
                   "btnPrimary": true,
                   "url": "docs/Solibri_Product_Overview_and_Packages.pdf"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Solibri v26.9 เทียบคู่แข่งกลุ่มตรวจสอบ BIM (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Solibri v26.9 กับ Navisworks Manage, BIMcollab Zoom, Revizto, Trimble Connect และ ACC Coordinate",
+                  "title": "Solibri v26.9 เทียบคู่แข่งตรวจ BIM (PDF)",
+                  "desc": "เทียบ Navisworks, BIMcollab, Revizto, Trimble Connect และ ACC (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/Solibri_26_Competitor_Comparison.pdf"
@@ -5337,16 +5337,16 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Solibri Product Overview & Package Comparison (3-Page PDF)",
-                  "desc": "3-page AppliCAD standard sheet covering Solibri key benefits, 8 core capabilities, Starter/Essential/Advanced/Premium comparison & Intro video",
+                  "title": "Solibri Overview & Packages (PDF)",
+                  "desc": "3-page overview: key benefits & Starter/Essential/Advanced/Premium table",
                   "btnLabel": "Open Overview PDF",
                   "btnPrimary": true,
                   "url": "docs/Solibri_Product_Overview_and_Packages.pdf"
                 },
                 {
                   "logoType": "pdf",
-                  "title": "Solibri v26.9 vs BIM Checking Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs Navisworks Manage, BIMcollab Zoom, Revizto, Trimble Connect & ACC Coordinate",
+                  "title": "Solibri v26.9 vs BIM Checkers (PDF)",
+                  "desc": "4-page comparison vs Navisworks, BIMcollab, Revizto, Trimble & ACC",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/Solibri_26_Competitor_Comparison.pdf"
@@ -5915,8 +5915,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (แบบฟอร์ม AppliCAD CI-3D) เทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot",
+                  "title": "ProtaStructure 2027 เทียบคู่แข่งโครงสร้าง (PDF)",
+                  "desc": "เทียบ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/ProtaStructure_2027_Competitor_Comparison.pdf"
@@ -6536,8 +6536,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "ProtaStructure 2027 vs Market Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD CI-3D comparison sheet vs ETABS, midas Gen, Tekla, STAAD.Pro & Autodesk Robot",
+                  "title": "ProtaStructure 2027 vs Competitors (PDF)",
+                  "desc": "4-page comparison vs ETABS, midas Gen, Tekla, STAAD.Pro & Robot",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/ProtaStructure_2027_Competitor_Comparison.pdf"
@@ -6949,8 +6949,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "IDEA StatiCa v26.1 เทียบคู่แข่งจุดต่อโครงสร้าง (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ IDEA StatiCa v26.1 กับ RAM Connection, Tekla Tedds, RFEM Joints, Hilti PROFIS และ Limcon",
+                  "title": "IDEA StatiCa v26.1 เทียบคู่แข่งจุดต่อ (PDF)",
+                  "desc": "เทียบ RAM Connection, Tekla Tedds, RFEM, Hilti PROFIS และ Limcon (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/IDEA_StatiCa_26_Competitor_Comparison.pdf"
@@ -7279,8 +7279,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "IDEA StatiCa v26.1 vs Connection Design Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs RAM Connection, Tekla Tedds, RFEM Joints, Hilti PROFIS & Limcon",
+                  "title": "IDEA StatiCa v26.1 vs Competitors (PDF)",
+                  "desc": "4-page comparison vs RAM Connection, Tekla Tedds, RFEM, Hilti & Limcon",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/IDEA_StatiCa_26_Competitor_Comparison.pdf"
@@ -7660,8 +7660,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Primavera P6 เทียบคู่แข่งวางแผนโครงการ (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Primavera P6 กับ MS Project, Asta Powerproject, Smartsheet, TILOS และ Synchro 4D",
+                  "title": "Primavera P6 เทียบคู่แข่งวางแผน (PDF)",
+                  "desc": "เทียบ MS Project, Asta Powerproject, Smartsheet, TILOS และ Synchro (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/Primavera_P6_Competitor_Comparison.pdf"
@@ -8066,8 +8066,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Primavera P6 vs Project Scheduling Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs MS Project, Asta Powerproject, Smartsheet, TILOS & Synchro 4D",
+                  "title": "Primavera P6 vs Scheduling Tools (PDF)",
+                  "desc": "4-page comparison vs MS Project, Asta, Smartsheet, TILOS & Synchro 4D",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/Primavera_P6_Competitor_Comparison.pdf"
@@ -9054,8 +9054,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "D5 Render 3.0 เทียบคู่แข่งกลุ่มงาน Render (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ D5 Render 3.0 กับ Lumion 2026, Twinmotion 2026, Enscape 4, V-Ray และ Blender",
+                  "title": "D5 Render 3.0 เทียบคู่แข่ง Render (PDF)",
+                  "desc": "เทียบ Lumion 2026, Twinmotion, Enscape 4, V-Ray และ Blender (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/D5_Render_3_Competitor_Comparison.pdf"
@@ -10112,8 +10112,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "D5 Render 3.0 vs Rendering Market Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs Lumion 2026, Twinmotion 2026, Enscape 4, V-Ray & Blender",
+                  "title": "D5 Render 3.0 vs Render Leaders (PDF)",
+                  "desc": "4-page comparison vs Lumion 2026, Twinmotion, Enscape 4, V-Ray & Blender",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/D5_Render_3_Competitor_Comparison.pdf"
@@ -10628,8 +10628,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Foxit PDF Editor v2026 เทียบคู่แข่ง PDF องค์กร (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Foxit PDF Editor v2026 กับ Adobe Acrobat Pro, Nitro PDF, PDF-XChange, Bluebeam Revu และ Smallpdf",
+                  "title": "Foxit PDF v2026 เทียบคู่แข่ง PDF (PDF)",
+                  "desc": "เทียบ Acrobat Pro, Nitro, PDF-XChange, Bluebeam และ Smallpdf (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/Foxit_PDF_2026_Competitor_Comparison.pdf"
@@ -11047,8 +11047,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Foxit PDF Editor v2026 vs Enterprise PDF Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs Adobe Acrobat Pro, Nitro PDF, PDF-XChange, Bluebeam Revu & Smallpdf",
+                  "title": "Foxit PDF v2026 vs PDF Leaders (PDF)",
+                  "desc": "4-page comparison vs Acrobat Pro, Nitro, PDF-XChange, Bluebeam & Smallpdf",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/Foxit_PDF_2026_Competitor_Comparison.pdf"
@@ -11446,8 +11446,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Site Around เทียบคู่แข่งระบบบริหารก่อสร้าง (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Site Around กับ Procore, Autodesk ACC, PlanRadar, Fieldwire และ Builk",
+                  "title": "Site Around เทียบคู่แข่งบริหารก่อสร้าง (PDF)",
+                  "desc": "เทียบ Procore, Autodesk ACC, PlanRadar, Fieldwire และ Builk (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/Site_Around_Competitor_Comparison.pdf"
@@ -11819,8 +11819,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Site Around vs Construction Management Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs Procore, Autodesk ACC, PlanRadar, Fieldwire & Builk",
+                  "title": "Site Around vs Construction Tools (PDF)",
+                  "desc": "4-page comparison vs Procore, Autodesk ACC, PlanRadar, Fieldwire & Builk",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/Site_Around_Competitor_Comparison.pdf"
@@ -12301,8 +12301,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "SketchUp Pro/Studio เทียบคู่แข่งขึ้นโมเดล 3D (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ SketchUp Pro/Studio กับ Rhino 3D, Blender, 3ds Max, Archicad 30 และ Revit",
+                  "title": "SketchUp เทียบคู่แข่งขึ้นโมเดล 3D (PDF)",
+                  "desc": "เทียบ Rhino 3D, Blender, 3ds Max, Archicad 30 และ Revit (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/SketchUp_Competitor_Comparison.pdf"
@@ -12747,8 +12747,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "SketchUp Pro/Studio vs 3D Modeling Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs Rhino 3D, Blender, 3ds Max, Archicad 30 & Revit",
+                  "title": "SketchUp vs 3D Modeling Tools (PDF)",
+                  "desc": "4-page comparison vs Rhino 3D, Blender, 3ds Max, Archicad 30 & Revit",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/SketchUp_Competitor_Comparison.pdf"
@@ -13045,8 +13045,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Matterport Pro3 เทียบคู่แข่งสแกน 3D Digital Twin (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Matterport Pro3 กับ Leica BLK360, FARO Focus, NavVis VLX, OpenSpace และ Cupix",
+                  "title": "Matterport Pro3 เทียบคู่แข่ง 3D Scan (PDF)",
+                  "desc": "เทียบ Leica BLK360, FARO Focus, NavVis VLX, OpenSpace และ Cupix (4 หน้า)",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/Matterport_Competitor_Comparison.pdf"
@@ -13296,8 +13296,8 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
-                  "title": "Matterport Pro3 vs 3D Digital Twin Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "4-page AppliCAD standard comparison sheet vs Leica BLK360, FARO Focus, NavVis VLX, OpenSpace & Cupix",
+                  "title": "Matterport Pro3 vs 3D Twin Leaders (PDF)",
+                  "desc": "4-page comparison vs Leica BLK360, FARO, NavVis VLX, OpenSpace & Cupix",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/Matterport_Competitor_Comparison.pdf"

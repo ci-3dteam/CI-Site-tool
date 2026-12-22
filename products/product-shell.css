@@ -2935,12 +2935,16 @@ html {
         @media (max-width: 640px) {
             .details-top-bar {
                 margin-bottom: 12px;
-                gap: 8px;
+                gap: 10px;
+                flex-direction: column;
+                align-items: flex-start;
                 flex-wrap: wrap;
             }
             .details-top-bar .section-title {
                 font-size: 16.5px;
                 gap: 8px;
+                width: 100%;
+                white-space: nowrap;
             }
             .details-quick-actions {
                 flex-wrap: wrap;

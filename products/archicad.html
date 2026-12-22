@@ -245,15 +245,18 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            flex-wrap: nowrap;
+            flex-wrap: wrap;
             margin-bottom: 14px;
         }
 
         .details-quick-actions {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 8px;
             flex-shrink: 0;
+            max-width: 100%;
+            min-width: 0;
         }
 
         .shortcut-chip {
@@ -2951,14 +2954,32 @@
         @media (max-width: 640px) {
             .details-top-bar {
                 margin-bottom: 12px;
-                gap: 8px;
+                gap: 10px;
+                flex-direction: column;
+                align-items: flex-start;
+                flex-wrap: wrap;
             }
             .details-top-bar .section-title {
                 font-size: 16.5px;
                 gap: 8px;
+                width: 100%;
+                white-space: nowrap;
+            }
+            .details-quick-actions {
+                flex-wrap: wrap;
+                gap: 6px;
+                max-width: 100%;
+                min-width: 0;
             }
             .shortcut-chip.compare-jump-chip {
                 display: none;
+            }
+            .shortcut-chip.competitor-pdf-chip {
+                padding: 6px 11px;
+                font-size: 12px;
+                line-height: 1.35;
+                max-width: 100%;
+                white-space: normal;
             }
             .shortcut-chip.mail-chip {
                 padding: 6px 12px;
@@ -3614,8 +3635,8 @@
                             items: [
                             {
                                 "logoType": "pdf",
-                                "title": "Archicad 30 เทียบคู่แข่งกลุ่ม BIM (Key Benefit & Feature Matrix PDF)",
-                                "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Archicad 30 กับ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp Pro",
+                                "title": "Archicad 30 เทียบคู่แข่ง BIM (PDF)",
+                                "desc": "เทียบ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp (4 หน้า)",
                                 "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                                 "btnPrimary": true,
                                 "url": "../docs/Archicad_30_Competitor_Comparison.pdf"
@@ -4842,8 +4863,8 @@
                             items: [
                             {
                                 "logoType": "pdf",
-                                "title": "Archicad 30 vs BIM Market Leaders (Key Benefit & Feature Matrix PDF)",
-                                "desc": "4-page AppliCAD standard comparison sheet vs Revit, Allplan, Vectorworks, BricsCAD BIM & SketchUp Pro",
+                                "title": "Archicad 30 vs BIM Leaders (PDF)",
+                                "desc": "4-page comparison vs Revit, Allplan, Vectorworks, BricsCAD BIM & SketchUp",
                                 "btnLabel": "Open Competitor PDF",
                                 "btnPrimary": true,
                                 "url": "../docs/Archicad_30_Competitor_Comparison.pdf"

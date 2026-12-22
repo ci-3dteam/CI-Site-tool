@@ -2,7 +2,7 @@
 > ศูนย์รวมข้อมูลซอฟต์แวร์ด้านงานก่อสร้าง BIM/CAD และโปรแกรมช่วยงาน สำหรับทีมขายและ Technical Support ครบ 13 Product
 
 ## Machine-Readable Knowledge Endpoints
-- [Full Structured JSON API](https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json): Complete catalog of all 13 products, 460 links / 145 FAQs (download links, trials, manuals, sales brochures, and comparison summaries).
+- [Full Structured JSON API](https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json): Complete catalog of all 13 products, 472 links / 145 FAQs (download links, trials, manuals, sales brochures, and comparison summaries).
 - [Full Markdown Knowledge Base](https://ci-3dteam.github.io/CI-Site-tool/api/ci3d-knowledge-base.md): RAG-ready document of all 13 products for AI assistants (APP AI).
 - [Plain-Text Knowledge Base](https://ci-3dteam.github.io/CI-Site-tool/api/ci3d-knowledge-base.txt): Plain-text copy of the full knowledge base for AI Training file uploaders.
 - [APP AI Chat (CI-3D Tools Helper)](https://ai.applicad.app/chat/agent/229): Direct AI assistant chat for CI-3D team.
