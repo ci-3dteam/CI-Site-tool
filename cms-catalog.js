@@ -1,6 +1,6 @@
 // CI-3D TOOLS — Live 13-Product Catalog (Auto-Synced with User Pages)
 window.CI3D_LIVE_CATALOG = {
-  "revision": "20261221.19",
+  "revision": "20261223.01",
   "products": {
     "archicad": {
       "slug": "archicad",
@@ -904,6 +904,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Slide & Compare",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "Archicad 30 เทียบคู่แข่งกลุ่ม BIM (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Archicad 30 กับ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp Pro",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/Archicad_30_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "ppt",
                   "title": "Archicad Presentation",
                   "desc": "Slide จุดเด่นและภาพรวมนำเสนอลูกค้า",
@@ -1198,7 +1206,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Graphisoft Thailand",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.graphisoft.com/en-th/pricing/",
-          "compareCopyText": "สรุปเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด (Subscription รายปี) ค่ะ\n\n1. Archicad Studio : เหมาะกับผู้ใช้เดี่ยวหรือทีมเล็กในออฟฟิศเดียว\n• ได้โปรแกรม Archicad 30 เต็มรูปแบบ + BIMx Pro + AI มาตรฐาน + BIMcloud Basic\n\n2. Archicad Collaborate (รุ่นแนะนำ) : เหมาะกับทีมหลายสาขาหรือมีงานระบบ\n• ครบทุกอย่างใน Studio + BIMcloud SaaS + MEP Designer + ProKit + AI ขั้นสูง\n\n3. Archicad Max : เหมาะกับองค์กรขนาดใหญ่และงานซับซ้อนสูง\n• ครบทุกอย่างใน Collaborate + โควตา AI สูงสุด + Archicad MCP + ครบทุกภาษา\n\nอ้างอิงจากเว็บไซต์ทางการ Graphisoft : https://www.graphisoft.com/en-th/pricing/\nแจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยค่ะ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ค่ะ"
+          "compareCopyText": "สรุปเปรียบเทียบแพ็กเกจ Archicad 30 ล่าสุด (Subscription รายปี) ค่ะ\n\n1. Archicad Studio : เหมาะกับผู้ใช้เดี่ยวหรือทีมเล็กในออฟฟิศเดียว\n• ได้โปรแกรม Archicad 30 เต็มรูปแบบ + BIMx Pro + AI มาตรฐาน + BIMcloud Basic\n\n2. Archicad Collaborate (รุ่นแนะนำ) : เหมาะกับทีมหลายสาขาหรือมีงานระบบ\n• ครบทุกอย่างใน Studio + BIMcloud SaaS + MEP Designer + ProKit + AI ขั้นสูง\n\n3. Archicad Max : เหมาะกับองค์กรขนาดใหญ่และงานซับซ้อนสูง\n• ครบทุกอย่างใน Collaborate + โควตา AI สูงสุด + Archicad MCP + ครบทุกภาษา\n\nอ้างอิงจากเว็บไซต์ทางการ Graphisoft : https://www.graphisoft.com/en-th/pricing/\nแจ้งจำนวนผู้ใช้งานและลักษณะงานได้เลยค่ะ เดี๋ยวช่วยแนะนำรุ่นที่คุ้มค่าที่สุดให้ค่ะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/Archicad_30_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -2095,6 +2107,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Slide & Compare",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "Archicad 30 vs BIM Market Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs Revit, Allplan, Vectorworks, BricsCAD BIM & SketchUp Pro",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Archicad_30_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "ppt",
                   "title": "Archicad Presentation Deck",
                   "desc": "Client-ready overview slides covering BIM highlights",
@@ -2389,7 +2409,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Official Graphisoft Thailand plans",
           "compareRefLinkText": "View Plans",
           "compareRefUrl": "https://www.graphisoft.com/en-th/pricing/",
-          "compareCopyText": "Here is a quick comparison of the latest Archicad 30 annual subscription plans:\n\n1. Archicad Studio : Best for solo architects & small local teams\n• Full Archicad 30 + BIMx Pro + Standard AI + BIMcloud Basic (local office server)\n\n2. Archicad Collaborate (Recommended) : Best for multi-office & MEP teams\n• Everything in Studio + Cloud BIMcloud SaaS + MEP Designer + Archicad ProKit + Advanced AI\n\n3. Archicad Max : Best for large enterprise practices\n• Everything in Collaborate + Maximum AI credits & MCP workflows + All global languages\n\nOfficial Graphisoft reference : https://www.graphisoft.com/en-th/pricing/\nShare your team size and workflow anytime and I will recommend the best-value plan for you."
+          "compareCopyText": "Here is a quick comparison of the latest Archicad 30 annual subscription plans:\n\n1. Archicad Studio : Best for solo architects & small local teams\n• Full Archicad 30 + BIMx Pro + Standard AI + BIMcloud Basic (local office server)\n\n2. Archicad Collaborate (Recommended) : Best for multi-office & MEP teams\n• Everything in Studio + Cloud BIMcloud SaaS + MEP Designer + Archicad ProKit + Advanced AI\n\n3. Archicad Max : Best for large enterprise practices\n• Everything in Collaborate + Maximum AI credits & MCP workflows + All global languages\n\nOfficial Graphisoft reference : https://www.graphisoft.com/en-th/pricing/\nShare your team size and workflow anytime and I will recommend the best-value plan for you.",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/Archicad_30_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -2866,6 +2890,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Slide & Brochure GstarCAD",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "GstarCAD 2027 เทียบคู่แข่งกลุ่ม 2D/3D CAD (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ GstarCAD 2027 กับ AutoCAD, ZWCAD, BricsCAD, DraftSight และ ARES Commander",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/GstarCAD_2027_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "ppt",
                   "title": "Presentation GstarCAD (CON)",
                   "desc": "Slide นำเสนอสำหรับกลุ่มก่อสร้างและสถาปัตย์",
@@ -3158,7 +3190,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Gstarsoft Official",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.gstarcad.net/cad/compare/",
-          "compareCopyText": "สรุปการเปรียบเทียบรุ่น GstarCAD 2027 เพื่อประกอบการพิจารณาค่ะ :\n• GstarCAD Standard : เหมาะกับงานเขียนแบบ 2D ทั่วไป รองรับ DWG/DXF แท้, Dynamic Block และ LISP\n• GstarCAD Professional (แนะนำ) : ครบทั้ง 2D/3D ACIS Solid, นำเข้า STEP/IGES, รองรับ API (.NET/GRX) และปลั๊กอินเสริมเต็มรูปแบบ\n• GstarCAD Mechanical : เฉพาะทางงานเครื่องกลและโรงงาน รองรับไฟล์ ACM, คลังชิ้นส่วนมาตรฐาน, Auto BOM และคำนวณเพลา/เฟือง\n• GstarADC 2027 : แพ็กเกจรวม GstarCAD (STD หรือ PRO) + GstarBIM LT ลงทะเบียนด้วย Serial Number เดียวกัน\nทุกรุ่นเลือกได้ทั้งซื้อขาด (Perpetual) และเช่าใช้ (Subscription) ทั้งแบบเครื่องเดี่ยวและ Network Floating ค่ะ"
+          "compareCopyText": "สรุปการเปรียบเทียบรุ่น GstarCAD 2027 เพื่อประกอบการพิจารณาค่ะ :\n• GstarCAD Standard : เหมาะกับงานเขียนแบบ 2D ทั่วไป รองรับ DWG/DXF แท้, Dynamic Block และ LISP\n• GstarCAD Professional (แนะนำ) : ครบทั้ง 2D/3D ACIS Solid, นำเข้า STEP/IGES, รองรับ API (.NET/GRX) และปลั๊กอินเสริมเต็มรูปแบบ\n• GstarCAD Mechanical : เฉพาะทางงานเครื่องกลและโรงงาน รองรับไฟล์ ACM, คลังชิ้นส่วนมาตรฐาน, Auto BOM และคำนวณเพลา/เฟือง\n• GstarADC 2027 : แพ็กเกจรวม GstarCAD (STD หรือ PRO) + GstarBIM LT ลงทะเบียนด้วย Serial Number เดียวกัน\nทุกรุ่นเลือกได้ทั้งซื้อขาด (Perpetual) และเช่าใช้ (Subscription) ทั้งแบบเครื่องเดี่ยวและ Network Floating ค่ะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/GstarCAD_2027_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -3626,6 +3662,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Presentations & Brochures (2027)",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "GstarCAD 2027 vs 2D/3D CAD Market Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs AutoCAD, ZWCAD, BricsCAD, DraftSight & ARES Commander",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/GstarCAD_2027_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "ppt",
                   "title": "GstarCAD 2027 Deck (CON)",
                   "desc": "Sales deck for AEC & construction",
@@ -3918,7 +3962,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source : Gstarsoft Official",
           "compareRefLinkText": "View Official Plans",
           "compareRefUrl": "https://www.gstarcad.net/cad/compare/",
-          "compareCopyText": "GstarCAD 2027 Edition Comparison Summary :\n• GstarCAD Standard : Full 2D DWG/DXF drafting, Dynamic Blocks, and LISP.\n• GstarCAD Professional (Recommended) : Adds 3D ACIS solid modeling, STEP/IGES import, and full API (.NET/GRX).\n• GstarCAD Mechanical : Built for manufacturing with ACM compatibility, standard parts library, Auto BOM, and design calculators.\n• GstarADC 2027 : Unified GstarCAD (STD or PRO) + GstarBIM LT activated under a single Serial Number.\nAvailable in Perpetual and Subscription (Standalone or Network Floating)."
+          "compareCopyText": "GstarCAD 2027 Edition Comparison Summary :\n• GstarCAD Standard : Full 2D DWG/DXF drafting, Dynamic Blocks, and LISP.\n• GstarCAD Professional (Recommended) : Adds 3D ACIS solid modeling, STEP/IGES import, and full API (.NET/GRX).\n• GstarCAD Mechanical : Built for manufacturing with ACM compatibility, standard parts library, Auto BOM, and design calculators.\n• GstarADC 2027 : Unified GstarCAD (STD or PRO) + GstarBIM LT activated under a single Serial Number.\nAvailable in Perpetual and Subscription (Standalone or Network Floating).",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/GstarCAD_2027_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -4036,6 +4084,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Compare",
               "title": "Compare รุ่น Revu 21",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Bluebeam Revu 21 เทียบคู่แข่งกลุ่ม PDF งานก่อสร้าง (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Bluebeam Revu 21 กับ Adobe Acrobat Pro, Foxit PDF Editor, PDF-XChange, PlanSwift และ Nitro PDF",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/Bluebeam_Revu_21_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "excel",
                   "title": "Compare รุ่น Bluebeam 21",
@@ -4264,7 +4320,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Bluebeam Official",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.bluebeam.com/pricing/",
-          "compareCopyText": "สรุปการเปรียบเทียบแผน Bluebeam Revu 21 เพื่อประกอบการพิจารณาค่ะ :\n• Basics : เหมาะกับผู้ตรวจดูแบบทั่วไป ทำ Markup พื้นฐาน วัดความยาว/พื้นที่ และเข้าร่วม Studio Session ได้\n• Core : เพิ่มเครื่องมือวัดครบ (ปริมาตร, นับจำนวน), เทียบแบบ Overlay/Compare, ปลั๊กอิน CAD และสร้าง/ดูแลห้อง Studio เองได้\n• Complete (แนะนำ) : เพิ่ม Dynamic Fill, Quantity Link เชื่อมค่าถอดปริมาณเข้า Excel อัตโนมัติ, Batch Link และ Batch Slip Sheet\n• Max : แผนระดับองค์กรที่เพิ่ม AI Drawing Review, การเชื่อมต่อ MCP, Magic Markups และเชื่อมต่อ Studio กับ Revit\nทุกแผนใช้ไฟล์ติดตั้ง Revu 21 ตัวเดียวกันและสามารถเลือกผสมแผนตามตำแหน่งงานในองค์กรได้ค่ะ"
+          "compareCopyText": "สรุปการเปรียบเทียบแผน Bluebeam Revu 21 เพื่อประกอบการพิจารณาค่ะ :\n• Basics : เหมาะกับผู้ตรวจดูแบบทั่วไป ทำ Markup พื้นฐาน วัดความยาว/พื้นที่ และเข้าร่วม Studio Session ได้\n• Core : เพิ่มเครื่องมือวัดครบ (ปริมาตร, นับจำนวน), เทียบแบบ Overlay/Compare, ปลั๊กอิน CAD และสร้าง/ดูแลห้อง Studio เองได้\n• Complete (แนะนำ) : เพิ่ม Dynamic Fill, Quantity Link เชื่อมค่าถอดปริมาณเข้า Excel อัตโนมัติ, Batch Link และ Batch Slip Sheet\n• Max : แผนระดับองค์กรที่เพิ่ม AI Drawing Review, การเชื่อมต่อ MCP, Magic Markups และเชื่อมต่อ Studio กับ Revit\nทุกแผนใช้ไฟล์ติดตั้ง Revu 21 ตัวเดียวกันและสามารถเลือกผสมแผนตามตำแหน่งงานในองค์กรได้ค่ะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/Bluebeam_Revu_21_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -4373,6 +4433,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Compare",
               "title": "Revu 21 Plan Comparison",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Bluebeam Revu 21 vs Construction PDF Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs Adobe Acrobat Pro, Foxit PDF Editor, PDF-XChange, PlanSwift & Nitro PDF",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Bluebeam_Revu_21_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "excel",
                   "title": "Bluebeam Revu 21 Plan Comparison",
@@ -4601,7 +4669,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source : Bluebeam Official",
           "compareRefLinkText": "View Official Plans",
           "compareRefUrl": "https://www.bluebeam.com/pricing/",
-          "compareCopyText": "Bluebeam Revu 21 Plan Comparison :\n• Basics : Essential PDF creation, markups, basic length/area measurements, and joining Studio Sessions.\n• Core : Adds specialty markups, full measurements, Overlay/Compare, CAD plug-ins, and Studio hosting.\n• Complete (Recommended) : Adds Dynamic Fill, live Quantity Link to Excel, Batch Link, Batch Slip Sheet, and scripting.\n• Max : Adds AI drawing review & comparison, MCP AI integration, Magic Markups, and Revit-connected Studio.\nAll tiers share one installer and can be mixed across project roles."
+          "compareCopyText": "Bluebeam Revu 21 Plan Comparison :\n• Basics : Essential PDF creation, markups, basic length/area measurements, and joining Studio Sessions.\n• Core : Adds specialty markups, full measurements, Overlay/Compare, CAD plug-ins, and Studio hosting.\n• Complete (Recommended) : Adds Dynamic Fill, live Quantity Link to Excel, Batch Link, Batch Slip Sheet, and scripting.\n• Max : Adds AI drawing review & comparison, MCP AI integration, Magic Markups, and Revit-connected Studio.\nAll tiers share one installer and can be mixed across project roles.",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/Bluebeam_Revu_21_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -4820,6 +4892,22 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Solibri 2026 Plans & Legacy",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "Solibri ภาพรวมผลิตภัณฑ์และตารางแพ็กเกจ (Product Overview & Packages PDF)",
+                  "desc": "เอกสาร 3 หน้า (ฟอร์มมาตรฐาน AppliCAD) สรุปจุดเด่น Solibri, WHY สถาปนิกเลือกใช้, ตารางเทียบแพ็กเกจ Starter/Essential/Advanced/Premium และวิดีโอ Intro",
+                  "btnLabel": "เปิด PDF แนะนำ & แพ็กเกจ",
+                  "btnPrimary": true,
+                  "url": "docs/Solibri_Product_Overview_and_Packages.pdf"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Solibri v26.9 เทียบคู่แข่งกลุ่มตรวจสอบ BIM (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Solibri v26.9 กับ Navisworks Manage, BIMcollab Zoom, Revizto, Trimble Connect และ ACC Coordinate",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/Solibri_26_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "excel",
                   "title": "Compare รุ่น Solibri 2026",
                   "desc": "เทียบฟีเจอร์ Starter / Essential / Advanced / Premium",
@@ -5034,7 +5122,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Solibri Official",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.solibri.com/our-offerings",
-          "compareCopyText": "สรุปการเปรียบเทียบแผน Solibri ล่าสุด (2026) เพื่อประกอบการพิจารณาค่ะ :\n• Solibri Starter : สำหรับผู้ตรวจดูโมเดล เปิดรวมไฟล์ IFC ตรวจคุณสมบัติ และอ่านคอมเมนต์ BCF (แทนกลุ่มเปิดดูโมเดลเดิม)\n• Solibri Essential : สำหรับทีมประสานงาน BIM รองรับ IFC และ Revit ตรวจ Clash Detection ด้วยกฎสำเร็จรูป พร้อมซิงค์ BCF และ CDE\n• Solibri Advanced (แนะนำ) : เทียบเท่า Solibri Office เดิม รองรับการสร้าง Rulesets เอง, มาตรฐาน IDS, ถอดปริมาณ ITO/QTO และ Autorun\n• Solibri Premium : สำหรับองค์กรขนาดใหญ่ เพิ่ม Superrun สร้างเวิร์กโฟลว์ตรวจอัตโนมัติ, ตรวจเทียบ Point Cloud, AI และส่วนขยายเฉพาะองค์กร\nนอกจากนี้ยังมีรุ่น Security+ สำหรับหน่วยงานภาครัฐ/โครงสร้างพื้นฐานที่ต้องการใช้งานแบบออฟไลน์เต็มรูปแบบค่ะ"
+          "compareCopyText": "สรุปการเปรียบเทียบแผน Solibri ล่าสุด (2026) เพื่อประกอบการพิจารณาค่ะ :\n• Solibri Starter : สำหรับผู้ตรวจดูโมเดล เปิดรวมไฟล์ IFC ตรวจคุณสมบัติ และอ่านคอมเมนต์ BCF (แทนกลุ่มเปิดดูโมเดลเดิม)\n• Solibri Essential : สำหรับทีมประสานงาน BIM รองรับ IFC และ Revit ตรวจ Clash Detection ด้วยกฎสำเร็จรูป พร้อมซิงค์ BCF และ CDE\n• Solibri Advanced (แนะนำ) : เทียบเท่า Solibri Office เดิม รองรับการสร้าง Rulesets เอง, มาตรฐาน IDS, ถอดปริมาณ ITO/QTO และ Autorun\n• Solibri Premium : สำหรับองค์กรขนาดใหญ่ เพิ่ม Superrun สร้างเวิร์กโฟลว์ตรวจอัตโนมัติ, ตรวจเทียบ Point Cloud, AI และส่วนขยายเฉพาะองค์กร\nนอกจากนี้ยังมีรุ่น Security+ สำหรับหน่วยงานภาครัฐ/โครงสร้างพื้นฐานที่ต้องการใช้งานแบบออฟไลน์เต็มรูปแบบค่ะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/Solibri_26_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -5243,6 +5335,22 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Plans & Migration",
               "title": "2026 Offerings & Legacy Transition",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Solibri Product Overview & Package Comparison (3-Page PDF)",
+                  "desc": "3-page AppliCAD standard sheet covering Solibri key benefits, 8 core capabilities, Starter/Essential/Advanced/Premium comparison & Intro video",
+                  "btnLabel": "Open Overview PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Solibri_Product_Overview_and_Packages.pdf"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Solibri v26.9 vs BIM Checking Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs Navisworks Manage, BIMcollab Zoom, Revizto, Trimble Connect & ACC Coordinate",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Solibri_26_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "excel",
                   "title": "Solibri 2026 Plan Comparison",
@@ -5458,7 +5566,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source : Solibri Official",
           "compareRefLinkText": "View Official Plans",
           "compareRefUrl": "https://www.solibri.com/our-offerings",
-          "compareCopyText": "Solibri 2026 Offerings Comparison :\n• Solibri Starter : Professional IFC model viewing, federation, property inspection, and BCF comment review.\n• Solibri Essential : Structured BIM coordination with IFC + Revit federation, predefined clash detection, and CDE/BCF integrations.\n• Solibri Advanced (Recommended) : Closest replacement for legacy Solibri Office, adding custom rulesets, IDS workflows, ITO quantity takeoff, and Autorun.\n• Solibri Premium : Enterprise governance adding Superrun visual automation, point cloud checking, AI workflows, and custom extensions.\nAir-gapped Security+ and Enterprise floating pools are also available on request."
+          "compareCopyText": "Solibri 2026 Offerings Comparison :\n• Solibri Starter : Professional IFC model viewing, federation, property inspection, and BCF comment review.\n• Solibri Essential : Structured BIM coordination with IFC + Revit federation, predefined clash detection, and CDE/BCF integrations.\n• Solibri Advanced (Recommended) : Closest replacement for legacy Solibri Office, adding custom rulesets, IDS workflows, ITO quantity takeoff, and Autorun.\n• Solibri Premium : Enterprise governance adding Superrun visual automation, point cloud checking, AI workflows, and custom extensions.\nAir-gapped Security+ and Enterprise floating pools are also available on request.",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/Solibri_26_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -5804,7 +5916,7 @@ window.CI3D_LIVE_CATALOG = {
                 {
                   "logoType": "pdf",
                   "title": "ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF)",
-                  "desc": "เอกสาร 6 หน้าเทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (ฟอร์มทางการ)",
+                  "desc": "เอกสาร 4 หน้า (แบบฟอร์ม AppliCAD CI-3D) เทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot",
                   "btnLabel": "เปิด PDF เทียบคู่แข่ง",
                   "btnPrimary": true,
                   "url": "docs/ProtaStructure_2027_Competitor_Comparison.pdf"
@@ -6425,7 +6537,7 @@ window.CI3D_LIVE_CATALOG = {
                 {
                   "logoType": "pdf",
                   "title": "ProtaStructure 2027 vs Market Leaders (Key Benefit & Feature Matrix PDF)",
-                  "desc": "6-page official-format comparison vs ETABS, midas Gen, Tekla, STAAD.Pro & Autodesk Robot",
+                  "desc": "4-page AppliCAD CI-3D comparison sheet vs ETABS, midas Gen, Tekla, STAAD.Pro & Autodesk Robot",
                   "btnLabel": "Open Competitor PDF",
                   "btnPrimary": true,
                   "url": "docs/ProtaStructure_2027_Competitor_Comparison.pdf"
@@ -6836,6 +6948,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Plans & Pricing",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "IDEA StatiCa v26.1 เทียบคู่แข่งจุดต่อโครงสร้าง (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ IDEA StatiCa v26.1 กับ RAM Connection, Tekla Tedds, RFEM Joints, Hilti PROFIS และ Limcon",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/IDEA_StatiCa_26_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "excel",
                   "title": "Plans & Pricing IDEA StatiCa",
                   "desc": "ตารางเทียบแพ็กเกจ Steel / Concrete / Complete",
@@ -7036,7 +7156,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก IDEA StatiCa",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.ideastatica.com/th/pricing",
-          "compareCopyText": "สรุปความแตกต่างของแพ็กเกจ IDEA StatiCa 26.1 ค่ะ\n• IDEA StatiCa Steel : สำหรับงานจุดต่อโครงสร้างเหล็กทุกรูปทรง (Connection CBFEM), Base Plate และ Member/Stability\n• IDEA StatiCa Concrete : สำหรับงานคอนกรีต 2D/3D บริเวณจุดต่อเนื่อง (Detail CSFM), ยึดสมอ 3 มิติ พร้อมส่งออก BOM/DXF, RCS และ Beam อัดแรง\n• IDEA StatiCa Complete (แนะนำ) : รวมทั้ง Steel และ Concrete ครบในชุดเดียว เหมาะกับบริษัทที่ปรึกษาและผู้รับเหมาที่ทำทั้งโครงสร้างเหล็กและคอนกรีตค่ะ\n• หมายเหตุ : ทุกแพ็กเกจสามารถเลือกระดับ Expert หรือ Enhanced และแชร์ใช้งานผ่าน Cloud Floating License ค่ะ\n• ดูข้อมูลแพ็กเกจทางการ : https://www.ideastatica.com/th/pricing"
+          "compareCopyText": "สรุปความแตกต่างของแพ็กเกจ IDEA StatiCa 26.1 ค่ะ\n• IDEA StatiCa Steel : สำหรับงานจุดต่อโครงสร้างเหล็กทุกรูปทรง (Connection CBFEM), Base Plate และ Member/Stability\n• IDEA StatiCa Concrete : สำหรับงานคอนกรีต 2D/3D บริเวณจุดต่อเนื่อง (Detail CSFM), ยึดสมอ 3 มิติ พร้อมส่งออก BOM/DXF, RCS และ Beam อัดแรง\n• IDEA StatiCa Complete (แนะนำ) : รวมทั้ง Steel และ Concrete ครบในชุดเดียว เหมาะกับบริษัทที่ปรึกษาและผู้รับเหมาที่ทำทั้งโครงสร้างเหล็กและคอนกรีตค่ะ\n• หมายเหตุ : ทุกแพ็กเกจสามารถเลือกระดับ Expert หรือ Enhanced และแชร์ใช้งานผ่าน Cloud Floating License ค่ะ\n• ดูข้อมูลแพ็กเกจทางการ : https://www.ideastatica.com/th/pricing",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/IDEA_StatiCa_26_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -7153,6 +7277,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Pricing & Plans",
               "title": "Packages & Pricing Reference",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "IDEA StatiCa v26.1 vs Connection Design Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs RAM Connection, Tekla Tedds, RFEM Joints, Hilti PROFIS & Limcon",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/IDEA_StatiCa_26_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "excel",
                   "title": "IDEA StatiCa Pricing",
@@ -7354,7 +7486,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source : IDEA StatiCa Official",
           "compareRefLinkText": "Official Plans",
           "compareRefUrl": "https://www.ideastatica.com/th/pricing",
-          "compareCopyText": "IDEA StatiCa 26.1 Package Comparison\n• Steel : Steel Connection (CBFEM), base plates, Member, and Stability App.\n• Concrete : Detail 2D/3D (CSFM), 3D anchoring with BOM/DXF export, RCS, and Beam prestressing.\n• Complete (Recommended) : Combines full Steel and Concrete capabilities in one package.\n• Official Pricing : https://www.ideastatica.com/th/pricing"
+          "compareCopyText": "IDEA StatiCa 26.1 Package Comparison\n• Steel : Steel Connection (CBFEM), base plates, Member, and Stability App.\n• Concrete : Detail 2D/3D (CSFM), 3D anchoring with BOM/DXF export, RCS, and Beam prestressing.\n• Complete (Recommended) : Combines full Steel and Concrete capabilities in one package.\n• Official Pricing : https://www.ideastatica.com/th/pricing",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/IDEA_StatiCa_26_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -7522,6 +7658,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Brochure",
               "title": "Brochure & Slide P6",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Primavera P6 เทียบคู่แข่งวางแผนโครงการ (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Primavera P6 กับ MS Project, Asta Powerproject, Smartsheet, TILOS และ Synchro 4D",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/Primavera_P6_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "pdf",
                   "title": "Primavera P6 Brochure 1",
@@ -7757,7 +7901,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Oracle & คู่มือ Compare CI-3D",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.oracle.com/construction-engineering/primavera-p6/",
-          "compareCopyText": "สรุปการเปรียบเทียบโซลูชัน Oracle Primavera 4 รูปแบบ (อ้างอิงเอกสาร CI-3D) ค่ะ\n• P6 Professional (PPM : แนะนำสำหรับ Planner) : โปรแกรม Windows Desktop ทำงานแบบ Standalone (SQLite) หรือแชร์ DB ได้ ซื้อขาด เหมาะกับโครงการเล็ก-กลางที่เน้นคุมแผน CPM, Resource และ S-Curve\n• P6 EPPM (On-Premise) : เข้าผ่าน Web/Client คุมหลายโครงการด้วย EPS, กำหนดสิทธิ์รายตำแหน่ง (Site Engineer/Planner/ผู้บริหาร), Portfolio What-If และเชื่อมต่อ ERP ผ่าน Primavera Gateway\n• P6 Cloud (P6 SaaS) : ยกระบบ P6 คลาสสิกขึ้นคลาวด์ OCI แข็งแกร่งด้านตารางงานระดับหมื่น-แสนกิจกรรมและ Enterprise ERP API ใช้คู่กับ OPC ได้\n• Oracle Primavera Cloud (OPC) : แพลตฟอร์ม Cloud-native 100% รวม Scheduling, Lean/Last Planner, Mobile App ออฟไลน์, Built-in Risk (PMI 6 ขั้นตอน + Monte Carlo) และแถม OIC ฟรี 2 ล้านข้อความ/เดือน รองรับไฟล์ .XER จาก P6 ค่ะ\n• ข้อมูลทางการ : https://www.oracle.com/construction-engineering/primavera-p6/"
+          "compareCopyText": "สรุปการเปรียบเทียบโซลูชัน Oracle Primavera 4 รูปแบบ (อ้างอิงเอกสาร CI-3D) ค่ะ\n• P6 Professional (PPM : แนะนำสำหรับ Planner) : โปรแกรม Windows Desktop ทำงานแบบ Standalone (SQLite) หรือแชร์ DB ได้ ซื้อขาด เหมาะกับโครงการเล็ก-กลางที่เน้นคุมแผน CPM, Resource และ S-Curve\n• P6 EPPM (On-Premise) : เข้าผ่าน Web/Client คุมหลายโครงการด้วย EPS, กำหนดสิทธิ์รายตำแหน่ง (Site Engineer/Planner/ผู้บริหาร), Portfolio What-If และเชื่อมต่อ ERP ผ่าน Primavera Gateway\n• P6 Cloud (P6 SaaS) : ยกระบบ P6 คลาสสิกขึ้นคลาวด์ OCI แข็งแกร่งด้านตารางงานระดับหมื่น-แสนกิจกรรมและ Enterprise ERP API ใช้คู่กับ OPC ได้\n• Oracle Primavera Cloud (OPC) : แพลตฟอร์ม Cloud-native 100% รวม Scheduling, Lean/Last Planner, Mobile App ออฟไลน์, Built-in Risk (PMI 6 ขั้นตอน + Monte Carlo) และแถม OIC ฟรี 2 ล้านข้อความ/เดือน รองรับไฟล์ .XER จาก P6 ค่ะ\n• ข้อมูลทางการ : https://www.oracle.com/construction-engineering/primavera-p6/",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/Primavera_P6_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -7916,6 +8064,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Brochures",
               "title": "Primavera P6 Brochures",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Primavera P6 vs Project Scheduling Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs MS Project, Asta Powerproject, Smartsheet, TILOS & Synchro 4D",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Primavera_P6_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "pdf",
                   "title": "Primavera P6 Brochure 1",
@@ -8151,7 +8307,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source : Oracle Official & CI-3D Guide",
           "compareRefLinkText": "Official Site",
           "compareRefUrl": "https://www.oracle.com/construction-engineering/primavera-p6/",
-          "compareCopyText": "Oracle Primavera 4-Solution Comparison\n• P6 Pro (PPM : Recommended for Planners) : Windows desktop CPM planning (SQLite Standalone or shared DB) with full resource, S-curve, and .XER support.\n• P6 EPPM (On-Premise) : Web + desktop multi-project PMO governance with EPS, role permissions, What-If portfolios, and ERP Gateway.\n• P6 Cloud (P6 SaaS) : Classic P6 hosted on OCI for massive 100K+ activity schedules and enterprise ERP APIs; pairs seamlessly with OPC.\n• Oracle Primavera Cloud (OPC) : 100% cloud-native platform uniting scheduling, Lean/Last Planner, offline mobile app, built-in PMI Risk (Monte Carlo), and 2M free OIC messages/month.\n• Official Page : https://www.oracle.com/construction-engineering/primavera-p6/"
+          "compareCopyText": "Oracle Primavera 4-Solution Comparison\n• P6 Pro (PPM : Recommended for Planners) : Windows desktop CPM planning (SQLite Standalone or shared DB) with full resource, S-curve, and .XER support.\n• P6 EPPM (On-Premise) : Web + desktop multi-project PMO governance with EPS, role permissions, What-If portfolios, and ERP Gateway.\n• P6 Cloud (P6 SaaS) : Classic P6 hosted on OCI for massive 100K+ activity schedules and enterprise ERP APIs; pairs seamlessly with OPC.\n• Oracle Primavera Cloud (OPC) : 100% cloud-native platform uniting scheduling, Lean/Last Planner, offline mobile app, built-in PMI Risk (Monte Carlo), and 2M free OIC messages/month.\n• Official Page : https://www.oracle.com/construction-engineering/primavera-p6/",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/Primavera_P6_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -8893,6 +9053,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Twinmotion",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "D5 Render 3.0 เทียบคู่แข่งกลุ่มงาน Render (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ D5 Render 3.0 กับ Lumion 2026, Twinmotion 2026, Enscape 4, V-Ray และ Blender",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/D5_Render_3_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "ppt",
                   "title": "Twinmotion Deck (Canva)",
                   "desc": "Slide นำเสนอจุดเด่นการเรนเดอร์ Real-time",
@@ -9206,7 +9374,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Official Site ทุกค่าย",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.twinmotion.com/license",
-          "compareCopyText": "สรุป Compare โปรแกรมในชุด RENDER เพื่อช่วยเลือกรุ่นที่เหมาะกับทีมค่ะ :\n• Twinmotion 2026 : เหมาะกับผู้ใช้ Archicad/Revit ที่ต้องการงานไว รองรับทั้ง Windows/macOS และย้ายเครื่องสะดวกด้วย Epic Account\n• D5 Render 3.0 (แนะนำ) : เหมาะกับทีมที่ต้องการภาพสมจริงระดับ Path Tracing, คลัง Asset กว่า 16,000 ชิ้น และเครื่องมือ AI ช่วยจัดแสง/ฉาก\n• Lumion 2026 Pro : เหมาะกับงานผังโครงการขนาดใหญ่ งานภูมิสถาปัตย์ และงานวิดีโอพรีเซนต์ลูกค้าที่ต้องการจบงานเร็ว\n• Chaos Enscape 4 : เหมาะกับทีมออกแบบที่อยากเห็นภาพเรนเดอร์สดทันทีในหน้าต่าง Archicad/Revit/SketchUp และต่อยอดสู่ V-Ray 7\nแจ้งโปรแกรมออกแบบหลักและ Spec การ์ดจอของทีมได้เลยนะคะ เดี๋ยวช่วยแนะนำตัวที่คุ้มค่าที่สุดให้ค่ะ"
+          "compareCopyText": "สรุป Compare โปรแกรมในชุด RENDER เพื่อช่วยเลือกรุ่นที่เหมาะกับทีมค่ะ :\n• Twinmotion 2026 : เหมาะกับผู้ใช้ Archicad/Revit ที่ต้องการงานไว รองรับทั้ง Windows/macOS และย้ายเครื่องสะดวกด้วย Epic Account\n• D5 Render 3.0 (แนะนำ) : เหมาะกับทีมที่ต้องการภาพสมจริงระดับ Path Tracing, คลัง Asset กว่า 16,000 ชิ้น และเครื่องมือ AI ช่วยจัดแสง/ฉาก\n• Lumion 2026 Pro : เหมาะกับงานผังโครงการขนาดใหญ่ งานภูมิสถาปัตย์ และงานวิดีโอพรีเซนต์ลูกค้าที่ต้องการจบงานเร็ว\n• Chaos Enscape 4 : เหมาะกับทีมออกแบบที่อยากเห็นภาพเรนเดอร์สดทันทีในหน้าต่าง Archicad/Revit/SketchUp และต่อยอดสู่ V-Ray 7\nแจ้งโปรแกรมออกแบบหลักและ Spec การ์ดจอของทีมได้เลยนะคะ เดี๋ยวช่วยแนะนำตัวที่คุ้มค่าที่สุดให้ค่ะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/D5_Render_3_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -9939,6 +10111,14 @@ window.CI3D_LIVE_CATALOG = {
               "title": "Twinmotion",
               "items": [
                 {
+                  "logoType": "pdf",
+                  "title": "D5 Render 3.0 vs Rendering Market Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs Lumion 2026, Twinmotion 2026, Enscape 4, V-Ray & Blender",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/D5_Render_3_Competitor_Comparison.pdf"
+                },
+                {
                   "logoType": "ppt",
                   "title": "Twinmotion Deck (Canva)",
                   "desc": "Client presentation deck for real-time visualization",
@@ -10252,7 +10432,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source : Official Vendor Sites",
           "compareRefLinkText": "Official Licensing",
           "compareRefUrl": "https://www.twinmotion.com/license",
-          "compareCopyText": "RENDER Suite Comparison Summary :\n• Twinmotion 2026 : Fast Unreal Engine 5 workflow supporting Windows & macOS with easy Epic Account mobility\n• D5 Render 3.0 (Recommended) : Real-time AI path tracing, 16,000+ cloud assets, and broad CAD/BIM LiveSync\n• Lumion 2026 Pro : Built for large landscapes, nature environments, and rapid architectural movies\n• Chaos Enscape 4 : Zero-translation live viewport inside Archicad, Revit, and SketchUp with Chaos Cosmos\nShare your modeling software and workstation specs and we will match the ideal rendering tool."
+          "compareCopyText": "RENDER Suite Comparison Summary :\n• Twinmotion 2026 : Fast Unreal Engine 5 workflow supporting Windows & macOS with easy Epic Account mobility\n• D5 Render 3.0 (Recommended) : Real-time AI path tracing, 16,000+ cloud assets, and broad CAD/BIM LiveSync\n• Lumion 2026 Pro : Built for large landscapes, nature environments, and rapid architectural movies\n• Chaos Enscape 4 : Zero-translation live viewport inside Archicad, Revit, and SketchUp with Chaos Cosmos\nShare your modeling software and workstation specs and we will match the ideal rendering tool.",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/D5_Render_3_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -10442,6 +10626,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Compare",
               "title": "Compare Sub vs Perpetual",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Foxit PDF Editor v2026 เทียบคู่แข่ง PDF องค์กร (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Foxit PDF Editor v2026 กับ Adobe Acrobat Pro, Nitro PDF, PDF-XChange, Bluebeam Revu และ Smallpdf",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/Foxit_PDF_2026_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "excel",
                   "title": "Compare Sub vs Perpetual (ชุด 1)",
@@ -10668,7 +10860,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Foxit Official",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/",
-          "compareCopyText": "สรุปการเปรียบเทียบแผน Foxit PDF Editor เพื่อประกอบการพิจารณาค่ะ :\n• PDF Editor (Perpetual v14) : ซื้อขาดจ่ายครั้งเดียว ใช้งานบน Desktop ด้วย License Key เหมาะกับองค์กรที่เน้นตัดงบรายปีและใช้ฟังก์ชันหลักครบ\n• PDF Editor (Subscription v2026) : เช่าใช้รายปี ใช้งานได้ทั้ง Windows, macOS และ Web พร้อมรับอัปเดตเวอร์ชันใหม่และ AI Assistant\n• PDF Editor+ (Subscription v2026 แนะนำ) : ครบทุกแพลตฟอร์ม (Desktop, Web, iOS/Android) เพิ่ม Foxit eSign, AI Smart Redact และ Cloud สูงสุด 150 GB\nแจ้งจำนวนผู้ใช้งานและรูปแบบที่สนใจ (ซื้อขาดหรือรายปี) ได้เลยนะคะ เดี๋ยวจัดทำใบเสนอราคาให้ค่ะ"
+          "compareCopyText": "สรุปการเปรียบเทียบแผน Foxit PDF Editor เพื่อประกอบการพิจารณาค่ะ :\n• PDF Editor (Perpetual v14) : ซื้อขาดจ่ายครั้งเดียว ใช้งานบน Desktop ด้วย License Key เหมาะกับองค์กรที่เน้นตัดงบรายปีและใช้ฟังก์ชันหลักครบ\n• PDF Editor (Subscription v2026) : เช่าใช้รายปี ใช้งานได้ทั้ง Windows, macOS และ Web พร้อมรับอัปเดตเวอร์ชันใหม่และ AI Assistant\n• PDF Editor+ (Subscription v2026 แนะนำ) : ครบทุกแพลตฟอร์ม (Desktop, Web, iOS/Android) เพิ่ม Foxit eSign, AI Smart Redact และ Cloud สูงสุด 150 GB\nแจ้งจำนวนผู้ใช้งานและรูปแบบที่สนใจ (ซื้อขาดหรือรายปี) ได้เลยนะคะ เดี๋ยวจัดทำใบเสนอราคาให้ค่ะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/Foxit_PDF_2026_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -10849,6 +11045,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Comparisons",
               "title": "Subscription vs Perpetual Comparison",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Foxit PDF Editor v2026 vs Enterprise PDF Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs Adobe Acrobat Pro, Nitro PDF, PDF-XChange, Bluebeam Revu & Smallpdf",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Foxit_PDF_2026_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "excel",
                   "title": "Sub vs Perpetual (Sheet 1)",
@@ -11075,7 +11279,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source : Foxit Official",
           "compareRefLinkText": "Official Datasheet",
           "compareRefUrl": "https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/",
-          "compareCopyText": "Foxit PDF Editor Plan Comparison :\n• PDF Editor (Perpetual v14) : One-time desktop license activated by License Key, ideal for CapEx budgets\n• PDF Editor (Subscription v2026) : Annual plan across Windows, macOS, and Web with continuous updates and AI Assistant\n• PDF Editor+ (Subscription v2026 Recommended) : Adds iOS/Android apps, Foxit eSign, AI Smart Redact, and up to 150 GB Cloud\nShare your seat count and preferred license model for a formal quotation."
+          "compareCopyText": "Foxit PDF Editor Plan Comparison :\n• PDF Editor (Perpetual v14) : One-time desktop license activated by License Key, ideal for CapEx budgets\n• PDF Editor (Subscription v2026) : Annual plan across Windows, macOS, and Web with continuous updates and AI Assistant\n• PDF Editor+ (Subscription v2026 Recommended) : Adds iOS/Android apps, Foxit eSign, AI Smart Redact, and up to 150 GB Cloud\nShare your seat count and preferred license model for a formal quotation.",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/Foxit_PDF_2026_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -11236,6 +11444,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Plans & Pricing",
               "title": "Plans & Pricing Sitearound",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Site Around เทียบคู่แข่งระบบบริหารก่อสร้าง (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Site Around กับ Procore, Autodesk ACC, PlanRadar, Fieldwire และ Builk",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/Site_Around_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "excel",
                   "title": "Plans & Pricing Sitearound",
@@ -11445,7 +11661,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Sitearound Official",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.sitearound.com/pricing/",
-          "compareCopyText": "สรุปการเปรียบเทียบแพ็กเกจ Sitearound เพื่อประกอบการพิจารณาค่ะ :\n• Free Package : เริ่มต้นใช้งานได้ฟรี (1 โครงการ, 5 ผู้ใช้, 100 GB) ครบฟีเจอร์พื้นฐาน RFI, Submittal, Inspection, Work Order และ Analytics Report\n• Standard Package (แนะนำ) : เพิ่ม Document Management, Online Markup บนแบบ, Schedule, Inspection Test Plan (ITP) และบริการ Onsite Implementation\n• Premium Package : ครบทุกอย่างใน Standard พร้อมเชื่อมต่อ Construction IoT / AI Camera, API Integration และ Digital Twin 360 View\nแจ้งจำนวนโครงการและผู้ใช้งานได้เลยนะคะ เดี๋ยวช่วยประสานงานนัดสาธิตระบบให้ค่ะ"
+          "compareCopyText": "สรุปการเปรียบเทียบแพ็กเกจ Sitearound เพื่อประกอบการพิจารณาค่ะ :\n• Free Package : เริ่มต้นใช้งานได้ฟรี (1 โครงการ, 5 ผู้ใช้, 100 GB) ครบฟีเจอร์พื้นฐาน RFI, Submittal, Inspection, Work Order และ Analytics Report\n• Standard Package (แนะนำ) : เพิ่ม Document Management, Online Markup บนแบบ, Schedule, Inspection Test Plan (ITP) และบริการ Onsite Implementation\n• Premium Package : ครบทุกอย่างใน Standard พร้อมเชื่อมต่อ Construction IoT / AI Camera, API Integration และ Digital Twin 360 View\nแจ้งจำนวนโครงการและผู้ใช้งานได้เลยนะคะ เดี๋ยวช่วยประสานงานนัดสาธิตระบบให้ค่ะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/Site_Around_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -11597,6 +11817,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Pricing & Overview",
               "title": "Official Plans & Solutions",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Site Around vs Construction Management Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs Procore, Autodesk ACC, PlanRadar, Fieldwire & Builk",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Site_Around_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "excel",
                   "title": "Official Pricing & Plans",
@@ -11806,7 +12034,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source : Sitearound Official",
           "compareRefLinkText": "Official Pricing",
           "compareRefUrl": "https://www.sitearound.com/pricing/",
-          "compareCopyText": "Sitearound Package Comparison :\n• Free Package : Starter plan (1 Project, 5 Users, 100 GB) covering RFI, Submittals, Inspections, Work Orders, and Analytics Reports\n• Standard Package (Recommended) : Adds Document Management, Online Markup, Schedule tracking, Inspection Test Plans (ITP), and Onsite Implementation\n• Premium Package : Includes all Standard tools plus custom IoT/AI Camera integration, API connections, and Digital Twin 360 View\nShare your project count and team size so we can arrange a live demonstration."
+          "compareCopyText": "Sitearound Package Comparison :\n• Free Package : Starter plan (1 Project, 5 Users, 100 GB) covering RFI, Submittals, Inspections, Work Orders, and Analytics Reports\n• Standard Package (Recommended) : Adds Document Management, Online Markup, Schedule tracking, Inspection Test Plans (ITP), and Onsite Implementation\n• Premium Package : Includes all Standard tools plus custom IoT/AI Camera integration, API connections, and Digital Twin 360 View\nShare your project count and team size so we can arrange a live demonstration.",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/Site_Around_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -12069,6 +12301,14 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
+                  "title": "SketchUp Pro/Studio เทียบคู่แข่งขึ้นโมเดล 3D (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ SketchUp Pro/Studio กับ Rhino 3D, Blender, 3ds Max, Archicad 30 และ Revit",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/SketchUp_Competitor_Comparison.pdf"
+                },
+                {
+                  "logoType": "pdf",
                   "title": "SketchUp Compare",
                   "desc": "ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่นสำหรับส่งลูกค้า",
                   "btnLabel": "เปิด PDF",
@@ -12249,7 +12489,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก SketchUp Official",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://www.sketchup.com/plans-and-pricing",
-          "compareCopyText": "สรุปเปรียบเทียบรุ่น SketchUp เพื่อประกอบการเลือกค่ะ :\n• SketchUp Go : ใช้งานบนเบราว์เซอร์และ iPad เหมาะกับงานสเก็ตช์เร็วและพรีเซนต์นอกสถานที่\n• SketchUp Pro (แนะนำ) : ครบทั้ง Desktop (Win/macOS), LayOut ทำแบบ 2D, 3D Warehouse และติดตั้งปลั๊กอิน Extension Warehouse ได้เต็มรูปแบบ\n• SketchUp Studio : ครบทุกฟีเจอร์ใน Pro พร้อม V-Ray เรนเดอร์ภาพเสมือนจริง, Scan Essentials (Point Cloud) และ Revit Importer (Windows)\nหากต้องการเทียบสเปกหรือขอใบเสนอราคา แจ้งจำนวนสิทธิ์ที่ใช้งานได้เลยนะคะ"
+          "compareCopyText": "สรุปเปรียบเทียบรุ่น SketchUp เพื่อประกอบการเลือกค่ะ :\n• SketchUp Go : ใช้งานบนเบราว์เซอร์และ iPad เหมาะกับงานสเก็ตช์เร็วและพรีเซนต์นอกสถานที่\n• SketchUp Pro (แนะนำ) : ครบทั้ง Desktop (Win/macOS), LayOut ทำแบบ 2D, 3D Warehouse และติดตั้งปลั๊กอิน Extension Warehouse ได้เต็มรูปแบบ\n• SketchUp Studio : ครบทุกฟีเจอร์ใน Pro พร้อม V-Ray เรนเดอร์ภาพเสมือนจริง, Scan Essentials (Point Cloud) และ Revit Importer (Windows)\nหากต้องการเทียบสเปกหรือขอใบเสนอราคา แจ้งจำนวนสิทธิ์ที่ใช้งานได้เลยนะคะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/SketchUp_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -12503,6 +12747,14 @@ window.CI3D_LIVE_CATALOG = {
               "items": [
                 {
                   "logoType": "pdf",
+                  "title": "SketchUp Pro/Studio vs 3D Modeling Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs Rhino 3D, Blender, 3ds Max, Archicad 30 & Revit",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/SketchUp_Competitor_Comparison.pdf"
+                },
+                {
+                  "logoType": "pdf",
                   "title": "SketchUp Compare",
                   "desc": "Edition comparison sheet for client proposals",
                   "btnLabel": "Open PDF",
@@ -12683,7 +12935,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source: SketchUp Official",
           "compareRefLinkText": "View Official Plans",
           "compareRefUrl": "https://www.sketchup.com/plans-and-pricing",
-          "compareCopyText": "SketchUp Edition Comparison:\n• Go: Web & iPad modeling with Trimble Connect.\n• Pro (Recommended): Full Desktop (Win/macOS), LayOut 2D, and Extension Warehouse.\n• Studio: Everything in Pro plus V-Ray, Scan Essentials (Point Cloud), and Revit Importer."
+          "compareCopyText": "SketchUp Edition Comparison:\n• Go: Web & iPad modeling with Trimble Connect.\n• Pro (Recommended): Full Desktop (Win/macOS), LayOut 2D, and Extension Warehouse.\n• Studio: Everything in Pro plus V-Ray, Scan Essentials (Point Cloud), and Revit Importer.",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/SketchUp_Competitor_Comparison.pdf"
+          }
         }
       }
     },
@@ -12787,6 +13043,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Plans & Service",
               "title": "แผนบริการและข้อมูลขาย Matterport",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Matterport Pro3 เทียบคู่แข่งสแกน 3D Digital Twin (Key Benefit & Feature Matrix PDF)",
+                  "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Matterport Pro3 กับ Leica BLK360, FARO Focus, NavVis VLX, OpenSpace และ Cupix",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/Matterport_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "web",
                   "title": "Matterport Plans & Pricing",
@@ -12931,7 +13195,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "อ้างอิงจาก Matterport Official",
           "compareRefLinkText": "ดู Official Plans",
           "compareRefUrl": "https://matterport.com/plans",
-          "compareCopyText": "สรุปการเปรียบเทียบแพ็กเกจ Matterport Cloud :\n• Starter : เหมาะสำหรับเริ่มต้นสแกนด้วยมือถือหรือกล้อง 360° ทำ Virtual Tour 3D\n• Professional (แนะนำ) : รองรับกล้อง Matterport Pro3 LiDAR พร้อมส่งออกไฟล์ Point Cloud (.E57), MatterPak และ BIM (.RVT/.DWG)\n• Business : สำหรับองค์กรที่มีหลายโครงการ รองรับ Active Spaces และผู้ใช้งานจำนวนมาก\nหากไม่สะดวกซื้อกล้องเอง สามารถใช้บริการสแกนหน้างาน AppliCAD Capture Service ได้ทันทีค่ะ"
+          "compareCopyText": "สรุปการเปรียบเทียบแพ็กเกจ Matterport Cloud :\n• Starter : เหมาะสำหรับเริ่มต้นสแกนด้วยมือถือหรือกล้อง 360° ทำ Virtual Tour 3D\n• Professional (แนะนำ) : รองรับกล้อง Matterport Pro3 LiDAR พร้อมส่งออกไฟล์ Point Cloud (.E57), MatterPak และ BIM (.RVT/.DWG)\n• Business : สำหรับองค์กรที่มีหลายโครงการ รองรับ Active Spaces และผู้ใช้งานจำนวนมาก\nหากไม่สะดวกซื้อกล้องเอง สามารถใช้บริการสแกนหน้างาน AppliCAD Capture Service ได้ทันทีค่ะ",
+          "competitorPdf": {
+            "label": "เทียบคู่แข่ง (PDF)",
+            "url": "docs/Matterport_Competitor_Comparison.pdf"
+          }
         }
       },
       "en": {
@@ -13026,6 +13294,14 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Plans & Service",
               "title": "Matterport Plans & Reference",
               "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Matterport Pro3 vs 3D Digital Twin Leaders (Key Benefit & Feature Matrix PDF)",
+                  "desc": "4-page AppliCAD standard comparison sheet vs Leica BLK360, FARO Focus, NavVis VLX, OpenSpace & Cupix",
+                  "btnLabel": "Open Competitor PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Matterport_Competitor_Comparison.pdf"
+                },
                 {
                   "logoType": "web",
                   "title": "Matterport Plans & Pricing",
@@ -13170,7 +13446,11 @@ window.CI3D_LIVE_CATALOG = {
           "compareRefLabel": "Source: Matterport Official",
           "compareRefLinkText": "View Official Plans",
           "compareRefUrl": "https://matterport.com/plans",
-          "compareCopyText": "Matterport Cloud Plan Comparison:\n• Starter: Smartphone / 360 camera virtual tours.\n• Professional (Recommended): Pro3 LiDAR support plus E57 Point Cloud and BIM file exports.\n• Business: High-capacity Active Spaces and team controls."
+          "compareCopyText": "Matterport Cloud Plan Comparison:\n• Starter: Smartphone / 360 camera virtual tours.\n• Professional (Recommended): Pro3 LiDAR support plus E57 Point Cloud and BIM file exports.\n• Business: High-capacity Active Spaces and team controls.",
+          "competitorPdf": {
+            "label": "Competitor Compare (PDF)",
+            "url": "docs/Matterport_Competitor_Comparison.pdf"
+          }
         }
       }
     },

@@ -216,6 +216,10 @@ https://www.graphisoft.com/en-th/pricing/
    **A:** สามารถใช้ชุด Archicad File Converter (มีให้ดาวน์โหลดในแท็บดาวน์โหลด) เพื่อแปลงไฟล์ .pln รุ่นเก่าข้ามเวอร์ชันอย่างเป็นขั้นตอน ก่อนนำมาเปิดทำงานต่อใน Archicad 29–30 ได้อย่างสมบูรณ์ค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **Archicad 30 เทียบคู่แข่งกลุ่ม BIM (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Archicad 30 กับ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp Pro — https://ci-3dteam.github.io/CI-Site-tool/docs/Archicad_30_Competitor_Comparison.pdf
+
 ## 2. GstarCAD (2027)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/gstarcad.html
 - Summary: ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP AI+
@@ -351,6 +355,10 @@ https://www.gstarcad.net/cad/compare/
    **A:** ปรับตัวได้ภายในไม่กี่ชั่วโมงค่ะ เพราะหน้าตา Ribbon/Classic, คำสั่งย่อ (Command Alias), ไฟล์ตั้งค่าพิมพ์ .ctb/.stb, เทมเพลต .dwt และสคริปต์ AutoLISP/VLX ใช้รูปแบบเดียวกับ AutoCAD แทบทั้งหมดค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **GstarCAD 2027 เทียบคู่แข่งกลุ่ม 2D/3D CAD (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ GstarCAD 2027 กับ AutoCAD, ZWCAD, BricsCAD, DraftSight และ ARES Commander — https://ci-3dteam.github.io/CI-Site-tool/docs/GstarCAD_2027_Competitor_Comparison.pdf
+
 ## 3. Bluebeam Revu (2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/bluebeam.html
 - Summary: ซอฟต์แวร์ PDF สำหรับงานก่อสร้าง ตรวจแบบ Markup เทียบแบบ Overlay ถอดปริมาณ Takeoff และประสานงานผ่าน Bluebeam Studio
@@ -431,6 +439,10 @@ https://www.bluebeam.com/pricing/
    **A:** Overlay Pages ซ้อนแบบ 2 เวอร์ชันแยกสีให้เห็นจุดเปลี่ยนชัดเจนทันที ส่วน Compare Documents ตีกรอบเมฆ (Cloud Markup) ระบุทุกตำแหน่งที่แก้ไขพร้อมสรุปรายการ ช่วยลดโอกาสตกหล่นระหว่างตรวจแบบ Revision ใหม่ค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **Bluebeam Revu 21 เทียบคู่แข่งกลุ่ม PDF งานก่อสร้าง (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Bluebeam Revu 21 กับ Adobe Acrobat Pro, Foxit PDF Editor, PDF-XChange, PlanSwift และ Nitro PDF — https://ci-3dteam.github.io/CI-Site-tool/docs/Bluebeam_Revu_21_Competitor_Comparison.pdf
+
 ## 4. Solibri (v26.9)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/solibri.html
 - Summary: ซอฟต์แวร์ตรวจสอบคุณภาพโมเดล BIM (Rule-based Checking, Clash Detection และ ITO) มาตรฐาน OpenBIM พร้อมระบบอัตโนมัติ Superrun
@@ -521,6 +533,11 @@ https://www.solibri.com/our-offerings
    **A:** ใช้ BCF Live Connector เชื่อมต่อตรงกับแพลตฟอร์มประสานงานอย่าง BIMcollab, Autodesk Construction Cloud (ACC) หรือ BIMcloud รวมถึงส่งออกไฟล์ .bcfzip เพื่อให้ทีมสถาปนิก/วิศวกรใน Archicad และ Revit กดเด้งไปยังมุมกล้องและชิ้นงานที่มีปัญหาได้ทันทีค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **Solibri ภาพรวมผลิตภัณฑ์และตารางแพ็กเกจ (Product Overview & Packages PDF)**: เอกสาร 3 หน้า (ฟอร์มมาตรฐาน AppliCAD) สรุปจุดเด่น Solibri, WHY สถาปนิกเลือกใช้, ตารางเทียบแพ็กเกจ Starter/Essential/Advanced/Premium และวิดีโอ Intro — https://ci-3dteam.github.io/CI-Site-tool/docs/Solibri_Product_Overview_and_Packages.pdf
+- **Solibri v26.9 เทียบคู่แข่งกลุ่มตรวจสอบ BIM (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Solibri v26.9 กับ Navisworks Manage, BIMcollab Zoom, Revizto, Trimble Connect และ ACC Coordinate — https://ci-3dteam.github.io/CI-Site-tool/docs/Solibri_26_Competitor_Comparison.pdf
+
 ## 5. ProtaStructure (2027)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/prota.html
 - Summary: ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์เร็วขึ้น 4 เท่า รองรับ คสล. มาตรฐานไทย มยผ. 1302-61, เหล็กขึ้นรูปเย็น (Cold-Formed Steel), บันไดวน พร้อมแบบขยายและรายงาน PDF เร็วขึ้น 10 เท่า
@@ -556,7 +573,7 @@ https://protasoftware.com/products/product-comparison-table/
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
 ### Competitor Key Benefit Comparison (ProtaStructure 2027 vs Market Leaders)
-- Official Comparison PDF (6 pages, TH Sarabun New): https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf
+- AppliCAD CI-3D Comparison PDF (4 pages, TH Sarabun New): https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf
 - ProtaStructure 2027 (All-in-One): ขึ้นโมเดล 3D Physical BIM, วิเคราะห์เร็วขึ้น 4 เท่า, ออกแบบ คสล./เหล็ก/เหล็กขึ้นรูปเย็น (CFS), ออกแบบฐานรากในตัว, สร้างแบบขยาย .dwg + ตารางเหล็ก + BOQ อัตโนมัติ (ProtaDetails), จุดต่อเหล็ก/Shop Drawing (ProtaSteel ในรุ่น Enterprise) และรองรับมาตรฐานไทย มยผ. 1301/1302-61 สำเร็จรูปในตัว (เหมาะกับงานอาคารพักอาศัย พาณิชย์ และอาคารสูงที่ต้องการลดเวลาเขียนแบบและทำงานครบชุด)
 - ETABS (CSI): มาตรฐานสากลด้านวิเคราะห์อาคารสูง/แรงแผ่นดินไหว/Nonlinear/Time-History แต่ไม่มีระบบทำแบบขยายก่อสร้างครบวงจรในตัว (ต้องต่อ CSiDetail/Revit/AutoCAD), ฐานรากซับซ้อนมักแยกซื้อ CSI SAFE และต้องตั้งค่ามาตรฐาน มยผ. เอง
 - midas Gen (MIDAS IT): วิเคราะห์ FEA ขั้นสูงแบบอเนกประสงค์ (อาคารสูง, โครงสร้างพิเศษ, สนามกีฬา, โรงงาน, Construction Stage) รองรับ มยผ. 1301/1302-61 ในตัว แต่แบบขยายก่อสร้าง/Shop Drawing มักต้องส่งต่อไป AutoCAD หรือ Tekla Structures
@@ -611,7 +628,7 @@ https://protasoftware.com/products/product-comparison-table/
 - [Slide & Brochure Prota] เอกสาร Seminar 2025 — Slide และเอกสารประกอบงานสัมมนาปี 2025 (https://app-service.synology.me:8080/sharing/LBC7suIut)
 - [Slide & Brochure Prota] PROTA Brochure 2025 (ชุดที่ 1) — Brochure แนะนำโซลูชันโครงสร้างชุดหลัก (https://app-service.synology.me:8080/sharing/tIHYYXce7)
 - [Slide & Brochure Prota] PROTA Brochure 2025 (ชุดที่ 2) — Brochure รายละเอียดผลิตภัณฑ์เพิ่มเติม (https://app-service.synology.me:8080/sharing/Yc7HhVpVl)
-- [Compare รุ่น & Training] ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF) — เอกสาร 6 หน้าเทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (ฟอร์มทางการ) (https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf)
+- [Compare รุ่น & Training] ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF) — เอกสาร 4 หน้า (แบบฟอร์ม AppliCAD CI-3D) เทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf)
 - [Compare รุ่น & Training] PROTA Compare Table — ตาราง Compare รุ่นบน Official Site (https://protasoftware.com/products/product-comparison-table/)
 - [Compare รุ่น & Training] ProtaStructure Suite 2027 What's New (Official PDF) — เอกสารสรุปฟีเจอร์ใหม่ 2027 ฉบับทางการ (72 หน้า: CFS, 4x Analysis, มยผ. 1302-61) (https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure-Suite-2027_Whats_New.pdf)
 - [Compare รุ่น & Training] ProtaStructure 2027 Version Comparison (Official PDF) — ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่น 2019–2027 ฉบับทางการจาก Prota Software (https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure_2027_Version_Comparison.pdf)
@@ -734,6 +751,10 @@ https://www.ideastatica.com/th/pricing
    **A:** รองรับมาตรฐานสากลครบทั้ง AISC (LRFD/ASD), Eurocode (EN), ACI, AS, CSA, SP, HKG และ IS พร้อมออกรายงานรายการคำนวณ (Calculation Report) ที่มีสูตรตรวจเช็กและกราฟความเค้นพร้อมส่งอนุมัติแบบค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **IDEA StatiCa v26.1 เทียบคู่แข่งจุดต่อโครงสร้าง (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ IDEA StatiCa v26.1 กับ RAM Connection, Tekla Tedds, RFEM Joints, Hilti PROFIS และ Limcon — https://ci-3dteam.github.io/CI-Site-tool/docs/IDEA_StatiCa_26_Competitor_Comparison.pdf
+
 ## 7. Primavera P6 (R25.12)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/primavera-p6.html
 - Summary: ซอฟต์แวร์วางแผนและควบคุมตารางเวลาโครงการระดับองค์กร (PPM, EPPM, P6 Cloud & OPC) มาตรฐานสากลสำหรับงานก่อสร้างและ EPC
@@ -821,6 +842,10 @@ https://www.oracle.com/construction-engineering/primavera-p6/
    **A:** รองรับเต็มรูปแบบค่ะ สามารถเก็บแผนตั้งต้น (Baseline) ได้หลายชุดเพื่อเทียบแผนเดิมกับแผนจริง วิเคราะห์ค่า SPI/CPI, สร้างกราฟ S-Curve และทำ Delay Analysis สำหรับรายงานความก้าวหน้าโครงการขนาดใหญ่และงาน EPC ค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **Primavera P6 เทียบคู่แข่งวางแผนโครงการ (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Primavera P6 กับ MS Project, Asta Powerproject, Smartsheet, TILOS และ Synchro 4D — https://ci-3dteam.github.io/CI-Site-tool/docs/Primavera_P6_Competitor_Comparison.pdf
+
 ## 8. RENDER Suite (2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/render.html
 - Summary: ชุดซอฟต์แวร์เรนเดอร์ Real-time, ภาพนิ่ง, แอนิเมชัน และ VR ครบทั้ง Twinmotion, D5, Lumion, Chaos และ Artlantis
@@ -991,6 +1016,10 @@ https://www.twinmotion.com/license
    **A:** ย้ายเครื่องได้สะดวกค่ะ ทั้ง D5 Render, Lumion และ Chaos ใช้ระบบล็อกอินผ่านบัญชีผู้ใช้หรือ Floating/Named-user บนคลาวด์ เพียงออกจากระบบเครื่องเดิมแล้วล็อกอินเครื่องใหม่ก็ทำงานต่อได้ทันทีตามเงื่อนไขของแต่ละค่ายค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **D5 Render 3.0 เทียบคู่แข่งกลุ่มงาน Render (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ D5 Render 3.0 กับ Lumion 2026, Twinmotion 2026, Enscape 4, V-Ray และ Blender — https://ci-3dteam.github.io/CI-Site-tool/docs/D5_Render_3_Competitor_Comparison.pdf
+
 ## 9. Foxit Tools (v2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/foxit-tools.html
 - Summary: โปรแกรมจัดการ แก้ไข แปลงไฟล์ OCR และลงนามเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร มีทั้งแบบซื้อขาดและเช่าใช้รายปี
@@ -1078,6 +1107,10 @@ https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-d
    **A:** มีค่ะ สำหรับแบบ Subscription องค์กรสามารถบริหารจัดการสิทธิ์ผ่าน Foxit Admin Console เพื่อเพิ่ม ลบ หรือโยกย้าย License เมื่อพนักงานเข้า-ออกงานได้ทันทีจากส่วนกลางโดยไม่ต้องเดินไปปลดล็อกทีละเครื่องค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **Foxit PDF Editor v2026 เทียบคู่แข่ง PDF องค์กร (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Foxit PDF Editor v2026 กับ Adobe Acrobat Pro, Nitro PDF, PDF-XChange, Bluebeam Revu และ Smallpdf — https://ci-3dteam.github.io/CI-Site-tool/docs/Foxit_PDF_2026_Competitor_Comparison.pdf
+
 ## 10. Site Around (Cloud SaaS)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/site-around.html
 - Summary: แพลตฟอร์มบริหารและควบคุมงานก่อสร้างบนคลาวด์ครบวงจร ครอบคลุม CM, FM, ระบบตรวจรับงาน และ Construction IoT
@@ -1157,6 +1190,10 @@ https://www.sitearound.com/pricing/
    **A:** ช่วยติดตามความปลอดภัยหน้างานแบบเรียลไทม์ผ่านกล้อง AI (เช่น ตรวจจับการสวมหมวกนิรภัย/พื้นที่อันตราย), เซ็นเซอร์วัดฝุ่น PM2.5 เสียง สภาพแวดล้อม และแสดงภาพรวมโครงการแบบ Digital Twin 360 View บน Dashboard ค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **Site Around เทียบคู่แข่งระบบบริหารก่อสร้าง (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Site Around กับ Procore, Autodesk ACC, PlanRadar, Fieldwire และ Builk — https://ci-3dteam.github.io/CI-Site-tool/docs/Site_Around_Competitor_Comparison.pdf
+
 ## 11. SketchUp (Pro / Studio)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/sketchup.html
 - Summary: ซอฟต์แวร์ขึ้นโมเดล 3D สำหรับสถาปัตยกรรม อินทีเรีย และก่อสร้าง ใช้งานง่ายพร้อมคลังโมเดล 3D Warehouse และปลั๊กอิน
@@ -1249,6 +1286,10 @@ https://www.sketchup.com/plans-and-pricing
    **A:** ติดต่อทีม CI-3D Support โทร 090-198-6308 หรือแจ้งเคสผ่าน Customer Support Center ของ SketchUp ได้โดยตรงค่ะ
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **SketchUp Pro/Studio เทียบคู่แข่งขึ้นโมเดล 3D (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ SketchUp Pro/Studio กับ Rhino 3D, Blender, 3ds Max, Archicad 30 และ Revit — https://ci-3dteam.github.io/CI-Site-tool/docs/SketchUp_Competitor_Comparison.pdf
+
 ## 12. Matterport (3D Digital Twin)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/matterport.html
 - Summary: โซลูชันสแกนพื้นที่ 3 มิติ Digital Twin, กล้อง Matterport Pro3 และบริการสแกน AppliCAD Capture Service
@@ -1313,6 +1354,10 @@ https://matterport.com/plans
    **A:** มีค่ะ สามารถสมัคร Matterport Free Account เพื่อทดลองสแกนด้วยสมาร์ตโฟนได้ฟรี 1 Active Space
 
 ---
+
+### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
+- **Matterport Pro3 เทียบคู่แข่งสแกน 3D Digital Twin (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Matterport Pro3 กับ Leica BLK360, FARO Focus, NavVis VLX, OpenSpace และ Cupix — https://ci-3dteam.github.io/CI-Site-tool/docs/Matterport_Competitor_Comparison.pdf
+
 ## 13. Utility Tools (Support Utilities)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/utilities.html
 - Summary: รวมโปรแกรมช่วยงานทั่วไปสำหรับฝ่ายขายและทีมซัพพอร์ต: Camtasia 2019, TeamViewer และ PicPick

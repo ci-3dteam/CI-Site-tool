@@ -287,6 +287,37 @@
             background: rgba(37, 99, 235, 0.06);
         }
 
+        
+        .shortcut-chip.competitor-pdf-chip {
+            color: var(--text-main);
+            border-color: rgba(37, 99, 235, 0.24);
+            background: var(--card-bg);
+            font-weight: 500;
+        }
+        .shortcut-chip.competitor-pdf-chip svg {
+            color: #dc2626;
+            opacity: 0.95;
+        }
+        .shortcut-chip.competitor-pdf-chip:hover {
+            color: var(--accent-color);
+            border-color: rgba(37, 99, 235, 0.48);
+            background: rgba(37, 99, 235, 0.07);
+        }
+        [data-theme="dark"] .shortcut-chip.competitor-pdf-chip {
+            color: #e2e8f0;
+            border-color: rgba(96, 165, 250, 0.32);
+            background: rgba(30, 41, 59, 0.72);
+        }
+        [data-theme="dark"] .shortcut-chip.competitor-pdf-chip svg {
+            color: #f87171;
+            opacity: 1;
+        }
+        [data-theme="dark"] .shortcut-chip.competitor-pdf-chip:hover {
+            color: #93c5fd;
+            border-color: rgba(96, 165, 250, 0.6);
+            background: rgba(59, 130, 246, 0.16);
+        }
+
         .shortcut-chip.mail-chip {
             color: #ffffff;
             border-color: transparent;
@@ -3581,6 +3612,14 @@
                             tabLabel: 'Slide & Compare',
                             title: 'Slide & Compare',
                             items: [
+                            {
+                                "logoType": "pdf",
+                                "title": "Archicad 30 เทียบคู่แข่งกลุ่ม BIM (Key Benefit & Feature Matrix PDF)",
+                                "desc": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Archicad 30 กับ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp Pro",
+                                "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                                "btnPrimary": true,
+                                "url": "../docs/Archicad_30_Competitor_Comparison.pdf"
+                            },
                                 {
                                     logoType: 'ppt',
                                     title: 'Archicad Presentation',
@@ -4801,6 +4840,14 @@
                             tabLabel: 'Slide & Compare',
                             title: 'Slide & Compare',
                             items: [
+                            {
+                                "logoType": "pdf",
+                                "title": "Archicad 30 vs BIM Market Leaders (Key Benefit & Feature Matrix PDF)",
+                                "desc": "4-page AppliCAD standard comparison sheet vs Revit, Allplan, Vectorworks, BricsCAD BIM & SketchUp Pro",
+                                "btnLabel": "Open Competitor PDF",
+                                "btnPrimary": true,
+                                "url": "../docs/Archicad_30_Competitor_Comparison.pdf"
+                            },
                                 {
                                     logoType: 'ppt',
                                     title: 'Archicad Presentation Deck',
@@ -6331,6 +6378,10 @@
                         <a href="#card-compare" class="shortcut-chip compare-jump-chip" onclick="event.preventDefault(); jumpToSection('card-compare')">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                             <span>${escapeHtml(sc.compare)}</span>
+                        </a>
+                        <a href="../docs/Archicad_30_Competitor_Comparison.pdf" target="_blank" rel="noopener" class="shortcut-chip competitor-pdf-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span>${currentLang === 'en' ? 'Competitor Compare (PDF)' : 'เทียบคู่แข่ง (PDF)'}</span>
                         </a>
                         <button type="button" class="shortcut-chip mail-chip" id="openEmailShortcutBtn" onclick="openEmailModal()">
                             ${MAIL_ICON}

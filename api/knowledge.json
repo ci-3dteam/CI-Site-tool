@@ -2,9 +2,9 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-21 14:35+07:00",
+  "updatedAt": "2026-12-23T00:33:31+07:00",
   "productCount": 13,
-  "linkCount": 460,
+  "linkCount": 472,
   "faqCount": 145,
   "totals": {
     "linksAndResources": 460,
@@ -968,6 +968,13 @@
         "sales": [
           {
             "group": "Slide & Compare",
+            "title": "Archicad 30 เทียบคู่แข่งกลุ่ม BIM (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Archicad 30 กับ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp Pro",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/Archicad_30_Competitor_Comparison.pdf"
+          },
+          {
+            "group": "Slide & Compare",
             "title": "Archicad Presentation",
             "description": "Slide จุดเด่นและภาพรวมนำเสนอลูกค้า",
             "label": "ดาวน์โหลด",
@@ -1658,6 +1665,13 @@
         "sales": [
           {
             "group": "Slide & Brochure GstarCAD",
+            "title": "GstarCAD 2027 เทียบคู่แข่งกลุ่ม 2D/3D CAD (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ GstarCAD 2027 กับ AutoCAD, ZWCAD, BricsCAD, DraftSight และ ARES Commander",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/GstarCAD_2027_Competitor_Comparison.pdf"
+          },
+          {
+            "group": "Slide & Brochure GstarCAD",
             "title": "Presentation GstarCAD (CON)",
             "description": "Slide นำเสนอสำหรับกลุ่มก่อสร้างและสถาปัตย์",
             "label": "เปิด Slide",
@@ -2015,6 +2029,13 @@
           }
         ],
         "sales": [
+          {
+            "group": "Compare รุ่น Revu 21",
+            "title": "Bluebeam Revu 21 เทียบคู่แข่งกลุ่ม PDF งานก่อสร้าง (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Bluebeam Revu 21 กับ Adobe Acrobat Pro, Foxit PDF Editor, PDF-XChange, PlanSwift และ Nitro PDF",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/Bluebeam_Revu_21_Competitor_Comparison.pdf"
+          },
           {
             "group": "Compare รุ่น Revu 21",
             "title": "Compare รุ่น Bluebeam 21",
@@ -2389,6 +2410,20 @@
           }
         ],
         "sales": [
+          {
+            "group": "Solibri 2026 Plans & Legacy",
+            "title": "Solibri ภาพรวมผลิตภัณฑ์และตารางแพ็กเกจ (Product Overview & Packages PDF)",
+            "description": "เอกสาร 3 หน้า (ฟอร์มมาตรฐาน AppliCAD) สรุปจุดเด่น Solibri, WHY สถาปนิกเลือกใช้, ตารางเทียบแพ็กเกจ Starter/Essential/Advanced/Premium และวิดีโอ Intro",
+            "label": "เปิด PDF แนะนำ & แพ็กเกจ",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/Solibri_Product_Overview_and_Packages.pdf"
+          },
+          {
+            "group": "Solibri 2026 Plans & Legacy",
+            "title": "Solibri v26.9 เทียบคู่แข่งกลุ่มตรวจสอบ BIM (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Solibri v26.9 กับ Navisworks Manage, BIMcollab Zoom, Revizto, Trimble Connect และ ACC Coordinate",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/Solibri_26_Competitor_Comparison.pdf"
+          },
           {
             "group": "Solibri 2026 Plans & Legacy",
             "title": "Compare รุ่น Solibri 2026",
@@ -2833,7 +2868,7 @@
           {
             "group": "Compare รุ่น & Training",
             "title": "ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF)",
-            "description": "เอกสาร 6 หน้าเทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (ฟอร์มทางการ)",
+            "description": "เอกสาร 4 หน้า (แบบฟอร์ม AppliCAD CI-3D) เทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot",
             "label": "เปิด PDF เทียบคู่แข่ง",
             "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf"
           },
@@ -3475,6 +3510,13 @@
         "sales": [
           {
             "group": "Plans & Pricing",
+            "title": "IDEA StatiCa v26.1 เทียบคู่แข่งจุดต่อโครงสร้าง (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ IDEA StatiCa v26.1 กับ RAM Connection, Tekla Tedds, RFEM Joints, Hilti PROFIS และ Limcon",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/IDEA_StatiCa_26_Competitor_Comparison.pdf"
+          },
+          {
+            "group": "Plans & Pricing",
             "title": "Plans & Pricing IDEA StatiCa",
             "description": "ตารางเทียบแพ็กเกจ Steel / Concrete / Complete",
             "label": "ดูแผนราคา",
@@ -3811,6 +3853,13 @@
           }
         ],
         "sales": [
+          {
+            "group": "Brochure & Slide P6",
+            "title": "Primavera P6 เทียบคู่แข่งวางแผนโครงการ (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Primavera P6 กับ MS Project, Asta Powerproject, Smartsheet, TILOS และ Synchro 4D",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/Primavera_P6_Competitor_Comparison.pdf"
+          },
           {
             "group": "Brochure & Slide P6",
             "title": "Primavera P6 Brochure 1",
@@ -4624,6 +4673,13 @@
         "sales": [
           {
             "group": "Twinmotion",
+            "title": "D5 Render 3.0 เทียบคู่แข่งกลุ่มงาน Render (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ D5 Render 3.0 กับ Lumion 2026, Twinmotion 2026, Enscape 4, V-Ray และ Blender",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/D5_Render_3_Competitor_Comparison.pdf"
+          },
+          {
+            "group": "Twinmotion",
             "title": "Twinmotion Deck (Canva)",
             "description": "Slide นำเสนอจุดเด่นการเรนเดอร์ Real-time",
             "label": "เปิด Slide",
@@ -5053,6 +5109,13 @@
         "sales": [
           {
             "group": "Compare Sub vs Perpetual",
+            "title": "Foxit PDF Editor v2026 เทียบคู่แข่ง PDF องค์กร (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Foxit PDF Editor v2026 กับ Adobe Acrobat Pro, Nitro PDF, PDF-XChange, Bluebeam Revu และ Smallpdf",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/Foxit_PDF_2026_Competitor_Comparison.pdf"
+          },
+          {
+            "group": "Compare Sub vs Perpetual",
             "title": "Compare Sub vs Perpetual (ชุด 1)",
             "description": "ตาราง Compare สิทธิ์และฟีเจอร์ชุดที่ 1",
             "label": "เปิดตาราง",
@@ -5376,6 +5439,13 @@
           }
         ],
         "sales": [
+          {
+            "group": "Plans & Pricing Sitearound",
+            "title": "Site Around เทียบคู่แข่งระบบบริหารก่อสร้าง (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Site Around กับ Procore, Autodesk ACC, PlanRadar, Fieldwire และ Builk",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/Site_Around_Competitor_Comparison.pdf"
+          },
           {
             "group": "Plans & Pricing Sitearound",
             "title": "Plans & Pricing Sitearound",
@@ -5767,6 +5837,13 @@
         "sales": [
           {
             "group": "เอกสารประกอบการขาย SketchUp",
+            "title": "SketchUp Pro/Studio เทียบคู่แข่งขึ้นโมเดล 3D (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ SketchUp Pro/Studio กับ Rhino 3D, Blender, 3ds Max, Archicad 30 และ Revit",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/SketchUp_Competitor_Comparison.pdf"
+          },
+          {
+            "group": "เอกสารประกอบการขาย SketchUp",
             "title": "SketchUp Compare",
             "description": "ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่นสำหรับส่งลูกค้า",
             "label": "เปิด PDF",
@@ -5995,6 +6072,13 @@
           }
         ],
         "sales": [
+          {
+            "group": "แผนบริการและข้อมูลขาย Matterport",
+            "title": "Matterport Pro3 เทียบคู่แข่งสแกน 3D Digital Twin (Key Benefit & Feature Matrix PDF)",
+            "description": "เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Matterport Pro3 กับ Leica BLK360, FARO Focus, NavVis VLX, OpenSpace และ Cupix",
+            "label": "เปิด PDF เทียบคู่แข่ง",
+            "url": "https://ci-3dteam.github.io/CI-Site-tool/docs/Matterport_Competitor_Comparison.pdf"
+          },
           {
             "group": "แผนบริการและข้อมูลขาย Matterport",
             "title": "Matterport Plans & Pricing",
