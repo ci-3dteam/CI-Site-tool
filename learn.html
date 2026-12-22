@@ -9,16 +9,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20261214_v7">
     <style>
-        html {
-            scroll-behavior: smooth;
-            scrollbar-gutter: stable;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scrollbar-gutter: stable; }
         html, body {
             width: 100%;
             max-width: 100%;
             overflow-x: hidden !important;
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
             background-color: var(--primary-bg);
@@ -27,931 +23,800 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        /* =========================================
-           COMPACT TOP BAR (SEARCH + QUICK LINKS)
-           ========================================= */
-        .learn-topbar {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #132238 100%);
-            color: #ffffff;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-            padding: 16px 20px 14px;
-        }
-
-        [data-theme="dark"] .learn-topbar {
-            background: linear-gradient(135deg, #070c16 0%, #0b1120 60%, #0e192d 100%);
-            border-bottom-color: rgba(51, 65, 85, 0.55);
-        }
-
-        .learn-topbar-inner {
-            max-width: 1360px;
+        /* ===== MAIN CONTAINER ===== */
+        .learn-page {
+            width: 100%;
+            max-width: 1240px;
             margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .topbar-row-main {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .topbar-title-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            padding: 20px 20px 72px;
+            flex: 1;
             min-width: 0;
         }
 
-        .topbar-title-group h1 {
-            font-size: 20px;
-            font-weight: 600;
-            margin: 0;
-            color: #ffffff;
-            letter-spacing: -0.2px;
-            line-height: 1.25;
+        /* ===== HERO & SEARCH ===== */
+        .learn-hero {
+            margin-bottom: 18px;
         }
-
-        .topbar-stat-pill {
-            font-size: 11.5px;
-            font-weight: 500;
-            padding: 3px 10px;
+        .learn-hero-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .learn-hero h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+        .learn-stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
             border-radius: 999px;
-            background: rgba(56, 189, 248, 0.16);
-            color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--accent-color, #2563eb);
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.22);
             white-space: nowrap;
         }
-
-        .global-search-wrap {
-            flex: 1;
-            min-width: 260px;
-            max-width: 540px;
-            position: relative;
+        [data-theme="dark"] .learn-stat-pill {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.14);
+            border-color: rgba(96, 165, 250, 0.28);
         }
 
-        .global-search-wrap svg {
+        .learn-search-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .learn-search-wrap svg.search-ic {
             position: absolute;
-            left: 13px;
+            left: 14px;
             top: 50%;
             transform: translateY(-50%);
-            width: 16px;
-            height: 16px;
-            color: #94a3b8;
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
             pointer-events: none;
         }
-
-        .global-search-input {
+        .learn-search-input {
             width: 100%;
-            height: 38px;
-            padding: 0 36px 0 38px;
-            border-radius: 10px;
-            border: 1px solid rgba(148, 163, 184, 0.32);
-            background: rgba(255, 255, 255, 0.96);
-            color: #0f172a;
+            height: 46px;
+            padding: 0 42px 0 42px;
+            border-radius: 13px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
             font-family: 'Prompt', sans-serif;
-            font-size: 13px;
+            font-size: 14px;
             outline: none;
-            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-
-        .global-search-input:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+        .learn-search-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
         }
-
-        [data-theme="dark"] .global-search-input {
-            background: rgba(15, 23, 42, 0.9);
-            color: #f8fafc;
-            border-color: rgba(148, 163, 184, 0.3);
-        }
-
-        .global-search-clear {
+        .learn-search-clear {
             position: absolute;
-            right: 8px;
+            right: 10px;
             top: 50%;
             transform: translateY(-50%);
-            width: 22px;
-            height: 22px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             border: none;
-            background: rgba(148, 163, 184, 0.22);
-            color: #475569;
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-main);
             font-size: 14px;
-            line-height: 1;
             cursor: pointer;
             display: none;
             align-items: center;
             justify-content: center;
         }
+        .learn-search-clear.visible { display: inline-flex; }
 
-        .global-search-clear.visible {
-            display: inline-flex;
-        }
-
-        [data-theme="dark"] .global-search-clear {
-            color: #e2e8f0;
-        }
-
-        .topbar-quick-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .quick-chip-label {
-            font-size: 11.5px;
-            color: #94a3b8;
-            margin-right: 2px;
-            white-space: nowrap;
-        }
-
-        .quick-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 11px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            color: #e2e8f0;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 400;
-            white-space: nowrap;
-            transition: all 0.16s ease;
-        }
-
-        .quick-chip:hover {
-            background: rgba(56, 189, 248, 0.18);
-            border-color: rgba(56, 189, 248, 0.45);
-            color: #ffffff;
-        }
-
-        .quick-chip .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #38bdf8;
-            flex-shrink: 0;
-        }
-
-        .quick-chip .dot.yt { background: #f87171; }
-        .quick-chip .dot.el { background: #34d399; }
-        .quick-chip .dot.cert { background: #fbbf24; }
-
-        /* =========================================
-           MAIN WORKSPACE (2-COLUMN: 1-CLICK ACCESS)
-           ========================================= */
-        .workspace-shell {
-            max-width: 1360px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 18px 20px 76px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .workspace-grid {
-            display: grid;
-            grid-template-columns: 252px minmax(0, 1fr);
-            gap: 20px;
-            align-items: start;
-            scroll-margin-top: 76px;
-        }
-
-        /* Left Product Rail (Always visible -> 1-click product switching) */
-        .product-rail {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 10px;
-            position: sticky;
-            top: 78px;
-            max-height: calc(100vh - 96px);
-            overflow-y: auto;
-            scrollbar-width: thin;
-        }
-
-        .rail-header {
+        .sales-note-bar {
+            margin-top: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 4px 8px 8px;
-            margin-bottom: 6px;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 11.5px;
-            font-weight: 600;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12.5px;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
         }
-
-        .rail-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .rail-item-btn {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 5.5px 9px;
-            border: 1px solid transparent;
-            border-radius: 9px;
-            background: transparent;
-            color: var(--text-main);
-            font-family: 'Prompt', sans-serif;
-            font-size: 13px;
-            font-weight: 400;
-            cursor: pointer;
-            text-align: left;
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-        }
-
-        .rail-item-btn:hover {
-            background: var(--search-bg);
-        }
-
-        .rail-item-btn.active {
-            background: rgba(37, 99, 235, 0.1);
-            border-color: rgba(37, 99, 235, 0.3);
-            color: var(--accent-color);
+        .sales-note-bar a {
+            color: var(--accent-color, #2563eb);
+            text-decoration: none;
             font-weight: 500;
         }
+        .sales-note-bar a:hover { text-decoration: underline; }
+        [data-theme="dark"] .sales-note-bar a { color: #93c5fd; }
 
-        [data-theme="dark"] .rail-item-btn.active {
-            background: rgba(59, 130, 246, 0.18);
-            border-color: rgba(96, 165, 250, 0.35);
-            color: #93c5fd;
+        /* ===== MOBILE PRODUCT PICKER BUTTON (hidden on desktop) ===== */
+        .mobile-picker-trigger {
+            display: none;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+            border-radius: 13px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
         }
-
-        .rail-logo {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            background: #ffffff;
-            border: 1px solid rgba(15, 23, 42, 0.08);
+        .mobile-picker-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+        .mobile-picker-left img, .mobile-picker-left .all-ic-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            object-fit: contain;
+            flex-shrink: 0;
+            background: #fff;
+            padding: 2px;
+        }
+        .mobile-picker-left .all-ic-sm {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            padding: 0;
+        }
+        .mobile-picker-name {
+            white-space: nowrap;
             overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mobile-picker-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             flex-shrink: 0;
-            padding: 2px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .mobile-picker-badge {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.14);
+            color: #2563eb;
+            font-weight: 600;
+        }
+        [data-theme="dark"] .mobile-picker-badge {
+            background: rgba(59, 130, 246, 0.22);
+            color: #93c5fd;
         }
 
-        .rail-logo img {
-            width: 112%;
-            height: 112%;
+        /* ===== WORKSPACE GRID ===== */
+        .learn-layout {
+            display: grid;
+            grid-template-columns: 248px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* ===== DESKTOP SIDEBAR ===== */
+        .product-sidebar {
+            position: sticky;
+            top: 84px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px;
+            min-width: 0;
+        }
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 4px 8px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sidebar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .prod-item-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .prod-item-btn:hover {
+            background: rgba(148, 163, 184, 0.12);
+        }
+        .prod-item-btn.active {
+            background: rgba(37, 99, 235, 0.12);
+            border-color: rgba(37, 99, 235, 0.35);
+            color: #2563eb;
+            font-weight: 600;
+        }
+        [data-theme="dark"] .prod-item-btn.active {
+            background: rgba(59, 130, 246, 0.18);
+            border-color: rgba(96, 165, 250, 0.42);
+            color: #93c5fd;
+        }
+        .prod-item-btn img {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
             object-fit: contain;
+            background: #fff;
+            padding: 2px;
+            flex-shrink: 0;
         }
-
-        .rail-logo.all-icon {
-            background: linear-gradient(135deg, #2563eb, #0ea5e9);
-            color: #ffffff;
-            border: none;
+        .prod-item-btn .all-ic {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-
-        .rail-name {
+        .prod-item-label {
             flex: 1;
             min-width: 0;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
-        .rail-count {
-            font-size: 11px;
-            font-weight: 500;
-            padding: 1px 7px;
+        .prod-item-count {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 2px 7px;
             border-radius: 999px;
-            background: var(--search-bg);
+            background: rgba(148, 163, 184, 0.16);
             color: var(--text-muted);
             flex-shrink: 0;
         }
-
-        .rail-item-btn.active .rail-count {
-            background: var(--accent-color);
-            color: #ffffff;
+        .prod-item-btn.active .prod-item-count {
+            background: #2563eb;
+            color: #fff;
         }
 
-        .rail-divider {
-            height: 1px;
-            background: var(--border-color);
-            margin: 6px 4px;
-        }
-
-        /* =========================================
-           RIGHT PANEL: DIRECT RESOURCES WORKSPACE
-           ========================================= */
-        .main-panel {
+        /* ===== MAIN CONTENT COLUMN ===== */
+        .learn-main {
             min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
+            width: 100%;
         }
 
-        .product-strip {
+        /* Selected Product Header */
+        .selected-prod-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 14px 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+            width: 100%;
+            min-width: 0;
         }
-
-        .product-strip-top {
+        .selected-prod-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
         }
-
-        .strip-identity {
+        .selected-prod-info {
             display: flex;
             align-items: center;
-            gap: 13px;
+            gap: 12px;
             min-width: 0;
             flex: 1;
         }
-
-        .strip-logo-box {
-            width: 48px;
-            height: 48px;
+        .selected-prod-logo {
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
-            background: #ffffff;
-            border: 1px solid rgba(15, 23, 42, 0.08);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-            display: flex;
+            object-fit: contain;
+            background: #fff;
+            padding: 4px;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .selected-prod-logo.all-box {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+            color: #fff;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-            padding: 3px;
         }
-
-        .strip-logo-box img {
-            width: 114%;
-            height: 114%;
-            object-fit: contain;
-        }
-
-        .strip-logo-box.all-mode {
-            background: linear-gradient(135deg, #2563eb, #0ea5e9);
-            color: #ffffff;
-            border: none;
-        }
-
-        .strip-text {
+        .selected-prod-text {
             min-width: 0;
             flex: 1;
         }
-
-        .strip-title-row {
+        .selected-prod-name-row {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
         }
-
-        .strip-title {
-            font-size: 19px;
-            font-weight: 600;
+        .selected-prod-name {
             margin: 0;
+            font-size: 18px;
+            font-weight: 700;
             color: var(--text-main);
-            line-height: 1.25;
+            line-height: 1.3;
         }
-
-        .ver-pill {
-            font-size: 11px;
-            font-weight: 500;
-            padding: 2px 9px;
+        .selected-prod-ver {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 2px 8px;
             border-radius: 999px;
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--accent-color);
-            white-space: nowrap;
+            background: rgba(37, 99, 235, 0.12);
+            color: #2563eb;
         }
-
-        [data-theme="dark"] .ver-pill {
-            background: rgba(56, 189, 248, 0.16);
-            color: #7dd3fc;
+        [data-theme="dark"] .selected-prod-ver {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
         }
-
-        .strip-desc {
-            font-size: 12.5px;
+        .selected-prod-desc {
+            margin: 4px 0 0;
+            font-size: 13px;
             color: var(--text-muted);
-            margin: 3px 0 0;
             line-height: 1.45;
-            display: -webkit-box;
-            -webkit-line-clamp: 1;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            overflow-wrap: anywhere;
         }
-
-        .strip-open-product {
+        .btn-open-prod {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 13px;
-            border-radius: 999px;
+            padding: 8px 13px;
+            border-radius: 10px;
             border: 1px solid var(--border-color);
-            background: var(--search-bg);
+            background: transparent;
             color: var(--text-main);
-            text-decoration: none;
-            font-size: 12.5px;
-            font-weight: 500;
-            white-space: nowrap;
-            transition: all 0.16s ease;
-        }
-
-        .strip-open-product:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
-
-        /* 1-Click Category Filter Pills (All 4 Categories Visible by Default) */
-        .cat-filter-bar {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
-            padding-top: 10px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .cat-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            border: 1px solid var(--border-color);
-            background: var(--search-bg);
-            color: var(--text-muted);
             font-family: 'Prompt', sans-serif;
             font-size: 12.5px;
-            font-weight: 400;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-
-        .cat-pill:hover {
-            border-color: var(--accent-color);
-            color: var(--text-main);
-        }
-
-        .cat-pill.active {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            color: #ffffff;
             font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: border-color 0.15s, background 0.15s;
         }
+        .btn-open-prod:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            background: rgba(37, 99, 235, 0.06);
+        }
+        [data-theme="dark"] .btn-open-prod:hover { color: #93c5fd; }
 
-        .cat-pill .pill-cnt {
-            font-size: 11px;
-            padding: 0 6px;
+        /* Category Filter Pills (4 clean buttons, zero horizontal scroll!) */
+        .cat-filter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+        .cat-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            min-width: 0;
+        }
+        .cat-btn:hover {
+            border-color: rgba(37, 99, 235, 0.45);
+            background: rgba(37, 99, 235, 0.06);
+        }
+        .cat-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+            font-weight: 600;
+        }
+        .cat-btn-count {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 1px 7px;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.08);
-            color: inherit;
+            background: rgba(148, 163, 184, 0.18);
+            color: var(--text-muted);
+        }
+        .cat-btn.active .cat-btn-count {
+            background: rgba(255, 255, 255, 0.24);
+            color: #fff;
         }
 
-        [data-theme="dark"] .cat-pill .pill-cnt {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .cat-pill.active .pill-cnt {
-            background: rgba(255, 255, 255, 0.22);
-            color: #ffffff;
-        }
-
-        /* Global Search Banner */
-        .search-result-banner {
+        /* Search Banner */
+        .search-banner {
             display: none;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             flex-wrap: wrap;
-            padding: 10px 15px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
             border-radius: 12px;
-            background: rgba(37, 99, 235, 0.08);
-            border: 1px solid rgba(37, 99, 235, 0.24);
-            font-size: 13px;
-            color: var(--text-main);
-        }
-
-        [data-theme="dark"] .search-result-banner {
-            background: rgba(56, 189, 248, 0.12);
-            border-color: rgba(56, 189, 248, 0.28);
-        }
-
-        .search-result-banner.visible {
-            display: flex;
-        }
-
-        .btn-clear-banner {
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-main);
-            border-radius: 999px;
-            padding: 4px 11px;
-            font-family: 'Prompt', sans-serif;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .btn-clear-banner:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
-
-        /* =========================================
-           RESOURCE SECTIONS & COMPACT 2-COL GRID
-           ========================================= */
-        .category-section {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 15px 16px 16px;
-        }
-
-        .category-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-            padding-bottom: 9px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .category-head-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-
-        .cat-num {
-            width: 24px;
-            height: 24px;
-            border-radius: 7px;
-            background: rgba(37, 99, 235, 0.12);
-            color: var(--accent-color);
-            font-size: 12px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        [data-theme="dark"] .cat-num {
-            background: rgba(56, 189, 248, 0.18);
-            color: #7dd3fc;
-        }
-
-        .category-head h2 {
-            font-size: 15.5px;
-            font-weight: 600;
-            margin: 0;
-            color: var(--text-main);
-        }
-
-        .cat-total-badge {
-            font-size: 11px;
-            font-weight: 500;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: var(--search-bg);
-            color: var(--text-muted);
-        }
-
-        .category-head-sub {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .resource-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        .resource-card {
-            background: var(--primary-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 11px;
-            padding: 11px 13px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-            min-width: 0;
-        }
-
-        .resource-card:hover {
-            border-color: var(--accent-color);
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-        }
-
-        [data-theme="dark"] .resource-card {
-            background: rgba(15, 23, 42, 0.55);
-        }
-
-        .resource-card-main {
-            min-width: 0;
-            flex: 1;
-        }
-
-        .resource-card-top {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 3px;
-        }
-
-        .resource-title-link {
-            font-size: 13.5px;
-            font-weight: 500;
-            color: var(--text-main);
-            text-decoration: none;
-            line-height: 1.35;
-            word-break: break-word;
-            transition: color 0.14s ease;
-        }
-
-        .resource-title-link:hover {
-            color: var(--accent-color);
-            text-decoration: underline;
-        }
-
-        .res-badge {
-            font-size: 10px;
-            font-weight: 500;
-            padding: 1.5px 7px;
-            border-radius: 999px;
             background: rgba(37, 99, 235, 0.1);
-            color: var(--accent-color);
-            white-space: nowrap;
-        }
-
-        .res-badge.prod-tag {
-            background: rgba(15, 23, 42, 0.08);
-            color: var(--text-main);
-        }
-
-        [data-theme="dark"] .res-badge.prod-tag {
-            background: rgba(148, 163, 184, 0.18);
-            color: #e2e8f0;
-        }
-
-        .res-badge.media-yt { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
-        .res-badge.media-fb { background: rgba(24, 119, 242, 0.13); color: #1877f2; }
-        .res-badge.media-line { background: rgba(6, 199, 85, 0.13); color: #059669; }
-        .res-badge.tor-spec { background: rgba(124, 58, 237, 0.12); color: #7c3aed; }
-
-        [data-theme="dark"] .res-badge { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
-        [data-theme="dark"] .res-badge.media-yt { background: rgba(248, 113, 113, 0.18); color: #fca5a5; }
-        [data-theme="dark"] .res-badge.media-fb { background: rgba(96, 165, 250, 0.2); color: #93c5fd; }
-        [data-theme="dark"] .res-badge.media-line { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
-        [data-theme="dark"] .res-badge.tor-spec { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
-
-        .resource-desc {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin: 0;
-            line-height: 1.4;
-            display: -webkit-box;
-            -webkit-line-clamp: 1;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .resource-actions {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-
-        .btn-open-sm {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            padding: 5px 10px;
-            border-radius: 8px;
-            background: var(--accent-color);
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 11.5px;
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            font-size: 13px;
             font-weight: 500;
-            white-space: nowrap;
-            transition: filter 0.14s ease;
         }
-
-        .btn-open-sm:hover {
-            filter: brightness(1.1);
-        }
-
-        .btn-copy-sm {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            padding: 5px 9px;
+        .search-banner.visible { display: flex; }
+        .btn-clear-banner {
+            padding: 5px 11px;
             border-radius: 8px;
-            border: 1px solid var(--border-color);
+            border: 1px solid rgba(37, 99, 235, 0.35);
             background: var(--card-bg);
-            color: var(--text-muted);
+            color: var(--text-main);
             font-family: 'Prompt', sans-serif;
-            font-size: 11.5px;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.14s ease;
-        }
-
-        .btn-copy-sm:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
-
-        .btn-copy-sm.copied {
-            border-color: #10b981;
-            color: #059669;
-            background: rgba(16, 185, 129, 0.12);
-        }
-
-        /* Slim inline empty note when viewing All 4 sections */
-        .empty-inline-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: 1px dashed var(--border-color);
-            font-size: 12.5px;
-            color: var(--text-muted);
-        }
-
-        .empty-inline-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .empty-inline-links a {
-            color: var(--accent-color);
-            text-decoration: none;
-            font-weight: 500;
             font-size: 12px;
+            cursor: pointer;
         }
 
-        .empty-inline-links a:hover {
-            text-decoration: underline;
+        /* Section Group */
+        .res-section {
+            margin-bottom: 18px;
+            width: 100%;
+            min-width: 0;
         }
-
-        .empty-state-box {
-            background: var(--card-bg);
-            border: 1px dashed var(--border-color);
-            border-radius: 14px;
-            padding: 28px 20px;
-            text-align: center;
-        }
-
-        .empty-state-box h3 {
-            font-size: 15px;
-            font-weight: 500;
-            margin: 0 0 6px;
-            color: var(--text-main);
-        }
-
-        .empty-state-box p {
-            font-size: 12.5px;
-            color: var(--text-muted);
-            margin: 0 auto 14px;
-            max-width: 460px;
-        }
-
-        .empty-actions {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        /* =========================================
-           COMPACT OFFICIAL CHANNELS STRIP (BOTTOM)
-           ========================================= */
-        .channels-strip {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .channel-group-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 14px 15px;
-            scroll-margin-top: 78px;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .channel-group-card.anchor-highlight {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
-        }
-
-        .channel-group-head {
+        .res-section-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             margin-bottom: 10px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border-color);
+            padding: 0 2px;
         }
-
-        .channel-group-head h3 {
-            font-size: 14px;
-            font-weight: 600;
-            margin: 0;
+        .res-section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15.5px;
+            font-weight: 700;
             color: var(--text-main);
         }
-
-        .channel-mini-list {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
+        .res-sec-bar {
+            width: 4px;
+            height: 18px;
+            border-radius: 4px;
+            background: #2563eb;
+            flex-shrink: 0;
+        }
+        .res-sec-count {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.16);
+            color: var(--text-muted);
         }
 
-        a.channel-mini-link {
+        /* Resource Card List */
+        .res-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            min-width: 0;
+        }
+        .res-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 8px 10px;
-            border-radius: 9px;
-            background: var(--primary-bg);
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
             border: 1px solid var(--border-color);
-            text-decoration: none;
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            transition: border-color 0.15s, transform 0.15s;
+        }
+        .res-card:hover {
+            border-color: rgba(37, 99, 235, 0.45);
+        }
+        .res-card-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .res-meta-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+        .res-prod-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(148, 163, 184, 0.18);
             color: var(--text-main);
-            transition: border-color 0.15s ease, color 0.15s ease;
         }
-
-        [data-theme="dark"] a.channel-mini-link {
-            background: rgba(15, 23, 42, 0.55);
+        .res-type-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(37, 99, 235, 0.12);
+            color: #2563eb;
         }
+        .res-type-badge.yt { background: rgba(220, 38, 38, 0.13); color: #dc2626; }
+        .res-type-badge.fb { background: rgba(37, 99, 235, 0.13); color: #2563eb; }
+        .res-type-badge.line { background: rgba(5, 150, 105, 0.13); color: #059669; }
+        .res-type-badge.outline { background: rgba(124, 58, 237, 0.13); color: #7c3aed; }
+        [data-theme="dark"] .res-type-badge { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+        [data-theme="dark"] .res-type-badge.yt { background: rgba(248, 113, 113, 0.2); color: #fca5a5; }
+        [data-theme="dark"] .res-type-badge.line { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
+        [data-theme="dark"] .res-type-badge.outline { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
 
-        a.channel-mini-link:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
+        .res-title {
+            margin: 0;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
-
-        .channel-mini-title {
+        .res-desc {
+            margin: 3px 0 0;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .res-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .btn-open-res {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 15px;
+            border-radius: 9px;
+            border: none;
+            background: #2563eb;
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-open-res:hover { background: #1d4ed8; }
+        .btn-copy-res {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
             font-size: 12.5px;
             font-weight: 500;
-            line-height: 1.3;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .btn-copy-res:hover {
+            border-color: #2563eb;
+            background: rgba(37, 99, 235, 0.08);
+        }
+        .btn-copy-res.copied {
+            border-color: #10b981;
+            color: #10b981;
         }
 
-        .channel-mini-sub {
-            font-size: 11px;
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 36px 20px;
+            border-radius: 16px;
+            border: 1px dashed var(--border-color);
+            background: var(--card-bg);
+        }
+        .empty-state h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+        .empty-state p {
+            margin: 0 0 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Official Channels Bottom Section */
+        .official-section {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+        .official-title {
+            margin: 0 0 14px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .official-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .official-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            text-decoration: none;
+            color: var(--text-main);
+            transition: border-color 0.15s, transform 0.15s;
+            min-width: 0;
+        }
+        .official-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-1px);
+        }
+        .official-card-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .official-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .official-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+        .official-card-sub {
+            font-size: 12px;
             color: var(--text-muted);
             margin-top: 2px;
+            line-height: 1.4;
         }
 
-        .channel-mini-arrow {
-            font-size: 13px;
-            color: var(--accent-color);
-            flex-shrink: 0;
+        /* ===== MOBILE PICKER MODAL / BOTTOM SHEET ===== */
+        .picker-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(4px);
+            z-index: 9990;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .picker-backdrop.open { display: flex; }
+        .picker-sheet {
+            width: 100%;
+            max-width: 520px;
+            max-height: 82vh;
+            background: var(--card-bg);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.2s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0.7; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .picker-sheet-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .picker-sheet-head h3 {
+            margin: 0;
+            font-size: 15.5px;
+            font-weight: 700;
+        }
+        .picker-close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-main);
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .picker-grid {
+            padding: 12px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .picker-grid .prod-item-btn {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 12px;
+        }
+        .picker-grid .prod-item-btn.span-full {
+            grid-column: 1 / -1;
         }
 
         /* Toast */
@@ -959,301 +824,213 @@
             position: fixed;
             bottom: 24px;
             left: 50%;
-            transform: translateX(-50%) translateY(16px);
+            transform: translateX(-50%) translateY(20px);
             background: #0f172a;
-            color: #ffffff;
-            font-size: 12.5px;
-            padding: 8px 16px;
+            color: #fff;
+            padding: 10px 18px;
             border-radius: 999px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
             opacity: 0;
             pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
             z-index: 9999;
-            max-width: calc(100vw - 32px);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            transition: all 0.18s ease;
+            max-width: 90vw;
+            text-align: center;
         }
-
         .learn-toast.show {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
 
-        footer {
-            text-align: center;
-            padding: 16px 20px;
-            font-size: 12px;
-            font-weight: 300;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-            background-color: var(--card-bg);
-            margin-top: auto;
-        }
-
-        /* =========================================
-           RESPONSIVE BREAKPOINTS
-           ========================================= */
-        @media (max-width: 1120px) {
-            .resource-grid {
+        /* ===== RESPONSIVE (TABLET & MOBILE) ===== */
+        @media (max-width: 860px) {
+            .learn-layout {
                 grid-template-columns: 1fr;
+                gap: 0;
             }
-            .channels-strip {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 900px) {
-            .workspace-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .product-rail {
-                position: static;
-                max-height: none;
-                padding: 8px;
-                overflow: visible;
-            }
-
-            .rail-header {
-                display: none;
-            }
-
-            .rail-list {
-                flex-direction: row;
-                overflow-x: auto;
-                gap: 6px;
-                padding-bottom: 2px;
-                scrollbar-width: thin;
-            }
-
-            .rail-divider {
-                width: 1px;
-                height: 24px;
-                margin: auto 2px;
-                flex-shrink: 0;
-            }
-
-            .rail-item-btn {
-                width: auto;
-                flex-shrink: 0;
-                padding: 6px 10px;
-                border: 1px solid var(--border-color);
-                background: var(--primary-bg);
-            }
-
-            .rail-name {
-                overflow: visible;
-            }
+            .product-sidebar { display: none; }
+            .mobile-picker-trigger { display: flex; }
         }
 
         @media (max-width: 640px) {
-            .learn-topbar {
-                padding: 12px 12px 10px;
+            .learn-page {
+                padding: 14px 12px 92px;
             }
-            .topbar-title-group h1 {
-                font-size: 17px;
-            }
-            .global-search-wrap {
-                min-width: 100%;
-                max-width: 100%;
-            }
-            .workspace-shell {
-                padding: 12px 12px 32px;
-                gap: 18px;
-            }
-            .product-strip {
-                padding: 12px 13px;
-            }
-            .strip-title {
-                font-size: 16.5px;
-            }
-            .category-section {
-                padding: 12px 12px 13px;
-            }
-            .resource-card {
-                flex-direction: column;
-                align-items: flex-start;
+            .learn-hero h1 { font-size: 20px; }
+            .learn-stat-pill { font-size: 12px; padding: 4px 10px; }
+            .selected-prod-card { padding: 14px; border-radius: 14px; }
+            .selected-prod-top { flex-direction: column; align-items: flex-start; }
+            .btn-open-prod { width: 100%; justify-content: center; }
+
+            /* Clean 2x2 category grid on mobile — ZERO horizontal overflow */
+            .cat-filter-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 8px;
             }
-            .resource-actions {
+            .cat-btn {
+                width: 100%;
+                padding: 9px 8px;
+                font-size: 12.5px;
+                justify-content: space-between;
+            }
+
+            /* Stack card body + full-width action buttons cleanly on mobile */
+            .res-card {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                padding: 13px 14px;
+            }
+            .res-actions {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 8px;
                 width: 100%;
             }
-            .btn-open-sm, .btn-copy-sm {
-                flex: 1;
+            .btn-open-res, .btn-copy-res {
+                height: 40px;
+                font-size: 13px;
+            }
+            .official-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
     <div id="navbar-placeholder"></div>
-
-    <!-- Compact Top Bar: Title + Global Instant Search + 1-Click Official Links -->
-    <header class="learn-topbar">
-        <div class="learn-topbar-inner">
-            <div class="topbar-row-main">
-                <div class="topbar-title-group">
-                    <h1 id="heroTitle">ศูนย์สื่อการเรียนรู้และคอร์สออนไลน์</h1>
-                    <span class="topbar-stat-pill" id="topbarStatPill">13 ซอฟต์แวร์</span>
-                </div>
-                <div class="global-search-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="text" id="learnSearchInput" class="global-search-input" placeholder="ค้นหาข้ามทุกซอฟต์แวร์ เช่น TOR, Course Outline, คู่มือ, YouTube..." autocomplete="off">
-                    <button type="button" id="learnSearchClear" class="global-search-clear" aria-label="ล้างคำค้นหา">&times;</button>
-                </div>
+    <main class="learn-page">
+        <!-- Hero & Instant Search -->
+        <section class="learn-hero">
+            <div class="learn-hero-top">
+                <h1 id="heroTitle">สื่อการเรียนรู้และคอร์สออนไลน์</h1>
+                <span class="learn-stat-pill" id="heroStatPill">13 ซอฟต์แวร์</span>
             </div>
-            <div class="topbar-quick-links">
-                <span class="quick-chip-label" id="quickLabel">ลิงก์ด่วน:</span>
-                <a href="https://www.applicadthai.com/event/" target="_blank" rel="noopener" class="quick-chip">
-                    <span class="dot"></span><span data-i18n="quick_event">ปฏิทินสัมมนา AppliCAD</span>
-                </a>
-                <a href="https://www.youtube.com/@BIMinfo" target="_blank" rel="noopener" class="quick-chip">
-                    <span class="dot yt"></span><span data-i18n="quick_yt">YouTube BIM การช่าง</span>
-                </a>
-                <a href="https://www.applicadthai.com/online-training/e-learning/" target="_blank" rel="noopener" class="quick-chip">
-                    <span class="dot el"></span><span data-i18n="quick_el">AppliCAD e-Learning</span>
-                </a>
-                <a href="about.html#contact" class="quick-chip">
-                    <span class="dot cert"></span><span data-i18n="quick_cert">สอบวัดระดับ &amp; อบรมองค์กร</span>
-                </a>
+            <div class="learn-search-wrap">
+                <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="learnSearchInput" class="learn-search-input" placeholder="ค้นหาคอร์สเรียน, คู่มือ, YouTube, Archicad..." autocomplete="off">
+                <button type="button" id="learnSearchClear" class="learn-search-clear" aria-label="ล้างคำค้นหา">✕</button>
             </div>
-        </div>
-    </header>
+            <div class="sales-note-bar">
+                <span id="salesNoteText">เอกสาร TOR, สเปกเครื่อง, โบรชัวร์ และตารางเทียบคู่แข่ง ย้ายไปรวมไว้ในแท็บ "เอกสารฝ่ายขาย" ของแต่ละสินค้าแล้วค่ะ</span>
+                <a href="index.html" id="salesNoteLink">ไปเลือกสินค้า →</a>
+            </div>
+        </section>
 
-    <!-- Single-Screen Workspace (No Intermediate Landing Grid) -->
-    <div class="workspace-shell">
-        <div class="workspace-grid" id="online-courses">
-            <!-- Left Sidebar: 1-Click Product Switcher -->
-            <aside class="product-rail" aria-label="เลือกซอฟต์แวร์">
-                <div class="rail-header">
-                    <span id="railHeaderLabel">เลือกซอฟต์แวร์ (1 คลิก)</span>
+        <!-- Mobile Product Picker Trigger -->
+        <button type="button" id="mobilePickerBtn" class="mobile-picker-trigger" aria-haspopup="dialog">
+            <span class="mobile-picker-left" id="mobilePickerLeft"></span>
+            <span class="mobile-picker-right">
+                <span class="mobile-picker-badge" id="mobilePickerCount">0</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+        </button>
+
+        <!-- Main Workspace -->
+        <div class="learn-layout" id="online-courses">
+            <!-- Desktop Sidebar -->
+            <aside class="product-sidebar" aria-label="เลือกซอฟต์แวร์">
+                <div class="sidebar-title">
+                    <span id="railHeaderLabel">เลือกซอฟต์แวร์</span>
                     <span id="railProdCount">13</span>
                 </div>
-                <ul class="rail-list" id="productRailList"></ul>
+                <div class="sidebar-list" id="productRailList"></div>
             </aside>
 
-            <!-- Right Panel: Instant 4-Category Content -->
-            <main class="main-panel">
-                <div class="product-strip" id="productStrip">
-                    <div class="product-strip-top">
-                        <div class="strip-identity">
-                            <div class="strip-logo-box" id="stripLogoBox">
-                                <img id="stripLogoImg" src="" alt="">
-                            </div>
-                            <div class="strip-text">
-                                <div class="strip-title-row">
-                                    <h2 class="strip-title" id="stripTitle">Archicad</h2>
-                                    <span class="ver-pill" id="stripVerPill" style="display:none"></span>
-                                </div>
-                                <p class="strip-desc" id="stripDesc"></p>
-                            </div>
-                        </div>
-                        <a id="stripOpenProductLink" href="#" class="strip-open-product">
-                            <span id="stripOpenProductLabel">เปิดหน้าสินค้า</span>
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        </a>
+            <!-- Content Area -->
+            <section class="learn-main">
+                <!-- Selected Product Summary + 4 Clean Category Filters -->
+                <div class="selected-prod-card">
+                    <div class="selected-prod-top">
+                        <div class="selected-prod-info" id="selectedProdInfo"></div>
+                        <a href="index.html" class="btn-open-prod" id="btnOpenProd" style="display:none;"></a>
                     </div>
-                    <div class="cat-filter-bar" id="catFilterBar" role="tablist"></div>
+                    <div class="cat-filter-grid" id="catFilterBar" role="tablist"></div>
                 </div>
 
-                <div class="search-result-banner" id="searchResultBanner">
+                <!-- Search Active Banner -->
+                <div class="search-banner" id="searchBanner">
                     <span id="searchBannerText"></span>
                     <button type="button" class="btn-clear-banner" id="btnClearSearchBanner">ล้างคำค้นหา</button>
                 </div>
 
+                <!-- Dynamic Resource List -->
                 <div id="workspaceContent"></div>
-            </main>
+            </section>
         </div>
 
-        <!-- Compact Official Training & Channels Strip (Preserves Navbar Anchors) -->
-        <section class="channels-strip" aria-label="ศูนย์อบรมและช่องทางทางการ">
-            <div class="channel-group-card" id="applicad-training">
-                <div class="channel-group-head">
-                    <h3 id="secApplicadTitle">ศูนย์อบรมและสัมมนา AppliCAD AEC</h3>
-                    <span class="cat-total-badge">Official</span>
-                </div>
-                <div class="channel-mini-list">
-                    <a href="https://www.applicadthai.com/event/" target="_blank" rel="noopener" class="channel-mini-link">
+        <!-- Official AppliCAD & BIM การช่าง Channels -->
+        <section class="official-section" id="bim-kanchang">
+            <h2 class="official-title" id="officialTitle">
+                <span class="res-sec-bar"></span>
+                <span>ช่องทางการเรียนรู้ทางการ (AppliCAD & BIM การช่าง)</span>
+            </h2>
+            <div class="official-grid" id="e-learning">
+                <a class="official-card" href="https://www.applicadthai.com/event/" target="_blank" rel="noopener">
+                    <div class="official-card-left">
+                        <span class="official-dot" style="background:#3b82f6;"></span>
                         <div>
-                            <div class="channel-mini-title" data-i18n="card_event_title">ปฏิทินงานสัมมนาและเวิร์กช็อป</div>
-                            <div class="channel-mini-sub" data-i18n="card_event_sub">ตารางอบรม On-site และ Online ประจำเดือน</div>
+                            <div class="official-card-title" data-i18n="card_event_title">ปฏิทินงานสัมมนาและเวิร์กช็อป</div>
+                            <div class="official-card-sub" data-i18n="card_event_sub">ตารางอบรม On-site และ Online ประจำเดือนจาก AppliCAD</div>
                         </div>
-                        <span class="channel-mini-arrow">&rarr;</span>
-                    </a>
-                    <a href="https://www.applicadthai.com/construction/" target="_blank" rel="noopener" class="channel-mini-link">
+                    </div>
+                    <span>↗</span>
+                </a>
+                <a class="official-card" href="https://www.youtube.com/@BIMinfo" target="_blank" rel="noopener">
+                    <div class="official-card-left">
+                        <span class="official-dot" style="background:#ef4444;"></span>
                         <div>
-                            <div class="channel-mini-title" data-i18n="card_aec_title">โซลูชันด้านการก่อสร้างและสถาปัตย์</div>
-                            <div class="channel-mini-sub" data-i18n="card_aec_sub">แนวทาง BIM สำหรับออกแบบ โครงสร้าง และบริหารงาน</div>
+                            <div class="official-card-title" data-i18n="card_yt_title">ช่อง YouTube BIM การช่าง</div>
+                            <div class="official-card-sub" data-i18n="card_yt_sub">วิดีโอสอนขึ้นโมเดล Archicad, เขียนแบบ และถอดปริมาณ BOQ</div>
                         </div>
-                        <span class="channel-mini-arrow">&rarr;</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="channel-group-card" id="bim-karnchang-channel">
-                <div class="channel-group-head">
-                    <h3 id="secBimTitle">วิดีโอสอนจาก BIM การช่าง</h3>
-                    <span class="cat-total-badge">YouTube</span>
-                </div>
-                <div class="channel-mini-list">
-                    <a href="https://www.youtube.com/@BIMinfo" target="_blank" rel="noopener" class="channel-mini-link">
+                    </div>
+                    <span>↗</span>
+                </a>
+                <a class="official-card" href="https://www.applicadthai.com/online-training/e-learning/" target="_blank" rel="noopener">
+                    <div class="official-card-left">
+                        <span class="official-dot" style="background:#10b981;"></span>
                         <div>
-                            <div class="channel-mini-title" data-i18n="card_yt_title">ช่อง YouTube BIM การช่าง</div>
-                            <div class="channel-mini-sub" data-i18n="card_yt_sub">สอนขึ้นโมเดล Archicad เขียนแบบ และถอดปริมาณ BOQ</div>
+                            <div class="official-card-title" data-i18n="card_el_title">คลังบทเรียน AppliCAD e-Learning</div>
+                            <div class="official-card-sub" data-i18n="card_el_sub">เรียนออนไลน์ได้ทุกที่พร้อมแบบฝึกหัดและใบประกาศนียบัตร</div>
                         </div>
-                        <span class="channel-mini-arrow">&rarr;</span>
-                    </a>
-                    <a href="https://www.youtube.com/@BIMinfo/videos" target="_blank" rel="noopener" class="channel-mini-link">
+                    </div>
+                    <span>↗</span>
+                </a>
+                <a class="official-card" href="https://www.applicadthai.com/construction/" target="_blank" rel="noopener">
+                    <div class="official-card-left">
+                        <span class="official-dot" style="background:#f59e0b;"></span>
                         <div>
-                            <div class="channel-mini-title" data-i18n="card_clip_title">วิดีโอสอนย้อนหลังและคลิปรวมเทคนิค</div>
-                            <div class="channel-mini-sub" data-i18n="card_clip_sub">คลิปแก้ปัญหาไฟล์งาน จัดตารางแบบ และจัดการโมเดลใหญ่</div>
+                            <div class="official-card-title" data-i18n="card_cert_title">สอบวัดระดับ & อบรมองค์กร</div>
+                            <div class="official-card-sub" data-i18n="card_cert_sub">โซลูชันก่อสร้าง สถาปัตย์ และจัดหลักสูตรอบรมเฉพาะองค์กร</div>
                         </div>
-                        <span class="channel-mini-arrow">&rarr;</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="channel-group-card" id="certifications">
-                <div class="channel-group-head">
-                    <h3 id="secCertTitle">เรียนออนไลน์และสอบรับรอง</h3>
-                    <span class="cat-total-badge">e-Learning</span>
-                </div>
-                <div class="channel-mini-list">
-                    <a href="https://www.applicadthai.com/online-training/e-learning/" target="_blank" rel="noopener" class="channel-mini-link">
-                        <div>
-                            <div class="channel-mini-title" data-i18n="card_el_title">คลังบทเรียน AppliCAD e-Learning</div>
-                            <div class="channel-mini-sub" data-i18n="card_el_sub">เรียนออนไลน์ทุกที่พร้อมแบบฝึกหัดและใบประกาศนียบัตร</div>
-                        </div>
-                        <span class="channel-mini-arrow">&rarr;</span>
-                    </a>
-                    <a href="about.html#contact" class="channel-mini-link">
-                        <div>
-                            <div class="channel-mini-title" data-i18n="card_cert_title">สอบวัดระดับ ใบรับรอง &amp; อบรมองค์กร</div>
-                            <div class="channel-mini-sub" data-i18n="card_cert_sub">ขอ Course Outline สำหรับจัดซื้อหรือจัดหลักสูตรองค์กร</div>
-                        </div>
-                        <span class="channel-mini-arrow">&rarr;</span>
-                    </a>
-                </div>
+                    </div>
+                    <span>↗</span>
+                </a>
             </div>
         </section>
+    </main>
+
+    <!-- Mobile Product Picker Sheet -->
+    <div class="picker-backdrop" id="pickerBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+        <div class="picker-sheet">
+            <div class="picker-sheet-head">
+                <h3 id="pickerTitle">เลือกซอฟต์แวร์</h3>
+                <button type="button" class="picker-close-btn" id="pickerCloseBtn" aria-label="ปิด">✕</button>
+            </div>
+            <div class="picker-grid" id="mobilePickerGrid"></div>
+        </div>
     </div>
 
-    <div id="learnToast" class="learn-toast" role="status" aria-live="polite"></div>
-
-    <footer>
-        Copyright &copy; 2026 CI3D Support. All rights reserved.
-    </footer>
+    <div class="learn-toast" id="learnToast"></div>
 
     <script src="ai-client.js?v=20261216_v19"></script>
-    <script src="cms-catalog.js?v=20261221_v21"></script>
+    <script src="cms-catalog.js?v=20261223_v23"></script>
     <script src="cms-overrides.js?v=20261216_v19"></script>
     <script src="navbar.js?v=20261216_v19"></script>
-    <script>
-        renderNavbar('./');
-    </script>
-
+    <script>if (typeof renderNavbar === "function") renderNavbar("./");</script>
     <script>
     (function() {
         const PRODUCT_ORDER = [
@@ -1262,130 +1039,91 @@
             'bluebeam', 'foxit-tools', 'sketchup', 'matterport', 'utilities'
         ];
 
-        const CAT_KEYS = ['outline', 'tor', 'manuals', 'media'];
+        // Pure Learning Categories only (TOR / Specs / Compare / Brochures moved to each product's Sales Documents tab)
+        const CAT_KEYS = ['outline', 'manuals', 'media'];
 
         const I18N = {
             th: {
                 pageTitle: 'สื่อการเรียนรู้ & คอร์สออนไลน์ — CI-3D TOOLS',
-                heroTitle: 'ศูนย์สื่อการเรียนรู้และคอร์สออนไลน์',
+                heroTitle: 'สื่อการเรียนรู้และคอร์สออนไลน์',
                 statPill: (p, n) => `${p} ซอฟต์แวร์ · ${n} รายการ`,
-                searchPlaceholder: 'ค้นหาข้ามทุกซอฟต์แวร์ เช่น TOR, Course Outline, คู่มือ, YouTube...',
-                quickLabel: 'ลิงก์ด่วน:',
-                quick_event: 'ปฏิทินสัมมนา AppliCAD',
-                quick_yt: 'YouTube BIM การช่าง',
-                quick_el: 'AppliCAD e-Learning',
-                quick_cert: 'สอบวัดระดับ & อบรมองค์กร',
-                railHeader: 'เลือกซอฟต์แวร์ (1 คลิก)',
+                searchPlaceholder: 'ค้นหาคอร์สเรียน, คู่มือ, YouTube, Archicad...',
+                salesNote: 'เอกสาร TOR, สเปกเครื่อง, โบรชัวร์ และตารางเทียบคู่แข่ง อยู่ในแท็บ "เอกสารฝ่ายขาย" ของแต่ละสินค้าค่ะ',
+                salesNoteLink: 'ไปเลือกสินค้า →',
+                railHeader: 'เลือกซอฟต์แวร์',
                 allProductsName: 'รวมทุกซอฟต์แวร์',
-                allProductsDesc: 'แสดงคอร์ส Outline, เอกสาร TOR, คู่มือ และวิดีโอจากทุกซอฟต์แวร์ในหน้าเดียว (กรองตามหมวดได้ทันที)',
-                allCatLabel: 'ทั้งหมด (ครบ 4 หมวด)',
-                openProdBtn: (name) => `เปิดหน้าสินค้า ${name}`,
-                openBtn: 'เปิด',
+                allProductsDesc: 'รวมคอร์สเรียน, คู่มือใช้งาน และวิดีโอสอนจากทุกซอฟต์แวร์ไว้ในหน้าเดียว',
+                allCatLabel: 'ทั้งหมด',
+                openProdBtn: (name) => `หน้าสินค้า & เอกสารขาย ${name} ↗`,
+                openBtn: 'เปิดดู',
                 copyBtn: 'คัดลอก',
                 copiedBtn: 'คัดลอกแล้ว',
                 copiedToast: (t) => `คัดลอกลิงก์ "${t}" แล้ว`,
                 clearSearch: 'ล้างคำค้นหา',
-                searchSummary: (q, n) => `ผลการค้นหา "${q}" ข้ามทุกซอฟต์แวร์: พบ ${n} รายการ`,
-                noSearchResult: (q) => `ไม่พบรายการที่ตรงกับ "${q}"`,
-                noSearchHint: 'ลองค้นด้วยชื่อซอฟต์แวร์ (เช่น Archicad, GstarCAD, Prota) หรือคำว่า TOR, คู่มือ, YouTube',
-                inlineEmpty: 'ยังไม่มีรายการในหมวดนี้',
-                emptyTitle: (tabLabel, prodName) => `ยังไม่มีข้อมูลในหมวด "${tabLabel}" สำหรับ ${prodName}`,
-                emptyDesc: 'สามารถส่งลิงก์คอร์ส Outline, เอกสาร TOR หรือช่องวิดีโอให้ทีมอัปเดตเพิ่มได้ หรือดูเพิ่มเติมที่หน้าสินค้าและ AppliCAD e-Learning ค่ะ',
-                emptyOpenProd: 'ดูหน้าสินค้าทั้งหมด',
-                emptyOpenEL: 'เปิด AppliCAD e-Learning',
-                secApplicadTitle: 'ศูนย์อบรมและสัมมนา AppliCAD AEC',
-                secBimTitle: 'วิดีโอสอนจาก BIM การช่าง',
-                secCertTitle: 'เรียนออนไลน์และสอบรับรอง',
+                searchSummary: (q, n) => `ผลค้นหา "${q}" พบ ${n} รายการ`,
+                noSearchResult: (q) => `ไม่พบสื่อการเรียนรู้ที่ตรงกับ "${q}"`,
+                noSearchHint: 'ลองค้นด้วยชื่อซอฟต์แวร์ เช่น Archicad, Solibri, Prota, GstarCAD หรือคำว่า คู่มือ, YouTube',
+                emptyTitle: (tabLabel, prodName) => `ยังไม่มีรายการในหมวด "${tabLabel}" สำหรับ ${prodName}`,
+                emptyDesc: 'สามารถเลือกดูหมวดอื่น หรือเปิดหน้าสินค้าเพื่อดูเอกสารฝ่ายขายเพิ่มเติมได้ค่ะ',
+                officialTitle: 'ช่องทางการเรียนรู้ทางการ (AppliCAD & BIM การช่าง)',
                 card_event_title: 'ปฏิทินงานสัมมนาและเวิร์กช็อป',
-                card_event_sub: 'ตารางอบรม On-site และ Online ประจำเดือน',
-                card_aec_title: 'โซลูชันด้านการก่อสร้างและสถาปัตย์',
-                card_aec_sub: 'แนวทาง BIM สำหรับออกแบบ โครงสร้าง และบริหารงาน',
+                card_event_sub: 'ตารางอบรม On-site และ Online ประจำเดือนจาก AppliCAD',
                 card_yt_title: 'ช่อง YouTube BIM การช่าง',
-                card_yt_sub: 'สอนขึ้นโมเดล Archicad เขียนแบบ และถอดปริมาณ BOQ',
-                card_clip_title: 'วิดีโอสอนย้อนหลังและคลิปรวมเทคนิค',
-                card_clip_sub: 'คลิปแก้ปัญหาไฟล์งาน จัดตารางแบบ และจัดการโมเดลใหญ่',
+                card_yt_sub: 'วิดีโอสอนขึ้นโมเดล Archicad, เขียนแบบ และถอดปริมาณ BOQ',
                 card_el_title: 'คลังบทเรียน AppliCAD e-Learning',
-                card_el_sub: 'เรียนออนไลน์ทุกที่พร้อมแบบฝึกหัดและใบประกาศนียบัตร',
-                card_cert_title: 'สอบวัดระดับ ใบรับรอง & อบรมองค์กร',
-                card_cert_sub: 'ขอ Course Outline สำหรับจัดซื้อหรือจัดหลักสูตรองค์กร',
+                card_el_sub: 'เรียนออนไลน์ได้ทุกที่พร้อมแบบฝึกหัดและใบประกาศนียบัตร',
+                card_cert_title: 'สอบวัดระดับ & อบรมองค์กร',
+                card_cert_sub: 'โซลูชันก่อสร้าง สถาปัตย์ และจัดหลักสูตรอบรมเฉพาะองค์กร',
                 tabs: {
-                    outline: { num: '1', label: 'คอร์ส Outline', sub: 'โครงสร้างหลักสูตร แบบฝึกหัด Hands-on และ e-Learning' },
-                    tor: { num: '2', label: 'TOR / เอกสารรายการ', sub: 'สเปกเครื่อง Datasheet ตารางเปรียบเทียบ และเอกสารประกอบ TOR' },
-                    manuals: { num: '3', label: 'คู่มือการใช้งาน', sub: 'คู่มือติดตั้ง การจัดการ License คู่มือใช้งาน และศูนย์ช่วยเหลือ' },
-                    media: { num: '4', label: 'วิดีโอ & สื่อออนไลน์', sub: 'ช่อง YouTube, Playlist สอนใช้งาน, Facebook และช่องทางออนไลน์' }
+                    outline: { label: 'คอร์ส & Outline', badge: 'คอร์สเรียน' },
+                    manuals: { label: 'คู่มือใช้งาน', badge: 'คู่มือ' },
+                    media: { label: 'วิดีโอ & สื่อ', badge: 'วิดีโอ' }
                 }
             },
             en: {
                 pageTitle: 'Learn & Online Courses — CI-3D TOOLS',
-                heroTitle: 'Learn & Online Courses Hub',
+                heroTitle: 'Learn & Online Courses',
                 statPill: (p, n) => `${p} Products · ${n} Items`,
-                searchPlaceholder: 'Search across all products (TOR, Course Outline, manuals, YouTube...)',
-                quickLabel: 'Quick links:',
-                quick_event: 'AppliCAD Seminars',
-                quick_yt: 'BIM Kanchang YouTube',
-                quick_el: 'AppliCAD e-Learning',
-                quick_cert: 'Certification & Training',
-                railHeader: 'Products (1-Click)',
+                searchPlaceholder: 'Search courses, manuals, YouTube, Archicad...',
+                salesNote: 'TOR, Hardware Specs, Brochures, and Competitor PDFs are located in each product\'s "Sales Materials" tab.',
+                salesNoteLink: 'Browse Products →',
+                railHeader: 'Select Product',
                 allProductsName: 'All Products',
-                allProductsDesc: 'View Course Outlines, TOR & Specs, Manuals, and Online Videos across all 13 products in one workspace.',
-                allCatLabel: 'All (4 Categories)',
-                openProdBtn: (name) => `${name} Product Page`,
+                allProductsDesc: 'Browse Course Outlines, User Manuals, and Online Videos across all 13 products.',
+                allCatLabel: 'All',
+                openProdBtn: (name) => `${name} Page & Sales Docs ↗`,
                 openBtn: 'Open',
                 copyBtn: 'Copy',
                 copiedBtn: 'Copied',
                 copiedToast: (t) => `Copied link for "${t}"`,
-                clearSearch: 'Clear search',
-                searchSummary: (q, n) => `Global search for "${q}": ${n} matching items`,
-                noSearchResult: (q) => `No resources matched "${q}"`,
-                noSearchHint: 'Try a product name (Archicad, GstarCAD, Prota) or keywords like TOR, manual, or YouTube.',
-                inlineEmpty: 'No items in this category yet',
-                emptyTitle: (tabLabel, prodName) => `No "${tabLabel}" items yet for ${prodName}`,
-                emptyDesc: 'Share a Course Outline, TOR document, or video link with the team to add here, or explore the product page and e-Learning portal.',
-                emptyOpenProd: 'Open Product Page',
-                emptyOpenEL: 'Open AppliCAD e-Learning',
-                secApplicadTitle: 'AppliCAD AEC Training',
-                secBimTitle: 'BIM Kanchang Videos',
-                secCertTitle: 'e-Learning & Certification',
+                clearSearch: 'Clear',
+                searchSummary: (q, n) => `Search "${q}": ${n} items found`,
+                noSearchResult: (q) => `No learning items matched "${q}"`,
+                noSearchHint: 'Try searching by product name (Archicad, Solibri, Prota, GstarCAD) or keywords like Manual, YouTube.',
+                emptyTitle: (tabLabel, prodName) => `No items in "${tabLabel}" for ${prodName}`,
+                emptyDesc: 'Switch to another category or open the product page for Sales Materials.',
+                officialTitle: 'Official Learning Channels (AppliCAD & BIM Kanchang)',
                 card_event_title: 'Seminars & Workshops Calendar',
-                card_event_sub: 'Monthly on-site and online BIM/CAD sessions',
-                card_aec_title: 'AEC & Construction Solutions',
-                card_aec_sub: 'Practical BIM workflows for design and engineering',
+                card_event_sub: 'Monthly On-site and Online training sessions by AppliCAD',
                 card_yt_title: 'BIM Kanchang YouTube Channel',
-                card_yt_sub: 'Hands-on Archicad modeling, detailing, and BOQ',
-                card_clip_title: 'Recorded Tutorials & Tips',
-                card_clip_sub: 'Troubleshooting, schedules, and large model workflows',
-                card_el_title: 'AppliCAD e-Learning Portal',
-                card_el_sub: 'Self-paced online lessons with exercises and certificates',
+                card_yt_sub: 'Archicad modeling tutorials, drafting tips, and BOQ workflows',
+                card_el_title: 'AppliCAD e-Learning Hub',
+                card_el_sub: 'Self-paced online lessons with hands-on exercises & certificates',
                 card_cert_title: 'Certification & Corporate Training',
-                card_cert_sub: 'Request official Course Outlines or custom team training',
+                card_cert_sub: 'AEC solutions and custom training courses for teams',
                 tabs: {
-                    outline: { num: '1', label: 'Course Outline', sub: 'Training outlines, hands-on labs, and e-Learning modules' },
-                    tor: { num: '2', label: 'TOR & Spec Docs', sub: 'System specs, datasheets, comparisons, and TOR references' },
-                    manuals: { num: '3', label: 'Software Manuals', sub: 'Installation guides, licensing manuals, and help centers' },
-                    media: { num: '4', label: 'Videos & Media', sub: 'YouTube channels, tutorial playlists, Facebook, and blogs' }
+                    outline: { label: 'Courses & Outline', badge: 'Course' },
+                    manuals: { label: 'User Manuals', badge: 'Manual' },
+                    media: { label: 'Videos & Media', badge: 'Video' }
                 }
             }
         };
 
-        let currentLang = (localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
-        let activeSlug = 'archicad'; // default directly to first product (or 'all' / ?product=...)
-        let activeCat = 'all';       // default to ALL 4 sections visible -> 0 tab clicks!
+        let currentLang = (localStorage.getItem('ci3d_lang') === 'en') ? 'en' : 'th';
+        let activeSlug = 'all';
+        let activeCat = 'all';
         let globalQuery = '';
         let toastTimer = null;
-
-        function getCatalogProducts() {
-            const baseMap = (window.CI3D_LIVE_CATALOG && window.CI3D_LIVE_CATALOG.products) || {};
-            const ovMap = (window.CI3D_ADMIN_OVERRIDES && window.CI3D_ADMIN_OVERRIDES.products) || {};
-            const ordered = [];
-            const seen = new Set();
-            PRODUCT_ORDER.forEach(slug => {
-                if (baseMap[slug]) { ordered.push(slug); seen.add(slug); }
-            });
-            Object.keys(baseMap).forEach(slug => {
-                if (!seen.has(slug)) ordered.push(slug);
-            });
-            return { baseMap, ovMap, ordered };
-        }
 
         function escHtml(s) {
             return String(s || '')
@@ -1395,43 +1133,14 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function showToast(msg) {
-            const el = document.getElementById('learnToast');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
-        }
-
-        async function copyWithTitle(title, url, btnEl) {
-            const text = `${String(title || '').trim()}\n${String(url || '').trim()}`;
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(text);
-                } else {
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                }
-                const tr = I18N[currentLang];
-                showToast(tr.copiedToast(title));
-                if (btnEl) {
-                    btnEl.classList.add('copied');
-                    btnEl.textContent = tr.copiedBtn;
-                    setTimeout(() => {
-                        btnEl.classList.remove('copied');
-                        btnEl.textContent = I18N[currentLang].copyBtn;
-                    }, 1500);
-                }
-            } catch {
-                showToast(url);
-            }
+        function getCatalogProducts() {
+            const baseMap = (window.CI3D_LIVE_CATALOG && window.CI3D_LIVE_CATALOG.products) || {};
+            const ovMap = (window.CI3D_ADMIN_OVERRIDES && window.CI3D_ADMIN_OVERRIDES.products) || {};
+            const ordered = [];
+            const seen = new Set();
+            PRODUCT_ORDER.forEach(slug => { if (baseMap[slug]) { ordered.push(slug); seen.add(slug); } });
+            Object.keys(baseMap).forEach(slug => { if (!seen.has(slug)) ordered.push(slug); });
+            return { baseMap, ovMap, ordered };
         }
 
         function getProductMeta(slug, lang) {
@@ -1463,12 +1172,11 @@
             const salesGroups = (ovL.sales && ovL.sales.groups) || (baseL.sales && baseL.sales.groups) || [];
 
             const outline = [];
-            const tor = [];
             const manuals = [];
             const media = [];
             const seen = new Set();
 
-            function addUnique(bucket, item, badge, badgeClass, subGroup) {
+            function addUnique(bucket, item, badge, badgeClass) {
                 const url = String(item.url || '').trim();
                 const title = String(item.title || '').trim();
                 if (!url || !title) return;
@@ -1476,24 +1184,12 @@
                 if (seen.has(key)) return;
                 seen.add(key);
                 bucket.push({
-                    slug,
-                    prodName,
-                    title,
+                    slug, prodName, title,
                     desc: String(item.desc || '').trim(),
                     url,
                     badge: badge || '',
-                    badgeClass: badgeClass || '',
-                    subGroup: subGroup || ''
+                    badgeClass: badgeClass || ''
                 });
-            }
-
-            const learnOv = (window.CI3D_ADMIN_OVERRIDES && window.CI3D_ADMIN_OVERRIDES.learn && window.CI3D_ADMIN_OVERRIDES.learn[slug]) || null;
-            if (learnOv) {
-                const lObj = learnOv[lang] || learnOv.th || learnOv;
-                (lObj.outline || []).forEach(it => addUnique(outline, it, 'Course Outline', ''));
-                (lObj.tor || []).forEach(it => addUnique(tor, it, 'TOR / Spec', 'tor-spec', 'spec'));
-                (lObj.manuals || []).forEach(it => addUnique(manuals, it, 'Manual', ''));
-                (lObj.media || []).forEach(it => addUnique(media, it, it.badge || 'Media', it.badgeClass || ''));
             }
 
             function isMediaItem(it) {
@@ -1517,467 +1213,379 @@
                 return /quick reference|คีย์ลัด/.test(t);
             }
 
+            // From salesGroups: ONLY pull Course Outlines and Quick Reference manuals (NO TOR, Specs, Brochures, or Compare PDFs)
             salesGroups.forEach(g => {
                 (g.items || []).forEach(it => {
                     if (isQuickRefManual(it)) {
                         addUnique(manuals, it, lang === 'en' ? 'Quick Ref' : 'คีย์ลัด', '');
                     } else if (isOutlineItem(it)) {
-                        addUnique(outline, it, 'Course Outline', '');
-                    } else {
-                        const t = (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase();
-                        if (/tor|spec|hardware|requirements|datasheet|data sheet|product sheet|license terms/.test(t)) {
-                            addUnique(tor, it, 'TOR / Spec', 'tor-spec', 'spec');
-                        } else if (/compare|เปรียบเทียบ|what's new|plans|pricing|subscription/.test(t)) {
-                            addUnique(tor, it, 'Compare & Plans', '', 'compare');
-                        } else {
-                            addUnique(tor, it, 'Brochure', '', 'brochure');
-                        }
+                        addUnique(outline, it, 'Course Outline', 'outline');
                     }
                 });
             });
 
+            // From docsGroups: pull Manuals, Videos/Media, and Course/Lab materials (skip pure System Spec / TOR)
             docsGroups.forEach(g => {
                 const gLabel = g.tabLabel || g.title || (lang === 'en' ? 'Manual' : 'คู่มือ');
                 (g.items || []).forEach(it => {
                     const u = String(it.url || '').toLowerCase();
                     const t = (String(it.title || '') + ' ' + String(it.desc || '')).toLowerCase();
                     if (isMediaItem(it)) {
-                        let mBadge = 'Video';
-                        let mCls = '';
-                        if (u.includes('playlist')) { mBadge = 'YouTube Playlist'; mCls = 'media-yt'; }
-                        else if (u.includes('youtube.com') || u.includes('youtu.be')) { mBadge = 'YouTube'; mCls = 'media-yt'; }
-                        else if (u.includes('facebook.com')) { mBadge = 'Facebook'; mCls = 'media-fb'; }
-                        else if (u.includes('lin.ee')) { mBadge = 'LINE'; mCls = 'media-line'; }
+                        let mBadge = 'Video', mCls = '';
+                        if (u.includes('playlist')) { mBadge = 'YouTube Playlist'; mCls = 'yt'; }
+                        else if (u.includes('youtube.com') || u.includes('youtu\.be')) { mBadge = 'YouTube'; mCls = 'yt'; }
+                        else if (u.includes('facebook.com')) { mBadge = 'Facebook'; mCls = 'fb'; }
+                        else if (u.includes('lin.ee')) { mBadge = 'LINE'; mCls = 'line'; }
                         else if (u.includes('community') || u.includes('society')) { mBadge = 'Community'; }
                         else if (u.includes('/blog')) { mBadge = 'Blog'; }
                         addUnique(media, it, mBadge, mCls);
                     } else if (isOutlineItem(it)) {
-                        addUnique(outline, it, lang === 'en' ? 'Course & Lab' : 'คอร์ส & แบบฝึกหัด', '');
+                        addUnique(outline, it, lang === 'en' ? 'Course & Lab' : 'คอร์ส & แบบฝึกหัด', 'outline');
                     } else if (/system spec|system requirements|สเปกเครื่อง/.test(t) && !/คู่มือ|guide|docs|help center|support center/.test(t)) {
-                        addUnique(tor, it, 'System Spec', 'tor-spec', 'spec');
+                        // Skip TOR/System Spec — lives in Sales Documents
                     } else {
                         addUnique(manuals, it, gLabel, '');
                     }
                 });
             });
 
-            // Sort TOR so spec -> compare -> brochure
-            const torOrder = { spec: 0, compare: 1, brochure: 2 };
-            tor.sort((a, b) => (torOrder[a.subGroup] ?? 9) - (torOrder[b.subGroup] ?? 9));
-
-            return { outline, tor, manuals, media };
+            return { outline, manuals, media };
         }
 
         function getAllResources(lang) {
             const { ordered } = getCatalogProducts();
-            const combined = { outline: [], tor: [], manuals: [], media: [] };
-            let grandTotal = 0;
-            const perProduct = {};
-
+            const combined = { outline: [], manuals: [], media: [] };
             ordered.forEach(slug => {
                 const r = classifyProductResources(slug, lang);
-                perProduct[slug] = r;
-                CAT_KEYS.forEach(k => {
-                    combined[k].push(...r[k]);
-                    grandTotal += r[k].length;
-                });
+                CAT_KEYS.forEach(k => combined[k].push(...r[k]));
             });
-
-            return { ordered, perProduct, combined, grandTotal };
+            return combined;
         }
 
-        function renderResourceCard(it, tr, showProductTag) {
-            return `
-                <div class="resource-card">
-                    <div class="resource-card-main">
-                        <div class="resource-card-top">
-                            ${showProductTag ? `<span class="res-badge prod-tag">${escHtml(it.prodName)}</span>` : ''}
-                            <a href="${escHtml(it.url)}" target="_blank" rel="noopener" class="resource-title-link">${escHtml(it.title)}</a>
-                            ${it.badge ? `<span class="res-badge ${escHtml(it.badgeClass)}">${escHtml(it.badge)}</span>` : ''}
-                        </div>
-                        ${it.desc ? `<p class="resource-desc">${escHtml(it.desc)}</p>` : ''}
-                    </div>
-                    <div class="resource-actions">
-                        <a href="${escHtml(it.url)}" target="_blank" rel="noopener" class="btn-open-sm">${escHtml(tr.openBtn)}</a>
-                        <button type="button" class="btn-copy-sm" data-copy-title="${escHtml(it.title)}" data-copy-url="${escHtml(it.url)}">${escHtml(tr.copyBtn)}</button>
-                    </div>
-                </div>
-            `;
+        function showToast(msg) {
+            const el = document.getElementById('learnToast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+        }
+
+        async function copyWithTitle(title, url, btnEl) {
+            const absUrl = /^https?:\/\//i.test(url) ? url : new URL(url, window.location.href).href;
+            const text = `${String(title || '').trim()}\n${absUrl}`;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                const tr = I18N[currentLang];
+                showToast(tr.copiedToast(title));
+                if (btnEl) {
+                    btnEl.classList.add('copied');
+                    btnEl.textContent = tr.copiedBtn;
+                    setTimeout(() => {
+                        btnEl.classList.remove('copied');
+                        btnEl.textContent = I18N[currentLang].copyBtn;
+                    }, 1500);
+                }
+            } catch { showToast(absUrl); }
+        }
+
+        function allIconSvg(size) {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`;
+        }
+
+        function renderProductLists(allRes) {
+            const { ordered } = getCatalogProducts();
+            const tr = I18N[currentLang];
+            const totalAll = CAT_KEYS.reduce((s, k) => s + allRes[k].length, 0);
+
+            document.getElementById('heroStatPill').textContent = tr.statPill(ordered.length, totalAll);
+            document.getElementById('railProdCount').textContent = ordered.length;
+
+            const makeBtn = (slug, isSpanFull) => {
+                const isAll = slug === 'all';
+                const active = activeSlug === slug ? ' active' : '';
+                const spanCls = isSpanFull ? ' span-full' : '';
+                if (isAll) {
+                    return `<button type="button" class="prod-item-btn${active}${spanCls}" data-select-product="all">
+                        <span class="all-ic">${allIconSvg(14)}</span>
+                        <span class="prod-item-label">${escHtml(tr.allProductsName)}</span>
+                        <span class="prod-item-count">${totalAll}</span>
+                    </button>`;
+                }
+                const meta = getProductMeta(slug, currentLang);
+                const r = classifyProductResources(slug, currentLang);
+                const cnt = CAT_KEYS.reduce((s, k) => s + r[k].length, 0);
+                return `<button type="button" class="prod-item-btn${active}" data-select-product="${escHtml(slug)}">
+                    <img src="${escHtml(meta.logo)}" alt="${escHtml(meta.name)}" loading="lazy">
+                    <span class="prod-item-label">${escHtml(meta.name)}</span>
+                    <span class="prod-item-count">${cnt}</span>
+                </button>`;
+            };
+
+            const sidebarHtml = makeBtn('all', false) + ordered.map(s => makeBtn(s, false)).join('');
+            const modalHtml = makeBtn('all', true) + ordered.map(s => makeBtn(s, false)).join('');
+            document.getElementById('productRailList').innerHTML = sidebarHtml;
+            document.getElementById('mobilePickerGrid').innerHTML = modalHtml;
+
+            // Update mobile picker trigger display
+            const triggerLeft = document.getElementById('mobilePickerLeft');
+            const triggerCnt = document.getElementById('mobilePickerCount');
+            if (activeSlug === 'all') {
+                triggerLeft.innerHTML = `<span class="all-ic-sm">${allIconSvg(15)}</span><span class="mobile-picker-name">${escHtml(tr.allProductsName)}</span>`;
+                triggerCnt.textContent = totalAll;
+            } else {
+                const meta = getProductMeta(activeSlug, currentLang);
+                const r = classifyProductResources(activeSlug, currentLang);
+                const cnt = CAT_KEYS.reduce((s, k) => s + r[k].length, 0);
+                triggerLeft.innerHTML = `<img src="${escHtml(meta.logo)}" alt="${escHtml(meta.name)}"><span class="mobile-picker-name">${escHtml(meta.name)}</span>`;
+                triggerCnt.textContent = cnt;
+            }
         }
 
         function renderWorkspace() {
             const tr = I18N[currentLang];
-            const { ordered, perProduct, combined, grandTotal } = getAllResources(currentLang);
+            const allRes = getAllResources(currentLang);
+            renderProductLists(allRes);
 
-            if (!ordered.length) return;
-            if (activeSlug !== 'all' && !perProduct[activeSlug]) {
-                activeSlug = ordered[0];
-            }
-
-            // Update topbar stat
-            const statPill = document.getElementById('topbarStatPill');
-            if (statPill) statPill.textContent = tr.statPill(ordered.length, grandTotal);
-            const railCnt = document.getElementById('railProdCount');
-            if (railCnt) railCnt.textContent = String(ordered.length);
-
-            // Render Left Product Rail
-            const railEl = document.getElementById('productRailList');
-            if (railEl) {
-                const items = [];
-                items.push(`
-                    <li>
-                        <button type="button" class="rail-item-btn${activeSlug === 'all' && !globalQuery ? ' active' : ''}" data-select-product="all">
-                            <span class="rail-logo all-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                            </span>
-                            <span class="rail-name">${escHtml(tr.allProductsName)}</span>
-                            <span class="rail-count">${grandTotal}</span>
-                        </button>
-                    </li>
-                    <li class="rail-divider" aria-hidden="true"></li>
-                `);
-
-                ordered.forEach(slug => {
-                    const meta = getProductMeta(slug, currentLang);
-                    const r = perProduct[slug];
-                    const total = r.outline.length + r.tor.length + r.manuals.length + r.media.length;
-                    const isActive = activeSlug === slug && !globalQuery;
-                    items.push(`
-                        <li>
-                            <button type="button" class="rail-item-btn${isActive ? ' active' : ''}" data-select-product="${escHtml(slug)}">
-                                <span class="rail-logo"><img src="${escHtml(meta.logo)}" alt="${escHtml(meta.name)}" loading="lazy"></span>
-                                <span class="rail-name">${escHtml(meta.name)}</span>
-                                <span class="rail-count">${total}</span>
-                            </button>
-                        </li>
-                    `);
-                });
-                railEl.innerHTML = items.join('');
-            }
-
-            // Active Resource Bundle (either Global Search across all products, All Products, or Single Product)
             const q = globalQuery.trim().toLowerCase();
-            const searchBanner = document.getElementById('searchResultBanner');
-            const stripEl = document.getElementById('productStrip');
-            const contentEl = document.getElementById('workspaceContent');
+            const isSearching = q.length > 0;
+            const currentRes = isSearching ? allRes : (activeSlug === 'all' ? allRes : classifyProductResources(activeSlug, currentLang));
 
-            if (q) {
-                if (stripEl) stripEl.style.display = 'none';
-                const matched = { outline: [], tor: [], manuals: [], media: [] };
-                let totalMatches = 0;
-
-                CAT_KEYS.forEach(k => {
-                    combined[k].forEach(it => {
-                        const hay = `${it.slug} ${it.prodName} ${it.title} ${it.desc} ${it.badge} ${tr.tabs[k].label}`.toLowerCase();
-                        if (hay.includes(q)) {
-                            matched[k].push(it);
-                            totalMatches++;
-                        }
-                    });
+            // Filter by search query if active
+            const filtered = { outline: [], manuals: [], media: [] };
+            CAT_KEYS.forEach(k => {
+                filtered[k] = currentRes[k].filter(it => {
+                    if (!isSearching) return true;
+                    const hay = `${it.prodName} ${it.title} ${it.desc} ${it.badge}`.toLowerCase();
+                    return hay.includes(q);
                 });
-
-                if (searchBanner) {
-                    searchBanner.classList.add('visible');
-                    document.getElementById('searchBannerText').textContent = tr.searchSummary(globalQuery.trim(), totalMatches);
-                    document.getElementById('btnClearSearchBanner').textContent = tr.clearSearch;
-                }
-
-                if (!totalMatches) {
-                    contentEl.innerHTML = `
-                        <div class="empty-state-box">
-                            <h3>${escHtml(tr.noSearchResult(globalQuery.trim()))}</h3>
-                            <p>${escHtml(tr.noSearchHint)}</p>
-                            <div class="empty-actions">
-                                <button type="button" class="btn-open-sm" id="inlineResetSearch" style="border:none;cursor:pointer;padding:7px 14px">${escHtml(tr.clearSearch)}</button>
-                            </div>
-                        </div>
-                    `;
-                    const resetBtn = document.getElementById('inlineResetSearch');
-                    if (resetBtn) resetBtn.addEventListener('click', clearGlobalSearch);
-                    return;
-                }
-
-                const sections = [];
-                CAT_KEYS.forEach(k => {
-                    if (!matched[k].length) return;
-                    sections.push(`
-                        <section class="category-section" style="margin-bottom:14px">
-                            <div class="category-head">
-                                <div class="category-head-left">
-                                    <span class="cat-num">${tr.tabs[k].num}</span>
-                                    <h2>${escHtml(tr.tabs[k].label)}</h2>
-                                    <span class="cat-total-badge">${matched[k].length}</span>
-                                </div>
-                                <span class="category-head-sub">${escHtml(tr.tabs[k].sub)}</span>
-                            </div>
-                            <div class="resource-grid">
-                                ${matched[k].map(it => renderResourceCard(it, tr, true)).join('')}
-                            </div>
-                        </section>
-                    `);
-                });
-                contentEl.innerHTML = sections.join('');
-                return;
-            }
-
-            // Normal Direct Product / All Products View
-            if (searchBanner) searchBanner.classList.remove('visible');
-            if (stripEl) stripEl.style.display = 'flex';
-
-            const isAllMode = activeSlug === 'all';
-            const res = isAllMode ? combined : perProduct[activeSlug];
-            const totalItems = CAT_KEYS.reduce((acc, k) => acc + res[k].length, 0);
-
-            const logoBox = document.getElementById('stripLogoBox');
-            const titleEl = document.getElementById('stripTitle');
-            const verPill = document.getElementById('stripVerPill');
-            const descEl = document.getElementById('stripDesc');
-            const openProdLink = document.getElementById('stripOpenProductLink');
-            const openProdLabel = document.getElementById('stripOpenProductLabel');
-
-            if (isAllMode) {
-                logoBox.className = 'strip-logo-box all-mode';
-                logoBox.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
-                titleEl.textContent = tr.allProductsName;
-                verPill.style.display = 'none';
-                descEl.textContent = tr.allProductsDesc;
-                openProdLink.style.display = 'none';
-                document.title = tr.pageTitle;
-            } else {
-                const meta = getProductMeta(activeSlug, currentLang);
-                logoBox.className = 'strip-logo-box';
-                logoBox.innerHTML = `<img src="${escHtml(meta.logo)}" alt="${escHtml(meta.name)}">`;
-                titleEl.textContent = meta.name;
-                if (meta.versionPill) {
-                    verPill.textContent = meta.versionPill;
-                    verPill.style.display = 'inline-flex';
-                } else {
-                    verPill.style.display = 'none';
-                }
-                descEl.textContent = meta.heroDesc;
-                openProdLink.style.display = 'inline-flex';
-                openProdLink.setAttribute('href', meta.pageUrl);
-                openProdLabel.textContent = tr.openProdBtn(meta.name);
-                document.title = `${meta.name} — ${tr.pageTitle}`;
-            }
-
-            // Category Filter Pills
-            const filterBar = document.getElementById('catFilterBar');
-            if (filterBar) {
-                const pills = [];
-                pills.push(`
-                    <button type="button" role="tab" aria-selected="${activeCat === 'all'}" class="cat-pill${activeCat === 'all' ? ' active' : ''}" data-cat="all">
-                        <span>${escHtml(tr.allCatLabel)}</span>
-                        <span class="pill-cnt">${totalItems}</span>
-                    </button>
-                `);
-                CAT_KEYS.forEach(k => {
-                    pills.push(`
-                        <button type="button" role="tab" aria-selected="${activeCat === k}" class="cat-pill${activeCat === k ? ' active' : ''}" data-cat="${k}">
-                            <span>${tr.tabs[k].num}. ${escHtml(tr.tabs[k].label)}</span>
-                            <span class="pill-cnt">${res[k].length}</span>
-                        </button>
-                    `);
-                });
-                filterBar.innerHTML = pills.join('');
-            }
-
-            // Render Content Sections
-            const keysToShow = activeCat === 'all' ? CAT_KEYS : [activeCat];
-            const metaForEmpty = isAllMode ? { name: tr.allProductsName, pageUrl: 'index.html' } : getProductMeta(activeSlug, currentLang);
-
-            const htmlBlocks = keysToShow.map(k => {
-                const list = res[k] || [];
-                const tInfo = tr.tabs[k];
-
-                if (!list.length) {
-                    if (activeCat === 'all') {
-                        return `
-                            <section class="category-section" style="margin-bottom:12px">
-                                <div class="category-head" style="margin-bottom:10px">
-                                    <div class="category-head-left">
-                                        <span class="cat-num">${tInfo.num}</span>
-                                        <h2>${escHtml(tInfo.label)}</h2>
-                                        <span class="cat-total-badge">0</span>
-                                    </div>
-                                    <span class="category-head-sub">${escHtml(tInfo.sub)}</span>
-                                </div>
-                                <div class="empty-inline-row">
-                                    <span>${escHtml(tr.inlineEmpty)}</span>
-                                    <div class="empty-inline-links">
-                                        <a href="${escHtml(metaForEmpty.pageUrl)}">${escHtml(tr.emptyOpenProd)} &rarr;</a>
-                                        <a href="https://www.applicadthai.com/online-training/e-learning/" target="_blank" rel="noopener">${escHtml(tr.emptyOpenEL)} &rarr;</a>
-                                    </div>
-                                </div>
-                            </section>
-                        `;
-                    }
-                    return `
-                        <div class="empty-state-box">
-                            <h3>${escHtml(tr.emptyTitle(tInfo.label, metaForEmpty.name))}</h3>
-                            <p>${escHtml(tr.emptyDesc)}</p>
-                            <div class="empty-actions">
-                                <a href="${escHtml(metaForEmpty.pageUrl)}" class="btn-open-sm" style="padding:7px 14px">${escHtml(tr.emptyOpenProd)}</a>
-                                <a href="https://www.applicadthai.com/online-training/e-learning/" target="_blank" rel="noopener" class="btn-copy-sm" style="text-decoration:none;padding:7px 14px">${escHtml(tr.emptyOpenEL)}</a>
-                            </div>
-                        </div>
-                    `;
-                }
-
-                return `
-                    <section class="category-section" style="margin-bottom:12px">
-                        <div class="category-head">
-                            <div class="category-head-left">
-                                <span class="cat-num">${tInfo.num}</span>
-                                <h2>${escHtml(tInfo.label)}</h2>
-                                <span class="cat-total-badge">${list.length}</span>
-                            </div>
-                            <span class="category-head-sub">${escHtml(tInfo.sub)}</span>
-                        </div>
-                        <div class="resource-grid">
-                            ${list.map(it => renderResourceCard(it, tr, isAllMode)).join('')}
-                        </div>
-                    </section>
-                `;
             });
 
-            contentEl.innerHTML = htmlBlocks.join('');
+            // Selected product summary header
+            const infoEl = document.getElementById('selectedProdInfo');
+            const openProdEl = document.getElementById('btnOpenProd');
+            if (activeSlug === 'all' || isSearching) {
+                infoEl.innerHTML = `
+                    <span class="selected-prod-logo all-box">${allIconSvg(22)}</span>
+                    <div class="selected-prod-text">
+                        <div class="selected-prod-name-row"><h2 class="selected-prod-name">${escHtml(tr.allProductsName)}</h2></div>
+                        <p class="selected-prod-desc">${escHtml(tr.allProductsDesc)}</p>
+                    </div>`;
+                openProdEl.style.display = 'none';
+            } else {
+                const meta = getProductMeta(activeSlug, currentLang);
+                infoEl.innerHTML = `
+                    <img class="selected-prod-logo" src="${escHtml(meta.logo)}" alt="${escHtml(meta.name)}">
+                    <div class="selected-prod-text">
+                        <div class="selected-prod-name-row">
+                            <h2 class="selected-prod-name">${escHtml(meta.name)}</h2>
+                            ${meta.versionPill ? `<span class="selected-prod-ver">${escHtml(meta.versionPill)}</span>` : ''}
+                        </div>
+                        <p class="selected-prod-desc">${escHtml(meta.heroDesc)}</p>
+                    </div>`;
+                openProdEl.href = meta.pageUrl;
+                openProdEl.textContent = tr.openProdBtn(meta.name);
+                openProdEl.style.display = 'inline-flex';
+            }
+
+            // 4 clean category filter buttons
+            const totalFiltered = CAT_KEYS.reduce((s, k) => s + filtered[k].length, 0);
+            const catBar = document.getElementById('catFilterBar');
+            const catBtns = [
+                `<button type="button" class="cat-btn${activeCat === 'all' ? ' active' : ''}" data-cat="all">
+                    <span>${escHtml(tr.allCatLabel)}</span>
+                    <span class="cat-btn-count">${totalFiltered}</span>
+                </button>`
+            ];
+            CAT_KEYS.forEach(k => {
+                catBtns.push(`<button type="button" class="cat-btn${activeCat === k ? ' active' : ''}" data-cat="${k}">
+                    <span>${escHtml(tr.tabs[k].label)}</span>
+                    <span class="cat-btn-count">${filtered[k].length}</span>
+                </button>`);
+            });
+            catBar.innerHTML = catBtns.join('');
+
+            // Search banner
+            const banner = document.getElementById('searchBanner');
+            if (isSearching) {
+                document.getElementById('searchBannerText').textContent = tr.searchSummary(globalQuery.trim(), totalFiltered);
+                document.getElementById('btnClearSearchBanner').textContent = tr.clearSearch;
+                banner.classList.add('visible');
+            } else {
+                banner.classList.remove('visible');
+            }
+
+            // Render resource sections
+            const container = document.getElementById('workspaceContent');
+            const catsToShow = activeCat === 'all' ? CAT_KEYS : [activeCat];
+            const showProdTag = (activeSlug === 'all' || isSearching);
+            let html = '';
+
+            catsToShow.forEach(k => {
+                const items = filtered[k];
+                if (!items.length) return;
+                const cardsHtml = items.map(it => `
+                    <article class="res-card">
+                        <div class="res-card-body">
+                            <div class="res-meta-row">
+                                ${showProdTag ? `<span class="res-prod-tag">${escHtml(it.prodName)}</span>` : ''}
+                                ${it.badge ? `<span class="res-type-badge ${escHtml(it.badgeClass)}">${escHtml(it.badge)}</span>` : ''}
+                            </div>
+                            <h3 class="res-title">${escHtml(it.title)}</h3>
+                            ${it.desc ? `<p class="res-desc">${escHtml(it.desc)}</p>` : ''}
+                        </div>
+                        <div class="res-actions">
+                            <a class="btn-open-res" href="${escHtml(it.url)}" target="_blank" rel="noopener">
+                                <span>${escHtml(tr.openBtn)}</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                            <button type="button" class="btn-copy-res" data-copy-title="${escHtml(it.title)}" data-copy-url="${escHtml(it.url)}">${escHtml(tr.copyBtn)}</button>
+                        </div>
+                    </article>`).join('');
+
+                html += `
+                    <div class="res-section">
+                        <div class="res-section-head">
+                            <div class="res-section-title">
+                                <span class="res-sec-bar"></span>
+                                <span>${escHtml(tr.tabs[k].label)}</span>
+                            </div>
+                            <span class="res-sec-count">${items.length}</span>
+                        </div>
+                        <div class="res-list">${cardsHtml}</div>
+                    </div>`;
+            });
+
+            if (!html) {
+                if (isSearching) {
+                    html = `<div class="empty-state">
+                        <h3>${escHtml(tr.noSearchResult(globalQuery.trim()))}</h3>
+                        <p>${escHtml(tr.noSearchHint)}</p>
+                    </div>`;
+                } else {
+                    const tabLbl = activeCat === 'all' ? tr.allCatLabel : tr.tabs[activeCat].label;
+                    const pName = activeSlug === 'all' ? tr.allProductsName : getProductMeta(activeSlug, currentLang).name;
+                    html = `<div class="empty-state">
+                        <h3>${escHtml(tr.emptyTitle(tabLbl, pName))}</h3>
+                        <p>${escHtml(tr.emptyDesc)}</p>
+                    </div>`;
+                }
+            }
+            container.innerHTML = html;
         }
 
-        function updateUrl(push) {
+        function updateUrl(replace) {
             const url = new URL(window.location.href);
-            if (activeSlug && activeSlug !== 'archicad') url.searchParams.set('product', activeSlug);
+            if (activeSlug && activeSlug !== 'all') url.searchParams.set('product', activeSlug);
             else url.searchParams.delete('product');
-
             if (activeCat && activeCat !== 'all') url.searchParams.set('tab', activeCat);
             else url.searchParams.delete('tab');
-
-            if (push) history.pushState({ product: activeSlug, tab: activeCat }, '', url.toString());
-            else history.replaceState({ product: activeSlug, tab: activeCat }, '', url.toString());
-        }
-
-        function clearGlobalSearch() {
-            globalQuery = '';
-            const input = document.getElementById('learnSearchInput');
-            const clearBtn = document.getElementById('learnSearchClear');
-            if (input) input.value = '';
-            if (clearBtn) clearBtn.classList.remove('visible');
-            renderWorkspace();
+            if (replace) history.replaceState(null, '', url.toString());
+            else history.pushState(null, '', url.toString());
         }
 
         function applyLanguage(lang) {
-            currentLang = String(lang || localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
+            currentLang = (lang === 'en') ? 'en' : 'th';
             document.documentElement.lang = currentLang;
             const tr = I18N[currentLang];
-
-            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-            setText('heroTitle', tr.heroTitle);
-            setText('quickLabel', tr.quickLabel);
-            setText('railHeaderLabel', tr.railHeader);
-            setText('secApplicadTitle', tr.secApplicadTitle);
-            setText('secBimTitle', tr.secBimTitle);
-            setText('secCertTitle', tr.secCertTitle);
-
-            const searchEl = document.getElementById('learnSearchInput');
-            if (searchEl) searchEl.placeholder = tr.searchPlaceholder;
-
+            document.title = tr.pageTitle;
+            document.getElementById('heroTitle').textContent = tr.heroTitle;
+            document.getElementById('learnSearchInput').placeholder = tr.searchPlaceholder;
+            document.getElementById('salesNoteText').textContent = tr.salesNote;
+            document.getElementById('salesNoteLink').textContent = tr.salesNoteLink;
+            document.getElementById('railHeaderLabel').textContent = tr.railHeader;
+            document.getElementById('pickerTitle').textContent = tr.railHeader;
+            document.getElementById('officialTitle').querySelector('span:last-child').textContent = tr.officialTitle;
             document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (key && tr[key]) el.textContent = tr[key];
+                const k = el.getAttribute('data-i18n');
+                if (k && tr[k]) el.textContent = tr[k];
             });
-
             renderWorkspace();
-        }
-
-        function highlightHashTarget() {
-            const hash = (window.location.hash || '').replace(/^#/, '');
-            if (!hash) return;
-            const el = document.getElementById(hash);
-            if (!el) return;
-            setTimeout(() => {
-                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                if (el.classList.contains('channel-group-card')) {
-                    el.classList.add('anchor-highlight');
-                    setTimeout(() => el.classList.remove('anchor-highlight'), 1800);
-                }
-            }, 60);
         }
 
         function syncFromLocation() {
             const params = new URLSearchParams(window.location.search);
             const prod = params.get('product');
             const tab = params.get('tab');
-            const { baseMap, ordered } = getCatalogProducts();
-
-            if (prod === 'all') activeSlug = 'all';
-            else if (prod && baseMap[prod]) activeSlug = prod;
-            else activeSlug = ordered[0] || 'archicad';
-
+            const { baseMap } = getCatalogProducts();
+            activeSlug = (prod && baseMap[prod]) ? prod : 'all';
             activeCat = (tab && CAT_KEYS.includes(tab)) ? tab : 'all';
             renderWorkspace();
-            highlightHashTarget();
         }
 
-        // Event Wiring
-        document.getElementById('productRailList').addEventListener('click', (e) => {
-            const btn = e.target.closest('button[data-select-product]');
-            if (!btn) return;
-            const slug = btn.getAttribute('data-select-product');
+        function selectProduct(slug) {
+            activeSlug = slug || 'all';
             if (globalQuery) {
                 globalQuery = '';
-                const input = document.getElementById('learnSearchInput');
-                const clearBtn = document.getElementById('learnSearchClear');
-                if (input) input.value = '';
-                if (clearBtn) clearBtn.classList.remove('visible');
+                document.getElementById('learnSearchInput').value = '';
+                document.getElementById('learnSearchClear').classList.remove('visible');
             }
-            activeSlug = slug;
-            updateUrl(true);
+            closePicker();
+            updateUrl(false);
             renderWorkspace();
-            const strip = document.getElementById('online-courses');
-            if (strip && window.innerWidth <= 900) {
-                strip.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+        }
+
+        const pickerBackdrop = document.getElementById('pickerBackdrop');
+        function openPicker() { pickerBackdrop.classList.add('open'); }
+        function closePicker() { pickerBackdrop.classList.remove('open'); }
+
+        document.getElementById('mobilePickerBtn').addEventListener('click', openPicker);
+        document.getElementById('pickerCloseBtn').addEventListener('click', closePicker);
+        pickerBackdrop.addEventListener('click', (e) => { if (e.target === pickerBackdrop) closePicker(); });
+
+        document.getElementById('productRailList').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-select-product]');
+            if (btn) selectProduct(btn.getAttribute('data-select-product'));
+        });
+        document.getElementById('mobilePickerGrid').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-select-product]');
+            if (btn) selectProduct(btn.getAttribute('data-select-product'));
         });
 
         document.getElementById('catFilterBar').addEventListener('click', (e) => {
-            const pill = e.target.closest('button[data-cat]');
-            if (!pill) return;
-            activeCat = pill.getAttribute('data-cat') || 'all';
+            const btn = e.target.closest('button[data-cat]');
+            if (!btn) return;
+            activeCat = btn.getAttribute('data-cat') || 'all';
             updateUrl(false);
             renderWorkspace();
         });
 
         document.getElementById('workspaceContent').addEventListener('click', (e) => {
-            const copyBtn = e.target.closest('button.btn-copy-sm[data-copy-url]');
-            if (!copyBtn) return;
-            copyWithTitle(copyBtn.getAttribute('data-copy-title'), copyBtn.getAttribute('data-copy-url'), copyBtn);
+            const btn = e.target.closest('button.btn-copy-res[data-copy-url]');
+            if (btn) copyWithTitle(btn.getAttribute('data-copy-title'), btn.getAttribute('data-copy-url'), btn);
         });
 
         const searchInput = document.getElementById('learnSearchInput');
         const searchClear = document.getElementById('learnSearchClear');
-        const clearBannerBtn = document.getElementById('btnClearSearchBanner');
-
-        if (searchInput && searchClear) {
-            searchInput.addEventListener('input', () => {
-                globalQuery = searchInput.value || '';
-                searchClear.classList.toggle('visible', globalQuery.trim().length > 0);
-                renderWorkspace();
-            });
-            searchClear.addEventListener('click', () => {
-                clearGlobalSearch();
-                searchInput.focus();
-            });
+        function clearSearch() {
+            globalQuery = '';
+            searchInput.value = '';
+            searchClear.classList.remove('visible');
+            renderWorkspace();
         }
-        if (clearBannerBtn) {
-            clearBannerBtn.addEventListener('click', clearGlobalSearch);
-        }
+        searchInput.addEventListener('input', () => {
+            globalQuery = searchInput.value || '';
+            searchClear.classList.toggle('visible', globalQuery.trim().length > 0);
+            renderWorkspace();
+        });
+        searchClear.addEventListener('click', () => { clearSearch(); searchInput.focus(); });
+        document.getElementById('btnClearSearchBanner').addEventListener('click', clearSearch);
 
         window.addEventListener('popstate', syncFromLocation);
-        window.addEventListener('hashchange', highlightHashTarget);
         window.setLanguage = (lang) => applyLanguage(lang);
         window.addEventListener('ci3d:langchange', e => applyLanguage(e && e.detail && e.detail.lang));
 
-        // Initial Render
         applyLanguage(currentLang);
         syncFromLocation();
     })();

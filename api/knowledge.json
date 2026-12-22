@@ -1599,13 +1599,6 @@
             "url": "https://app-service.synology.me:8080/sharing/tUAtJZ6RC"
           },
           {
-            "group": "Install & License",
-            "title": "System Spec ที่แนะนำ",
-            "description": "System Spec เบื้องต้นสำหรับ GstarCAD 2027",
-            "label": "เปิด PDF",
-            "url": "https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing"
-          },
-          {
             "group": "User Guide & Hands-on",
             "title": "GstarCAD 2026 User Guide",
             "description": "คู่มือการใช้งานคำสั่งพื้นฐานถึงขั้นสูง",
@@ -1753,6 +1746,13 @@
             "description": "สคริปต์ตอบคำถามลูกค้าสำหรับทีมขาย",
             "label": "เปิดเอกสาร",
             "url": "https://drive.google.com/file/d/15Na24UxzeCIKQ8yzY4JGpT1sJ4NjoJg9/view?usp=sharing"
+          },
+          {
+            "group": "Slide & Brochure GstarCAD",
+            "title": "System Spec ที่แนะนำ",
+            "description": "System Spec เบื้องต้นสำหรับ GstarCAD 2027",
+            "label": "เปิด PDF",
+            "url": "https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing"
           }
         ]
       },
@@ -2746,13 +2746,6 @@
           },
           {
             "group": "Install, Spec & License",
-            "title": "System Spec ProtaStructure",
-            "description": "System Spec ที่แนะนำสำหรับโมเดลขนาดใหญ่",
-            "label": "ดู Spec",
-            "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
-          },
-          {
-            "group": "Install, Spec & License",
             "title": "ProtaStructure 2027 Release Notes (Official)",
             "description": "บันทึกรายการอัปเดตและแก้บั๊กเวอร์ชัน 2027 จากผู้พัฒนา Prota",
             "label": "Release Notes",
@@ -2962,6 +2955,13 @@
             "description": "ข้อมูลความสามารถหลักบน Official Site",
             "label": "Official Site",
             "url": "https://protasoftware.com/products/protastructure/"
+          },
+          {
+            "group": "Slide & Brochure Prota",
+            "title": "System Spec ProtaStructure",
+            "description": "System Spec ที่แนะนำสำหรับโมเดลขนาดใหญ่",
+            "label": "ดู Spec",
+            "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
           }
         ]
       },
@@ -3818,13 +3818,6 @@
         "docs": [
           {
             "group": "System Spec & คู่มือใช้งาน",
-            "title": "System Spec Primavera P6",
-            "description": "System Spec ที่แนะนำก่อนติดตั้งใช้งาน",
-            "label": "ดาวน์โหลด",
-            "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6"
-          },
-          {
-            "group": "System Spec & คู่มือใช้งาน",
             "title": "คู่มือ Oracle P6 Pro",
             "description": "คู่มือติดตั้งและใช้งานจาก Oracle Official",
             "label": "เปิดคู่มือ",
@@ -3894,6 +3887,13 @@
             "description": "โซลูชันบริหารโครงการบนคลาวด์เต็มรูปแบบ",
             "label": "Official Site",
             "url": "https://www.oracle.com/construction-engineering/primavera-cloud-project-management/"
+          },
+          {
+            "group": "Brochure & Slide P6",
+            "title": "System Spec Primavera P6",
+            "description": "System Spec ที่แนะนำก่อนติดตั้งใช้งาน",
+            "label": "ดาวน์โหลด",
+            "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6"
           }
         ]
       },
@@ -4426,13 +4426,6 @@
           },
           {
             "group": "Twinmotion",
-            "title": "System Spec Twinmotion",
-            "description": "GPU / VRAM Spec ที่แนะนำอย่างเป็นทางการ",
-            "label": "ดู Spec",
-            "url": "https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion"
-          },
-          {
-            "group": "Twinmotion",
             "title": "วิธีรีเซ็ตรหัสผ่าน Twinmotion",
             "description": "คู่มือแก้ปัญหาลืมรหัสผ่านบัญชี Epic / Twinmotion",
             "label": "เปิด PDF",
@@ -4444,20 +4437,6 @@
             "description": "คู่มือติดตั้ง LiveSync และ GPU Spec ที่แนะนำ",
             "label": "เปิดคู่มือ",
             "url": "https://docs.d5render.com/"
-          },
-          {
-            "group": "D5 Render",
-            "title": "สเปกเครื่องแนะนำ D5 Render (PDF)",
-            "description": "เอกสารแนะนำการ์ดจอและสเปกเครื่องสำหรับ D5 Render",
-            "label": "เปิด PDF",
-            "url": "https://app-service.synology.me:8080/sharing/EHtMuxOIi"
-          },
-          {
-            "group": "Lumion",
-            "title": "System Spec Lumion",
-            "description": "ตรวจสอบ GPU, RAM และ System Spec ทางการ",
-            "label": "ดู Spec",
-            "url": "https://lumion.com/product/system-requirements"
           },
           {
             "group": "Lumion",
@@ -4775,6 +4754,27 @@
             "description": "หน้าเว็บไซต์ทางการและตัวอย่างผลงาน Artlantis",
             "label": "Official Site",
             "url": "https://artlantis.com/"
+          },
+          {
+            "group": "Twinmotion",
+            "title": "System Spec Twinmotion",
+            "description": "GPU / VRAM Spec ที่แนะนำอย่างเป็นทางการ",
+            "label": "ดู Spec",
+            "url": "https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion"
+          },
+          {
+            "group": "Twinmotion",
+            "title": "สเปกเครื่องแนะนำ D5 Render (PDF)",
+            "description": "เอกสารแนะนำการ์ดจอและสเปกเครื่องสำหรับ D5 Render",
+            "label": "เปิด PDF",
+            "url": "https://app-service.synology.me:8080/sharing/EHtMuxOIi"
+          },
+          {
+            "group": "Twinmotion",
+            "title": "System Spec Lumion",
+            "description": "ตรวจสอบ GPU, RAM และ System Spec ทางการ",
+            "label": "ดู Spec",
+            "url": "https://lumion.com/product/system-requirements"
           }
         ]
       },
@@ -5814,20 +5814,6 @@
           },
           {
             "group": "คู่มือใช้งานและ System Requirements",
-            "title": "System Requirements (Official)",
-            "description": "สเปกเครื่องที่แนะนำสำหรับ SketchUp จากผู้พัฒนา",
-            "label": "ดู Spec",
-            "url": "https://help.sketchup.com/en/sketchup/system-requirements"
-          },
-          {
-            "group": "คู่มือใช้งานและ System Requirements",
-            "title": "System Requirements PDF (SketchUp Pro)",
-            "description": "ไฟล์เอกสารสรุปสเปกเครื่องสำหรับ SketchUp Pro",
-            "label": "เปิด PDF",
-            "url": "https://app-service.synology.me:8080/sharing/Qo0RpeT8G"
-          },
-          {
-            "group": "คู่มือใช้งานและ System Requirements",
             "title": "Customer Support Center (แจ้งเคส)",
             "description": "แบบฟอร์มแจ้งเคสและติดต่อฝ่ายสนับสนุน Trimble SketchUp",
             "label": "แจ้งเคส",
@@ -5862,6 +5848,20 @@
             "description": "การ์ดสรุปคีย์ลัดและคำสั่งสำคัญสำหรับผู้ใช้งาน",
             "label": "เปิด PDF",
             "url": "https://app-service.synology.me:8080/sharing/VLxBUtKev"
+          },
+          {
+            "group": "เอกสารประกอบการขาย SketchUp",
+            "title": "System Requirements (Official)",
+            "description": "สเปกเครื่องที่แนะนำสำหรับ SketchUp จากผู้พัฒนา",
+            "label": "ดู Spec",
+            "url": "https://help.sketchup.com/en/sketchup/system-requirements"
+          },
+          {
+            "group": "เอกสารประกอบการขาย SketchUp",
+            "title": "System Requirements PDF (SketchUp Pro)",
+            "description": "ไฟล์เอกสารสรุปสเปกเครื่องสำหรับ SketchUp Pro",
+            "label": "เปิด PDF",
+            "url": "https://app-service.synology.me:8080/sharing/Qo0RpeT8G"
           }
         ]
       },

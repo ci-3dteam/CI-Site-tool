@@ -1,6 +1,6 @@
 // CI-3D TOOLS — Live 13-Product Catalog (Auto-Synced with User Pages)
 window.CI3D_LIVE_CATALOG = {
-  "revision": "20261223.02",
+  "revision": "20261223.03",
   "products": {
     "archicad": {
       "slug": "archicad",
@@ -2785,13 +2785,6 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "การจัดการและดึงสิทธิ์บนเครื่องลูกข่าย",
                   "btnLabel": "เปิดคู่มือ",
                   "url": "https://app-service.synology.me:8080/sharing/tUAtJZ6RC"
-                },
-                {
-                  "logoType": "pdf",
-                  "title": "System Spec ที่แนะนำ",
-                  "desc": "System Spec เบื้องต้นสำหรับ GstarCAD 2027",
-                  "url": "https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing",
-                  "btnLabel": "เปิด PDF"
                 }
               ]
             },
@@ -2938,6 +2931,13 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Brochure Plugin ผู้ช่วย AI สำหรับ GstarCAD",
                   "btnLabel": "เปิด PDF",
                   "url": "https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "System Spec ที่แนะนำ",
+                  "desc": "System Spec เบื้องต้นสำหรับ GstarCAD 2027",
+                  "url": "https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing",
+                  "btnLabel": "เปิด PDF"
                 }
               ]
             },
@@ -3557,13 +3557,6 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Managing and borrowing floating seats",
                   "btnLabel": "Open Guide",
                   "url": "https://app-service.synology.me:8080/sharing/tUAtJZ6RC"
-                },
-                {
-                  "logoType": "pdf",
-                  "title": "System Requirements (2027)",
-                  "desc": "Recommended hardware specifications",
-                  "url": "https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing",
-                  "btnLabel": "Open PDF"
                 }
               ]
             },
@@ -3710,6 +3703,13 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "APP AI+ productivity plugin brochure",
                   "btnLabel": "Open PDF",
                   "url": "https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "System Requirements (2027)",
+                  "desc": "Recommended hardware specifications",
+                  "url": "https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing",
+                  "btnLabel": "Open PDF"
                 }
               ]
             },
@@ -5755,13 +5755,6 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "System Spec ProtaStructure",
-                  "desc": "System Spec ที่แนะนำสำหรับโมเดลขนาดใหญ่",
-                  "btnLabel": "ดู Spec",
-                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
-                },
-                {
-                  "logoType": "web",
                   "title": "ProtaStructure 2027 Release Notes (Official)",
                   "desc": "บันทึกรายการอัปเดตและแก้บั๊กเวอร์ชัน 2027 จากผู้พัฒนา Prota",
                   "btnLabel": "Release Notes",
@@ -5904,6 +5897,13 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Brochure รายละเอียดผลิตภัณฑ์เพิ่มเติม",
                   "btnLabel": "เปิด PDF",
                   "url": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl"
+                },
+                {
+                  "logoType": "web",
+                  "title": "System Spec ProtaStructure",
+                  "desc": "System Spec ที่แนะนำสำหรับโมเดลขนาดใหญ่",
+                  "btnLabel": "ดู Spec",
+                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
                 }
               ]
             },
@@ -6376,13 +6376,6 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "Prota System Requirements",
-                  "desc": "Recommended workstation specs for large models",
-                  "btnLabel": "View Specs",
-                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
-                },
-                {
-                  "logoType": "web",
                   "title": "ProtaStructure 2027 Release Notes (Official)",
                   "desc": "Official 2027 release log, enhancements, and fixes from Prota Software",
                   "btnLabel": "Release Notes",
@@ -6525,6 +6518,13 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Extended product overview brochure",
                   "btnLabel": "Open PDF",
                   "url": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Prota System Requirements",
+                  "desc": "Recommended workstation specs for large models",
+                  "btnLabel": "View Specs",
+                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
                 }
               ]
             },
@@ -7600,13 +7600,6 @@ window.CI3D_LIVE_CATALOG = {
               "title": "System Spec & คู่มือใช้งาน",
               "items": [
                 {
-                  "logoType": "pdf",
-                  "title": "System Spec Primavera P6",
-                  "desc": "System Spec ที่แนะนำก่อนติดตั้งใช้งาน",
-                  "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
-                  "btnLabel": "ดาวน์โหลด"
-                },
-                {
                   "logoType": "web",
                   "title": "คู่มือ Oracle P6 Pro",
                   "desc": "คู่มือติดตั้งและใช้งานจาก Oracle Official",
@@ -7679,6 +7672,13 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Brochure รายละเอียดเพิ่มเติมชุดที่ 2",
                   "btnLabel": "เปิด PDF",
                   "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "System Spec Primavera P6",
+                  "desc": "System Spec ที่แนะนำก่อนติดตั้งใช้งาน",
+                  "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
+                  "btnLabel": "ดาวน์โหลด"
                 }
               ]
             },
@@ -8006,13 +8006,6 @@ window.CI3D_LIVE_CATALOG = {
               "title": "System Specs & Manuals",
               "items": [
                 {
-                  "logoType": "pdf",
-                  "title": "Primavera P6 System Requirements",
-                  "desc": "Recommended hardware specs for P6 workstations",
-                  "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
-                  "btnLabel": "Download"
-                },
-                {
                   "logoType": "web",
                   "title": "Oracle Help Center : P6 Pro",
                   "desc": "Official installation and user documentation",
@@ -8085,6 +8078,13 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Extended Primavera P6 brochure (Set 2)",
                   "btnLabel": "Open PDF",
                   "url": "https://app-service.synology.me:8080/sharing/UgksUuPt9"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "Primavera P6 System Requirements",
+                  "desc": "Recommended hardware specs for P6 workstations",
+                  "url": "https://app-service.synology.me:8080/sharing/2iF0hpod6",
+                  "btnLabel": "Download"
                 }
               ]
             },
@@ -8752,13 +8752,6 @@ window.CI3D_LIVE_CATALOG = {
                   "btnLabel": "ดาวน์โหลด"
                 },
                 {
-                  "logoType": "web",
-                  "title": "System Spec Twinmotion",
-                  "desc": "GPU / VRAM Spec ที่แนะนำอย่างเป็นทางการ",
-                  "url": "https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion",
-                  "btnLabel": "ดู Spec"
-                },
-                {
                   "logoType": "pdf",
                   "title": "วิธีรีเซ็ตรหัสผ่าน Twinmotion",
                   "desc": "คู่มือแก้ปัญหาลืมรหัสผ่านบัญชี Epic / Twinmotion",
@@ -8779,13 +8772,6 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "คู่มือติดตั้ง LiveSync และ GPU Spec ที่แนะนำ",
                   "url": "https://docs.d5render.com/",
                   "btnLabel": "เปิดคู่มือ"
-                },
-                {
-                  "logoType": "pdf",
-                  "title": "สเปกเครื่องแนะนำ D5 Render (PDF)",
-                  "desc": "เอกสารแนะนำการ์ดจอและสเปกเครื่องสำหรับ D5 Render",
-                  "url": "https://app-service.synology.me:8080/sharing/EHtMuxOIi",
-                  "btnLabel": "เปิด PDF"
                 }
               ]
             },
@@ -8795,13 +8781,6 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Lumion",
               "title": "Lumion",
               "items": [
-                {
-                  "logoType": "web",
-                  "title": "System Spec Lumion",
-                  "desc": "ตรวจสอบ GPU, RAM และ System Spec ทางการ",
-                  "url": "https://lumion.com/product/system-requirements",
-                  "btnLabel": "ดู Spec"
-                },
                 {
                   "title": "Lumion Tips & Guides",
                   "desc": "บทความและคู่มือสอนทางการ",
@@ -9095,6 +9074,27 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "เงื่อนไขสิทธิ์ Free vs Commercial Seat",
                   "url": "https://www.twinmotion.com/license",
                   "btnLabel": "Official Site"
+                },
+                {
+                  "logoType": "web",
+                  "title": "System Spec Twinmotion",
+                  "desc": "GPU / VRAM Spec ที่แนะนำอย่างเป็นทางการ",
+                  "url": "https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion",
+                  "btnLabel": "ดู Spec"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "สเปกเครื่องแนะนำ D5 Render (PDF)",
+                  "desc": "เอกสารแนะนำการ์ดจอและสเปกเครื่องสำหรับ D5 Render",
+                  "url": "https://app-service.synology.me:8080/sharing/EHtMuxOIi",
+                  "btnLabel": "เปิด PDF"
+                },
+                {
+                  "logoType": "web",
+                  "title": "System Spec Lumion",
+                  "desc": "ตรวจสอบ GPU, RAM และ System Spec ทางการ",
+                  "url": "https://lumion.com/product/system-requirements",
+                  "btnLabel": "ดู Spec"
                 }
               ]
             },
@@ -9810,13 +9810,6 @@ window.CI3D_LIVE_CATALOG = {
                   "btnLabel": "Download"
                 },
                 {
-                  "logoType": "web",
-                  "title": "Twinmotion System Specs",
-                  "desc": "Recommended GPU & VRAM specs",
-                  "url": "https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion",
-                  "btnLabel": "View Specs"
-                },
-                {
                   "logoType": "pdf",
                   "title": "Twinmotion Password Reset Guide",
                   "desc": "Step-by-step Forgot Your Password PDF guide",
@@ -9830,22 +9823,7 @@ window.CI3D_LIVE_CATALOG = {
               "color": "green",
               "tabLabel": "D5 Render",
               "title": "D5 Render",
-              "items": [
-                {
-                  "logoType": "web",
-                  "title": "D5 Render Docs & Specs",
-                  "desc": "LiveSync setup & hardware specs",
-                  "url": "https://docs.d5render.com/",
-                  "btnLabel": "Open Docs"
-                },
-                {
-                  "logoType": "pdf",
-                  "title": "D5 Render Hardware Recommend (PDF)",
-                  "desc": "Recommended GPU & workstation spec sheet",
-                  "url": "https://app-service.synology.me:8080/sharing/EHtMuxOIi",
-                  "btnLabel": "Open PDF"
-                }
-              ]
+              "items": []
             },
             {
               "id": "lumion",
@@ -9853,13 +9831,6 @@ window.CI3D_LIVE_CATALOG = {
               "tabLabel": "Lumion",
               "title": "Lumion",
               "items": [
-                {
-                  "logoType": "web",
-                  "title": "Lumion System Specs",
-                  "desc": "Official GPU, RAM & OS requirements",
-                  "url": "https://lumion.com/product/system-requirements",
-                  "btnLabel": "View Specs"
-                },
                 {
                   "title": "Lumion Tips & Guides",
                   "desc": "Official tutorials",
@@ -10153,6 +10124,34 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Free vs Commercial licensing terms",
                   "url": "https://www.twinmotion.com/license",
                   "btnLabel": "Official Site"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Twinmotion System Specs",
+                  "desc": "Recommended GPU & VRAM specs",
+                  "url": "https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion",
+                  "btnLabel": "View Specs"
+                },
+                {
+                  "logoType": "web",
+                  "title": "D5 Render Docs & Specs",
+                  "desc": "LiveSync setup & hardware specs",
+                  "url": "https://docs.d5render.com/",
+                  "btnLabel": "Open Docs"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "D5 Render Hardware Recommend (PDF)",
+                  "desc": "Recommended GPU & workstation spec sheet",
+                  "url": "https://app-service.synology.me:8080/sharing/EHtMuxOIi",
+                  "btnLabel": "Open PDF"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Lumion System Specs",
+                  "desc": "Official GPU, RAM & OS requirements",
+                  "url": "https://lumion.com/product/system-requirements",
+                  "btnLabel": "View Specs"
                 }
               ]
             },
@@ -12264,20 +12263,6 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "System Requirements (Official)",
-                  "desc": "สเปกเครื่องที่แนะนำสำหรับ SketchUp จากผู้พัฒนา",
-                  "btnLabel": "ดู Spec",
-                  "url": "https://help.sketchup.com/en/sketchup/system-requirements"
-                },
-                {
-                  "logoType": "pdf",
-                  "title": "System Requirements PDF (SketchUp Pro)",
-                  "desc": "ไฟล์เอกสารสรุปสเปกเครื่องสำหรับ SketchUp Pro",
-                  "btnLabel": "เปิด PDF",
-                  "url": "https://app-service.synology.me:8080/sharing/Qo0RpeT8G"
-                },
-                {
-                  "logoType": "web",
                   "title": "Customer Support Center (แจ้งเคส)",
                   "desc": "แบบฟอร์มแจ้งเคสและติดต่อฝ่ายสนับสนุน Trimble SketchUp",
                   "btnLabel": "แจ้งเคส",
@@ -12328,6 +12313,20 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "การ์ดสรุปคีย์ลัดและคำสั่งสำคัญสำหรับผู้ใช้งาน",
                   "btnLabel": "เปิด PDF",
                   "url": "https://app-service.synology.me:8080/sharing/VLxBUtKev"
+                },
+                {
+                  "logoType": "web",
+                  "title": "System Requirements (Official)",
+                  "desc": "สเปกเครื่องที่แนะนำสำหรับ SketchUp จากผู้พัฒนา",
+                  "btnLabel": "ดู Spec",
+                  "url": "https://help.sketchup.com/en/sketchup/system-requirements"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "System Requirements PDF (SketchUp Pro)",
+                  "desc": "ไฟล์เอกสารสรุปสเปกเครื่องสำหรับ SketchUp Pro",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/Qo0RpeT8G"
                 }
               ]
             }
@@ -12710,20 +12709,6 @@ window.CI3D_LIVE_CATALOG = {
                 },
                 {
                   "logoType": "web",
-                  "title": "System Requirements (Official)",
-                  "desc": "Recommended hardware and OS specs from Trimble",
-                  "btnLabel": "View Specs",
-                  "url": "https://help.sketchup.com/en/sketchup/system-requirements"
-                },
-                {
-                  "logoType": "pdf",
-                  "title": "System Requirements PDF (SketchUp Pro)",
-                  "desc": "Downloadable PDF hardware spec sheet",
-                  "btnLabel": "Open PDF",
-                  "url": "https://app-service.synology.me:8080/sharing/Qo0RpeT8G"
-                },
-                {
-                  "logoType": "web",
                   "title": "Customer Support Center",
                   "desc": "Submit billing or technical support tickets",
                   "btnLabel": "Open Support",
@@ -12774,6 +12759,20 @@ window.CI3D_LIVE_CATALOG = {
                   "desc": "Keyboard shortcuts and core tool cheat sheets",
                   "btnLabel": "Open PDF",
                   "url": "https://app-service.synology.me:8080/sharing/VLxBUtKev"
+                },
+                {
+                  "logoType": "web",
+                  "title": "System Requirements (Official)",
+                  "desc": "Recommended hardware and OS specs from Trimble",
+                  "btnLabel": "View Specs",
+                  "url": "https://help.sketchup.com/en/sketchup/system-requirements"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "System Requirements PDF (SketchUp Pro)",
+                  "desc": "Downloadable PDF hardware spec sheet",
+                  "btnLabel": "Open PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/Qo0RpeT8G"
                 }
               ]
             }
