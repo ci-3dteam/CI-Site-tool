@@ -1,8 +1,8 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-21 14:35+07:00
-Totals: 13 Products · 472 Links & Resources · 145 FAQs
+Updated: 2026-12-23 16:10+07:00
+Totals: 13 Products · 474 Links & Resources · 145 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
@@ -169,6 +169,7 @@ https://www.graphisoft.com/en-th/pricing/
 - [อื่นๆ (วิดีโอ & สื่อเรียนรู้)] Graphisoft Community FAQ — ชุมชนและศูนย์ถาม-ตอบทางการจาก Graphisoft (https://community.graphisoft.com/t5/International/ct-p/EN)
 
 ### Sales Documents
+- [Slide & Compare] Archicad 30 เทียบคู่แข่ง BIM (PDF) — เทียบ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp (4 หน้า) (docs/Archicad_30_Competitor_Comparison.pdf)
 - [Slide & Compare] Archicad Presentation — Slide จุดเด่นและภาพรวมนำเสนอลูกค้า (https://app-service.synology.me:8080/sharing/Qzi8ieSLD)
 - [Slide & Compare] Archicad vs Revit / SketchUp — ตาราง Compare จุดเด่นเทียบคู่แข่ง (https://drive.google.com/file/d/1HB89jt4GcJk6y4PcbQYz6Y6PxHrGAx5m/view?usp=drive_link)
 - [Slide & Compare] Compare สิทธิ์ Archicad — ตารางเทียบสิทธิ์การใช้งานแต่ละรุ่น (https://app-service.synology.me:8080/sharing/wyHeH9PHg)
@@ -216,10 +217,6 @@ https://www.graphisoft.com/en-th/pricing/
    **A:** สามารถใช้ชุด Archicad File Converter (มีให้ดาวน์โหลดในแท็บดาวน์โหลด) เพื่อแปลงไฟล์ .pln รุ่นเก่าข้ามเวอร์ชันอย่างเป็นขั้นตอน ก่อนนำมาเปิดทำงานต่อใน Archicad 29–30 ได้อย่างสมบูรณ์ค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **Archicad 30 เทียบคู่แข่งกลุ่ม BIM (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Archicad 30 กับ Revit, Allplan, Vectorworks, BricsCAD BIM และ SketchUp Pro — https://ci-3dteam.github.io/CI-Site-tool/docs/Archicad_30_Competitor_Comparison.pdf
-
 ## 2. GstarCAD (2027)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/gstarcad.html
 - Summary: ซอฟต์แวร์เขียนแบบ 2D/3D CAD มาตรฐาน DWG ประสิทธิภาพสูง รองรับทั้งซื้อขาดและเช่าใช้ พร้อม GstarADC และ APP AI+
@@ -302,7 +299,6 @@ https://www.gstarcad.net/cad/compare/
 - [Install & License] คู่มือ Activate & Return — วิธีเปิดใช้งานและคืนสิทธิ์ License (https://app-service.synology.me:8080/sharing/5KB48CmEg)
 - [Install & License] ติดตั้ง Network License (GNLM) — ขั้นตอนติดตั้ง GNLM V26 บนเซิร์ฟเวอร์ (https://app-service.synology.me:8080/sharing/2TPvridb6)
 - [Install & License] คู่มือใช้งาน Network License — การจัดการและดึงสิทธิ์บนเครื่องลูกข่าย (https://app-service.synology.me:8080/sharing/tUAtJZ6RC)
-- [Install & License] System Spec ที่แนะนำ — System Spec เบื้องต้นสำหรับ GstarCAD 2027 (https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing)
 - [User Guide & Hands-on] GstarCAD 2026 User Guide — คู่มือการใช้งานคำสั่งพื้นฐานถึงขั้นสูง (https://app-service.synology.me:8080/sharing/Xx0rIK1kD)
 - [User Guide & Hands-on] Hands-on GstarCAD 2D — แบบฝึกหัดเขียนแบบ 2D ปฏิบัติจริง (https://app-service.synology.me:8080/sharing/qyuUR98IJ)
 - [User Guide & Hands-on] Hands-on GstarCAD 3D — แบบฝึกหัดขึ้นรูปโมเดล 3D ปฏิบัติจริง (https://app-service.synology.me:8080/sharing/7GmCgkfeS)
@@ -313,12 +309,14 @@ https://www.gstarcad.net/cad/compare/
 - [อื่นๆ (E-Learning & เครื่องมือ)] ตรวจสอบ License CADprofi — ตรวจสอบเวอร์ชันที่รองรับสำหรับ License (https://www.cadprofi.com/main/th/support/download/arch)
 
 ### Sales Documents
+- [Slide & Brochure GstarCAD] GstarCAD 2027 เทียบคู่แข่ง CAD (PDF) — เทียบ AutoCAD, ZWCAD, BricsCAD, DraftSight และ ARES (4 หน้า) (docs/GstarCAD_2027_Competitor_Comparison.pdf)
 - [Slide & Brochure GstarCAD] Presentation GstarCAD (CON) — Slide นำเสนอสำหรับกลุ่มก่อสร้างและสถาปัตย์ (https://drive.google.com/file/d/1ouzMUcxB0mp3TUZ0WywRHNzb3Pcic5Jz/view?usp=sharing)
 - [Slide & Brochure GstarCAD] Presentation GstarCAD (MFG) — Slide นำเสนอสำหรับกลุ่มโรงงานและเครื่องกล (https://drive.google.com/file/d/1tNTFJ8__QcSc3Qr5XJ-XkozVvFj8FK-c/view?usp=sharing)
 - [Slide & Brochure GstarCAD] Brochure GstarCAD 2027 — Brochure แนะนำผลิตภัณฑ์ GstarCAD 2027 (https://drive.google.com/file/d/1rIPTEMctqwY_frDmvshWz9fC0J4_pSZj/view?usp=sharing)
 - [Slide & Brochure GstarCAD] What's New GstarCAD 2027 — สรุปฟีเจอร์ใหม่ในรุ่น 2027 (https://drive.google.com/file/d/1S8v5ginqZOUmAA-n1CY7o85hOSS7FhZl/view?usp=sharing)
 - [Slide & Brochure GstarCAD] Brochure CADprofi — Brochure Plugin งานระบบ CADprofi (https://drive.google.com/file/d/18C8Z4nxoAFJEF4ekJcbrJ-gbPl2EMPpr/view?usp=drive_link)
 - [Slide & Brochure GstarCAD] Brochure APP AI+ — Brochure Plugin ผู้ช่วย AI สำหรับ GstarCAD (https://drive.google.com/file/d/19Zhnp0ZTqDiQsMHBmzt93TQdWDouo_qE/view?usp=sharing)
+- [Slide & Brochure GstarCAD] System Spec ที่แนะนำ — System Spec เบื้องต้นสำหรับ GstarCAD 2027 (https://drive.google.com/file/d/1Wdv7B_vRR3OoAo_qkrllH6GMXe3UEw2n/view?usp=sharing)
 - [Compare รุ่น & AutoCAD] Compare รุ่น GstarCAD 2027 — เทียบความสามารถ Standard / Pro / Premium (https://drive.google.com/file/d/1tCHOC4G_WOQd2FpgDgKA-Ye72rR_gaaQ/view?usp=drive_link)
 - [Compare รุ่น & AutoCAD] Compare GstarCAD vs AutoCAD — ตาราง Compare คำสั่งและความคุ้มค่า (https://drive.google.com/file/d/1VEoTheLyfWUfK90ezNGeDTUPPN9V4b3A/view?usp=sharing)
 - [Compare รุ่น & AutoCAD] Compare GstarCAD 2026 vs 2027 — สรุปความต่างระหว่างรุ่น 2026 และ 2027 (https://drive.google.com/file/d/1LUYzAtjxMAsjDe-7v1ddouheZKU-4BGu/view?usp=sharing)
@@ -355,10 +353,6 @@ https://www.gstarcad.net/cad/compare/
    **A:** ปรับตัวได้ภายในไม่กี่ชั่วโมงค่ะ เพราะหน้าตา Ribbon/Classic, คำสั่งย่อ (Command Alias), ไฟล์ตั้งค่าพิมพ์ .ctb/.stb, เทมเพลต .dwt และสคริปต์ AutoLISP/VLX ใช้รูปแบบเดียวกับ AutoCAD แทบทั้งหมดค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **GstarCAD 2027 เทียบคู่แข่งกลุ่ม 2D/3D CAD (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ GstarCAD 2027 กับ AutoCAD, ZWCAD, BricsCAD, DraftSight และ ARES Commander — https://ci-3dteam.github.io/CI-Site-tool/docs/GstarCAD_2027_Competitor_Comparison.pdf
-
 ## 3. Bluebeam Revu (2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/bluebeam.html
 - Summary: ซอฟต์แวร์ PDF สำหรับงานก่อสร้าง ตรวจแบบ Markup เทียบแบบ Overlay ถอดปริมาณ Takeoff และประสานงานผ่าน Bluebeam Studio
@@ -408,6 +402,7 @@ https://www.bluebeam.com/pricing/
 - [อื่นๆ (Help Center)] 8Baht Help Center — แจ้งเคลียร์สิทธิ์และศูนย์ช่วยเหลือลูกค้าไทย (https://8baht.com/help)
 
 ### Sales Documents
+- [Compare รุ่น Revu 21] Bluebeam Revu 21 เทียบคู่แข่ง PDF (PDF) — เทียบ Acrobat Pro, Foxit, PDF-XChange, PlanSwift และ Nitro (4 หน้า) (docs/Bluebeam_Revu_21_Competitor_Comparison.pdf)
 - [Compare รุ่น Revu 21] Compare รุ่น Bluebeam 21 — เทียบฟีเจอร์ Basics / Core / Complete (https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view)
 - [Official Pricing & Info] Bluebeam Official Pricing — แผน Basics, Core, Complete และ Max ล่าสุด (https://www.bluebeam.com/pricing/)
 - [Official Pricing & Info] ข้อมูล Bluebeam (8Baht) — สรุปข้อมูลและการดูแลสิทธิ์สำหรับลูกค้าไทย (https://8bahtapp.github.io/th/other/#bluebeam)
@@ -439,10 +434,6 @@ https://www.bluebeam.com/pricing/
    **A:** Overlay Pages ซ้อนแบบ 2 เวอร์ชันแยกสีให้เห็นจุดเปลี่ยนชัดเจนทันที ส่วน Compare Documents ตีกรอบเมฆ (Cloud Markup) ระบุทุกตำแหน่งที่แก้ไขพร้อมสรุปรายการ ช่วยลดโอกาสตกหล่นระหว่างตรวจแบบ Revision ใหม่ค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **Bluebeam Revu 21 เทียบคู่แข่งกลุ่ม PDF งานก่อสร้าง (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Bluebeam Revu 21 กับ Adobe Acrobat Pro, Foxit PDF Editor, PDF-XChange, PlanSwift และ Nitro PDF — https://ci-3dteam.github.io/CI-Site-tool/docs/Bluebeam_Revu_21_Competitor_Comparison.pdf
-
 ## 4. Solibri (v26.9)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/solibri.html
 - Summary: ซอฟต์แวร์ตรวจสอบคุณภาพโมเดล BIM (Rule-based Checking, Clash Detection และ ITO) มาตรฐาน OpenBIM พร้อมระบบอัตโนมัติ Superrun
@@ -504,6 +495,8 @@ https://www.solibri.com/our-offerings
 - [อื่นๆ (วิดีโอ & Community)] Autodesk Construction Cloud / BIM 360 — เชื่อมต่อ ACC / BIM 360 กับ Solibri Office (https://youtu.be/D0DQVm42YlU?feature=shared)
 
 ### Sales Documents
+- [Solibri 2026 Plans & Legacy] Solibri ภาพรวมและตารางแพ็กเกจ (PDF) — สรุปจุดเด่น, เทียบ Starter / Essential / Advanced / Premium (3 หน้า) (docs/Solibri_Product_Overview_and_Packages.pdf)
+- [Solibri 2026 Plans & Legacy] Solibri v26.9 เทียบคู่แข่งตรวจ BIM (PDF) — เทียบ Navisworks, BIMcollab, Revizto, Trimble Connect และ ACC (4 หน้า) (docs/Solibri_26_Competitor_Comparison.pdf)
 - [Solibri 2026 Plans & Legacy] Compare รุ่น Solibri 2026 — เทียบฟีเจอร์ Starter / Essential / Advanced / Premium (https://www.solibri.com/our-offerings)
 - [Solibri 2026 Plans & Legacy] เทียบแผนใหม่กับรุ่นเดิม — แนวทางเทียบแผนใหม่สำหรับลูกค้า Solibri เดิม (https://www.solibri.com/products/legacy-products)
 - [OpenBIM & CDE] OpenBIM & CDE Overview — รายการซอฟต์แวร์และแพลตฟอร์มที่รองรับการเชื่อมต่อ (https://www.solibri.com/integrations)
@@ -533,11 +526,6 @@ https://www.solibri.com/our-offerings
    **A:** ใช้ BCF Live Connector เชื่อมต่อตรงกับแพลตฟอร์มประสานงานอย่าง BIMcollab, Autodesk Construction Cloud (ACC) หรือ BIMcloud รวมถึงส่งออกไฟล์ .bcfzip เพื่อให้ทีมสถาปนิก/วิศวกรใน Archicad และ Revit กดเด้งไปยังมุมกล้องและชิ้นงานที่มีปัญหาได้ทันทีค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **Solibri ภาพรวมผลิตภัณฑ์และตารางแพ็กเกจ (Product Overview & Packages PDF)**: เอกสาร 3 หน้า (ฟอร์มมาตรฐาน AppliCAD) สรุปจุดเด่น Solibri, WHY สถาปนิกเลือกใช้, ตารางเทียบแพ็กเกจ Starter/Essential/Advanced/Premium และวิดีโอ Intro — https://ci-3dteam.github.io/CI-Site-tool/docs/Solibri_Product_Overview_and_Packages.pdf
-- **Solibri v26.9 เทียบคู่แข่งกลุ่มตรวจสอบ BIM (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Solibri v26.9 กับ Navisworks Manage, BIMcollab Zoom, Revizto, Trimble Connect และ ACC Coordinate — https://ci-3dteam.github.io/CI-Site-tool/docs/Solibri_26_Competitor_Comparison.pdf
-
 ## 5. ProtaStructure (2027)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/prota.html
 - Summary: ซอฟต์แวร์ Structural BIM ครบวงจร วิเคราะห์เร็วขึ้น 4 เท่า รองรับ คสล. มาตรฐานไทย มยผ. 1302-61, เหล็กขึ้นรูปเย็น (Cold-Formed Steel), บันไดวน พร้อมแบบขยายและรายงาน PDF เร็วขึ้น 10 เท่า
@@ -572,24 +560,6 @@ https://protasoftware.com/products/product-comparison-table/
 
 - Support: CI-3D Support | Tel: 090-198-6308 | Email: support.ci3d@applicadthai.com
 
-### Competitor Key Benefit Comparison (ProtaStructure 2027 vs Market Leaders)
-- AppliCAD CI-3D Comparison PDF (4 pages, TH Sarabun New): https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf
-- ProtaStructure 2027 (All-in-One): ขึ้นโมเดล 3D Physical BIM, วิเคราะห์เร็วขึ้น 4 เท่า, ออกแบบ คสล./เหล็ก/เหล็กขึ้นรูปเย็น (CFS), ออกแบบฐานรากในตัว, สร้างแบบขยาย .dwg + ตารางเหล็ก + BOQ อัตโนมัติ (ProtaDetails), จุดต่อเหล็ก/Shop Drawing (ProtaSteel ในรุ่น Enterprise) และรองรับมาตรฐานไทย มยผ. 1301/1302-61 สำเร็จรูปในตัว (เหมาะกับงานอาคารพักอาศัย พาณิชย์ และอาคารสูงที่ต้องการลดเวลาเขียนแบบและทำงานครบชุด)
-- ETABS (CSI): มาตรฐานสากลด้านวิเคราะห์อาคารสูง/แรงแผ่นดินไหว/Nonlinear/Time-History แต่ไม่มีระบบทำแบบขยายก่อสร้างครบวงจรในตัว (ต้องต่อ CSiDetail/Revit/AutoCAD), ฐานรากซับซ้อนมักแยกซื้อ CSI SAFE และต้องตั้งค่ามาตรฐาน มยผ. เอง
-- midas Gen (MIDAS IT): วิเคราะห์ FEA ขั้นสูงแบบอเนกประสงค์ (อาคารสูง, โครงสร้างพิเศษ, สนามกีฬา, โรงงาน, Construction Stage) รองรับ มยผ. 1301/1302-61 ในตัว แต่แบบขยายก่อสร้าง/Shop Drawing มักต้องส่งต่อไป AutoCAD หรือ Tekla Structures
-- Tekla Structural Designer: Physical BIM แนบแน่นกับ Tekla Structures เด่นงานโครงสร้างเหล็กและพื้นคอมโพสิต แต่ต้องซื้อ Tekla Structures แยกสำหรับ Shop Drawing ระดับผลิต และไม่มี Preset มาตรฐาน มยผ. ไทยในตัว
-- STAAD.Pro (Bentley): ครอบคลุมงานอุตสาหกรรม Pipe Rack หอคอย โครงถัก และโครงสร้างพื้นฐาน แต่แยกหลายโมดูล (STAAD.Foundation, RAM Connection, STAAD.RCDC) และขึ้นโมเดล/ทำแบบขยายอาคารช้ากว่า
-- Autodesk Robot Structural Analysis: เชื่อมต่อ Autodesk Revit ได้ตรงที่สุดในชุด AEC Collection แต่ไม่จบแบบขยายในตัว ต้องส่งกลับไปทำแบบใน Revit หรือ Advance Steel และไม่มี Preset มยผ. ในตัว
-- Feature Matrix (✓/—) [Prota 2027 | ETABS | midas Gen | Tekla SD | STAAD.Pro | Robot]:
-  - Physical BIM Object Modeling: ✓ | — | — | ✓ | — | —
-  - Native Thailand DPT 1301/1302-61: ✓ | — | ✓ | — | — | —
-  - Auto RC .dwg Details + Rebar Schedule + BOQ in Suite: ✓ | — | — | — | — | —
-  - Steel Connections & Shop Drawing in Suite (Prota Enterprise): ✓ | — | — | — | — | —
-  - Integrated Foundation Design: ✓ | — | ✓ | ✓ | — | ✓
-  - Advanced Seismic (Nonlinear/Time-History/Pushover; Prota Pro+): ✓ | ✓ | ✓ | — | ✓ | ✓
-  - Specialized Non-Building Focus (Pipe Rack / Infrastructure): — | — | ✓ | — | ✓ | ✓
-- Key Selling Points of ProtaStructure 2027: (1) All-in-One Workflow ลดจำนวนซอฟต์แวร์และเวลาทำแบบขยาย/BOQ, (2) พร้อมใช้มาตรฐานไทย มยผ. 1301/1302-61 + Cold-Formed Steel + บันไดวนในตัว, (3) ทำงานร่วมกับเจ้าตลาดเดิมได้ทันทีด้วยระบบ ETABS Import/Export สองทางโฉมใหม่ พร้อม Revit/Archicad/Tekla/IFC4/IDEA StatiCa
-
 ### Install / Download
 - [ProtaStructure Suite] ProtaStructure Suite 2027 (Windows v10.0.184) — ตัวติดตั้งรุ่นล่าสุด 2027 (Official Direct) รวม ProtaStructure, Details และ Steel (https://d3pst2yxio0t6w.cloudfront.net/ProtaStructure2027_10.0.184_Release.exe)
 - [ProtaStructure Suite] ProtaStructure 2026 (Windows v9.0.250) — ตัวติดตั้ง ProtaStructure 2026 สำหรับ Windows (https://app-service.synology.me:8080/sharing/Y2N2SguOQ)
@@ -606,10 +576,11 @@ https://protasoftware.com/products/product-comparison-table/
 - [คู่มือขอ Trial] คู่มือขอ Trial ProtaStructure — ขั้นตอนสมัครและเปิดใช้งาน Trial ฉบับภาษาไทย (https://applicadgroup.zendesk.com/hc/th/articles/15431915588249-Trial-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%94%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%8A-ProtaStructure)
 
 ### Documents & Guides
+- [Install, Spec & License] การติดตั้ง ProtaStucture โดยไม่ต้องตั้งสิทธิ Administrator ตอนเปิดโปรแกรม (https://drive.google.com/file/d/1OPHKkfbN0bf_Ro4iXhG-c_Z3MtVRJB9G/view?usp=sharing)
+- [Install, Spec & License] คู่มือขอทดลองใช้ ProtaStructure (https://drive.google.com/file/d/1zzF4f97AZ9s1ARFzOd1gD3trLrewp7LJ/view?usp=sharing)
 - [Install, Spec & License] คู่มือติดตั้ง ProtaStructure — คู่มือติดตั้งโปรแกรมทีละขั้นตอนฉบับภาษาไทย (https://applicadgroup.zendesk.com/hc/th/articles/15437048835225-Install-How-to-Install-ProtaStructure)
 - [Install, Spec & License] วิธี Activate License Prota — ขั้นตอนลงทะเบียนเปิดใช้งานสิทธิ์ ProtaStructure (https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License)
 - [Install, Spec & License] ตั้งค่า Run as Administrator — วิธีตั้งค่าสิทธิ์ผู้ดูแลระบบก่อนใช้งาน (https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator)
-- [Install, Spec & License] System Spec ProtaStructure — System Spec ที่แนะนำสำหรับโมเดลขนาดใหญ่ (https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models)
 - [Install, Spec & License] ProtaStructure 2027 Release Notes (Official) — บันทึกรายการอัปเดตและแก้บั๊กเวอร์ชัน 2027 จากผู้พัฒนา Prota (https://iris.protasoftware.com/en/release-notes)
 - [Install, Spec & License] มาตรฐานการออกแบบที่รองรับ (มยผ. 1302-61 & CFS) — รายการ Design Code สากลและมาตรฐานไทยที่รองรับใน ProtaStructure 2027 (https://protasoftware.com/products/design-code-support-across-international-standards/)
 - [คู่มือใช้งาน & Hands-on] Prota Technical Manuals & Training Guides (Official) — คลังคู่มือเทคนิคและคู่มืออบรมอย่างเป็นทางการ (Structure / Details / Steel) (https://protasoftware.com/support/technical-manuals/)
@@ -628,7 +599,8 @@ https://protasoftware.com/products/product-comparison-table/
 - [Slide & Brochure Prota] เอกสาร Seminar 2025 — Slide และเอกสารประกอบงานสัมมนาปี 2025 (https://app-service.synology.me:8080/sharing/LBC7suIut)
 - [Slide & Brochure Prota] PROTA Brochure 2025 (ชุดที่ 1) — Brochure แนะนำโซลูชันโครงสร้างชุดหลัก (https://app-service.synology.me:8080/sharing/tIHYYXce7)
 - [Slide & Brochure Prota] PROTA Brochure 2025 (ชุดที่ 2) — Brochure รายละเอียดผลิตภัณฑ์เพิ่มเติม (https://app-service.synology.me:8080/sharing/Yc7HhVpVl)
-- [Compare รุ่น & Training] ProtaStructure 2027 เทียบคู่แข่งเจ้าตลาด (Key Benefit & Feature Matrix PDF) — เอกสาร 4 หน้า (แบบฟอร์ม AppliCAD CI-3D) เทียบ Prota 2027 กับ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (https://ci-3dteam.github.io/CI-Site-tool/docs/ProtaStructure_2027_Competitor_Comparison.pdf)
+- [Slide & Brochure Prota] System Spec ProtaStructure — System Spec ที่แนะนำสำหรับโมเดลขนาดใหญ่ (https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models)
+- [Compare รุ่น & Training] ProtaStructure 2027 เทียบคู่แข่งโครงสร้าง (PDF) — เทียบ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (4 หน้า) (docs/ProtaStructure_2027_Competitor_Comparison.pdf)
 - [Compare รุ่น & Training] PROTA Compare Table — ตาราง Compare รุ่นบน Official Site (https://protasoftware.com/products/product-comparison-table/)
 - [Compare รุ่น & Training] ProtaStructure Suite 2027 What's New (Official PDF) — เอกสารสรุปฟีเจอร์ใหม่ 2027 ฉบับทางการ (72 หน้า: CFS, 4x Analysis, มยผ. 1302-61) (https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure-Suite-2027_Whats_New.pdf)
 - [Compare รุ่น & Training] ProtaStructure 2027 Version Comparison (Official PDF) — ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่น 2019–2027 ฉบับทางการจาก Prota Software (https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure_2027_Version_Comparison.pdf)
@@ -720,6 +692,7 @@ https://www.ideastatica.com/th/pricing
 - [อื่นๆ (Support & Campus)] IDEA StatiCa Support Center — บทความทฤษฎี CBFEM, ตัวอย่างงาน และวิธีแก้ปัญหา (https://www.ideastatica.com/th/support-center)
 
 ### Sales Documents
+- [Plans & Pricing] IDEA StatiCa v26.1 เทียบคู่แข่งจุดต่อ (PDF) — เทียบ RAM Connection, Tekla Tedds, RFEM, Hilti PROFIS และ Limcon (4 หน้า) (docs/IDEA_StatiCa_26_Competitor_Comparison.pdf)
 - [Plans & Pricing] Plans & Pricing IDEA StatiCa — ตารางเทียบแพ็กเกจ Steel / Concrete / Complete (https://www.ideastatica.com/th/pricing)
 - [Plans & Pricing] IDEA StatiCa Official Site — ข้อมูลผลิตภัณฑ์และข่าวสารจากผู้พัฒนา (https://www.ideastatica.com/)
 - [Solution & BIM Links] IDEA StatiCa Steel — โซลูชันวิเคราะห์และออกแบบจุดต่อเหล็ก (CBFEM) (https://www.ideastatica.com/th/steel)
@@ -751,10 +724,6 @@ https://www.ideastatica.com/th/pricing
    **A:** รองรับมาตรฐานสากลครบทั้ง AISC (LRFD/ASD), Eurocode (EN), ACI, AS, CSA, SP, HKG และ IS พร้อมออกรายงานรายการคำนวณ (Calculation Report) ที่มีสูตรตรวจเช็กและกราฟความเค้นพร้อมส่งอนุมัติแบบค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **IDEA StatiCa v26.1 เทียบคู่แข่งจุดต่อโครงสร้าง (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ IDEA StatiCa v26.1 กับ RAM Connection, Tekla Tedds, RFEM Joints, Hilti PROFIS และ Limcon — https://ci-3dteam.github.io/CI-Site-tool/docs/IDEA_StatiCa_26_Competitor_Comparison.pdf
-
 ## 7. Primavera P6 (R25.12)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/primavera-p6.html
 - Summary: ซอฟต์แวร์วางแผนและควบคุมตารางเวลาโครงการระดับองค์กร (PPM, EPPM, P6 Cloud & OPC) มาตรฐานสากลสำหรับงานก่อสร้างและ EPC
@@ -802,15 +771,16 @@ https://www.oracle.com/construction-engineering/primavera-p6/
 - [Evaluation & Demo] ติดต่อนัด Demo กับ CI-3D — ส่งอีเมลนัดหมายทีมวิศวกรสาธิตการใช้งาน (mailto:support.ci3d@applicadthai.com?subject=Demo%20Primavera%20P6)
 
 ### Documents & Guides
-- [System Spec & คู่มือใช้งาน] System Spec Primavera P6 — System Spec ที่แนะนำก่อนติดตั้งใช้งาน (https://app-service.synology.me:8080/sharing/2iF0hpod6)
 - [System Spec & คู่มือใช้งาน] คู่มือ Oracle P6 Pro — คู่มือติดตั้งและใช้งานจาก Oracle Official (https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-professional/)
 - [System Spec & คู่มือใช้งาน] เอกสารประกอบการเรียน Primavera P6 — ชุดไฟล์เอกสารและแบบฝึกหัดประกอบการเรียน (.zip) (https://app-service.synology.me:8080/sharing/nfdDOn5JT)
 - [อื่นๆ (วิดีโอสอน)] Primavera P6 Video Playlist — YouTube Playlist สอนวางแผนงานโครงการ (https://youtube.com/playlist?list=PLOlTyskhMTyaAlYCOpVkdnKSg9egGK2bo)
 - [อื่นๆ (วิดีโอสอน)] วิดีโอสอน Primavera P6 (2024) — วิดีโอแนะนำการใช้งานและ Workflow 2024 (https://youtu.be/OmHezluaDFI?si=Dko3AH6BLop5Du_7)
 
 ### Sales Documents
+- [Brochure & Slide P6] Primavera P6 เทียบคู่แข่งวางแผน (PDF) — เทียบ MS Project, Asta Powerproject, Smartsheet, TILOS และ Synchro (4 หน้า) (docs/Primavera_P6_Competitor_Comparison.pdf)
 - [Brochure & Slide P6] Primavera P6 Brochure 1 — Brochure แนะนำโซลูชัน Primavera P6 ชุดที่ 1 (https://app-service.synology.me:8080/sharing/91QUMriQO)
 - [Brochure & Slide P6] Primavera P6 Brochure 2 — Brochure รายละเอียดเพิ่มเติมชุดที่ 2 (https://app-service.synology.me:8080/sharing/UgksUuPt9)
+- [Brochure & Slide P6] System Spec Primavera P6 — System Spec ที่แนะนำก่อนติดตั้งใช้งาน (https://app-service.synology.me:8080/sharing/2iF0hpod6)
 - [Training & Oracle Official] Primavera P6 Training — Course Outline สำหรับแนบใบเสนอราคา (https://app-service.synology.me:8080/sharing/85a1PNERl)
 - [Training & Oracle Official] Oracle Primavera P6 — หน้าผลิตภัณฑ์ P6 Professional / EPPM ทางการ (https://www.oracle.com/construction-engineering/primavera-p6/)
 - [Training & Oracle Official] Oracle Primavera Cloud (OPC) — โซลูชันบริหารโครงการบนคลาวด์เต็มรูปแบบ (https://www.oracle.com/construction-engineering/primavera-cloud-project-management/)
@@ -842,10 +812,6 @@ https://www.oracle.com/construction-engineering/primavera-p6/
    **A:** รองรับเต็มรูปแบบค่ะ สามารถเก็บแผนตั้งต้น (Baseline) ได้หลายชุดเพื่อเทียบแผนเดิมกับแผนจริง วิเคราะห์ค่า SPI/CPI, สร้างกราฟ S-Curve และทำ Delay Analysis สำหรับรายงานความก้าวหน้าโครงการขนาดใหญ่และงาน EPC ค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **Primavera P6 เทียบคู่แข่งวางแผนโครงการ (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Primavera P6 กับ MS Project, Asta Powerproject, Smartsheet, TILOS และ Synchro 4D — https://ci-3dteam.github.io/CI-Site-tool/docs/Primavera_P6_Competitor_Comparison.pdf
-
 ## 8. RENDER Suite (2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/render.html
 - Summary: ชุดซอฟต์แวร์เรนเดอร์ Real-time, ภาพนิ่ง, แอนิเมชัน และ VR ครบทั้ง Twinmotion, D5, Lumion, Chaos และ Artlantis
@@ -931,11 +897,8 @@ https://www.twinmotion.com/license
 
 ### Documents & Guides
 - [Twinmotion] คู่มือติดตั้ง Twinmotion — คู่มือติดตั้ง Epic Games Launcher และเปิดใช้งาน (https://app-service.synology.me:8080/sharing/h44VSUeuk)
-- [Twinmotion] System Spec Twinmotion — GPU / VRAM Spec ที่แนะนำอย่างเป็นทางการ (https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion)
 - [Twinmotion] วิธีรีเซ็ตรหัสผ่าน Twinmotion — คู่มือแก้ปัญหาลืมรหัสผ่านบัญชี Epic / Twinmotion (https://app-service.synology.me:8080/sharing/Np5NbibOt)
 - [D5 Render] D5 Render Docs & Spec — คู่มือติดตั้ง LiveSync และ GPU Spec ที่แนะนำ (https://docs.d5render.com/)
-- [D5 Render] สเปกเครื่องแนะนำ D5 Render (PDF) — เอกสารแนะนำการ์ดจอและสเปกเครื่องสำหรับ D5 Render (https://app-service.synology.me:8080/sharing/EHtMuxOIi)
-- [Lumion] System Spec Lumion — ตรวจสอบ GPU, RAM และ System Spec ทางการ (https://lumion.com/product/system-requirements)
 - [Lumion] Lumion Tips & Guides — บทความและคู่มือสอนทางการ (https://lumion.com/tips-guides?category=tutorials)
 - [Lumion] Lumion All Video Tutorials — คลังวิดีโอสอนใช้งานทั้งหมด (https://support.lumion.com/hc/en-us/categories/360000646374-Lumion-Videos)
 - [Lumion] Lumion 12 Tutorials — บทเรียน Lumion 12 ทีละขั้นตอน (https://support.lumion.com/hc/en-us/sections/4408895239570-Lumion-12-Tutorials)
@@ -968,11 +931,15 @@ https://www.twinmotion.com/license
 - [อื่นๆ (วิดีโอสอน)] Lumion YouTube — วิดีโอสอนจัดฉาก Landscape และทำแอนิเมชัน (https://www.youtube.com/@Lumion3D)
 
 ### Sales Documents
+- [Twinmotion] D5 Render 3.0 เทียบคู่แข่ง Render (PDF) — เทียบ Lumion 2026, Twinmotion, Enscape 4, V-Ray และ Blender (4 หน้า) (docs/D5_Render_3_Competitor_Comparison.pdf)
 - [Twinmotion] Twinmotion Deck (Canva) — Slide นำเสนอจุดเด่นการเรนเดอร์ Real-time (https://www.canva.com/design/DAGP3EjHCQo/7JBibmy3m8AFHlBCrKKZ0w/edit)
 - [Twinmotion] Twinmotion Brochure (PDF) — Brochure แนะนำผลิตภัณฑ์ Twinmotion (https://app-service.synology.me:8080/sharing/UgksUuPt9)
 - [Twinmotion] คลังเอกสาร Twinmotion (Zoho) — โฟลเดอร์รวม Brochure และเอกสารขายบน Zoho (https://workdrive.zoho.com/folder/cwc2r10556950ec734560a8be63caa0819e0f)
 - [Twinmotion] Twinmotion Training — หลักสูตร Training สำหรับแนบใบเสนอราคา (https://workdrive.zoho.com/folder/u03w69420511549f440aeafdce7fa534bbd86)
 - [Twinmotion] Twinmotion License Terms — เงื่อนไขสิทธิ์ Free vs Commercial Seat (https://www.twinmotion.com/license)
+- [Twinmotion] System Spec Twinmotion — GPU / VRAM Spec ที่แนะนำอย่างเป็นทางการ (https://dev.epicgames.com/documentation/en-us/twinmotion/hardware-and-software-specifications-for-twinmotion)
+- [Twinmotion] สเปกเครื่องแนะนำ D5 Render (PDF) — เอกสารแนะนำการ์ดจอและสเปกเครื่องสำหรับ D5 Render (https://app-service.synology.me:8080/sharing/EHtMuxOIi)
+- [Twinmotion] System Spec Lumion — ตรวจสอบ GPU, RAM และ System Spec ทางการ (https://lumion.com/product/system-requirements)
 - [D5 Render] D5 Render Plans & Pricing — Compare แผน Community / Pro / Teams ทางการ (https://www.d5render.com/pricing)
 - [D5 Render] D5 Render Brochure (PDF) — Brochure แนะนำผลิตภัณฑ์ D5 Render สำหรับส่งลูกค้า (https://app-service.synology.me:8080/sharing/v3I05GkXw)
 - [Lumion] Lumion Plans & Pricing — Compare แผน Standard / Pro และ Lumion Cloud (https://lumion.com/product/pricing)
@@ -1016,10 +983,6 @@ https://www.twinmotion.com/license
    **A:** ย้ายเครื่องได้สะดวกค่ะ ทั้ง D5 Render, Lumion และ Chaos ใช้ระบบล็อกอินผ่านบัญชีผู้ใช้หรือ Floating/Named-user บนคลาวด์ เพียงออกจากระบบเครื่องเดิมแล้วล็อกอินเครื่องใหม่ก็ทำงานต่อได้ทันทีตามเงื่อนไขของแต่ละค่ายค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **D5 Render 3.0 เทียบคู่แข่งกลุ่มงาน Render (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ D5 Render 3.0 กับ Lumion 2026, Twinmotion 2026, Enscape 4, V-Ray และ Blender — https://ci-3dteam.github.io/CI-Site-tool/docs/D5_Render_3_Competitor_Comparison.pdf
-
 ## 9. Foxit Tools (v2026)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/foxit-tools.html
 - Summary: โปรแกรมจัดการ แก้ไข แปลงไฟล์ OCR และลงนามเอกสาร PDF ประสิทธิภาพสูงสำหรับองค์กร มีทั้งแบบซื้อขาดและเช่าใช้รายปี
@@ -1077,6 +1040,7 @@ https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-d
 - [อื่นๆ (Help & Changelog)] Foxit Version History — ตรวจสอบรายการอัปเดตและแพตช์ความปลอดภัยล่าสุด (https://www.foxit.com/pdf-editor/version-history/)
 
 ### Sales Documents
+- [Compare Sub vs Perpetual] Foxit PDF v2026 เทียบคู่แข่ง PDF (PDF) — เทียบ Acrobat Pro, Nitro, PDF-XChange, Bluebeam และ Smallpdf (4 หน้า) (docs/Foxit_PDF_2026_Competitor_Comparison.pdf)
 - [Compare Sub vs Perpetual] Compare Sub vs Perpetual (ชุด 1) — ตาราง Compare สิทธิ์และฟีเจอร์ชุดที่ 1 (https://drive.google.com/file/d/1yQQOrbQzehKB7JVN1tBp_2QEydtf4I8m/view)
 - [Compare Sub vs Perpetual] Compare Sub vs Perpetual (ชุด 2) — ตาราง Compare สิทธิ์และฟีเจอร์ชุดที่ 2 (https://drive.google.com/file/d/1k8uje7mrdMhMOIBL893qf7IiBYGzL6N7/view?usp=sharing)
 - [Compare Sub vs Perpetual] Foxit Official Compare — All-Products Feature Comparison Datasheet ล่าสุด (https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-datasheet/)
@@ -1107,10 +1071,6 @@ https://www.foxit.com/resource-hub/data-sheets/all-products-feature-comparison-d
    **A:** มีค่ะ สำหรับแบบ Subscription องค์กรสามารถบริหารจัดการสิทธิ์ผ่าน Foxit Admin Console เพื่อเพิ่ม ลบ หรือโยกย้าย License เมื่อพนักงานเข้า-ออกงานได้ทันทีจากส่วนกลางโดยไม่ต้องเดินไปปลดล็อกทีละเครื่องค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **Foxit PDF Editor v2026 เทียบคู่แข่ง PDF องค์กร (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Foxit PDF Editor v2026 กับ Adobe Acrobat Pro, Nitro PDF, PDF-XChange, Bluebeam Revu และ Smallpdf — https://ci-3dteam.github.io/CI-Site-tool/docs/Foxit_PDF_2026_Competitor_Comparison.pdf
-
 ## 10. Site Around (Cloud SaaS)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/site-around.html
 - Summary: แพลตฟอร์มบริหารและควบคุมงานก่อสร้างบนคลาวด์ครบวงจร ครอบคลุม CM, FM, ระบบตรวจรับงาน และ Construction IoT
@@ -1164,6 +1124,7 @@ https://www.sitearound.com/pricing/
 - [คลังเอกสาร Sitearound] คลังเอกสาร Sitearound (Synology) — โฟลเดอร์รวมเอกสารและคู่มือใช้งาน Sitearound ทั้งหมด (https://app-service.synology.me:8080/fsdownload/xkwo62KE4/07_Sitearound)
 
 ### Sales Documents
+- [Plans & Pricing Sitearound] Site Around เทียบคู่แข่งบริหารก่อสร้าง (PDF) — เทียบ Procore, Autodesk ACC, PlanRadar, Fieldwire และ Builk (4 หน้า) (docs/Site_Around_Competitor_Comparison.pdf)
 - [Plans & Pricing Sitearound] Plans & Pricing Sitearound — เทียบแพ็กเกจ Free / Standard / Premium (https://www.sitearound.com/pricing/)
 - [Plans & Pricing Sitearound] Sitearound Official Site — ภาพรวมโซลูชัน CM, FM และ Construction IoT (https://www.sitearound.com/)
 - [Presentation แนะนำระบบ] Sitearound CM Presentation 2024 — Slide นำเสนอระบบบริหารงานก่อสร้าง (CM) ฉบับปี 2024 (https://app-service.synology.me:8080/sharing/RPy3FxDwy)
@@ -1190,10 +1151,6 @@ https://www.sitearound.com/pricing/
    **A:** ช่วยติดตามความปลอดภัยหน้างานแบบเรียลไทม์ผ่านกล้อง AI (เช่น ตรวจจับการสวมหมวกนิรภัย/พื้นที่อันตราย), เซ็นเซอร์วัดฝุ่น PM2.5 เสียง สภาพแวดล้อม และแสดงภาพรวมโครงการแบบ Digital Twin 360 View บน Dashboard ค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **Site Around เทียบคู่แข่งระบบบริหารก่อสร้าง (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Site Around กับ Procore, Autodesk ACC, PlanRadar, Fieldwire และ Builk — https://ci-3dteam.github.io/CI-Site-tool/docs/Site_Around_Competitor_Comparison.pdf
-
 ## 11. SketchUp (Pro / Studio)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/sketchup.html
 - Summary: ซอฟต์แวร์ขึ้นโมเดล 3D สำหรับสถาปัตยกรรม อินทีเรีย และก่อสร้าง ใช้งานง่ายพร้อมคลังโมเดล 3D Warehouse และปลั๊กอิน
@@ -1254,14 +1211,15 @@ https://www.sketchup.com/plans-and-pricing
 ### Documents & Guides
 - [คู่มือใช้งานและ System Requirements] คู่มือการใช้งาน SketchUp (Help Center) — ศูนย์คู่มือการใช้งานและวิธีแก้ปัญหาอย่างเป็นทางการ (https://help.sketchup.com/en)
 - [คู่มือใช้งานและ System Requirements] SketchUp Admin Guide — คู่มือจัดการสิทธิ์และ License ออนไลน์สำหรับแอดมิน (https://help.sketchup.com/en)
-- [คู่มือใช้งานและ System Requirements] System Requirements (Official) — สเปกเครื่องที่แนะนำสำหรับ SketchUp จากผู้พัฒนา (https://help.sketchup.com/en/sketchup/system-requirements)
-- [คู่มือใช้งานและ System Requirements] System Requirements PDF (SketchUp Pro) — ไฟล์เอกสารสรุปสเปกเครื่องสำหรับ SketchUp Pro (https://app-service.synology.me:8080/sharing/Qo0RpeT8G)
 - [คู่มือใช้งานและ System Requirements] Customer Support Center (แจ้งเคส) — แบบฟอร์มแจ้งเคสและติดต่อฝ่ายสนับสนุน Trimble SketchUp (https://help.sketchup.com/en/contact-support/billing-question/form)
 
 ### Sales Documents
+- [เอกสารประกอบการขาย SketchUp] SketchUp เทียบคู่แข่งขึ้นโมเดล 3D (PDF) — เทียบ Rhino 3D, Blender, 3ds Max, Archicad 30 และ Revit (4 หน้า) (docs/SketchUp_Competitor_Comparison.pdf)
 - [เอกสารประกอบการขาย SketchUp] SketchUp Compare — ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่นสำหรับส่งลูกค้า (https://app-service.synology.me:8080/sharing/PpgUxAg3Y)
 - [เอกสารประกอบการขาย SketchUp] SketchUp Product Sheet — เอกสารแนะนำผลิตภัณฑ์และจุดเด่น SketchUp (https://app-service.synology.me:8080/sharing/1Hfz8UlE3)
 - [เอกสารประกอบการขาย SketchUp] Quick Reference Cards — การ์ดสรุปคีย์ลัดและคำสั่งสำคัญสำหรับผู้ใช้งาน (https://app-service.synology.me:8080/sharing/VLxBUtKev)
+- [เอกสารประกอบการขาย SketchUp] System Requirements (Official) — สเปกเครื่องที่แนะนำสำหรับ SketchUp จากผู้พัฒนา (https://help.sketchup.com/en/sketchup/system-requirements)
+- [เอกสารประกอบการขาย SketchUp] System Requirements PDF (SketchUp Pro) — ไฟล์เอกสารสรุปสเปกเครื่องสำหรับ SketchUp Pro (https://app-service.synology.me:8080/sharing/Qo0RpeT8G)
 
 ### FAQ (10)
 1. **Q:** SketchUp Pro กับ SketchUp Studio ต่างกันอย่างไร?
@@ -1286,10 +1244,6 @@ https://www.sketchup.com/plans-and-pricing
    **A:** ติดต่อทีม CI-3D Support โทร 090-198-6308 หรือแจ้งเคสผ่าน Customer Support Center ของ SketchUp ได้โดยตรงค่ะ
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **SketchUp Pro/Studio เทียบคู่แข่งขึ้นโมเดล 3D (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ SketchUp Pro/Studio กับ Rhino 3D, Blender, 3ds Max, Archicad 30 และ Revit — https://ci-3dteam.github.io/CI-Site-tool/docs/SketchUp_Competitor_Comparison.pdf
-
 ## 12. Matterport (3D Digital Twin)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/matterport.html
 - Summary: โซลูชันสแกนพื้นที่ 3 มิติ Digital Twin, กล้อง Matterport Pro3 และบริการสแกน AppliCAD Capture Service
@@ -1333,6 +1287,7 @@ https://matterport.com/plans
 - [ศูนย์ช่วยเหลือและคู่มือ Matterport] Matterport Help Center — คู่มือการสแกน ตั้งค่ากล้อง Pro3 และการส่งออกไฟล์ E57 / BIM (https://support.matterport.com/)
 
 ### Sales Documents
+- [แผนบริการและข้อมูลขาย Matterport] Matterport Pro3 เทียบคู่แข่ง 3D Scan (PDF) — เทียบ Leica BLK360, FARO Focus, NavVis VLX, OpenSpace และ Cupix (4 หน้า) (docs/Matterport_Competitor_Comparison.pdf)
 - [แผนบริการและข้อมูลขาย Matterport] Matterport Plans & Pricing — เปรียบเทียบแผน Starter, Professional และ Business ทางการ (https://matterport.com/plans)
 
 ### FAQ (8)
@@ -1354,10 +1309,6 @@ https://matterport.com/plans
    **A:** มีค่ะ สามารถสมัคร Matterport Free Account เพื่อทดลองสแกนด้วยสมาร์ตโฟนได้ฟรี 1 Active Space
 
 ---
-
-### AppliCAD Standard PDF Documents (ฟอร์มมาตรฐาน AppliCAD)
-- **Matterport Pro3 เทียบคู่แข่งสแกน 3D Digital Twin (Key Benefit & Feature Matrix PDF)**: เอกสาร 4 หน้า (ฟอร์มมาตรฐาน AppliCAD) เทียบ Matterport Pro3 กับ Leica BLK360, FARO Focus, NavVis VLX, OpenSpace และ Cupix — https://ci-3dteam.github.io/CI-Site-tool/docs/Matterport_Competitor_Comparison.pdf
-
 ## 13. Utility Tools (Support Utilities)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/products/utilities.html
 - Summary: รวมโปรแกรมช่วยงานทั่วไปสำหรับฝ่ายขายและทีมซัพพอร์ต: Camtasia 2019, TeamViewer และ PicPick

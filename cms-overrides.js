@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-21 10:32+07:00)
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-23 16:10+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -1016,9 +1016,193 @@ window.CI3D_ADMIN_OVERRIDES = {
           ]
         }
       }
+    },
+    "prota": {
+      "th": {
+        "docs": {
+          "groups": [
+            {
+              "id": "setup",
+              "color": "blue",
+              "tabLabel": "Install & Spec",
+              "title": "Install, Spec & License",
+              "items": [
+                {
+                  "title": "การติดตั้ง ProtaStucture โดยไม่ต้องตั้งสิทธิ Administrator ตอนเปิดโปรแกรม",
+                  "desc": "",
+                  "url": "https://drive.google.com/file/d/1OPHKkfbN0bf_Ro4iXhG-c_Z3MtVRJB9G/view?usp=sharing",
+                  "btnLabel": "เปิดเอกสาร",
+                  "btnPrimary": true,
+                  "logoType": "pdf"
+                },
+                {
+                  "title": "คู่มือขอทดลองใช้ ProtaStructure",
+                  "desc": "",
+                  "url": "https://drive.google.com/file/d/1zzF4f97AZ9s1ARFzOd1gD3trLrewp7LJ/view?usp=sharing",
+                  "btnLabel": "เปิดเอกสาร",
+                  "btnPrimary": true,
+                  "logoType": "pdf"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "คู่มือติดตั้ง ProtaStructure",
+                  "desc": "คู่มือติดตั้งโปรแกรมทีละขั้นตอนฉบับภาษาไทย",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437048835225-Install-How-to-Install-ProtaStructure",
+                  "btnLabel": "เปิดคู่มือ"
+                },
+                {
+                  "logoType": "key",
+                  "title": "วิธี Activate License Prota",
+                  "desc": "ขั้นตอนลงทะเบียนเปิดใช้งานสิทธิ์ ProtaStructure",
+                  "btnLabel": "เปิดคู่มือ",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437995879193-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3-Activate-License"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "ตั้งค่า Run as Administrator",
+                  "desc": "วิธีตั้งค่าสิทธิ์ผู้ดูแลระบบก่อนใช้งาน",
+                  "btnLabel": "เปิดคู่มือ",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/articles/15437956913305-Setup-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1-%E0%B8%87%E0%B8%84-%E0%B8%B2%E0%B9%83%E0%B8%AB-ProtaStructure-Run-as-Administrator"
+                },
+                {
+                  "logoType": "web",
+                  "title": "ProtaStructure 2027 Release Notes (Official)",
+                  "desc": "บันทึกรายการอัปเดตและแก้บั๊กเวอร์ชัน 2027 จากผู้พัฒนา Prota",
+                  "btnLabel": "Release Notes",
+                  "url": "https://iris.protasoftware.com/en/release-notes"
+                },
+                {
+                  "logoType": "web",
+                  "title": "มาตรฐานการออกแบบที่รองรับ (มยผ. 1302-61 & CFS)",
+                  "desc": "รายการ Design Code สากลและมาตรฐานไทยที่รองรับใน ProtaStructure 2027",
+                  "btnLabel": "ดูมาตรฐาน",
+                  "url": "https://protasoftware.com/products/design-code-support-across-international-standards/"
+                }
+              ]
+            },
+            {
+              "id": "learn",
+              "color": "green",
+              "tabLabel": "คู่มือใช้งาน",
+              "title": "คู่มือใช้งาน & Hands-on",
+              "items": [
+                {
+                  "logoType": "web",
+                  "title": "Prota Technical Manuals & Training Guides (Official)",
+                  "desc": "คลังคู่มือเทคนิคและคู่มืออบรมอย่างเป็นทางการ (Structure / Details / Steel)",
+                  "btnLabel": "เปิดคลังคู่มือ",
+                  "url": "https://protasoftware.com/support/technical-manuals/"
+                },
+                {
+                  "logoType": "folder",
+                  "title": "เอกสารเรียนรู้ ProtaStructure",
+                  "desc": "รวมไฟล์เอกสารและโมเดลตัวอย่างประกอบการเรียน",
+                  "btnLabel": "ดาวน์โหลด",
+                  "url": "https://app-service.synology.me:8080/sharing/sHL4VhENH"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "คู่มือ Hands-on Prota",
+                  "desc": "แบบฝึกหัดปฏิบัติจริงสำหรับการวิเคราะห์ออกแบบ",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://drive.google.com/file/d/1M_mHHN7U_56HCuMJrgiDQcytW51FVraP/view"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "คู่มือ ProtaStructure (TH)",
+                  "desc": "คู่มือออกแบบโครงสร้างและเขียนแบบรายละเอียด คสล.",
+                  "url": "https://app-service.synology.me:8080/sharing/uD0JdJcOf",
+                  "btnLabel": "ดาวน์โหลด"
+                }
+              ]
+            },
+            {
+              "id": "other",
+              "color": "slate",
+              "tabLabel": "อื่นๆ",
+              "title": "อื่นๆ (วิดีโอ & Support)",
+              "items": [
+                {
+                  "logoType": "video",
+                  "title": "Prota Live for Real",
+                  "desc": "YouTube Playlist เวิร์กชอปการใช้งานจริง",
+                  "btnLabel": "เปิดวิดีโอ",
+                  "url": "https://youtube.com/playlist?list=PLOlTyskhMTyZREcVB4hG4lPNUX5dAbry1&si=gMDaYZumW7AuIc-q"
+                },
+                {
+                  "logoType": "video",
+                  "title": "Prota Tutorials (YouTube)",
+                  "desc": "YouTube Playlist สอนวิเคราะห์และออกแบบโครงสร้าง",
+                  "btnLabel": "เปิดวิดีโอ",
+                  "url": "https://www.youtube.com/playlist?list=PLK6L9NVEbzK-EBRMfYeRW0sSzE8YQp4AX"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Prota FAQ (Zendesk)",
+                  "desc": "ศูนย์รวมวิธีแก้ปัญหาที่พบบ่อยภาษาไทย",
+                  "btnLabel": "เปิด Support",
+                  "url": "https://applicadgroup.zendesk.com/hc/th/sections/15037008505241-ProtaStructure-FAQ"
+                },
+                {
+                  "logoType": "video",
+                  "title": "Hands-on Test Drive Prota",
+                  "desc": "YouTube Playlist แบบฝึกหัดทดลองใช้งานจริง",
+                  "url": "https://youtube.com/playlist?list=PLIZHnhpjFXiAVdbd6L5ewyqFKhVIhvSk2&si=AdoGHnQey3SpLaG6",
+                  "btnLabel": "เปิดวิดีโอ"
+                },
+                {
+                  "logoType": "video",
+                  "title": "Prota Training - งานบ้านพักอาศัย",
+                  "desc": "วิดีโออบรมออกแบบโครงสร้างบ้านพักอาศัยครบขั้นตอน",
+                  "url": "https://youtu.be/XxWsYsmkICc?si=vXcV78NS6XAehatO",
+                  "btnLabel": "เปิดวิดีโอ"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "recentUpdates": [
+    {
+      "id": "prota:docs:1798017031156",
+      "slug": "prota",
+      "productName": "ProtaStructure",
+      "logo": "images/Product logo/PROTA.png",
+      "tab": "docs",
+      "tabLabel": "คู่มือและวิธีการติดตั้ง",
+      "tabEn": "Manuals & Setup",
+      "title": "การติดตั้ง ProtaStucture โดยไม่ต้องตั้งสิทธิ Administrator ตอนเปิดโปรแกรม",
+      "desc": "",
+      "url": "https://drive.google.com/file/d/1OPHKkfbN0bf_Ro4iXhG-c_Z3MtVRJB9G/view?usp=sharing",
+      "groupTitle": "Install, Spec & License",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "23 Dec 2026",
+      "isoDate": "2026-12-23T09:10:31.156Z",
+      "updatedAt": "2026-12-23 16:10+07:00",
+      "link": "products/prota.html#tab-docs"
+    },
+    {
+      "id": "prota:docs:1798016807091",
+      "slug": "prota",
+      "productName": "ProtaStructure",
+      "logo": "images/Product logo/PROTA.png",
+      "tab": "docs",
+      "tabLabel": "คู่มือและวิธีการติดตั้ง",
+      "tabEn": "Manuals & Setup",
+      "title": "คู่มือขอทดลองใช้ ProtaStructure",
+      "desc": "",
+      "url": "https://drive.google.com/file/d/1zzF4f97AZ9s1ARFzOd1gD3trLrewp7LJ/view?usp=sharing",
+      "groupTitle": "Install, Spec & License",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "23 Dec 2026",
+      "isoDate": "2026-12-23T09:06:47.091Z",
+      "updatedAt": "2026-12-23 16:06+07:00",
+      "link": "products/prota.html#tab-docs"
+    },
     {
       "id": "gstarcad:install:1797822407586",
       "slug": "gstarcad",
@@ -1059,6 +1243,44 @@ window.CI3D_ADMIN_OVERRIDES = {
     }
   ],
   "releaseHistory": [
+    {
+      "id": "prota:docs:1798017031156",
+      "slug": "prota",
+      "productName": "ProtaStructure",
+      "logo": "images/Product logo/PROTA.png",
+      "tab": "docs",
+      "tabLabel": "คู่มือและวิธีการติดตั้ง",
+      "tabEn": "Manuals & Setup",
+      "title": "การติดตั้ง ProtaStucture โดยไม่ต้องตั้งสิทธิ Administrator ตอนเปิดโปรแกรม",
+      "desc": "",
+      "url": "https://drive.google.com/file/d/1OPHKkfbN0bf_Ro4iXhG-c_Z3MtVRJB9G/view?usp=sharing",
+      "groupTitle": "Install, Spec & License",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "23 Dec 2026",
+      "isoDate": "2026-12-23T09:10:31.156Z",
+      "updatedAt": "2026-12-23 16:10+07:00",
+      "link": "products/prota.html#tab-docs"
+    },
+    {
+      "id": "prota:docs:1798016807091",
+      "slug": "prota",
+      "productName": "ProtaStructure",
+      "logo": "images/Product logo/PROTA.png",
+      "tab": "docs",
+      "tabLabel": "คู่มือและวิธีการติดตั้ง",
+      "tabEn": "Manuals & Setup",
+      "title": "คู่มือขอทดลองใช้ ProtaStructure",
+      "desc": "",
+      "url": "https://drive.google.com/file/d/1zzF4f97AZ9s1ARFzOd1gD3trLrewp7LJ/view?usp=sharing",
+      "groupTitle": "Install, Spec & License",
+      "action": "เพิ่มใหม่",
+      "actionEn": "Added",
+      "dateEn": "23 Dec 2026",
+      "isoDate": "2026-12-23T09:06:47.091Z",
+      "updatedAt": "2026-12-23 16:06+07:00",
+      "link": "products/prota.html#tab-docs"
+    },
     {
       "id": "home:home:1797822519984",
       "slug": "home",
