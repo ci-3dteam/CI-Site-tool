@@ -277,13 +277,10 @@
         }
 
         .cat-tabs {
-            display: inline-flex;
+            display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 3px;
-            padding: 3px;
-            border-radius: 12px;
-            background: var(--primary-bg);
-            border: 1px solid var(--border-color);
+            gap: 6px;
         }
         .cat-tab {
             display: inline-flex;
@@ -291,35 +288,150 @@
             justify-content: center;
             gap: 5px;
             height: 34px;
-            padding: 0 13px;
-            border-radius: 9px;
-            border: none;
-            background: transparent;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--primary-bg);
             color: var(--text-muted);
             font-family: 'Prompt', sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.18s ease;
             white-space: nowrap;
         }
         .cat-tab:hover {
+            border-color: var(--accent-color);
             color: var(--text-main);
         }
         .cat-tab.active {
             background: #0f172a;
+            border-color: #0f172a;
             color: #ffffff;
             font-weight: 600;
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
         }
         [data-theme="dark"] .cat-tab.active {
             background: #f8fafc;
+            border-color: #f8fafc;
             color: #0f172a;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
         }
         .cat-tab .cnt {
             font-size: 11.5px;
             opacity: 0.85;
+        }
+
+        /* Mobile 1-Line Category Picker Trigger (hidden on desktop) */
+        .cat-select-btn {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            height: 40px;
+            padding: 0 11px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--primary-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .cat-select-btn:hover {
+            border-color: var(--accent-color);
+        }
+        .cat-select-btn.is-filtered {
+            border-color: var(--accent-color);
+            background: rgba(37, 99, 235, 0.08);
+        }
+        [data-theme="dark"] .cat-select-btn.is-filtered {
+            background: rgba(59, 130, 246, 0.16);
+        }
+        .cat-select-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            overflow: hidden;
+        }
+        .cat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--text-muted);
+        }
+        .cat-dot.all { background: #0f172a; }
+        [data-theme="dark"] .cat-dot.all { background: #f8fafc; }
+        .cat-dot.seminar { background: #d97706; }
+        .cat-dot.video { background: #dc2626; }
+        .cat-dot.elearning { background: #2563eb; }
+        .cat-dot.als { background: #7c3aed; }
+        .cat-select-val {
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cat-picker-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .cat-picker-opt {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--primary-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: left;
+        }
+        .cat-picker-opt:hover {
+            border-color: var(--accent-color);
+        }
+        .cat-picker-opt.active {
+            background: rgba(37, 99, 235, 0.10);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        .cat-picker-opt-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .cat-picker-opt-cnt {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .cat-picker-opt.active .cat-picker-opt-cnt {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
         }
 
         /* Search Banner */
@@ -439,7 +551,9 @@
             white-space: nowrap;
         }
         .cov-badge.yt { background: #dc2626; }
-        .cov-badge.course { background: #7c3aed; }
+        .cov-badge.course { background: #2563eb; }
+        .cov-badge.seminar { background: #d97706; }
+        .cov-badge.als { background: #7c3aed; }
         .cov-badge.blog { background: #0284c7; }
         .cov-badge.official { background: #0f766e; }
 
@@ -942,17 +1056,43 @@
                 margin-bottom: 14px;
             }
             .filter-left {
-                flex-direction: column;
-                align-items: stretch;
+                display: grid;
+                grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+                align-items: center;
                 gap: 8px;
+                width: 100%;
             }
-            .prod-select-group { width: 100%; }
+            .prod-select-group {
+                width: 100%;
+                min-width: 0;
+            }
             .prod-select-btn {
                 flex: 1;
                 min-width: 0;
-                height: 42px;
+                height: 40px;
+                padding: 0 10px;
+                font-size: 12.5px;
+            }
+            .prod-select-btn .ps-prefix { display: none; }
+            .prod-select-btn { padding: 0 8px; gap: 5px; }
+            .prod-select-left { gap: 6px; }
+            .prod-select-right { gap: 4px; }
+            .prod-select-left .ps-icon { width: 20px; height: 20px; border-radius: 6px; }
+            .prod-select-btn .prod-select-badge {
+                padding: 1px 6px;
+                font-size: 11px;
+            }
+            .prod-clear-btn {
+                width: 34px;
+                height: 40px;
             }
             .filter-divider { display: none; }
+            .cat-tabs { display: none !important; }
+            .cat-select-btn {
+                display: inline-flex;
+                height: 40px;
+                font-size: 12.5px;
+            }
             .picker-backdrop {
                 align-items: flex-end;
                 padding: 0;
@@ -990,16 +1130,16 @@
                 aspect-ratio: 16 / 8.2;
             }
             .cat-tabs {
-                display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                display: flex;
+                flex-wrap: wrap;
                 width: 100%;
-                gap: 3px;
+                gap: 6px;
             }
             .cat-tab {
-                height: 34px;
-                padding: 0 6px;
+                height: 32px;
+                padding: 0 10px;
                 font-size: 11.5px;
-                gap: 3px;
+                gap: 4px;
             }
             .btn-card-open, .btn-card-copy { height: 40px; }
         }
@@ -1039,8 +1179,14 @@
 
                 <div class="filter-divider" aria-hidden="true"></div>
 
-                <!-- Category Tabs -->
+                <!-- Category Tabs (Desktop) -->
                 <div class="cat-tabs" id="catTabs" role="tablist"></div>
+
+                <!-- Mobile 1-Line Category Picker Trigger -->
+                <button type="button" id="catPickerBtn" class="cat-select-btn" aria-haspopup="dialog" aria-expanded="false">
+                    <span class="cat-select-left" id="catPickerLeft"></span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
             </div>
         </div>
 
@@ -1053,12 +1199,7 @@
         <!-- Main 4-Column Learning Cards Grid -->
         <section class="learn-grid" id="learnGrid" aria-live="polite"></section>
 
-        <!-- Official AppliCAD & BIM Kanchang Learning Channels (4 Cards / Row) -->
-        <div class="section-heading">
-            <h2 id="officialTitle">ช่องทางการเรียนรู้อย่างเป็นทางการ (AppliCAD & BIM การช่าง)</h2>
-            <span id="officialSub">คลังบทเรียน สัมมนา และช่อง YouTube ทางการ</span>
-        </div>
-        <section class="learn-grid" id="officialGrid"></section>
+
     </main>
 
     <!-- Unified Searchable & Grouped Product Picker (Desktop Modal / Mobile Bottom Sheet) -->
@@ -1083,6 +1224,22 @@
         </div>
     </div>
 
+    <!-- Mobile Category Picker Bottom Sheet -->
+    <div class="picker-backdrop" id="catPickerBackdrop" role="dialog" aria-modal="true" aria-labelledby="catPickerTitle">
+        <div class="picker-sheet">
+            <div class="picker-head">
+                <div class="picker-head-text">
+                    <h3 id="catPickerTitle">เลือกรูปแบบสื่อ</h3>
+                    <span class="picker-head-sub" id="catPickerSubtitle"></span>
+                </div>
+                <button type="button" class="picker-close" id="catPickerCloseBtn" aria-label="ปิด">✕</button>
+            </div>
+            <div class="picker-body">
+                <div class="cat-picker-list" id="catPickerList"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 
     <script src="ai-client.js?v=20261216_v19"></script>
@@ -1098,7 +1255,7 @@
             'bluebeam', 'foxit-tools', 'sketchup', 'matterport', 'utilities'
         ];
 
-        const CAT_KEYS = ['all', 'course', 'video'];
+        const CAT_KEYS = ['all', 'seminar', 'video', 'elearning', 'als'];
 
         const PRODUCT_GROUPS = [
             {
@@ -1141,27 +1298,32 @@
             'foxit-tools':  { c1: '#9a3412', c2: '#f97316', art: 'cad',    photo: '' },
             'sketchup':     { c1: '#991b1b', c2: '#dc2626', art: 'bim',    photo: '' },
             'matterport':   { c1: '#881337', c2: '#e11d48', art: 'render', photo: '' },
-            'utilities':    { c1: '#334155', c2: '#475569', art: 'cad',    photo: '' }
+            'utilities':    { c1: '#334155', c2: '#475569', art: 'cad',    photo: '' },
+            'applicad':     { c1: '#1e3a8a', c2: '#2563eb', art: 'plan',   photo: 'images/Web.jpg' }
         };
 
         const OFFICIAL_CHANNELS = [
             {
                 id: 'event',
+                slug: 'applicad',
+                cat: 'seminar',
                 url: 'https://www.applicadthai.com/events/',
-                c1: '#1e3a8a', c2: '#2563eb', art: 'plan', photo: 'images/Web.jpg', isVideo: false,
-                badgeTh: 'สัมมนา & Workshop', badgeEn: 'Seminars', badgeCls: 'official',
+                c1: '#b45309', c2: '#d97706', art: 'plan', photo: 'images/Web.jpg', isVideo: false,
+                badgeTh: 'วีดีโอสัมมนา', badgeEn: 'Seminar Video', badgeCls: 'seminar',
                 tagTh: 'AppliCAD Events', tagEn: 'AppliCAD Events',
                 titleTh: 'ปฏิทินงานสัมมนาและเวิร์กช็อป',
                 titleEn: 'Seminars & Workshops Calendar',
-                descTh: 'ตารางอบรม On-site และ Online ประจำเดือนจากทีมผู้เชี่ยวชาญ AppliCAD',
-                descEn: 'Monthly on-site and online training sessions by AppliCAD specialists'
+                descTh: 'ตารางอบรมสัมมนา On-site และ Online ประจำเดือนจากทีมผู้เชี่ยวชาญ AppliCAD',
+                descEn: 'Monthly on-site and online seminars by AppliCAD specialists'
             },
             {
                 id: 'bimkanchang',
+                slug: 'archicad',
+                cat: 'video',
                 url: 'https://www.youtube.com/@BIMKanchang',
                 c1: '#991b1b', c2: '#dc2626', art: 'bim', photo: 'images/ThaiBIM.jpg', isVideo: true,
                 badgeTh: 'YouTube ช่องหลัก', badgeEn: 'YouTube Channel', badgeCls: 'yt',
-                tagTh: 'BIM การช่าง', tagEn: 'BIM Kanchang',
+                tagTh: 'Archicad · BIM การช่าง', tagEn: 'Archicad · BIM Kanchang',
                 titleTh: 'ช่อง YouTube BIM การช่าง',
                 titleEn: 'BIM Kanchang YouTube Channel',
                 descTh: 'รวมวิดีโอสอนขึ้นโมเดล Archicad เขียนแบบก่อสร้าง และถอดปริมาณ BOQ',
@@ -1169,25 +1331,29 @@
             },
             {
                 id: 'elearning',
+                slug: 'applicad',
+                cat: 'elearning',
                 url: 'https://www.applicadthai.com/online-training/e-learning/',
-                c1: '#4c1d95', c2: '#7c3aed', art: 'cad', photo: 'images/Archicad.jpg', isVideo: false,
+                c1: '#1d4ed8', c2: '#2563eb', art: 'cad', photo: 'images/Archicad.jpg', isVideo: false,
                 badgeTh: 'e-Learning', badgeEn: 'e-Learning', badgeCls: 'course',
-                tagTh: 'AppliCAD Academy', tagEn: 'AppliCAD Academy',
-                titleTh: 'คลังบทเรียน AppliCAD e-Learning',
-                titleEn: 'AppliCAD e-Learning Hub',
+                tagTh: 'AppliCAD e-Learning', tagEn: 'AppliCAD e-Learning',
+                titleTh: 'คลังบทเรียนออนไลน์ AppliCAD e-Learning',
+                titleEn: 'AppliCAD Online e-Learning Hub',
                 descTh: 'เรียนออนไลน์ได้ทุกที่ตามจังหวะของตัวเอง พร้อมแบบฝึกหัดและใบประกาศนียบัตร',
                 descEn: 'Self-paced online lessons with hands-on exercises and certificates'
             },
             {
-                id: 'corporate',
+                id: 'als-center',
+                slug: 'applicad',
+                cat: 'als',
                 url: 'https://www.applicadthai.com/aec/',
-                c1: '#065f46', c2: '#059669', art: 'struct', photo: 'images/MEP.jpg', isVideo: false,
-                badgeTh: 'อบรมองค์กร', badgeEn: 'Corporate Training', badgeCls: 'official',
-                tagTh: 'AppliCAD AEC', tagEn: 'AppliCAD AEC',
-                titleTh: 'สอบวัดระดับ & อบรมเฉพาะองค์กร',
-                titleEn: 'Certification & Corporate Training',
-                descTh: 'โซลูชันก่อสร้าง สถาปัตย์ และออกแบบหลักสูตรอบรมเฉพาะทีมและองค์กร',
-                descEn: 'AEC solutions and tailored training programs for teams and organizations'
+                c1: '#4c1d95', c2: '#7c3aed', art: 'struct', photo: 'images/MEP.jpg', isVideo: false,
+                badgeTh: 'AppliCAD ALS Center', badgeEn: 'AppliCAD ALS Center', badgeCls: 'als',
+                tagTh: 'AppliCAD ALS Center', tagEn: 'AppliCAD ALS Center',
+                titleTh: 'AppliCAD ALS Center & อบรมองค์กร',
+                titleEn: 'AppliCAD ALS Center & Corporate Training',
+                descTh: 'ศูนย์การเรียนรู้ AppliCAD Learning System สอบวัดระดับ และหลักสูตรอบรมเฉพาะองค์กร',
+                descEn: 'AppliCAD Learning System, certification, and tailored corporate training'
             }
         ];
 
@@ -1197,9 +1363,12 @@
                 heroTitle: 'สื่อการเรียนรู้ & คอร์สออนไลน์',
                 heroSub: 'รวมคอร์สเรียนและวิดีโอสอนใช้งาน แยกตามซอฟต์แวร์',
                 searchPlaceholder: 'ค้นหาคอร์ส, วิดีโอ หรือซอฟต์แวร์...',
-                allProducts: 'ทั้งหมด',
+                allProducts: 'ทุกซอฟต์แวร์',
                 productPrefix: 'ซอฟต์แวร์:',
                 pickerTitle: 'เลือกซอฟต์แวร์',
+                catPickerTitle: 'เลือกรูปแบบสื่อ',
+                catPrefix: 'รูปแบบสื่อ:',
+                allCategoriesShort: 'รูปแบบสื่อ',
                 pickerSubtitle: (swCount, itemCount) => `${swCount} ซอฟต์แวร์ · ${itemCount} สื่อการเรียนรู้`,
                 pickerSearchPlaceholder: 'ค้นหาซอฟต์แวร์ เช่น Archicad, Prota...',
                 pickerAllLabel: 'แสดงซอฟต์แวร์ทั้งหมด',
@@ -1223,8 +1392,10 @@
                 officialSub: 'คลังบทเรียน สัมมนา และช่อง YouTube ทางการ',
                 cats: {
                     all: 'ทั้งหมด',
-                    course: 'คอร์สเรียน',
-                    video: 'วิดีโอสอน'
+                    seminar: 'วีดีโอสัมมนา',
+                    video: 'วิดีโอการสอน',
+                    elearning: 'คอร์สออนไลน์ e-Learning',
+                    als: 'AppliCAD ALS Center'
                 }
             },
             en: {
@@ -1235,6 +1406,9 @@
                 allProducts: 'All Software',
                 productPrefix: 'Product:',
                 pickerTitle: 'Select Software',
+                catPickerTitle: 'Select Media Format',
+                catPrefix: 'Format:',
+                allCategoriesShort: 'Media Format',
                 pickerSubtitle: (swCount, itemCount) => `${swCount} products · ${itemCount} learning items`,
                 pickerSearchPlaceholder: 'Search software e.g. Archicad, Prota...',
                 pickerAllLabel: 'Show All Software',
@@ -1258,8 +1432,10 @@
                 officialSub: 'Official e-Learning hub, seminars, and YouTube channels',
                 cats: {
                     all: 'All',
-                    course: 'Courses & Labs',
-                    video: 'Videos & YouTube'
+                    seminar: 'Seminar Videos',
+                    video: 'Video Tutorials',
+                    elearning: 'Online e-Learning',
+                    als: 'AppliCAD ALS Center'
                 }
             }
         };
@@ -1362,26 +1538,43 @@
 
                 if (isExcluded(ul, tl)) return null;
 
-                // 1. Videos & YouTube
-                if (/youtube\.com|youtu\.be|training-videos|lumion-videos/.test(ul) || /playlist|วิดีโอสอน|วิดีโอ|video tutorial|webinar|live for real/.test(tl)) {
-                    let badge = lang === 'en' ? 'Video' : 'วิดีโอสอน';
-                    let badgeCls = 'yt';
+                const isVideoUrl = /youtube\.com|youtu\.be|training-videos|lumion-videos/.test(ul);
+
+                // 1. Seminar / Webinar / Live Workshop
+                if (/seminar|webinar|live for real|สัมมนา/.test(tl)) {
+                    let badge = lang === 'en' ? 'Seminar Video' : 'วีดีโอสัมมนา';
+                    if (/webinar/.test(tl)) badge = lang === 'en' ? 'Webinar' : 'วีดีโอสัมมนา';
+                    else if (/live for real/.test(tl)) badge = lang === 'en' ? 'Live Workshop' : 'วีดีโอสัมมนา';
+                    return { cat: 'seminar', badge, badgeCls: 'seminar', isVideo: isVideoUrl };
+                }
+
+                // 2. AppliCAD ALS Center (Official Course Outlines / Training Programs / ALS)
+                if (/course outline|หลักสูตร\s*training|als center|applicad learning/.test(tl) ||
+                    (/training/.test(tl) && /workdrive\.zoho\.com|synology\.me/.test(ul) && !isVideoUrl && !/ประกอบการเรียน|เอกสารเรียนรู้/.test(tl))) {
+                    const badge = lang === 'en' ? 'ALS Course Outline' : 'AppliCAD ALS';
+                    return { cat: 'als', badge, badgeCls: 'als', isVideo: false };
+                }
+
+                // 3. Video Tutorials & YouTube
+                if (isVideoUrl || /playlist|วิดีโอสอน|วิดีโอ|video tutorial/.test(tl)) {
+                    let badge = lang === 'en' ? 'Video' : 'วิดีโอการสอน';
                     if (ul.includes('playlist')) badge = 'YouTube Playlist';
                     else if (ul.includes('youtube.com/@') || ul.includes('youtube.com/user/')) badge = 'YouTube Channel';
                     else if (ul.includes('youtube.com') || ul.includes('youtu.be')) badge = 'YouTube';
-                    return { cat: 'video', badge, badgeCls, isVideo: true };
+                    return { cat: 'video', badge, badgeCls: 'yt', isVideo: true };
                 }
 
-                // 2. Courses, Hands-on, Tutorials, e-Learning, Seminar, Knowledge Blog
-                if (/e-learning|\/learn\/tutorials|\/blog/.test(ul) || /course outline|training|e-learning|hands-on|หลักสูตร|บทเรียน|ประกอบการเรียน|เอกสารเรียนรู้|seminar|tutorials|แบบฝึกหัด|knowledge blog|สรุปฟีเจอร์ใหม่/.test(tl)) {
-                    let badge = lang === 'en' ? 'Course' : 'คอร์สเรียน';
+                // 4. Online Courses, e-Learning, Hands-on, Tutorials, Knowledge Blog
+                if (/e-learning|\/learn\/tutorials|\/blog/.test(ul) || /e-learning|hands-on|หลักสูตร|บทเรียน|ประกอบการเรียน|เอกสารเรียนรู้|tutorials|แบบฝึกหัด|knowledge blog|สรุปฟีเจอร์ใหม่/.test(tl)) {
+                    let badge = 'e-Learning';
                     let badgeCls = 'course';
                     if (/e-learning/.test(ul) || /e-learning/.test(tl)) badge = 'e-Learning';
-                    else if (/hands-on/.test(tl)) badge = lang === 'en' ? 'Hands-on Lab' : 'เวิร์กชอป';
-                    else if (/seminar/.test(tl)) badge = lang === 'en' ? 'Seminar' : 'สัมมนา';
+                    else if (/hands-on/.test(tl)) badge = lang === 'en' ? 'Hands-on Lab' : 'แบบฝึกหัด Hands-on';
                     else if (/\/blog/.test(ul) || /blog/.test(tl)) { badge = lang === 'en' ? 'Article' : 'บทความ'; badgeCls = 'blog'; }
-                    else if (/tutorial/.test(tl)) badge = lang === 'en' ? 'Tutorials' : 'บทเรียน';
-                    return { cat: 'course', badge, badgeCls, isVideo: false };
+                    else if (/tutorial/.test(tl)) badge = lang === 'en' ? 'Tutorials' : 'บทเรียนออนไลน์';
+                    else if (/what's new|ฟีเจอร์ใหม่/.test(tl)) { badge = lang === 'en' ? "What's New" : 'สรุปฟีเจอร์ใหม่'; badgeCls = 'blog'; }
+                    else badge = lang === 'en' ? 'Study Pack' : 'เอกสารประกอบเรียน';
+                    return { cat: 'elearning', badge, badgeCls, isVideo: false };
                 }
 
                 return null;
@@ -1421,19 +1614,44 @@
             const bySlug = {};
             const allItems = [];
             const activeSlugs = [];
+
+            // Add curated Official AppliCAD & BIM Kanchang channels into the unified catalog
+            const officialItems = OFFICIAL_CHANNELS.map(ch => {
+                const meta = ch.slug !== 'applicad' ? getProductMeta(ch.slug) : null;
+                return {
+                    slug: ch.slug,
+                    prodName: lang === 'en' ? ch.tagEn : ch.tagTh,
+                    logo: meta ? meta.logo : '',
+                    title: lang === 'en' ? ch.titleEn : ch.titleTh,
+                    desc: lang === 'en' ? ch.descEn : ch.descTh,
+                    url: ch.url,
+                    cat: ch.cat,
+                    badge: lang === 'en' ? ch.badgeEn : ch.badgeTh,
+                    badgeCls: ch.badgeCls,
+                    isVideo: ch.isVideo,
+                    ytId: extractYouTubeId(ch.url),
+                    customTheme: { c1: ch.c1, c2: ch.c2, art: ch.art, photo: ch.photo }
+                };
+            });
+
+            // Put AppliCAD-wide hubs first for visibility in each category
+            officialItems.filter(it => it.slug === 'applicad').forEach(it => allItems.push(it));
+
             ordered.forEach(slug => {
                 const list = extractPureLearningItems(slug, lang);
-                if (list.length > 0) {
-                    bySlug[slug] = list;
+                const extra = officialItems.filter(it => it.slug === slug);
+                const combined = [...extra, ...list];
+                if (combined.length > 0) {
+                    bySlug[slug] = combined;
                     activeSlugs.push(slug);
-                    allItems.push(...list);
+                    allItems.push(...combined);
                 }
             });
             return { bySlug, allItems, activeSlugs };
         }
 
         function buildCardCover(item) {
-            const th = SW_THEME[item.slug] || { c1: '#1e3a8a', c2: '#2563eb', art: 'bim', photo: '' };
+            const th = item.customTheme || SW_THEME[item.slug] || { c1: '#1e3a8a', c2: '#2563eb', art: 'bim', photo: '' };
             const playSvg = item.isVideo
                 ? `<div class="cov-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>`
                 : '';
@@ -1645,7 +1863,6 @@
                     <span class="ps-icon" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                     </span>
-                    <span class="ps-prefix">${escHtml(tr.productPrefix)}</span>
                     <span class="ps-val">${escHtml(tr.allProducts)}</span>`;
                 pickerCount.textContent = allItems.length;
             } else {
@@ -1673,18 +1890,42 @@
                 );
             }
 
-            const counts = {
-                all: pool.length,
-                course: pool.filter(it => it.cat === 'course').length,
-                video: pool.filter(it => it.cat === 'video').length
-            };
+            const counts = { all: pool.length };
+            CAT_KEYS.forEach(k => {
+                if (k !== 'all') counts[k] = pool.filter(it => it.cat === k).length;
+            });
 
-            // 4. Category Tabs
+            // 4. Category Tabs (Desktop) + Mobile 1-Line Category Picker Button & Sheet
             const catTabs = document.getElementById('catTabs');
             catTabs.innerHTML = CAT_KEYS.map(key => {
                 const label = tr.cats[key];
                 return `<button type="button" role="tab" aria-selected="${activeCat === key}" class="cat-tab ${activeCat === key ? 'active' : ''}" data-cat="${key}">${escHtml(label)} <span class="cnt">(${counts[key]})</span></button>`;
             }).join('');
+
+            const catPickerBtn = document.getElementById('catPickerBtn');
+            const catPickerLeft = document.getElementById('catPickerLeft');
+            const catPickerList = document.getElementById('catPickerList');
+            const catPickerSub = document.getElementById('catPickerSubtitle');
+            if (catPickerBtn && catPickerLeft) {
+                const activeLabel = activeCat === 'all' ? tr.allCategoriesShort : tr.cats[activeCat];
+                catPickerBtn.classList.toggle('is-filtered', activeCat !== 'all');
+                catPickerLeft.innerHTML = `<span class="cat-dot ${activeCat}" aria-hidden="true"></span><span class="cat-select-val">${escHtml(activeLabel)}</span>`;
+            }
+            if (catPickerSub) {
+                catPickerSub.textContent = tr.resultCount(counts.all);
+            }
+            if (catPickerList) {
+                catPickerList.innerHTML = CAT_KEYS.map(key => {
+                    const label = tr.cats[key];
+                    return `<button type="button" class="cat-picker-opt ${activeCat === key ? 'active' : ''}" data-pick-cat="${key}">
+                        <span class="cat-picker-opt-left">
+                            <span class="cat-dot ${key}" aria-hidden="true"></span>
+                            <span>${escHtml(label)}</span>
+                        </span>
+                        <span class="cat-picker-opt-cnt">${counts[key]}</span>
+                    </button>`;
+                }).join('');
+            }
 
             // 5. Filter by active category
             const visibleItems = activeCat === 'all' ? pool : pool.filter(it => it.cat === activeCat);
@@ -1762,11 +2003,10 @@
             document.getElementById('heroSub').textContent = tr.heroSub;
             document.getElementById('learnSearchInput').placeholder = tr.searchPlaceholder;
             document.getElementById('pickerTitle').textContent = tr.pickerTitle;
+            const catTitleEl = document.getElementById('catPickerTitle'); if (catTitleEl) catTitleEl.textContent = tr.catPickerTitle;
             document.getElementById('pickerSearchInput').placeholder = tr.pickerSearchPlaceholder;
             document.getElementById('btnClearSearchBanner').textContent = tr.clearSearch;
-            document.getElementById('officialTitle').textContent = tr.officialTitle;
-            document.getElementById('officialSub').textContent = tr.officialSub;
-            renderOfficialGrid(tr);
+
             renderWorkspace();
         }
 
@@ -1774,8 +2014,17 @@
             const params = new URLSearchParams(window.location.search);
             const prod = params.get('product');
             const tab = params.get('tab');
+            const hashMap = {
+                '#applicad-training': 'seminar',
+                '#bim-karnchang-channel': 'video',
+                '#online-courses': 'elearning',
+                '#certifications': 'als'
+            };
+            const hashCat = hashMap[window.location.hash] || '';
             activeSlug = prod || 'all';
-            activeCat = (tab && CAT_KEYS.includes(tab)) ? tab : 'all';
+            if (tab && CAT_KEYS.includes(tab)) activeCat = tab;
+            else if (hashCat && CAT_KEYS.includes(hashCat)) activeCat = hashCat;
+            else activeCat = 'all';
             renderWorkspace();
         }
 
@@ -1851,6 +2100,31 @@
             renderWorkspace();
         });
 
+        const catPickerBackdrop = document.getElementById('catPickerBackdrop');
+        const catPickerBtnEl = document.getElementById('catPickerBtn');
+        function openCatPicker() {
+            catPickerBackdrop.classList.add('open');
+            catPickerBtnEl.setAttribute('aria-expanded', 'true');
+        }
+        function closeCatPicker() {
+            catPickerBackdrop.classList.remove('open');
+            catPickerBtnEl.setAttribute('aria-expanded', 'false');
+        }
+        catPickerBtnEl.addEventListener('click', openCatPicker);
+        document.getElementById('catPickerCloseBtn').addEventListener('click', closeCatPicker);
+        catPickerBackdrop.addEventListener('click', (e) => { if (e.target === catPickerBackdrop) closeCatPicker(); });
+        document.getElementById('catPickerList').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-pick-cat]');
+            if (!btn) return;
+            activeCat = btn.getAttribute('data-pick-cat') || 'all';
+            closeCatPicker();
+            updateUrl(false);
+            renderWorkspace();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && catPickerBackdrop.classList.contains('open')) closeCatPicker();
+        });
+
         document.addEventListener('click', (e) => {
             const btn = e.target.closest('button.btn-card-copy[data-copy-url]');
             if (btn) copyLink(btn.getAttribute('data-copy-title'), btn.getAttribute('data-copy-url'), btn);
@@ -1873,6 +2147,7 @@
         document.getElementById('btnClearSearchBanner').addEventListener('click', clearSearch);
 
         window.addEventListener('popstate', syncFromLocation);
+        window.addEventListener('hashchange', syncFromLocation);
         window.setLanguage = (lang) => applyLanguage(lang);
         window.addEventListener('ci3d:langchange', e => applyLanguage(e && e.detail && e.detail.lang));
 
