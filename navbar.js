@@ -1212,15 +1212,20 @@ function renderNavbar(basePath) {
             .top-nav .search-container { width: 132px !important; }
         }
 
-        /* Narrow Desktop, Tablet & Mobile Desktop-Mode (<= 1110px): Switch cleanly to Drawer Menu (zero overlap) */
-        @media (max-width: 1110px) {
+        /* Compact Laptop (<= 1080px): Hide navbar search first so all 4 top menu links stay visible */
+        @media (max-width: 1080px) {
+            .top-nav .search-container { display: none !important; }
+            .nav-brand-sep { margin: 0 8px; }
+        }
+
+        /* Tablet & Mobile (<= 860px): Switch cleanly to Drawer Menu (zero overlap) */
+        @media (max-width: 860px) {
             #navbar-placeholder { padding: 8px 10px; }
             .top-nav { padding: 0 14px !important; gap: 10px; }
             .nav-brand-sep { display: none !important; }
             .top-nav .nav-links { display: none !important; }
             .mobile-menu-btn { display: inline-flex !important; }
             .top-nav .right-actions { gap: 8px !important; }
-            .top-nav .search-container { width: 168px !important; }
         }
 
         /* Small Tablet (<= 760px): Keep search bar compact so brand & actions never crowd */
