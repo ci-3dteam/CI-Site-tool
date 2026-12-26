@@ -8,7 +8,7 @@ function renderNavbar(basePath) {
     }
 
     const curPath = (window.location.pathname || '').toLowerCase();
-    const isLearn = curPath.includes('learn.html');
+    const isLearn = curPath.includes('learn.html') || curPath.includes('learn-channels.html');
     const isCommunity = curPath.includes('community.html');
     const isAbout = curPath.includes('about.html');
     const isAdmin = curPath.includes('admin.html');
@@ -60,12 +60,22 @@ function renderNavbar(basePath) {
             active: isLearn,
             groups: [
                 {
-                    header: 'ศูนย์อบรม & คลังความรู้',
+                    header: 'สื่อการเรียนรู้ (แยกตามรูปแบบ)',
                     items: [
-                        { label: 'ศูนย์อบรม AppliCAD AEC', href: `${basePath}learn.html#applicad-training`, badge: 'Seminar' },
-                        { label: 'วิดีโอสอน BIM การช่าง', href: `${basePath}learn.html#bim-karnchang-channel`, badge: 'YouTube' },
-                        { label: 'คอร์สเรียนออนไลน์ e-Learning', href: `${basePath}learn.html#online-courses` },
-                        { label: 'การสอบวัดระดับ & ใบรับรอง', href: `${basePath}learn.html#certifications`, badge: 'Cert' }
+                        { label: 'สื่อการเรียนรู้ทั้งหมด', href: `${basePath}learn.html`, badge: 'All' },
+                        { label: 'วีดีโอสัมมนา', href: `${basePath}learn.html?tab=seminar`, badge: 'Seminar' },
+                        { label: 'วิดีโอการสอน', href: `${basePath}learn.html?tab=video`, badge: 'YouTube' },
+                        { label: 'คอร์สออนไลน์ e-Learning', href: `${basePath}learn.html?tab=elearning` },
+                        { label: 'AppliCAD ALS Center', href: `${basePath}learn.html?tab=als` }
+                    ]
+                },
+                {
+                    header: 'ช่องทางการเรียนรู้อย่างเป็นทางการ',
+                    items: [
+                        { label: 'รวมช่องทางทางการทั้งหมด', href: `${basePath}learn-channels.html`, badge: 'Official' },
+                        { label: 'Solibri Users', href: `${basePath}learn-channels.html#solibri-users`, badge: 'YouTube' },
+                        { label: 'AppliCAD e-Learning', href: `${basePath}learn-channels.html#elearning`, badge: 'ALS' },
+                        { label: 'เพจ / กลุ่ม Facebook', href: `${basePath}learn-channels.html#facebook-group`, badge: 'Facebook' }
                     ]
                 }
             ]

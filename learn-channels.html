@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+    <title>ช่องทางการเรียนรู้อย่างเป็นทางการ — CI-3D TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261214_v7">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip !important;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        body {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(234, 88, 12, 0.04) 0px, transparent 50%);
+        }
+        [data-theme="dark"] body {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.09) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(234, 88, 12, 0.06) 0px, transparent 50%);
+        }
+
+        /* ===== HERO (UNIFIED WITH INDEX.HTML & LEARN.HTML) ===== */
+        .ch-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #132238 100%);
+            color: #ffffff;
+            padding: 24px 20px 22px;
+            text-align: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        [data-theme="dark"] .ch-hero {
+            background: linear-gradient(135deg, #070c16 0%, #0b1120 52%, #0e192d 100%);
+            border-bottom-color: rgba(51, 65, 85, 0.55);
+        }
+        .ch-hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .ch-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: rgba(203, 213, 225, 0.78);
+            margin-bottom: 8px;
+        }
+        .ch-breadcrumb a {
+            color: rgba(226, 232, 240, 0.9);
+            text-decoration: none;
+        }
+        .ch-breadcrumb a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        .ch-breadcrumb .sep { opacity: 0.45; }
+        .ch-hero h1 {
+            margin: 0 0 6px;
+            font-size: clamp(22px, 3vw, 29px);
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: 0.2px;
+            color: #ffffff;
+            text-shadow: 0 2px 14px rgba(2, 6, 23, 0.5);
+        }
+        .ch-hero-sub {
+            margin: 0 auto 14px;
+            font-size: 14px;
+            color: rgba(226, 232, 240, 0.86);
+            max-width: 640px;
+        }
+
+        /* 1-Line Scrollable Quick Links (Ghost/Outline style so it doesn't look like an active tab) */
+        .ch-quick-links {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 2px 4px;
+        }
+        .ch-quick-links::-webkit-scrollbar { display: none; }
+        .ch-quick-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+        .ch-quick-pill:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.36);
+            transform: translateY(-1px);
+        }
+        .ch-quick-pill.back-link {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(125, 211, 252, 0.42);
+            color: #e0f2fe;
+            font-weight: 600;
+        }
+
+        .ch-main {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 24px 20px 56px;
+            flex: 1;
+        }
+
+        /* Balanced 6-column grid: top 3 cards span 2 cols, bottom 2 cards span 3 cols -> ZERO awkward empty gap */
+        .ch-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .ch-card {
+            grid-column: span 2;
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--border-color, #e2e8f0);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            scroll-margin-top: 96px;
+        }
+        .ch-card:nth-child(4),
+        .ch-card:nth-child(5) {
+            grid-column: span 3;
+        }
+        .ch-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+            border-color: #3b82f6;
+        }
+        .ch-card:target {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22), 0 12px 26px rgba(15, 23, 42, 0.12);
+        }
+        [data-theme="dark"] .ch-card {
+            background: #111b2e;
+            border-color: #1e293b;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Compact Header (~84px) so all 5 channels fit cleanly on 1 Desktop screen */
+        .ch-cover {
+            position: relative;
+            height: 84px;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            overflow: hidden;
+            color: #ffffff;
+        }
+        .ch-cover-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+            flex-shrink: 0;
+        }
+        .ch-badge {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(6px);
+            white-space: nowrap;
+        }
+
+        .ch-body {
+            padding: 16px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .ch-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+        }
+        .ch-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2563eb;
+        }
+        [data-theme="dark"] .ch-tag { color: #60a5fa; }
+        .ch-domain {
+            font-size: 11.5px;
+            color: var(--text-muted, #64748b);
+            background: var(--primary-bg, #f1f5f9);
+            border: 1px solid var(--border-color, #e2e8f0);
+            padding: 1px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        [data-theme="dark"] .ch-domain {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        .ch-title {
+            margin: 0 0 6px;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-main, #0f172a);
+            line-height: 1.35;
+        }
+        .ch-desc {
+            margin: 0 0 14px;
+            font-size: 13.5px;
+            color: var(--text-muted, #475569);
+            line-height: 1.55;
+            flex: 1;
+        }
+        [data-theme="dark"] .ch-desc { color: #94a3b8; }
+
+        .ch-actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color, #e2e8f0);
+        }
+        [data-theme="dark"] .ch-actions { border-top-color: #1e293b; }
+        .ch-btn-open {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 39px;
+            padding: 0 14px;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background 0.16s ease;
+        }
+        .ch-btn-open:hover { background: #1d4ed8; }
+        .ch-btn-copy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 39px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color, #cbd5e1);
+            background: transparent;
+            color: var(--text-main, #334155);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.16s ease, border-color 0.16s ease;
+            white-space: nowrap;
+        }
+        .ch-btn-copy:hover {
+            background: rgba(37, 99, 235, 0.08);
+            border-color: #3b82f6;
+        }
+        .ch-btn-copy.copied {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: #10b981;
+            color: #059669;
+        }
+        [data-theme="dark"] .ch-btn-copy {
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] .ch-btn-copy.copied {
+            color: #34d399;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12.5px;
+            font-weight: 300;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            margin-top: auto;
+        }
+
+        .ch-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 10000;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        }
+        .ch-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 980px) {
+            .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ch-card,
+            .ch-card:nth-child(4),
+            .ch-card:nth-child(5) { grid-column: span 1; }
+        }
+        @media (max-width: 640px) {
+            .ch-hero { padding: 18px 14px 16px; }
+            .ch-hero h1 { font-size: 20px; }
+            .ch-hero-sub { font-size: 13px; margin-bottom: 12px; }
+            .ch-quick-links { justify-content: flex-start; padding-bottom: 2px; }
+            .ch-quick-pill { font-size: 12px; padding: 5px 11px; }
+            .ch-main { padding: 16px 14px 44px; }
+            .ch-grid { grid-template-columns: 1fr; gap: 14px; }
+            .ch-cover { height: 72px; padding: 0 15px; }
+            .ch-cover-icon { width: 42px; height: 42px; border-radius: 12px; }
+            .ch-body { padding: 14px 15px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <section class="ch-hero">
+        <div class="ch-hero-inner">
+            <nav class="ch-breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html" id="bcHome">หน้าหลัก</a>
+                <span class="sep">/</span>
+                <a href="learn.html" id="bcLearn">สื่อการเรียนรู้</a>
+                <span class="sep">/</span>
+                <span id="bcCurrent">ช่องทางทางการ</span>
+            </nav>
+            <h1 id="chHeroTitle">ช่องทางการเรียนรู้อย่างเป็นทางการ</h1>
+            <p class="ch-hero-sub" id="chHeroSub">รวมช่องทางหลักของ AppliCAD, BIM การช่าง, Solibri Users, e-Learning และกลุ่ม Facebook</p>
+            <div class="ch-quick-links" id="chQuickLinks">
+                <a class="ch-quick-pill back-link" href="learn.html" id="qlAll">← คลังสื่อการเรียนรู้ทั้งหมด</a>
+                <a class="ch-quick-pill" href="learn.html?tab=seminar" id="qlSeminar">วีดีโอสัมมนา</a>
+                <a class="ch-quick-pill" href="learn.html?tab=video" id="qlVideo">วิดีโอการสอน</a>
+                <a class="ch-quick-pill" href="learn.html?tab=elearning" id="qlElearn">e-Learning</a>
+                <a class="ch-quick-pill" href="learn.html?tab=als" id="qlAls">AppliCAD ALS Center</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="ch-main">
+        <section class="ch-grid" id="channelsGrid" aria-live="polite"></section>
+    </main>
+
+    <footer class="site-footer">
+        Copyright &copy; 2026 CI3D Support. All rights reserved.
+    </footer>
+
+    <div class="ch-toast" id="chToast" role="status" aria-live="polite"></div>
+
+    <script src="ai-client.js?v=20261216_v19"></script>
+    <script src="navbar.js?v=20261223_v25"></script>
+    <script>if (typeof renderNavbar === 'function') renderNavbar('');</script>
+    <script>
+    (function () {
+        const CHANNELS = [
+            {
+                id: 'event',
+                url: 'https://www.applicadthai.com/events/',
+                domain: 'applicadthai.com/events',
+                grad: 'linear-gradient(135deg, #b45309 0%, #ea580c 100%)',
+                icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+                badgeTh: 'วีดีโอสัมมนา & กิจกรรม', badgeEn: 'Seminars & Events',
+                tagTh: 'AppliCAD Events', tagEn: 'AppliCAD Events',
+                titleTh: 'ปฏิทินงานสัมมนาและเวิร์กช็อป',
+                titleEn: 'Seminars & Workshops Calendar',
+                descTh: 'ตารางอบรมสัมมนา On-site และ Online ประจำเดือนจากทีมผู้เชี่ยวชาญ AppliCAD',
+                descEn: 'Monthly on-site and online seminars hosted by AppliCAD specialists'
+            },
+            {
+                id: 'bimkanchang',
+                url: 'https://www.youtube.com/@BIMKanchang',
+                domain: 'youtube.com/@BIMKanchang',
+                grad: 'linear-gradient(135deg, #991b1b 0%, #dc2626 100%)',
+                icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+                badgeTh: 'YouTube ช่องหลัก', badgeEn: 'YouTube Channel',
+                tagTh: 'Archicad · BIM การช่าง', tagEn: 'Archicad · BIM Kanchang',
+                titleTh: 'ช่อง YouTube BIM การช่าง',
+                titleEn: 'BIM Kanchang YouTube Channel',
+                descTh: 'รวมวิดีโอสอนขึ้นโมเดล Archicad เขียนแบบก่อสร้าง และถอดปริมาณ BOQ',
+                descEn: 'Archicad modeling tutorials, construction drafting tips, and BOQ workflows'
+            },
+            {
+                id: 'solibri-users',
+                url: 'https://youtube.com/playlist?list=PLIZHnhpjFXiB_Gq_DzHcZaugPwPNnU8wi&si=8C8vd5OBC4uzgrxR',
+                domain: 'youtube.com/playlist',
+                grad: 'linear-gradient(135deg, #0f766e 0%, #0284c7 100%)',
+                icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+                badgeTh: 'YouTube เพลย์ลิสต์', badgeEn: 'YouTube Playlist',
+                tagTh: 'Solibri · YouTube', tagEn: 'Solibri · YouTube',
+                titleTh: 'Solibri Users',
+                titleEn: 'Solibri Users',
+                descTh: 'รวมวิดีโอสอนและแนวทางการใช้งาน Solibri สำหรับตรวจสอบความถูกต้องโมเดล BIM',
+                descEn: 'Video tutorials and practical workflows for Solibri BIM model checking'
+            },
+            {
+                id: 'elearning',
+                url: 'https://als.applicadthai.com/login',
+                domain: 'als.applicadthai.com',
+                grad: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
+                icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+                badgeTh: 'e-Learning (ALS)', badgeEn: 'e-Learning (ALS)',
+                tagTh: 'AppliCAD Learning System', tagEn: 'AppliCAD Learning System',
+                titleTh: 'AppliCAD e-Learning',
+                titleEn: 'AppliCAD e-Learning',
+                descTh: 'เข้าสู่ระบบคลังบทเรียนออนไลน์ AppliCAD ALS เรียนได้ทุกที่ตามจังหวะของตัวเอง',
+                descEn: 'Sign in to AppliCAD ALS online learning portal for self-paced lessons'
+            },
+            {
+                id: 'facebook-group',
+                url: 'https://www.facebook.com/groups/265119234964633',
+                domain: 'facebook.com/groups',
+                grad: 'linear-gradient(135deg, #1e3a8a 0%, #1877f2 100%)',
+                icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>',
+                badgeTh: 'Facebook Community', badgeEn: 'Facebook Community',
+                tagTh: 'เพจ / กลุ่ม Facebook', tagEn: 'Facebook Group',
+                titleTh: 'เพจ / กลุ่ม Facebook ผู้ใช้งาน',
+                titleEn: 'Official Facebook Group',
+                descTh: 'แลกเปลี่ยนความรู้ สอบถามการใช้งาน และอัปเดตข่าวสารซอฟต์แวร์ร่วมกับทีมงานและผู้ใช้จริง',
+                descEn: 'Join discussions, Q&A, and software updates with specialists and users'
+            }
+        ];
+
+        const T = {
+            th: {
+                pageTitle: 'ช่องทางการเรียนรู้อย่างเป็นทางการ — CI-3D TOOLS',
+                bcHome: 'หน้าหลัก',
+                bcLearn: 'สื่อการเรียนรู้',
+                bcCurrent: 'ช่องทางทางการ',
+                heroTitle: 'ช่องทางการเรียนรู้อย่างเป็นทางการ',
+                heroSub: 'รวมช่องทางหลักของ AppliCAD, BIM การช่าง, Solibri Users, e-Learning และกลุ่ม Facebook',
+                qlAll: '← คลังสื่อการเรียนรู้ทั้งหมด',
+                qlSeminar: 'วีดีโอสัมมนา',
+                qlVideo: 'วิดีโอการสอน',
+                qlElearn: 'e-Learning',
+                qlAls: 'AppliCAD ALS Center',
+                openBtn: 'เปิดช่องทาง ↗',
+                copyBtn: 'คัดลอกลิงก์',
+                copiedBtn: 'คัดลอกแล้ว',
+                copiedToast: (t) => `คัดลอกลิงก์ "${t}" แล้ว`
+            },
+            en: {
+                pageTitle: 'Official Learning Channels — CI-3D TOOLS',
+                bcHome: 'Home',
+                bcLearn: 'Learn & Training',
+                bcCurrent: 'Official Channels',
+                heroTitle: 'Official Learning Channels',
+                heroSub: 'Direct access to AppliCAD Events, BIM Kanchang, Solibri Users, e-Learning, and Facebook Group',
+                qlAll: '← All Learning Resources',
+                qlSeminar: 'Seminar Videos',
+                qlVideo: 'Video Tutorials',
+                qlElearn: 'e-Learning',
+                qlAls: 'AppliCAD ALS Center',
+                openBtn: 'Open Channel ↗',
+                copyBtn: 'Copy Link',
+                copiedBtn: 'Copied',
+                copiedToast: (t) => `Copied link for "${t}"`
+            }
+        };
+
+        let lang = ((localStorage.getItem('ci3d_lang') || localStorage.getItem('ci3d-lang')) === 'en') ? 'en' : 'th';
+        let toastTimer = null;
+
+        function showToast(msg) {
+            const el = document.getElementById('chToast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        function copyText(url, title, btn, tr) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).catch(() => {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = url;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta);
+            }
+            if (btn) {
+                btn.classList.add('copied');
+                btn.textContent = tr.copiedBtn;
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.textContent = tr.copyBtn;
+                }, 1500);
+            }
+            showToast(tr.copiedToast(title));
+        }
+
+        function render() {
+            const tr = T[lang] || T.th;
+            document.documentElement.lang = lang;
+            document.title = tr.pageTitle;
+            document.getElementById('bcHome').textContent = tr.bcHome;
+            document.getElementById('bcLearn').textContent = tr.bcLearn;
+            document.getElementById('bcCurrent').textContent = tr.bcCurrent;
+            document.getElementById('chHeroTitle').textContent = tr.heroTitle;
+            document.getElementById('chHeroSub').textContent = tr.heroSub;
+            document.getElementById('qlAll').textContent = tr.qlAll;
+            document.getElementById('qlSeminar').textContent = tr.qlSeminar;
+            document.getElementById('qlVideo').textContent = tr.qlVideo;
+            document.getElementById('qlElearn').textContent = tr.qlElearn;
+            document.getElementById('qlAls').textContent = tr.qlAls;
+
+            const grid = document.getElementById('channelsGrid');
+            grid.innerHTML = CHANNELS.map(ch => {
+                const title = lang === 'en' ? ch.titleEn : ch.titleTh;
+                const desc = lang === 'en' ? ch.descEn : ch.descTh;
+                const badge = lang === 'en' ? ch.badgeEn : ch.badgeTh;
+                const tag = lang === 'en' ? ch.tagEn : ch.tagTh;
+                return `
+                    <article class="ch-card" id="${ch.id}">
+                        <div class="ch-cover" style="background:${ch.grad};">
+                            <div class="ch-cover-icon">${ch.icon}</div>
+                            <span class="ch-badge">${badge}</span>
+                        </div>
+                        <div class="ch-body">
+                            <div class="ch-meta-row">
+                                <span class="ch-tag">${tag}</span>
+                                <span class="ch-domain">${ch.domain}</span>
+                            </div>
+                            <h2 class="ch-title">${title}</h2>
+                            <p class="ch-desc">${desc}</p>
+                            <div class="ch-actions">
+                                <a class="ch-btn-open" href="${ch.url}" target="_blank" rel="noopener noreferrer">${tr.openBtn}</a>
+                                <button type="button" class="ch-btn-copy" data-url="${ch.url}" data-title="${title}">${tr.copyBtn}</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('.ch-btn-copy').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    copyText(btn.getAttribute('data-url'), btn.getAttribute('data-title'), btn, tr);
+                });
+            });
+        }
+
+        window.setLanguage = (next) => { lang = next === 'en' ? 'en' : 'th'; render(); };
+        window.addEventListener('ci3d:langchange', (e) => {
+            const next = e && e.detail && e.detail.lang;
+            if (next) { lang = next === 'en' ? 'en' : 'th'; render(); }
+        });
+
+        render();
+    })();
+    </script>
+</body>
+</html>
