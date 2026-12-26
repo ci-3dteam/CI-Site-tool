@@ -550,7 +550,7 @@
             transform: scale(1.05);
         }
         .cov-img.is-bg-photo {
-            opacity: 0.34;
+            opacity: 1;
         }
         .cov-scrim {
             position: absolute;
@@ -1195,9 +1195,6 @@
                 <input type="search" id="learnSearchInput" class="learn-search-input" placeholder="ค้นหาคอร์ส, วิดีโอ หรือซอฟต์แวร์..." autocomplete="off">
                 <button type="button" id="learnSearchClear" class="learn-search-clear" aria-label="ล้างคำค้นหา">✕</button>
             </div>
-            <div class="learn-hero-actions">
-                <a class="learn-channel-link" href="learn-channels.html" id="officialChannelsLink">ช่องทางการเรียนรู้อย่างเป็นทางการ →</a>
-            </div>
         </div>
     </section>
 
@@ -1330,20 +1327,20 @@
 
         // Software visual theme palette & optional real backdrop image for preview cards
         const SW_THEME = {
-            'archicad':     { c1: '#1e3a8a', c2: '#2563eb', art: 'bim',    photo: 'images/Archicad.jpg' },
-            'solibri':      { c1: '#0f766e', c2: '#0ea5e9', art: 'bim',    photo: 'images/ThaiBIM.jpg' },
-            'prota':        { c1: '#4c1d95', c2: '#7c3aed', art: 'struct', photo: 'images/MEP.jpg' },
-            'primavera-p6': { c1: '#991b1b', c2: '#e11d48', art: 'plan',   photo: '' },
-            'render':       { c1: '#9a3412', c2: '#ea580c', art: 'render', photo: 'images/BIMx.jpg' },
-            'gstarcad':     { c1: '#065f46', c2: '#059669', art: 'cad',    photo: '' },
-            'idea-statica': { c1: '#312e81', c2: '#4f46e5', art: 'struct', photo: '' },
-            'site-around':  { c1: '#075985', c2: '#0284c7', art: 'plan',   photo: '' },
-            'bluebeam':     { c1: '#1d4ed8', c2: '#0ea5e9', art: 'cad',    photo: '' },
-            'foxit-tools':  { c1: '#9a3412', c2: '#f97316', art: 'cad',    photo: '' },
-            'sketchup':     { c1: '#991b1b', c2: '#dc2626', art: 'bim',    photo: '' },
-            'matterport':   { c1: '#881337', c2: '#e11d48', art: 'render', photo: '' },
-            'utilities':    { c1: '#334155', c2: '#475569', art: 'cad',    photo: '' },
-            'applicad':     { c1: '#1e3a8a', c2: '#2563eb', art: 'plan',   photo: 'images/Web.jpg' }
+            'archicad':     { c1: '#1e3a8a', c2: '#2563eb', art: 'bim',    photo: 'images/learn-covers/bim-arch.jpg' },
+            'solibri':      { c1: '#0f766e', c2: '#0ea5e9', art: 'bim',    photo: 'images/learn-covers/bim-check.jpg' },
+            'prota':        { c1: '#4c1d95', c2: '#7c3aed', art: 'struct', photo: 'images/learn-covers/struct-eng.jpg' },
+            'primavera-p6': { c1: '#991b1b', c2: '#e11d48', art: 'plan',   photo: 'images/learn-covers/site-pm.jpg' },
+            'render':       { c1: '#9a3412', c2: '#ea580c', art: 'render', photo: 'images/learn-covers/arch-render.jpg' },
+            'gstarcad':     { c1: '#065f46', c2: '#059669', art: 'cad',    photo: 'images/learn-covers/cad-plan.jpg' },
+            'idea-statica': { c1: '#312e81', c2: '#4f46e5', art: 'struct', photo: 'images/learn-covers/struct-eng.jpg' },
+            'site-around':  { c1: '#075985', c2: '#0284c7', art: 'plan',   photo: 'images/learn-covers/site-pm.jpg' },
+            'bluebeam':     { c1: '#1d4ed8', c2: '#0ea5e9', art: 'cad',    photo: 'images/learn-covers/cad-plan.jpg' },
+            'foxit-tools':  { c1: '#9a3412', c2: '#f97316', art: 'cad',    photo: 'images/learn-covers/cad-plan.jpg' },
+            'sketchup':     { c1: '#991b1b', c2: '#dc2626', art: 'bim',    photo: 'images/learn-covers/bim-arch.jpg' },
+            'matterport':   { c1: '#881337', c2: '#e11d48', art: 'render', photo: 'images/learn-covers/arch-render.jpg' },
+            'utilities':    { c1: '#334155', c2: '#475569', art: 'cad',    photo: 'images/learn-covers/tech-support.jpg' },
+            'applicad':     { c1: '#1e3a8a', c2: '#2563eb', art: 'plan',   photo: 'images/learn-covers/elearning-online.jpg' }
         };
 
         const OFFICIAL_CHANNELS = [
@@ -1352,7 +1349,7 @@
                 slug: 'applicad',
                 cat: 'seminar',
                 url: 'https://www.applicadthai.com/events/',
-                c1: '#b45309', c2: '#d97706', art: 'plan', photo: 'images/Web.jpg', isVideo: false,
+                c1: '#b45309', c2: '#d97706', art: 'plan', photo: 'images/learn-covers/seminar-event.jpg', isVideo: false,
                 badgeTh: 'วีดีโอสัมมนา', badgeEn: 'Seminar Video', badgeCls: 'seminar',
                 tagTh: 'AppliCAD Events', tagEn: 'AppliCAD Events',
                 titleTh: 'ปฏิทินงานสัมมนาและเวิร์กช็อป',
@@ -1365,7 +1362,7 @@
                 slug: 'archicad',
                 cat: 'video',
                 url: 'https://www.youtube.com/@BIMKanchang',
-                c1: '#991b1b', c2: '#dc2626', art: 'bim', photo: '', isVideo: true,
+                c1: '#991b1b', c2: '#dc2626', art: 'bim', photo: 'images/learn-covers/bim-arch.jpg', isVideo: true,
                 badgeTh: 'YouTube ช่องหลัก', badgeEn: 'YouTube Channel', badgeCls: 'yt',
                 tagTh: 'Archicad · BIM การช่าง', tagEn: 'Archicad · BIM Kanchang',
                 titleTh: 'ช่อง YouTube BIM การช่าง',
@@ -1378,7 +1375,7 @@
                 slug: 'solibri',
                 cat: 'video',
                 url: 'https://youtube.com/playlist?list=PLIZHnhpjFXiB_Gq_DzHcZaugPwPNnU8wi&si=8C8vd5OBC4uzgrxR',
-                c1: '#0f766e', c2: '#0284c7', art: 'bim', photo: '', isVideo: true,
+                c1: '#0f766e', c2: '#0284c7', art: 'bim', photo: 'images/learn-covers/bim-check.jpg', isVideo: true,
                 badgeTh: 'YouTube เพลย์ลิสต์', badgeEn: 'YouTube Playlist', badgeCls: 'yt',
                 tagTh: 'Solibri · YouTube', tagEn: 'Solibri · YouTube',
                 titleTh: 'Solibri Users (YouTube)',
@@ -1391,7 +1388,7 @@
                 slug: 'applicad',
                 cat: 'elearning',
                 url: 'https://als.applicadthai.com/login',
-                c1: '#1d4ed8', c2: '#2563eb', art: 'cad', photo: 'images/Archicad.jpg', isVideo: false,
+                c1: '#1d4ed8', c2: '#2563eb', art: 'cad', photo: 'images/learn-covers/elearning-online.jpg', isVideo: false,
                 badgeTh: 'e-Learning', badgeEn: 'e-Learning', badgeCls: 'course',
                 tagTh: 'AppliCAD e-Learning', tagEn: 'AppliCAD e-Learning',
                 titleTh: 'AppliCAD e-Learning',
@@ -1740,15 +1737,15 @@
                 </a>`;
             }
 
-            // Branded preview artwork + real product photo backdrop + product logo
-            const bgPhoto = th.photo
-                ? `<img class="cov-img is-bg-photo" src="${escHtml(th.photo)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+            // Real editorial photo cover matching the software / learning format + subtle scrim for badge legibility
+            const coverPhoto = th.photo || (item.cat === 'seminar' ? 'images/learn-covers/seminar-event.jpg' : 'images/learn-covers/elearning-online.jpg');
+            const bgPhoto = coverPhoto
+                ? `<img class="cov-img is-bg-photo" src="${escHtml(coverPhoto)}" alt="${escHtml(item.title)}" loading="lazy" onerror="this.style.display='none'">`
                 : '';
             return `
             <a class="card-cover" href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg, ${th.c1}, ${th.c2});">
                 ${bgPhoto}
-                <div class="cov-scrim" style="background:linear-gradient(135deg, ${th.c1}cc 0%, ${th.c2}bf 100%);"></div>
-                ${getArtSvg(th.art)}
+                <div class="cov-scrim yt-scrim"></div>
                 <div class="cov-top">
                     <span class="cov-badge ${item.badgeCls}">${escHtml(item.badge)}</span>
                     ${logoChip}
@@ -1793,8 +1790,7 @@
                 <article class="learn-card">
                     <a class="card-cover" href="${escHtml(ch.url)}" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg, ${ch.c1}, ${ch.c2});">
                         ${bgPhoto}
-                        <div class="cov-scrim" style="background:linear-gradient(135deg, ${ch.c1}cc 0%, ${ch.c2}bf 100%);"></div>
-                        ${getArtSvg(ch.art)}
+                        <div class="cov-scrim yt-scrim"></div>
                         <div class="cov-top">
                             <span class="cov-badge ${ch.badgeCls}">${escHtml(badge)}</span>
                         </div>
