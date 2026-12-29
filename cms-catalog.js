@@ -1,6 +1,6 @@
 // CI-3D TOOLS — Live 13-Product Catalog (Auto-Synced with User Pages)
 window.CI3D_LIVE_CATALOG = {
-  "revision": "20261223.03",
+  "revision": "20261229.01",
   "products": {
     "archicad": {
       "slug": "archicad",
@@ -4079,6 +4079,22 @@ window.CI3D_LIVE_CATALOG = {
           "unitLabel": "รายการ",
           "groups": [
             {
+              "id": "migration",
+              "color": "blue",
+              "tabLabel": "อัปเกรด Revu 21",
+              "title": "คู่มืออัปเกรด Revu 20/19 → 21",
+              "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "คู่มือการอัปเกรด Bluebeam Revu 20 / 2019 เป็น Revu 21 (PDF)",
+                  "desc": "สรุป EOL, ขั้นตอนอัปเกรด, สำรองค่า และโอนสิทธิ์ Studio (7 หน้า)",
+                  "btnLabel": "เปิด PDF คู่มืออัปเกรด",
+                  "btnPrimary": true,
+                  "url": "docs/Bluebeam_Revu_20_to_21_Migration_Guide_AppliCAD.pdf"
+                }
+              ]
+            },
+            {
               "id": "compare",
               "color": "blue",
               "tabLabel": "Compare",
@@ -4427,6 +4443,22 @@ window.CI3D_LIVE_CATALOG = {
           "allTabLabel": "All",
           "unitLabel": "items",
           "groups": [
+            {
+              "id": "migration",
+              "color": "blue",
+              "tabLabel": "Upgrade Guide",
+              "title": "Revu 20/19 → 21 Migration",
+              "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "Bluebeam Revu 20 / 2019 to Revu 21 Migration Guide (PDF)",
+                  "desc": "EOL timeline, upgrade steps, backup & Studio migration (7 pages)",
+                  "btnLabel": "Open Migration PDF",
+                  "btnPrimary": true,
+                  "url": "docs/Bluebeam_Revu_20_to_21_Migration_Guide_AppliCAD.pdf"
+                }
+              ]
+            },
             {
               "id": "compare",
               "color": "blue",

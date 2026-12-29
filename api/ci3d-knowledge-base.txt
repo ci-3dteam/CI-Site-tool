@@ -1,8 +1,8 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-23 16:10+07:00
-Totals: 13 Products · 474 Links & Resources · 145 FAQs
+Updated: 2026-12-29 23:05+07:00
+Totals: 13 Products · 475 Links & Resources · 145 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
@@ -402,6 +402,7 @@ https://www.bluebeam.com/pricing/
 - [อื่นๆ (Help Center)] 8Baht Help Center — แจ้งเคลียร์สิทธิ์และศูนย์ช่วยเหลือลูกค้าไทย (https://8baht.com/help)
 
 ### Sales Documents
+- [คู่มืออัปเกรด Revu 20/19 → 21] คู่มือการอัปเกรด Bluebeam Revu 20 / 2019 เป็น Revu 21 (PDF) — สรุป EOL, ขั้นตอนอัปเกรด, สำรองค่า และโอนสิทธิ์ Studio (7 หน้า) (docs/Bluebeam_Revu_20_to_21_Migration_Guide_AppliCAD.pdf)
 - [Compare รุ่น Revu 21] Bluebeam Revu 21 เทียบคู่แข่ง PDF (PDF) — เทียบ Acrobat Pro, Foxit, PDF-XChange, PlanSwift และ Nitro (4 หน้า) (docs/Bluebeam_Revu_21_Competitor_Comparison.pdf)
 - [Compare รุ่น Revu 21] Compare รุ่น Bluebeam 21 — เทียบฟีเจอร์ Basics / Core / Complete (https://drive.google.com/file/d/1yORh85s-Gm_3FqwqNSAXtftH4eQgjJ1b/view)
 - [Official Pricing & Info] Bluebeam Official Pricing — แผน Basics, Core, Complete และ Max ล่าสุด (https://www.bluebeam.com/pricing/)
