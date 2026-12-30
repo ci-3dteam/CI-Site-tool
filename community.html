@@ -1228,6 +1228,12 @@
         .cm-action-open.indigo:hover {
             background: #4338ca;
         }
+        .cm-action-open.youtube {
+            background: #dc2626;
+        }
+        .cm-action-open.youtube:hover {
+            background: #b91c1c;
+        }
         @media (max-width: 1120px) {
             .cm-community-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1381,6 +1387,7 @@
     <script>
     (function () {
         const FB_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>';
+        const YT_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.25 3.6-6.25 3.6z"/></svg>';
         const TIPS_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
         const MAIL_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
         const LINE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>';
@@ -1486,8 +1493,8 @@
                 dirCount: '5 หมวดหลัก',
                 dirItems: [
                     { href: '#line-official', name: 'LINE Official แยกตามซอฟต์แวร์', tag: '6 บัญชี', color: '#06c755' },
-                    { href: '#bim-group', name: 'กลุ่มผู้ใช้งาน BIM & ซอฟต์แวร์ก่อสร้าง', tag: 'Group', color: '#2563eb' },
-                    { href: '#bim-page', name: 'เพจ BIM การช่าง', tag: 'Page', color: '#1877f2' },
+                    { href: '#bim-group', name: 'กลุ่ม BIM การช่าง', tag: 'Group', color: '#2563eb' },
+                    { href: '#bim-page', name: 'YouTube BIM การช่าง', tag: 'YouTube', color: '#dc2626' },
                     { href: '#bim-tips', name: 'BIM Tips บทความความรู้', tag: 'Tips', color: '#0f766e' },
                     { href: '#qna-forum', name: 'ปรึกษาทีมงาน CI-3D Support', tag: 'Support', color: '#6366f1' }
                 ],
@@ -1512,15 +1519,15 @@
                 sec1Meta: 'Facebook Network',
                 groupBadge: 'Facebook Group',
                 groupKicker: 'กลุ่มแลกเปลี่ยนผู้ใช้งานจริง',
-                groupTitle: 'กลุ่มผู้ใช้งาน BIM & ซอฟต์แวร์ก่อสร้าง',
+                groupTitle: 'กลุ่ม BIM การช่าง',
                 groupDesc: 'สอบถามปัญหาการขึ้นโมเดล แชร์ Object/Library และแลกเปลี่ยนแนวทางทำงานจริงระหว่างทีมออกแบบและหน้างานก่อสร้าง',
                 groupTopics: ['ถาม-ตอบปัญหาโมเดล', 'แชร์ Object & Library', 'Workflow งานก่อสร้างไทย', 'อัปเดตซอฟต์แวร์'],
                 groupBtn: 'เข้าร่วมกลุ่ม Facebook',
-                pageBadge: 'Facebook Page',
-                pageKicker: 'เพจข่าวสารและบทความเทคนิค',
-                pageTitleCard: 'เพจ BIM การช่าง',
-                pageDesc: 'ติดตามบทความเทคนิคงานช่าง เทรนด์การใช้ BIM ในไทย คำแนะนำการจัดทำแบบ และตัวอย่างโมเดลจากโครงการจริง',
-                pageBtn: 'เปิดเพจ Facebook',
+                pageBadge: 'YouTube Channel',
+                pageKicker: 'ช่องวิดีโอสอนและเทคนิค BIM',
+                pageTitleCard: 'YouTube BIM การช่าง',
+                pageDesc: 'ติดตามวิดีโอสอนใช้งาน เทคนิคงานช่าง เทรนด์การใช้ BIM ในไทย คำแนะนำการจัดทำแบบ และตัวอย่างโมเดลจากโครงการจริง',
+                pageBtn: 'เปิดช่อง YouTube',
                 sec2Title: 'AppliCAD AEC Community & Support',
                 sec2Sub: 'คลังบทความความรู้และช่องทางติดต่อทีมซัพพอร์ตโดยตรง',
                 sec2Meta: 'Official Hub',
@@ -1561,8 +1568,8 @@
                 dirCount: '5 sections',
                 dirItems: [
                     { href: '#line-official', name: 'LINE Official by Software', tag: '6 OAs', color: '#06c755' },
-                    { href: '#bim-group', name: 'BIM & AEC User Community Group', tag: 'Group', color: '#2563eb' },
-                    { href: '#bim-page', name: 'BIM Kanchang Facebook Page', tag: 'Page', color: '#1877f2' },
+                    { href: '#bim-group', name: 'BIM Kanchang Group', tag: 'Group', color: '#2563eb' },
+                    { href: '#bim-page', name: 'YouTube BIM Kanchang', tag: 'YouTube', color: '#dc2626' },
                     { href: '#bim-tips', name: 'BIM Tips & Knowledge Articles', tag: 'Tips', color: '#0f766e' },
                     { href: '#qna-forum', name: 'Ask CI-3D Support Team', tag: 'Support', color: '#6366f1' }
                 ],
@@ -1587,15 +1594,15 @@
                 sec1Meta: 'Facebook Network',
                 groupBadge: 'Facebook Group',
                 groupKicker: 'Active User Community',
-                groupTitle: 'BIM & AEC User Community Group',
+                groupTitle: 'BIM Kanchang Group',
                 groupDesc: 'Ask modeling questions, exchange Object Libraries, and discuss real-world Thai BIM and CAD workflows with fellow practitioners.',
                 groupTopics: ['Modeling Q&A', 'Object & Library Sharing', 'Thai BIM Workflows', 'Software Updates'],
                 groupBtn: 'Join Facebook Group',
-                pageBadge: 'Facebook Page',
-                pageKicker: 'Official Articles & News',
-                pageTitleCard: 'BIM Kanchang Facebook Page',
-                pageDesc: 'Follow practical BIM articles, Thai construction trends, drafting guidelines, and real project model showcases.',
-                pageBtn: 'Visit Facebook Page',
+                pageBadge: 'YouTube Channel',
+                pageKicker: 'Official Video Tutorials & Tips',
+                pageTitleCard: 'YouTube BIM Kanchang',
+                pageDesc: 'Watch BIM video tutorials, Thai construction tips, drafting guidelines, and real project model showcases.',
+                pageBtn: 'Open YouTube Channel',
                 sec2Title: 'AppliCAD AEC Community & Support',
                 sec2Sub: 'Knowledge articles and direct technical assistance from CI-3D specialists',
                 sec2Meta: 'Official Hub',
@@ -1886,16 +1893,16 @@
                             <div class="cm-card-media">
                                 <img src="images/learn-covers/bim-arch.jpg" alt="${tr.pageTitleCard}" loading="lazy" onerror="this.style.display='none'">
                                 <div class="cm-media-scrim"></div>
-                                <span class="cm-media-badge">${FB_SVG} ${tr.pageBadge}</span>
-                                <span class="cm-media-caption">facebook.com/BIMkarnchang</span>
+                                <span class="cm-media-badge">${YT_SVG} ${tr.pageBadge}</span>
+                                <span class="cm-media-caption">youtube.com/@BIMinfo</span>
                             </div>
                             <div class="cm-card-body">
-                                <span class="cm-kicker">${tr.pageKicker}</span>
+                                <span class="cm-kicker" style="color: #dc2626;">${tr.pageKicker}</span>
                                 <h3>${tr.pageTitleCard}</h3>
                                 <p class="cm-desc">${tr.pageDesc}</p>
                                 <div class="cm-actions">
-                                    <a class="cm-action-open" href="https://www.facebook.com/BIMkarnchang/" target="_blank" rel="noopener noreferrer">${tr.pageBtn}</a>
-                                    <button type="button" class="cm-action-copy" data-copy="https://www.facebook.com/BIMkarnchang/" data-title="${tr.pageTitleCard}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
+                                    <a class="cm-action-open youtube" href="https://www.youtube.com/@BIMinfo" target="_blank" rel="noopener noreferrer">${tr.pageBtn}</a>
+                                    <button type="button" class="cm-action-copy" data-copy="https://www.youtube.com/@BIMinfo" data-title="${tr.pageTitleCard}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
                                 </div>
                             </div>
                         </article>
@@ -1905,15 +1912,15 @@
                                 <img src="images/learn-covers/cad-plan.jpg" alt="${tr.tipsTitle}" loading="lazy" onerror="this.style.display='none'">
                                 <div class="cm-media-scrim"></div>
                                 <span class="cm-media-badge">${TIPS_SVG} ${tr.tipsBadge}</span>
-                                <span class="cm-media-caption">applicadthai.com/articles</span>
+                                <span class="cm-media-caption">applicadthai.com/articles/article-ci</span>
                             </div>
                             <div class="cm-card-body">
                                 <span class="cm-kicker" style="color: var(--cm-teal);">${tr.tipsKicker}</span>
                                 <h3>${tr.tipsTitle}</h3>
                                 <p class="cm-desc">${tr.tipsDesc}</p>
                                 <div class="cm-actions">
-                                    <a class="cm-action-open teal" href="https://www.applicadthai.com/articles/" target="_blank" rel="noopener noreferrer">${tr.tipsBtn}</a>
-                                    <button type="button" class="cm-action-copy" data-copy="https://www.applicadthai.com/articles/" data-title="${tr.tipsTitle}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
+                                    <a class="cm-action-open teal" href="https://www.applicadthai.com/articles/article-ci/" target="_blank" rel="noopener noreferrer">${tr.tipsBtn}</a>
+                                    <button type="button" class="cm-action-copy" data-copy="https://www.applicadthai.com/articles/article-ci/" data-title="${tr.tipsTitle}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
                                 </div>
                             </div>
                         </article>
