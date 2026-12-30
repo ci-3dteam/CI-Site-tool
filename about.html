@@ -985,7 +985,7 @@
                             <span><strong>หมวดหมู่:</strong> ${escHtml(m.tabTh)}${m.groupTitle ? ` · ${escHtml(m.groupTitle)}` : ''}</span>
                             ${m.updatedAt ? `<span><strong>บันทึกเมื่อ:</strong> ${escHtml(m.updatedAt)}</span>` : ''}
                         </div>
-                        ${m.link ? `<a class="release-detail-link" href="${escHtml(m.link)}">เปิดดูรายการนี้ ↗</a>` : ''}
+                        ${m.link ? `<a class="release-detail-link" href="${escHtml(m.link)}">เปิดดูรายการนี้</a>` : ''}
                     `;
                 } else {
                     detailHtml = `<p class="release-detail-text">${escHtml(item.detail || item.summary)}</p>`;

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-    <title>คอมมูนิตี้ &amp; ชุมชนงานก่อสร้าง — CI-3D TOOLS</title>
+    <title>คอมมูนิตี้และการติดต่อ — CI-3D TOOLS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -101,10 +101,7 @@
         .cm-hero-inner {
             max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.92fr);
-            gap: 32px;
-            align-items: center;
+            display: block;
         }
 
         .cm-hero-toprow {
@@ -160,7 +157,7 @@
             margin: 0 0 22px;
             font-size: 15px;
             color: var(--cm-ink-muted);
-            max-width: 560px;
+            max-width: 720px;
             line-height: 1.65;
         }
 
@@ -380,9 +377,9 @@
             gap: 9px;
         }
         .cm-line-logo {
-            width: 26px;
-            height: 26px;
-            border-radius: 7px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
             background: #ffffff;
             border: 1px solid var(--cm-border);
             padding: 3px;
@@ -403,8 +400,8 @@
             color: var(--cm-line);
         }
         .cm-line-logo.hub svg {
-            width: 14px;
-            height: 14px;
+            width: 24px;
+            height: 24px;
         }
         .cm-line-info {
             min-width: 0;
@@ -418,7 +415,7 @@
         }
         .cm-line-name {
             margin: 0;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 600;
             color: var(--cm-ink);
             line-height: 1.25;
@@ -1185,6 +1182,64 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        /* ===== UNIFIED 4-CARD COMMUNITY ROW ===== */
+        .cm-community-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            align-items: stretch;
+        }
+        .cm-community-grid .cm-card {
+            height: 100%;
+            border-radius: 16px;
+        }
+        .cm-community-grid .cm-card-media {
+            height: 156px;
+        }
+        .cm-community-grid .cm-card-media.support {
+            background: linear-gradient(135deg, #1e293b, #312e81);
+        }
+        .cm-community-grid .cm-card-body {
+            padding: 15px 15px 16px;
+            gap: 7px;
+        }
+        .cm-community-grid .cm-card-body h3 {
+            font-size: 15.5px;
+            line-height: 1.35;
+        }
+        .cm-community-grid .cm-desc {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+        .cm-community-grid .cm-actions {
+            gap: 6px;
+        }
+        .cm-community-grid .cm-action-open,
+        .cm-community-grid .cm-action-copy {
+            height: 36px;
+            font-size: 12.5px;
+            padding: 0 10px;
+            border-radius: 9px;
+        }
+        .cm-action-open.indigo {
+            background: #4f46e5;
+        }
+        .cm-action-open.indigo:hover {
+            background: #4338ca;
+        }
+        @media (max-width: 1120px) {
+            .cm-community-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 640px) {
+            .cm-community-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 1024px) {
             .cm-line-grid {
@@ -1279,33 +1334,14 @@
     <header class="cm-hero">
         <div class="cm-hero-inner">
             <div>
-                <div class="cm-hero-toprow">
-                    <nav class="cm-breadcrumb" aria-label="Breadcrumb">
-                        <a href="index.html" id="bcHome">หน้าหลัก</a>
-                        <span class="sep">/</span>
-                        <span id="bcCurrent">คอมมูนิตี้</span>
-                    </nav>
-                    <div class="cm-eyebrow">
-                        <span class="cm-eyebrow-dot" aria-hidden="true"></span>
-                        <span id="heroEyebrow">เครือข่ายผู้ใช้งาน AEC &amp; BIM ประเทศไทย</span>
-                    </div>
-                </div>
-                <h1 id="heroTitle">คอมมูนิตี้และศูนย์แลกเปลี่ยนงานก่อสร้าง</h1>
-                <p class="cm-hero-sub" id="heroSub">รวม LINE Official พร้อม QR Code แยกตามซอฟต์แวร์ กลุ่มผู้ใช้งาน BIM การช่าง คลังเทมเพลตมาตรฐานไทย และทีม CI-3D Support ในหน้าเดียว</p>
+                <h1 id="heroTitle">คอมมูนิตี้และการติดต่อ</h1>
+                <p class="cm-hero-sub" id="heroSub">LINE Official และกลุ่มผู้ใช้งาน BIM การช่าง และช่องทางการติดต่อทีม CI-3D Support</p>
                 <div class="cm-hero-actions">
                     <a class="cm-btn-line" href="#line-official" id="heroCtaLine">LINE Official ทุกโปรแกรม</a>
                     <a class="cm-btn-primary" href="#bim-group" id="heroCtaPrimary">เข้ากลุ่ม BIM การช่าง</a>
                     <a class="cm-btn-ghost" href="#qna-forum" id="heroCtaSecondary">ติดต่อทีมซัพพอร์ต</a>
                 </div>
             </div>
-
-            <aside class="cm-directory" aria-label="สารบัญช่องทางคอมมูนิตี้">
-                <div class="cm-directory-head">
-                    <span class="cm-directory-title" id="dirTitle">ช่องทางทั้งหมดในหน้านี้</span>
-                    <span class="cm-directory-count" id="dirCount">5 หมวดหลัก</span>
-                </div>
-                <ul class="cm-directory-list" id="dirList"></ul>
-            </aside>
         </div>
     </header>
 
@@ -1329,7 +1365,7 @@
                 <button type="button" class="cm-btn-copy-msg" id="qrModalCopyMsg">คัดลอกข้อความ</button>
             </div>
             <div class="cm-qr-modal-foot">
-                <a class="cm-line-sublink primary-link" id="qrModalOpen" href="#" target="_blank" rel="noopener noreferrer">เพิ่มเพื่อน LINE ↗</a>
+                <a class="cm-line-sublink primary-link" id="qrModalOpen" href="#" target="_blank" rel="noopener noreferrer">เพิ่มเพื่อน LINE</a>
                 <a class="cm-line-sublink" id="qrModalDownload" href="#" download>บันทึกรูป QR</a>
             </div>
         </div>
@@ -1437,12 +1473,12 @@
 
         const COPY = {
             th: {
-                pageTitle: 'คอมมูนิตี้ & ชุมชนงานก่อสร้าง — CI-3D TOOLS',
+                pageTitle: 'คอมมูนิตี้และการติดต่อ — CI-3D TOOLS',
                 bcHome: 'หน้าหลัก',
                 bcCurrent: 'คอมมูนิตี้',
                 heroEyebrow: 'เครือข่ายผู้ใช้งาน AEC & BIM ประเทศไทย',
-                heroTitle: 'คอมมูนิตี้และศูนย์แลกเปลี่ยนงานก่อสร้าง',
-                heroSub: 'รวม LINE Official พร้อม QR Code แยกตามซอฟต์แวร์ กลุ่มผู้ใช้งาน BIM การช่าง คลังเทมเพลตมาตรฐานไทย และทีม CI-3D Support ในหน้าเดียว',
+                heroTitle: 'คอมมูนิตี้และการติดต่อ',
+                heroSub: 'LINE Official และกลุ่มผู้ใช้งาน BIM การช่าง และช่องทางการติดต่อทีม CI-3D Support',
                 heroCtaLine: 'LINE Official ทุกโปรแกรม',
                 heroCtaPrimary: 'เข้ากลุ่ม BIM การช่าง',
                 heroCtaSecondary: 'ติดต่อทีมซัพพอร์ต',
@@ -1469,7 +1505,7 @@
                 downloadedImgToast: (t) => `บันทึกรูป QR "${t}" แล้ว (พร้อมแนบส่งลูกค้า)`,
                 copiedMsgToast: (t) => `คัดลอกข้อความแนะนำ "${t}" พร้อมลิงก์แล้ว`,
                 saveQrBtn: 'บันทึกรูป',
-                lineOpenBtn: 'เพิ่มเพื่อน LINE ↗',
+                lineOpenBtn: 'เพิ่มเพื่อน LINE',
                 lineCopyBtn: 'คัดลอกข้อความ',
                 sec1Title: 'ชุมชน BIM การช่าง (BIM Kanchang)',
                 sec1Sub: 'พื้นที่แลกเปลี่ยนประสบการณ์หน้างานจริงของสถาปนิก วิศวกร และผู้รับเหมาไทย',
@@ -1479,12 +1515,12 @@
                 groupTitle: 'กลุ่มผู้ใช้งาน BIM & ซอฟต์แวร์ก่อสร้าง',
                 groupDesc: 'สอบถามปัญหาการขึ้นโมเดล แชร์ Object/Library และแลกเปลี่ยนแนวทางทำงานจริงระหว่างทีมออกแบบและหน้างานก่อสร้าง',
                 groupTopics: ['ถาม-ตอบปัญหาโมเดล', 'แชร์ Object & Library', 'Workflow งานก่อสร้างไทย', 'อัปเดตซอฟต์แวร์'],
-                groupBtn: 'เข้าร่วมกลุ่ม Facebook ↗',
+                groupBtn: 'เข้าร่วมกลุ่ม Facebook',
                 pageBadge: 'Facebook Page',
                 pageKicker: 'เพจข่าวสารและบทความเทคนิค',
                 pageTitleCard: 'เพจ BIM การช่าง',
                 pageDesc: 'ติดตามบทความเทคนิคงานช่าง เทรนด์การใช้ BIM ในไทย คำแนะนำการจัดทำแบบ และตัวอย่างโมเดลจากโครงการจริง',
-                pageBtn: 'เปิดเพจ Facebook ↗',
+                pageBtn: 'เปิดเพจ Facebook',
                 sec2Title: 'AppliCAD AEC Community & Support',
                 sec2Sub: 'แหล่งดาวน์โหลดเทมเพลตมาตรฐานไทยและช่องทางติดต่อทีมซัพพอร์ตโดยตรง',
                 sec2Meta: 'Official Hub',
@@ -1493,7 +1529,7 @@
                 tipsTitle: 'BIM Tips & เทมเพลตมาตรฐาน',
                 tipsDesc: 'รวมเทมเพลตพร้อมใช้สำหรับงานก่อสร้างไทยและบทความคีย์ลัดช่วยลดเวลาเขียนแบบ',
                 tipsItems: ['เทมเพลตมาตรฐานงานก่อสร้างไทย', 'ตัวอย่างตารางถอดปริมาณ BOQ', 'คีย์ลัดและเทคนิคเพิ่มความเร็วเขียนแบบ'],
-                tipsBtn: 'เปิดคลังเทมเพลต ↗',
+                tipsBtn: 'เปิดคลังเทมเพลต',
                 supportBadge: 'Direct Support Desk',
                 supportTitle: 'ปรึกษาทีมงาน CI-3D Support',
                 supportDesc: 'สอบถามปัญหาทางเทคนิค การติดตั้งโปรแกรม ลิขสิทธิ์ซอฟต์แวร์ และการเชื่อมต่อระบบกับทีมผู้เชี่ยวชาญ CI-3D โดยตรง',
@@ -1512,12 +1548,12 @@
                 stripAbout: 'เกี่ยวกับ CI-3D'
             },
             en: {
-                pageTitle: 'AEC & BIM Community — CI-3D TOOLS',
+                pageTitle: 'Community & Contact — CI-3D TOOLS',
                 bcHome: 'Home',
                 bcCurrent: 'Community',
                 heroEyebrow: 'Thailand AEC & BIM User Network',
-                heroTitle: 'AEC & BIM Community Hub',
-                heroSub: 'Access software-specific LINE Official QR codes, BIM Kanchang Facebook groups, free Thai BIM templates, and direct CI-3D support in one hub.',
+                heroTitle: 'Community & Contact',
+                heroSub: 'LINE Official accounts, BIM Kanchang user group, and CI-3D Support contact channels',
                 heroCtaLine: 'Software LINE Official',
                 heroCtaPrimary: 'Join BIM Group',
                 heroCtaSecondary: 'Contact Support',
@@ -1544,7 +1580,7 @@
                 downloadedImgToast: (t) => `Saved "${t}" QR image for sharing`,
                 copiedMsgToast: (t) => `Copied "${t}" customer intro message`,
                 saveQrBtn: 'Save QR',
-                lineOpenBtn: 'Add on LINE ↗',
+                lineOpenBtn: 'Add on LINE',
                 lineCopyBtn: 'Copy Message',
                 sec1Title: 'BIM Kanchang Community',
                 sec1Sub: 'Practical knowledge sharing by Thai architects, engineers, and site teams',
@@ -1554,12 +1590,12 @@
                 groupTitle: 'BIM & AEC User Community Group',
                 groupDesc: 'Ask modeling questions, exchange Object Libraries, and discuss real-world Thai BIM and CAD workflows with fellow practitioners.',
                 groupTopics: ['Modeling Q&A', 'Object & Library Sharing', 'Thai BIM Workflows', 'Software Updates'],
-                groupBtn: 'Join Facebook Group ↗',
+                groupBtn: 'Join Facebook Group',
                 pageBadge: 'Facebook Page',
                 pageKicker: 'Official Articles & News',
                 pageTitleCard: 'BIM Kanchang Facebook Page',
                 pageDesc: 'Follow practical BIM articles, Thai construction trends, drafting guidelines, and real project model showcases.',
-                pageBtn: 'Visit Facebook Page ↗',
+                pageBtn: 'Visit Facebook Page',
                 sec2Title: 'AppliCAD AEC Community & Support',
                 sec2Sub: 'Standard Thai templates and direct technical assistance from CI-3D specialists',
                 sec2Meta: 'Official Hub',
@@ -1568,7 +1604,7 @@
                 tipsTitle: 'BIM Tips & Standard Templates',
                 tipsDesc: 'Ready-to-use Thai construction templates and productivity guides for faster drafting.',
                 tipsItems: ['Thai construction standard templates', 'BOQ quantity takeoff schedules', 'Drafting shortcuts & workflow tips'],
-                tipsBtn: 'Explore Templates ↗',
+                tipsBtn: 'Explore Templates',
                 supportBadge: 'Direct Support Desk',
                 supportTitle: 'Ask CI-3D Support Team',
                 supportDesc: 'Get direct technical help on installation, software licensing, upgrades, and system setup from our CI-3D engineers.',
@@ -1774,12 +1810,11 @@
                                 <h3 class="cm-line-name">${displayName}</h3>
                                 <span class="cm-line-id-pill">${acc.displayId}</span>
                             </div>
-                            <p class="cm-line-role">${role}</p>
                         </div>
                     </div>
                     <button type="button" class="cm-qr-stage" data-qr-id="${acc.id}" aria-label="${tr.qrExpand} ${displayName}">
                         <img src="${acc.qr}" alt="${displayName} LINE Official QR Code" loading="lazy">
-                        <span class="cm-qr-zoom-badge">${tr.qrExpand} ↗</span>
+                        <span class="cm-qr-zoom-badge">${tr.qrExpand}</span>
                     </button>
                     <div class="cm-sales-msg">
                         <span class="cm-sales-msg-label">${tr.salesMsgLabel}</span>
@@ -1801,28 +1836,11 @@
             const tr = COPY[lang] || COPY.th;
             document.documentElement.lang = lang;
             document.title = tr.pageTitle;
-            document.getElementById('bcHome').textContent = tr.bcHome;
-            document.getElementById('bcCurrent').textContent = tr.bcCurrent;
-            document.getElementById('heroEyebrow').textContent = tr.heroEyebrow;
             document.getElementById('heroTitle').textContent = tr.heroTitle;
             document.getElementById('heroSub').textContent = tr.heroSub;
             document.getElementById('heroCtaLine').textContent = tr.heroCtaLine;
             document.getElementById('heroCtaPrimary').textContent = tr.heroCtaPrimary;
             document.getElementById('heroCtaSecondary').textContent = tr.heroCtaSecondary;
-            document.getElementById('dirTitle').textContent = tr.dirTitle;
-            document.getElementById('dirCount').textContent = tr.dirCount;
-
-            document.getElementById('dirList').innerHTML = tr.dirItems.map(item => `
-                <li>
-                    <a class="cm-directory-link" href="${item.href}">
-                        <span class="cm-dir-left">
-                            <span class="cm-dir-dot" style="background:${item.color};"></span>
-                            <span class="cm-dir-name">${item.name}</span>
-                        </span>
-                        <span class="cm-dir-tag">${item.tag}</span>
-                    </a>
-                </li>
-            `).join('');
 
             const main = document.getElementById('cmMain');
             main.innerHTML = `
@@ -1830,9 +1848,7 @@
                     <div class="cm-section-head">
                         <div>
                             <h2>${tr.lineSecTitle}</h2>
-                            <p class="cm-section-sub">${tr.lineSecSub}</p>
                         </div>
-                        <span class="cm-section-meta">${tr.lineSecMeta}</span>
                     </div>
                     <div class="cm-line-grid">
                         ${LINE_ACCOUNTS.map(acc => renderLineCard(acc, tr)).join('')}
@@ -1840,29 +1856,25 @@
                 </section>
 
                 <section class="cm-section" id="bim-karnchang-group">
+                    <span id="applicad-community"></span>
                     <div class="cm-section-head">
                         <div>
-                            <h2>${tr.sec1Title}</h2>
-                            <p class="cm-section-sub">${tr.sec1Sub}</p>
+                            <h2>${lang === 'en' ? 'BIM Kanchang Community & AppliCAD Support' : 'ชุมชน BIM การช่าง และศูนย์ซัพพอร์ต AppliCAD'}</h2>
                         </div>
-                        <span class="cm-section-meta">${tr.sec1Meta}</span>
                     </div>
 
-                    <div class="cm-bento-primary">
-                        <article class="cm-spotlight" id="bim-group">
-                            <div class="cm-media">
+                    <div class="cm-community-grid">
+                        <article class="cm-card" id="bim-group">
+                            <div class="cm-card-media">
                                 <img src="images/learn-covers/community-team.jpg" alt="${tr.groupTitle}" loading="eager" onerror="this.style.display='none'">
                                 <div class="cm-media-scrim"></div>
                                 <span class="cm-media-badge">${FB_SVG} ${tr.groupBadge}</span>
                                 <span class="cm-media-caption">facebook.com/groups/265119234964633</span>
                             </div>
-                            <div class="cm-spotlight-body">
+                            <div class="cm-card-body">
                                 <span class="cm-kicker">${tr.groupKicker}</span>
                                 <h3>${tr.groupTitle}</h3>
                                 <p class="cm-desc">${tr.groupDesc}</p>
-                                <ul class="cm-topics">
-                                    ${tr.groupTopics.map(t => `<li>${t}</li>`).join('')}
-                                </ul>
                                 <div class="cm-actions">
                                     <a class="cm-action-open" href="https://www.facebook.com/groups/265119234964633" target="_blank" rel="noopener noreferrer">${tr.groupBtn}</a>
                                     <button type="button" class="cm-action-copy" data-copy="https://www.facebook.com/groups/265119234964633" data-title="${tr.groupTitle}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
@@ -1887,19 +1899,7 @@
                                 </div>
                             </div>
                         </article>
-                    </div>
-                </section>
 
-                <section class="cm-section" id="applicad-community">
-                    <div class="cm-section-head">
-                        <div>
-                            <h2>${tr.sec2Title}</h2>
-                            <p class="cm-section-sub">${tr.sec2Sub}</p>
-                        </div>
-                        <span class="cm-section-meta">${tr.sec2Meta}</span>
-                    </div>
-
-                    <div class="cm-bento-secondary">
                         <article class="cm-card" id="bim-tips">
                             <div class="cm-card-media teal">
                                 <img src="images/learn-covers/cad-plan.jpg" alt="${tr.tipsTitle}" loading="lazy" onerror="this.style.display='none'">
@@ -1911,9 +1911,6 @@
                                 <span class="cm-kicker" style="color: var(--cm-teal);">${tr.tipsKicker}</span>
                                 <h3>${tr.tipsTitle}</h3>
                                 <p class="cm-desc">${tr.tipsDesc}</p>
-                                <ul class="cm-checklist">
-                                    ${tr.tipsItems.map(i => `<li><span class="cm-check-icon" aria-hidden="true">✓</span><span>${i}</span></li>`).join('')}
-                                </ul>
                                 <div class="cm-actions">
                                     <a class="cm-action-open teal" href="https://www.applicadthai.com/tips-tricks/" target="_blank" rel="noopener noreferrer">${tr.tipsBtn}</a>
                                     <button type="button" class="cm-action-copy" data-copy="https://www.applicadthai.com/tips-tricks/" data-title="${tr.tipsTitle}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
@@ -1921,44 +1918,23 @@
                             </div>
                         </article>
 
-                        <article class="cm-support-desk" id="qna-forum">
-                            <div class="cm-support-top">
-                                <div>
-                                    <span class="cm-support-badge">${MAIL_SVG} ${tr.supportBadge}</span>
-                                    <h3>${tr.supportTitle}</h3>
-                                </div>
-                                <img class="cm-support-thumb" src="images/learn-covers/tech-support.jpg" alt="${tr.supportTitle}" loading="lazy" onerror="this.style.display='none'">
+                        <article class="cm-card" id="qna-forum">
+                            <div class="cm-card-media support">
+                                <img src="images/learn-covers/tech-support.jpg" alt="${tr.supportTitle}" loading="lazy" onerror="this.style.display='none'">
+                                <div class="cm-media-scrim"></div>
+                                <span class="cm-media-badge">${MAIL_SVG} ${tr.supportBadge}</span>
+                                <span class="cm-media-caption">090-198-6308 · support.ci3d@applicadthai.com</span>
                             </div>
-                            <p class="cm-support-desc">${tr.supportDesc}</p>
-                            <div class="cm-contact-grid">
-                                <div class="cm-contact-box">
-                                    <span class="cm-contact-label">${tr.supportEmailLabel}</span>
-                                    <span class="cm-contact-value">support.ci3d@applicadthai.com</span>
+                            <div class="cm-card-body">
+                                <span class="cm-kicker" style="color: #6366f1;">${tr.supportTelVal}</span>
+                                <h3>${tr.supportTitle}</h3>
+                                <p class="cm-desc">${tr.supportDesc}</p>
+                                <div class="cm-actions">
+                                    <a class="cm-action-open indigo" href="mailto:support.ci3d@applicadthai.com?subject=CI-3D%20Support%20Inquiry">${tr.supportBtn}</a>
+                                    <button type="button" class="cm-action-copy" data-copy="support.ci3d@applicadthai.com" data-title="support.ci3d@applicadthai.com" data-orig="${tr.copyEmail}">${tr.copyEmail}</button>
                                 </div>
-                                <div class="cm-contact-box">
-                                    <span class="cm-contact-label">${tr.supportTelLabel}</span>
-                                    <span class="cm-contact-value">${tr.supportTelVal}</span>
-                                </div>
-                            </div>
-                            <div class="cm-support-actions">
-                                <a class="cm-support-btn-primary" href="mailto:support.ci3d@applicadthai.com?subject=CI-3D%20Support%20Inquiry">${MAIL_SVG} ${tr.supportBtn}</a>
-                                <button type="button" class="cm-support-btn-copy" data-copy="support.ci3d@applicadthai.com" data-title="support.ci3d@applicadthai.com" data-orig="${tr.copyEmail}">${tr.copyEmail}</button>
                             </div>
                         </article>
-                    </div>
-                </section>
-
-                <section class="cm-section" aria-label="Related resources">
-                    <div class="cm-strip">
-                        <div class="cm-strip-text">
-                            <h3>${tr.stripTitle}</h3>
-                            <p>${tr.stripSub}</p>
-                        </div>
-                        <div class="cm-strip-links">
-                            <a class="cm-btn-ghost" href="learn.html">${tr.stripLearn} →</a>
-                            <a class="cm-btn-ghost" href="learn-channels.html">${tr.stripChannels} →</a>
-                            <a class="cm-btn-ghost" href="about.html">${tr.stripAbout} →</a>
-                        </div>
                     </div>
                 </section>
             `;
