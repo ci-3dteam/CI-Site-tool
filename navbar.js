@@ -89,10 +89,9 @@ function renderNavbar(basePath) {
                 {
                     header: 'สังคม & คอมมูนิตี้งานช่าง',
                     items: [
-                        { label: 'กลุ่ม Facebook BIM การช่าง', href: `${basePath}community.html#bim-karnchang-group`, badge: 'Active' },
-                        { label: 'AppliCAD AEC Community', href: `${basePath}community.html#applicad-community` },
-                        { label: 'เว็บบอร์ดถาม-ตอบ CI-3D', href: `${basePath}community.html#qna-forum` },
-                        { label: 'BIM Tips & เทมเพลตแจกฟรี', href: `${basePath}community.html#bim-tips`, badge: 'Free' }
+                        { label: 'LINE Official ทุกซอฟต์แวร์', href: `${basePath}community.html#line-official`, badge: 'LINE' },
+                        { label: 'กลุ่ม Facebook BIM การช่าง', href: `${basePath}community.html#bim-group`, badge: 'Active' },
+                        { label: 'ติดต่อทีมซัพพอร์ต', href: `${basePath}community.html#qna-forum` }
                     ]
                 }
             ]
