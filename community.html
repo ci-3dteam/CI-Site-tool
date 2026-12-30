@@ -5,10 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-    <title>คอมมูนิตี้ & ชุมชนงานก่อสร้าง — CI-3D TOOLS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>คอมมูนิตี้ &amp; ชุมชนงานก่อสร้าง — CI-3D TOOLS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20261214_v7">
     <style>
+        :root {
+            --cm-bg: #f8fafc;
+            --cm-surface: #ffffff;
+            --cm-surface-soft: #f1f5f9;
+            --cm-ink: #0f172a;
+            --cm-ink-muted: #475569;
+            --cm-ink-subtle: #64748b;
+            --cm-border: #e2e8f0;
+            --cm-border-strong: #cbd5e1;
+            --cm-accent: #2563eb;
+            --cm-accent-hover: #1d4ed8;
+            --cm-accent-soft: rgba(37, 99, 235, 0.09);
+            --cm-teal: #0f766e;
+            --cm-teal-soft: rgba(15, 118, 110, 0.1);
+            --cm-line: #06c755;
+            --cm-line-hover: #05a847;
+            --cm-line-soft: rgba(6, 199, 85, 0.11);
+            --cm-line-ink: #04783a;
+            --cm-grid-line: rgba(15, 23, 42, 0.055);
+            --cm-support-bg: #0f172a;
+            --cm-support-border: rgba(148, 163, 184, 0.22);
+            --cm-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+            --cm-shadow-md: 0 14px 32px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        [data-theme="dark"] {
+            --cm-bg: #0b1120;
+            --cm-surface: #111b2e;
+            --cm-surface-soft: #16233b;
+            --cm-ink: #f8fafc;
+            --cm-ink-muted: #cbd5e1;
+            --cm-ink-subtle: #94a3b8;
+            --cm-border: #1e293b;
+            --cm-border-strong: #334155;
+            --cm-accent: #3b82f6;
+            --cm-accent-hover: #60a5fa;
+            --cm-accent-soft: rgba(59, 130, 246, 0.16);
+            --cm-teal: #2dd4bf;
+            --cm-teal-soft: rgba(45, 212, 191, 0.14);
+            --cm-line: #06c755;
+            --cm-line-hover: #10d862;
+            --cm-line-soft: rgba(6, 199, 85, 0.15);
+            --cm-line-ink: #4ade80;
+            --cm-grid-line: rgba(148, 163, 184, 0.07);
+            --cm-support-bg: #0f1d36;
+            --cm-support-border: rgba(96, 165, 250, 0.26);
+            --cm-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.24);
+            --cm-shadow-md: 0 18px 36px -12px rgba(0, 0, 0, 0.45);
+        }
+
         *, *::before, *::after { box-sizing: border-box; }
         html { scroll-behavior: smooth; scrollbar-gutter: stable; }
         html, body {
@@ -17,8 +69,8 @@
             overflow-x: clip !important;
             margin: 0;
             padding: 0;
-            background-color: var(--primary-bg);
-            color: var(--text-main);
+            background-color: var(--cm-bg);
+            color: var(--cm-ink);
             font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 15px;
             line-height: 1.6;
@@ -26,284 +78,806 @@
             display: flex;
             flex-direction: column;
         }
-        body {
+
+        /* ===== ARCHITECTURAL BLUEPRINT HERO ===== */
+        .cm-hero {
+            position: relative;
+            background-color: var(--cm-surface);
             background-image:
-                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.04) 0px, transparent 50%);
+                linear-gradient(to right, var(--cm-grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--cm-grid-line) 1px, transparent 1px),
+                radial-gradient(circle at 86% 18%, rgba(37, 99, 235, 0.10), transparent 46%);
+            background-size: 36px 36px, 36px 36px, 100% 100%;
+            border-bottom: 1px solid var(--cm-border);
+            padding: 34px 24px 32px;
         }
-        [data-theme="dark"] body {
+        [data-theme="dark"] .cm-hero {
             background-image:
-                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.09) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.06) 0px, transparent 50%);
+                linear-gradient(to right, var(--cm-grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--cm-grid-line) 1px, transparent 1px),
+                radial-gradient(circle at 86% 18%, rgba(59, 130, 246, 0.16), transparent 48%);
         }
 
-        /* ===== HERO (MATCHES INDEX.HTML & LEARN.HTML) ===== */
-        .comm-hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #132238 100%);
-            color: #ffffff;
-            padding: 26px 20px 24px;
-            text-align: center;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-        }
-        [data-theme="dark"] .comm-hero {
-            background: linear-gradient(135deg, #070c16 0%, #0b1120 52%, #0e192d 100%);
-            border-bottom-color: rgba(51, 65, 85, 0.55);
-        }
-        .comm-hero-inner {
-            max-width: 820px;
+        .cm-hero-inner {
+            max-width: 1200px;
             margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.92fr);
+            gap: 32px;
+            align-items: center;
         }
-        .comm-breadcrumb {
+
+        .cm-hero-toprow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+            margin-bottom: 12px;
+        }
+        .cm-breadcrumb {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: rgba(203, 213, 225, 0.78);
-            margin-bottom: 8px;
+            gap: 7px;
+            font-size: 12.5px;
+            color: var(--cm-ink-subtle);
         }
-        .comm-breadcrumb a {
-            color: rgba(226, 232, 240, 0.9);
+        .cm-breadcrumb a {
+            color: var(--cm-ink-muted);
             text-decoration: none;
+            font-weight: 500;
         }
-        .comm-breadcrumb a:hover {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-        .comm-breadcrumb .sep { opacity: 0.45; }
-        .comm-hero h1 {
-            margin: 0 0 8px;
-            font-size: clamp(22px, 3vw, 29px);
-            font-weight: 600;
-            line-height: 1.3;
-            color: #ffffff;
-            text-shadow: 0 2px 14px rgba(2, 6, 23, 0.5);
-        }
-        .comm-hero-sub {
-            margin: 0 auto 14px;
-            font-size: 14px;
-            color: rgba(226, 232, 240, 0.86);
-            max-width: 600px;
-            line-height: 1.55;
-            text-wrap: balance;
-        }
-        .comm-hero-links {
+        .cm-breadcrumb a:hover { color: var(--cm-accent); text-decoration: underline; }
+        .cm-breadcrumb .sep { opacity: 0.45; }
+
+        .cm-eyebrow {
             display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            background: var(--cm-accent-soft);
+            color: var(--cm-accent);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .cm-eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .cm-hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(26px, 3.4vw, 38px);
+            font-weight: 600;
+            line-height: 1.22;
+            letter-spacing: -0.02em;
+            color: var(--cm-ink);
+        }
+
+        .cm-hero-sub {
+            margin: 0 0 22px;
+            font-size: 15px;
+            color: var(--cm-ink-muted);
+            max-width: 560px;
+            line-height: 1.65;
+        }
+
+        .cm-hero-actions {
+            display: flex;
             flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cm-btn-primary {
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
             gap: 8px;
-        }
-        .comm-hero-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: rgba(255, 255, 255, 0.94);
+            height: 42px;
+            padding: 0 18px;
+            border-radius: 10px;
+            background: var(--cm-accent);
+            color: #ffffff;
             text-decoration: none;
-            font-size: 12.5px;
+            font-size: 14px;
             font-weight: 500;
-            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+            border: 1px solid transparent;
+            transition: background 0.16s ease, transform 0.16s ease;
         }
-        .comm-hero-pill:hover {
-            background: rgba(255, 255, 255, 0.18);
-            border-color: rgba(255, 255, 255, 0.36);
+        .cm-btn-primary:hover {
+            background: var(--cm-accent-hover);
             transform: translateY(-1px);
         }
 
-        /* ===== MAIN CONTENT ===== */
-        .comm-main {
+        .cm-btn-line {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 42px;
+            padding: 0 16px;
+            border-radius: 10px;
+            background: var(--cm-line-soft);
+            color: var(--cm-line-ink);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: 1px solid rgba(6, 199, 85, 0.35);
+            transition: background 0.16s ease, transform 0.16s ease;
+        }
+        .cm-btn-line:hover {
+            background: rgba(6, 199, 85, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .cm-btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 42px;
+            padding: 0 16px;
+            border-radius: 10px;
+            background: var(--cm-surface);
+            color: var(--cm-ink);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            border: 1px solid var(--cm-border-strong);
+            transition: border-color 0.16s ease, background 0.16s ease;
+        }
+        .cm-btn-ghost:hover {
+            border-color: var(--cm-accent);
+            background: var(--cm-accent-soft);
+        }
+
+        /* Quick Directory Panel on Hero Right */
+        .cm-directory {
+            background: var(--cm-surface);
+            border: 1px solid var(--cm-border);
+            border-radius: 16px;
+            padding: 15px 18px;
+            box-shadow: var(--cm-shadow-sm);
+        }
+        .cm-directory-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 9px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--cm-border);
+        }
+        .cm-directory-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--cm-ink);
+        }
+        .cm-directory-count {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11.5px;
+            color: var(--cm-ink-subtle);
+        }
+        .cm-directory-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .cm-directory-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--cm-ink);
+            transition: background 0.15s ease;
+        }
+        .cm-directory-link:hover {
+            background: var(--cm-surface-soft);
+        }
+        .cm-dir-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .cm-dir-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .cm-dir-name {
+            font-size: 13.5px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cm-dir-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--cm-ink-subtle);
+            flex-shrink: 0;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .cm-main {
             width: 100%;
-            max-width: 1220px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 28px 20px 60px;
+            padding: 34px 24px 64px;
             flex: 1;
         }
 
-        .section-block {
-            margin-bottom: 34px;
-            scroll-margin-top: 90px;
+        .cm-section {
+            margin-bottom: 44px;
+            scroll-margin-top: 86px;
         }
-        .section-block:last-child {
-            margin-bottom: 0;
-        }
+        .cm-section:last-child { margin-bottom: 0; }
 
-        .section-heading {
+        .cm-section-head {
             display: flex;
-            align-items: center;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 1.5px solid var(--border-color);
         }
-        .section-heading h2 {
-            font-size: 19px;
-            font-weight: 600;
+        .cm-section-head h2 {
             margin: 0;
-            color: var(--text-main);
-        }
-        .section-badge {
-            font-size: 11.5px;
+            font-size: 21px;
             font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(37, 99, 235, 0.1);
-            color: #2563eb;
+            color: var(--cm-ink);
+            line-height: 1.3;
+        }
+        .cm-section-sub {
+            margin: 3px 0 0;
+            font-size: 13.5px;
+            color: var(--cm-ink-subtle);
+        }
+        .cm-section-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--cm-ink-subtle);
             white-space: nowrap;
         }
-        [data-theme="dark"] .section-badge {
-            background: rgba(56, 189, 248, 0.16);
-            color: #38bdf8;
-        }
 
-        /* Balanced 2-column grid on Desktop -> ZERO awkward 1/3 empty space */
-        .comm-grid {
+        /* ===== LINE OFFICIAL DIRECTORY GRID (3x2 DESKTOP — BIG QR + SALES COPY KIT) ===== */
+        .cm-line-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
         }
 
-        .comm-card {
-            background: var(--card-bg, #ffffff);
-            border: 1px solid var(--border-color, #e2e8f0);
+        .cm-line-card {
+            background: var(--cm-surface);
+            border: 1px solid var(--cm-border);
             border-radius: 16px;
-            overflow: hidden;
+            padding: 14px 16px 15px;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-            scroll-margin-top: 96px;
+            gap: 11px;
+            box-shadow: var(--cm-shadow-sm);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
         }
-        .comm-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
-            border-color: #3b82f6;
-        }
-        [data-theme="dark"] .comm-card {
-            background: #111b2e;
-            border-color: #1e293b;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        .cm-line-card:hover {
+            border-color: var(--cm-line);
+            box-shadow: var(--cm-shadow-md);
+            transform: translateY(-2px);
         }
 
-        .comm-cover {
-            position: relative;
-            height: 156px;
-            padding: 12px 16px;
+        .cm-line-top {
             display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            color: #ffffff;
+            align-items: center;
+            gap: 9px;
+        }
+        .cm-line-logo {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #ffffff;
+            border: 1px solid var(--cm-border);
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
             overflow: hidden;
         }
-        .comm-cover-img {
+        .cm-line-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .cm-line-logo.hub {
+            background: var(--cm-line-soft);
+            border-color: rgba(6, 199, 85, 0.3);
+            color: var(--cm-line);
+        }
+        .cm-line-logo.hub svg {
+            width: 14px;
+            height: 14px;
+        }
+        .cm-line-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .cm-line-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cm-line-name {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--cm-ink);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cm-line-id-pill {
+            font-family: 'IBM Plex Mono', 'Prompt', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--cm-line-ink);
+            background: var(--cm-line-soft);
+            border-radius: 999px;
+            padding: 2px 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .cm-line-role {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--cm-ink-subtle);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Prominent Scannable QR Stage */
+        .cm-qr-stage {
+            position: relative;
+            width: 100%;
+            height: 224px;
+            padding: 10px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid var(--cm-border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .cm-qr-stage:hover {
+            border-color: var(--cm-line);
+            box-shadow: 0 6px 18px rgba(6, 199, 85, 0.12);
+        }
+        .cm-qr-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.18s ease;
+        }
+        .cm-qr-stage:hover img {
+            transform: scale(1.03);
+        }
+        .cm-qr-zoom-badge {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+        }
+
+        /* Sales Customer Intro Message Preview */
+        .cm-sales-msg {
+            background: var(--cm-surface-soft);
+            border: 1px solid var(--cm-border);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+        .cm-sales-msg-label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--cm-ink-subtle);
+            margin-bottom: 3px;
+        }
+        .cm-sales-msg-text {
+            margin: 0;
+            font-size: 11.5px;
+            line-height: 1.48;
+            color: var(--cm-ink-muted);
+            white-space: pre-line;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        /* Primary Sales Copy Actions */
+        .cm-line-sales-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .cm-btn-copy-img,
+        .cm-btn-copy-msg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 38px;
+            padding: 0 10px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+        .cm-btn-copy-img {
+            border: 1px solid var(--cm-line);
+            background: var(--cm-line);
+            color: #ffffff;
+        }
+        .cm-btn-copy-img:hover {
+            background: var(--cm-line-hover);
+            border-color: var(--cm-line-hover);
+        }
+        .cm-btn-copy-msg {
+            border: 1px solid var(--cm-border-strong);
+            background: var(--cm-surface-soft);
+            color: var(--cm-ink);
+        }
+        .cm-btn-copy-msg:hover {
+            border-color: var(--cm-accent);
+            background: var(--cm-accent-soft);
+            color: var(--cm-accent);
+        }
+        .cm-btn-copy-img.copied,
+        .cm-btn-copy-msg.copied {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+        }
+        html[data-theme="dark"] .cm-btn-copy-img.copied,
+        html[data-theme="dark"] .cm-btn-copy-msg.copied {
+            color: #34d399;
+        }
+
+        /* Secondary Utility Strip */
+        .cm-line-sublinks {
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px dashed var(--cm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+        .cm-line-sublink {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--cm-ink-subtle);
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s ease;
+        }
+        .cm-line-sublink:hover {
+            color: var(--cm-line-ink);
+        }
+        .cm-line-sublink.primary-link {
+            color: var(--cm-line-ink);
+            font-weight: 600;
+        }
+
+        /* ===== QR LIGHTBOX MODAL ===== */
+        .cm-qr-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(2, 6, 23, 0.74);
+            backdrop-filter: blur(6px);
+        }
+        .cm-qr-modal.open { display: flex; }
+        .cm-qr-dialog {
+            width: 100%;
+            max-width: 410px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: var(--cm-surface);
+            border: 1px solid var(--cm-border);
+            border-radius: 20px;
+            padding: 20px 20px 18px;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+        .cm-qr-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            border: 1px solid var(--cm-border);
+            background: var(--cm-surface-soft);
+            color: var(--cm-ink);
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cm-qr-dialog h3 {
+            margin: 0 0 4px;
+            padding: 0 28px;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--cm-ink);
+        }
+        .cm-qr-dialog p {
+            margin: 0 0 12px;
+            font-size: 12.5px;
+            color: var(--cm-ink-subtle);
+        }
+        .cm-qr-frame {
+            background: #ffffff;
+            border: 1px solid var(--cm-border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .cm-qr-frame img {
+            width: 100%;
+            max-height: 290px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .cm-qr-modal-msg {
+            text-align: left;
+            background: var(--cm-surface-soft);
+            border: 1px solid var(--cm-border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--cm-ink-muted);
+            white-space: pre-line;
+        }
+        .cm-qr-modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .cm-qr-modal-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px dashed var(--cm-border);
+        }
+
+        /* ===== SECTION 2: ASYMMETRIC 64 / 36 SPOTLIGHT GRID ===== */
+        .cm-bento-primary {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .cm-spotlight {
+            background: var(--cm-surface);
+            border: 1px solid var(--cm-border);
+            border-radius: 18px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: minmax(240px, 0.92fr) minmax(0, 1.15fr);
+            box-shadow: var(--cm-shadow-sm);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            scroll-margin-top: 90px;
+        }
+        .cm-spotlight:hover {
+            border-color: var(--cm-accent);
+            box-shadow: var(--cm-shadow-md);
+        }
+
+        .cm-media {
+            position: relative;
+            min-height: 280px;
+            background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+            overflow: hidden;
+        }
+        .cm-media img {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.35s ease;
+            transition: transform 0.4s ease;
         }
-        .comm-card:hover .comm-cover-img {
-            transform: scale(1.05);
+        .cm-spotlight:hover .cm-media img,
+        .cm-card:hover .cm-card-media img {
+            transform: scale(1.04);
         }
-        .comm-cover-scrim {
+        .cm-media-scrim {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.48) 0%, rgba(15, 23, 42, 0.12) 50%, rgba(15, 23, 42, 0.52) 100%);
-            pointer-events: none;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.34) 0%, rgba(15, 23, 42, 0.08) 45%, rgba(15, 23, 42, 0.68) 100%);
         }
-        .comm-cover-icon, .comm-badge {
-            position: relative;
+        .cm-media-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
             z-index: 2;
-        }
-        .comm-cover-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 13px;
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
-            flex-shrink: 0;
-        }
-        .comm-badge {
-            padding: 4px 11px;
+            gap: 6px;
+            padding: 5px 11px;
             border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 600;
+            background: rgba(15, 23, 42, 0.66);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             color: #ffffff;
-            background: rgba(15, 23, 42, 0.45);
-            backdrop-filter: blur(6px);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .cm-media-caption {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            z-index: 2;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11.5px;
+            color: rgba(241, 245, 249, 0.92);
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .comm-body {
-            padding: 16px 18px 18px;
+        .cm-spotlight-body {
+            padding: 24px 24px 22px;
+            display: flex;
+            flex-direction: column;
+        }
+        .cm-kicker {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--cm-accent);
+            margin-bottom: 6px;
+        }
+        .cm-spotlight-body h3 {
+            margin: 0 0 10px;
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.32;
+            color: var(--cm-ink);
+        }
+        .cm-desc {
+            margin: 0 0 16px;
+            font-size: 14px;
+            color: var(--cm-ink-muted);
+            line-height: 1.62;
+        }
+        .cm-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 0 0 20px;
+            padding: 0;
+            list-style: none;
+        }
+        .cm-topics li {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--cm-ink-muted);
+            background: var(--cm-surface-soft);
+            border: 1px solid var(--cm-border);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .cm-card {
+            background: var(--cm-surface);
+            border: 1px solid var(--cm-border);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--cm-shadow-sm);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            scroll-margin-top: 90px;
+        }
+        .cm-card:hover {
+            border-color: var(--cm-accent);
+            box-shadow: var(--cm-shadow-md);
+        }
+        .cm-card-media {
+            position: relative;
+            height: 148px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1877f2 100%);
+            overflow: hidden;
+        }
+        .cm-card-media.teal {
+            background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
+        }
+        .cm-card-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .cm-card-body {
+            padding: 20px 20px 22px;
             display: flex;
             flex-direction: column;
             flex: 1;
         }
-        .comm-meta-row {
+        .cm-card-body h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--cm-ink);
+        }
+        .cm-card-body .cm-desc { flex: 1; }
+
+        .cm-actions {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--cm-border);
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 8px;
-            margin-bottom: 6px;
-            flex-wrap: wrap;
         }
-        .comm-tag {
-            font-size: 12px;
-            font-weight: 600;
-            color: #2563eb;
-        }
-        [data-theme="dark"] .comm-tag { color: #60a5fa; }
-        .comm-domain {
-            font-size: 11.5px;
-            color: var(--text-muted, #64748b);
-            background: var(--primary-bg, #f1f5f9);
-            border: 1px solid var(--border-color, #e2e8f0);
-            padding: 1px 8px;
-            border-radius: 999px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
-        }
-        [data-theme="dark"] .comm-domain {
-            background: rgba(30, 41, 59, 0.8);
-            border-color: #334155;
-            color: #cbd5e1;
-        }
-        .comm-title {
-            margin: 0 0 6px;
-            font-size: 16.5px;
-            font-weight: 700;
-            color: var(--text-main, #0f172a);
-            line-height: 1.35;
-        }
-        .comm-desc {
-            margin: 0 0 16px;
-            font-size: 13.5px;
-            color: var(--text-muted, #475569);
-            line-height: 1.55;
-            flex: 1;
-        }
-        [data-theme="dark"] .comm-desc { color: #94a3b8; }
-
-        .comm-actions {
-            display: flex;
-            gap: 8px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-color, #e2e8f0);
-        }
-        [data-theme="dark"] .comm-actions { border-top-color: #1e293b; }
-        .comm-btn-open {
+        .cm-action-open {
             flex: 1;
             display: inline-flex;
             align-items: center;
@@ -312,24 +886,225 @@
             height: 40px;
             padding: 0 14px;
             border-radius: 10px;
-            background: #2563eb;
+            background: var(--cm-accent);
             color: #ffffff;
             text-decoration: none;
             font-size: 13.5px;
-            font-weight: 600;
+            font-weight: 500;
+            white-space: nowrap;
             transition: background 0.16s ease;
         }
-        .comm-btn-open:hover { background: #1d4ed8; }
-        .comm-btn-copy {
+        .cm-action-open:hover { background: var(--cm-accent-hover); }
+        .cm-action-open.teal { background: #0f766e; }
+        .cm-action-open.teal:hover { background: #0d9488; }
+
+        .cm-action-copy {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            height: 40px;
-            padding: 0 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color, #cbd5e1);
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 9px;
+            border: 1px solid var(--cm-border-strong);
             background: transparent;
-            color: var(--text-main, #334155);
+            color: var(--cm-ink);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+        }
+        .cm-actions .cm-action-copy { height: 40px; border-radius: 10px; font-size: 13px; }
+        .cm-action-copy:hover {
+            border-color: var(--cm-accent);
+            background: var(--cm-accent-soft);
+        }
+        .cm-action-copy.copied {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+        }
+        [data-theme="dark"] .cm-action-copy.copied { color: #34d399; }
+
+        /* ===== SECTION 3: REVERSED 44 / 56 SPLIT ===== */
+        .cm-bento-secondary {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .cm-checklist {
+            list-style: none;
+            margin: 0 0 18px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .cm-checklist li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: var(--cm-ink-muted);
+        }
+        .cm-check-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            background: var(--cm-teal-soft);
+            color: var(--cm-teal);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* High-Contrast Direct Support Desk Panel */
+        .cm-support-desk {
+            position: relative;
+            background: var(--cm-support-bg);
+            border: 1px solid var(--cm-support-border);
+            border-radius: 18px;
+            padding: 26px 26px 24px;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--cm-shadow-md);
+            scroll-margin-top: 90px;
+        }
+        .cm-support-desk::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -60px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.24), transparent 70%);
+            pointer-events: none;
+        }
+        .cm-support-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        .cm-support-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .cm-support-desk h3 {
+            margin: 0 0 8px;
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.32;
+            color: #ffffff;
+        }
+        .cm-support-desc {
+            margin: 0 0 20px;
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.62;
+            max-width: 540px;
+            position: relative;
+            z-index: 1;
+        }
+        .cm-support-thumb {
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            flex-shrink: 0;
+        }
+
+        .cm-contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+        }
+        .cm-contact-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .cm-contact-label {
+            display: block;
+            font-size: 11.5px;
+            color: #94a3b8;
+            margin-bottom: 3px;
+        }
+        .cm-contact-value {
+            font-family: 'IBM Plex Mono', 'Prompt', monospace;
+            font-size: 13px;
+            font-weight: 500;
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        .cm-support-actions {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .cm-support-btn-primary {
+            flex: 1;
+            min-width: 170px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 16px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #0f172a;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background 0.16s ease, transform 0.16s ease;
+        }
+        .cm-support-btn-primary:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
+        .cm-support-btn-copy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 42px;
+            padding: 0 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.06);
+            color: #f8fafc;
             font-family: inherit;
             font-size: 13px;
             font-weight: 500;
@@ -337,39 +1112,62 @@
             white-space: nowrap;
             transition: background 0.16s ease, border-color 0.16s ease;
         }
-        .comm-btn-copy:hover {
-            background: rgba(37, 99, 235, 0.08);
-            border-color: #3b82f6;
+        .cm-support-btn-copy:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.42);
         }
-        .comm-btn-copy.copied {
-            background: rgba(16, 185, 129, 0.12);
-            border-color: #10b981;
-            color: #059669;
-        }
-        [data-theme="dark"] .comm-btn-copy {
-            border-color: #334155;
-            color: #e2e8f0;
-        }
-        [data-theme="dark"] .comm-btn-copy.copied {
-            color: #34d399;
+        .cm-support-btn-copy.copied {
+            border-color: #34d399;
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
         }
 
+        /* ===== COMPACT ECOSYSTEM STRIP ===== */
+        .cm-strip {
+            background: var(--cm-surface);
+            border: 1px solid var(--cm-border);
+            border-radius: 16px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .cm-strip-text h3 {
+            margin: 0 0 2px;
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--cm-ink);
+        }
+        .cm-strip-text p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--cm-ink-subtle);
+        }
+        .cm-strip-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ===== FOOTER & TOAST ===== */
         .site-footer {
             text-align: center;
             padding: 20px;
             font-size: 12.5px;
             font-weight: 300;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-            background-color: var(--card-bg);
+            color: var(--cm-ink-subtle);
+            border-top: 1px solid var(--cm-border);
+            background-color: var(--cm-surface);
             margin-top: auto;
         }
 
-        .comm-toast {
+        .cm-toast {
             position: fixed;
             bottom: 24px;
             left: 50%;
-            transform: translateX(-50%) translateY(20px);
+            transform: translateX(-50%) translateY(18px);
             background: #0f172a;
             color: #ffffff;
             padding: 10px 18px;
@@ -379,55 +1177,165 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s ease, transform 0.2s ease;
-            z-index: 10000;
+            z-index: 10060;
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
         }
-        .comm-toast.show {
+        .cm-toast.show {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
 
-        @media (max-width: 720px) {
-            .comm-grid { grid-template-columns: 1fr; gap: 14px; }
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .cm-line-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
+        @media (max-width: 980px) {
+            .cm-hero-inner {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .cm-bento-primary,
+            .cm-bento-secondary {
+                grid-template-columns: 1fr;
+            }
+            .cm-spotlight {
+                grid-template-columns: 1fr;
+            }
+            .cm-media {
+                min-height: 190px;
+            }
+        }
+
         @media (max-width: 640px) {
-            .comm-hero { padding: 18px 14px 16px; }
-            .comm-hero h1 { font-size: 20px; }
-            .comm-hero-sub { font-size: 13px; margin-bottom: 12px; }
-            .comm-main { padding: 18px 14px 44px; }
-            .section-block { margin-bottom: 26px; }
-            .section-heading h2 { font-size: 17px; }
-            .comm-cover { height: 70px; padding: 0 15px; }
-            .comm-cover-icon { width: 40px; height: 40px; border-radius: 11px; }
-            .comm-body { padding: 14px 15px 15px; }
+            .cm-hero {
+                padding: 20px 16px 22px;
+            }
+            .cm-hero h1 {
+                font-size: 24px;
+            }
+            .cm-hero-sub {
+                font-size: 13.5px;
+                margin-bottom: 16px;
+            }
+            .cm-directory {
+                padding: 12px 14px;
+            }
+            .cm-dir-tag {
+                display: none;
+            }
+            .cm-main {
+                padding: 22px 16px 76px;
+            }
+            .cm-section {
+                margin-bottom: 32px;
+            }
+            .cm-section-head h2 {
+                font-size: 18px;
+            }
+            .cm-line-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .cm-line-card {
+                padding: 14px 15px;
+                gap: 11px;
+            }
+            .cm-spotlight-body,
+            .cm-card-body {
+                padding: 16px 16px 18px;
+            }
+            .cm-spotlight-body h3 {
+                font-size: 18px;
+            }
+            .cm-support-desk {
+                padding: 20px 18px 18px;
+            }
+            .cm-support-thumb {
+                display: none;
+            }
+            .cm-contact-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .cm-strip {
+                padding: 16px;
+            }
+            .cm-strip-links {
+                width: 100%;
+            }
+            .cm-strip-links .cm-btn-ghost {
+                flex: 1;
+                justify-content: center;
+                font-size: 13px;
+            }
         }
     </style>
 </head>
 <body>
     <div id="navbar-placeholder"></div>
 
-    <section class="comm-hero">
-        <div class="comm-hero-inner">
-            <nav class="comm-breadcrumb" aria-label="Breadcrumb">
-                <a href="index.html" id="bcHome">หน้าหลัก</a>
-                <span class="sep">/</span>
-                <span id="bcCurrent">คอมมูนิตี้</span>
-            </nav>
-            <h1 id="commHeroTitle">คอมมูนิตี้ & ชุมชนงานก่อสร้าง</h1>
-            <p class="comm-hero-sub" id="commHeroSub">แลกเปลี่ยนความรู้ ประสบการณ์หน้างาน และเทคนิคการใช้ BIM & CAD จากเครือข่ายผู้ใช้งานจริงทั่วประเทศ</p>
-            <div class="comm-hero-links">
-                <a class="comm-hero-pill" href="learn.html" id="commToLearn">คลังสื่อการเรียนรู้ →</a>
+    <header class="cm-hero">
+        <div class="cm-hero-inner">
+            <div>
+                <div class="cm-hero-toprow">
+                    <nav class="cm-breadcrumb" aria-label="Breadcrumb">
+                        <a href="index.html" id="bcHome">หน้าหลัก</a>
+                        <span class="sep">/</span>
+                        <span id="bcCurrent">คอมมูนิตี้</span>
+                    </nav>
+                    <div class="cm-eyebrow">
+                        <span class="cm-eyebrow-dot" aria-hidden="true"></span>
+                        <span id="heroEyebrow">เครือข่ายผู้ใช้งาน AEC &amp; BIM ประเทศไทย</span>
+                    </div>
+                </div>
+                <h1 id="heroTitle">คอมมูนิตี้และศูนย์แลกเปลี่ยนงานก่อสร้าง</h1>
+                <p class="cm-hero-sub" id="heroSub">รวม LINE Official พร้อม QR Code แยกตามซอฟต์แวร์ กลุ่มผู้ใช้งาน BIM การช่าง คลังเทมเพลตมาตรฐานไทย และทีม CI-3D Support ในหน้าเดียว</p>
+                <div class="cm-hero-actions">
+                    <a class="cm-btn-line" href="#line-official" id="heroCtaLine">LINE Official ทุกโปรแกรม</a>
+                    <a class="cm-btn-primary" href="#bim-group" id="heroCtaPrimary">เข้ากลุ่ม BIM การช่าง</a>
+                    <a class="cm-btn-ghost" href="#qna-forum" id="heroCtaSecondary">ติดต่อทีมซัพพอร์ต</a>
+                </div>
             </div>
+
+            <aside class="cm-directory" aria-label="สารบัญช่องทางคอมมูนิตี้">
+                <div class="cm-directory-head">
+                    <span class="cm-directory-title" id="dirTitle">ช่องทางทั้งหมดในหน้านี้</span>
+                    <span class="cm-directory-count" id="dirCount">5 หมวดหลัก</span>
+                </div>
+                <ul class="cm-directory-list" id="dirList"></ul>
+            </aside>
         </div>
-    </section>
+    </header>
 
-    <main class="comm-main" id="commMain" aria-live="polite"></main>
+    <main class="cm-main" id="cmMain" aria-live="polite"></main>
 
-    <footer class="site-footer">
-        Copyright &copy; 2026 CI3D Support. All rights reserved.
+    <footer class="site-footer" id="siteFooter">
+        Copyright &copy; 2026 CI3D Support — AppliCAD Public Company Limited. All rights reserved.
     </footer>
 
-    <div class="comm-toast" id="commToast" role="status" aria-live="polite"></div>
+    <div class="cm-qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+        <div class="cm-qr-dialog">
+            <button type="button" class="cm-qr-close" id="qrModalClose" aria-label="Close">✕</button>
+            <h3 id="qrModalTitle">LINE Official</h3>
+            <p id="qrModalSub"></p>
+            <div class="cm-qr-frame">
+                <img id="qrModalImg" src="" alt="LINE Official QR Code">
+            </div>
+            <div class="cm-qr-modal-msg" id="qrModalMsg"></div>
+            <div class="cm-qr-modal-actions">
+                <button type="button" class="cm-btn-copy-img" id="qrModalCopyImg">คัดลอกรูป QR</button>
+                <button type="button" class="cm-btn-copy-msg" id="qrModalCopyMsg">คัดลอกข้อความ</button>
+            </div>
+            <div class="cm-qr-modal-foot">
+                <a class="cm-line-sublink primary-link" id="qrModalOpen" href="#" target="_blank" rel="noopener noreferrer">เพิ่มเพื่อน LINE ↗</a>
+                <a class="cm-line-sublink" id="qrModalDownload" href="#" download>บันทึกรูป QR</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="cm-toast" id="cmToast" role="status" aria-live="polite"></div>
 
     <script src="ai-client.js?v=20261216_v19"></script>
     <script src="cms-overrides.js?v=20261216_v19"></script>
@@ -436,122 +1344,247 @@
 
     <script>
     (function () {
-        const FB_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>';
-        const TIPS_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
-        const SUPPORT_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        const FB_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>';
+        const TIPS_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
+        const MAIL_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+        const LINE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>';
 
-        const SECTIONS = [
+        const IMG_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+        const COPY_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+        const DL_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+        const LINE_ACCOUNTS = [
             {
-                id: 'bim-karnchang-group',
-                titleTh: 'ชุมชน BIM การช่าง (BIM Kanchang)',
-                titleEn: 'BIM Kanchang Community',
-                badgeTh: 'Facebook & Network',
-                badgeEn: 'Facebook & Network',
-                cards: [
-                    {
-                        id: 'bim-page',
-                        photo: 'images/learn-covers/bim-arch.jpg',
-                        url: 'https://www.facebook.com/BIMkarnchang/',
-                        copyValue: 'https://www.facebook.com/BIMkarnchang/',
-                        domain: 'facebook.com/BIMkarnchang',
-                        grad: 'linear-gradient(135deg, #1e3a8a 0%, #1877f2 100%)',
-                        icon: FB_ICON,
-                        badgeTh: 'Facebook Page', badgeEn: 'Facebook Page',
-                        tagTh: 'เพจข่าวสารและเทคนิค', tagEn: 'Official Page',
-                        titleTh: 'เพจ BIM การช่าง',
-                        titleEn: 'BIM Kanchang Facebook Page',
-                        descTh: 'ติดตามบทความเทคนิคงานช่าง เทรนด์การใช้ BIM ในไทย คำแนะนำการจัดทำแบบ และตัวอย่างโมเดลจริง',
-                        descEn: 'Follow practical BIM articles, Thai construction workflows, drafting tips, and real project models.',
-                        btnTh: 'เปิดเพจ Facebook ↗', btnEn: 'Visit Facebook Page ↗',
-                        copyLabelTh: 'คัดลอกลิงก์', copyLabelEn: 'Copy Link'
-                    },
-                    {
-                        id: 'bim-group',
-                        photo: 'images/learn-covers/community-team.jpg',
-                        url: 'https://www.facebook.com/groups/265119234964633',
-                        copyValue: 'https://www.facebook.com/groups/265119234964633',
-                        domain: 'facebook.com/groups',
-                        grad: 'linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%)',
-                        icon: FB_ICON,
-                        badgeTh: 'Facebook Group', badgeEn: 'Facebook Group',
-                        tagTh: 'กลุ่มแลกเปลี่ยนผู้ใช้งาน', tagEn: 'User Community Group',
-                        titleTh: 'กลุ่มผู้ใช้งาน BIM & ซอฟต์แวร์ก่อสร้าง',
-                        titleEn: 'BIM & AEC User Community Group',
-                        descTh: 'กลุ่มสำหรับสถาปนิก วิศวกร และผู้รับเหมา สอบถามปัญหาการขึ้นโมเดล แลกเปลี่ยน Object/Library และอัปเดตข่าวสาร',
-                        descEn: 'Open community for architects, engineers, and contractors to share BIM tips, objects, and Q&A.',
-                        btnTh: 'เข้าร่วมกลุ่ม ↗', btnEn: 'Join Group ↗',
-                        copyLabelTh: 'คัดลอกลิงก์', copyLabelEn: 'Copy Link'
-                    }
-                ]
+                id: 'line-protastructure',
+                name: 'ProtaStructure',
+                logo: 'images/Product logo/PROTA.png',
+                qr: 'images/line-qr/qr-protastructure.jpg',
+                filename: 'LINE-QR-ProtaStructure.png',
+                roleTh: 'วิเคราะห์และออกแบบโครงสร้าง BIM',
+                roleEn: 'Structural BIM Analysis & Design',
+                displayId: 'lin.ee/KeR1p75',
+                url: 'https://lin.ee/KeR1p75',
+                msgTh: 'LINE Official: ProtaStructure (AppliCAD)\nติดตามอัปเดต เทคนิคโครงสร้าง และสอบถามซัพพอร์ต: https://lin.ee/KeR1p75',
+                msgEn: 'ProtaStructure LINE Official (AppliCAD)\nUpdates, structural BIM tips & support: https://lin.ee/KeR1p75'
             },
             {
-                id: 'applicad-community',
-                titleTh: 'AppliCAD AEC Community & Support',
-                titleEn: 'AppliCAD AEC Community & Support',
-                badgeTh: 'Official Hub',
-                badgeEn: 'Official Hub',
-                cards: [
-                    {
-                        id: 'bim-tips',
-                        photo: 'images/learn-covers/cad-plan.jpg',
-                        url: 'https://www.applicadthai.com/tips-tricks/',
-                        copyValue: 'https://www.applicadthai.com/tips-tricks/',
-                        domain: 'applicadthai.com/tips-tricks',
-                        grad: 'linear-gradient(135deg, #0f766e 0%, #059669 100%)',
-                        icon: TIPS_ICON,
-                        badgeTh: 'Tips & Templates', badgeEn: 'Tips & Templates',
-                        tagTh: 'คลังเทคนิค & เทมเพลตฟรี', tagEn: 'Tips & Free Templates',
-                        titleTh: 'BIM Tips & เทมเพลตมาตรฐาน',
-                        titleEn: 'BIM Tips & Standard Templates',
-                        descTh: 'ดาวน์โหลดเทมเพลตมาตรฐานงานก่อสร้างไทย ตารางถอดปริมาณ BOQ และเรียนรู้คีย์ลัดเพิ่มความเร็วในการเขียนแบบ',
-                        descEn: 'Download Thai construction templates, BOQ schedules, and productivity shortcuts for faster drafting.',
-                        btnTh: 'เปิดคลัง Tips & Templates ↗', btnEn: 'Explore Tips & Templates ↗',
-                        copyLabelTh: 'คัดลอกลิงก์', copyLabelEn: 'Copy Link'
-                    },
-                    {
-                        id: 'qna-forum',
-                        photo: 'images/learn-covers/tech-support.jpg',
-                        url: 'mailto:support.ci3d@applicadthai.com?subject=CI-3D%20Support%20Inquiry',
-                        copyValue: 'support.ci3d@applicadthai.com',
-                        domain: 'support.ci3d@applicadthai.com',
-                        grad: 'linear-gradient(135deg, #3730a3 0%, #4f46e5 100%)',
-                        icon: SUPPORT_ICON,
-                        badgeTh: 'Direct Support', badgeEn: 'Direct Support',
-                        tagTh: 'ติดต่อทีมงาน CI-3D Support', tagEn: 'CI-3D Technical Support',
-                        titleTh: 'ปรึกษาทีมงาน CI-3D Support',
-                        titleEn: 'Ask CI-3D Support Team',
-                        descTh: 'สอบถามปัญหาทางเทคนิค การติดตั้งโปรแกรม ลิขสิทธิ์ซอฟต์แวร์ และการเชื่อมต่อระบบกับทีมฝ่ายสนับสนุนโดยตรง',
-                        descEn: 'Get direct technical help on installation, software licensing, and workflow setup from our support team.',
-                        btnTh: 'ส่งอีเมลสอบถาม ↗', btnEn: 'Email Support ↗',
-                        copyLabelTh: 'คัดลอกอีเมล', copyLabelEn: 'Copy Email',
-                        sameTab: true
-                    }
-                ]
+                id: 'line-archicad',
+                name: 'Archicad',
+                logo: 'images/Product logo/Archicad new logo.png',
+                qr: 'images/line-qr/qr-archicad.jpg',
+                filename: 'LINE-QR-Archicad.png',
+                roleTh: 'ออกแบบสถาปัตยกรรมและ OpenBIM',
+                roleEn: 'Architectural Design & OpenBIM',
+                displayId: '@wik0424w',
+                url: 'https://line.me/R/ti/p/%40wik0424w',
+                msgTh: 'LINE Official: Archicad (AppliCAD) | ID: @wik0424w\nติดตามอัปเดต เทคนิค BIM และสอบถามซัพพอร์ต: https://line.me/R/ti/p/%40wik0424w',
+                msgEn: 'Archicad LINE Official (AppliCAD) | ID: @wik0424w\nUpdates, OpenBIM tips & support: https://line.me/R/ti/p/%40wik0424w'
+            },
+            {
+                id: 'line-gstarcad',
+                name: 'GstarCAD',
+                logo: 'images/Product logo/GSTARCAD.png',
+                qr: 'images/line-qr/qr-gstarcad.jpg',
+                filename: 'LINE-QR-GstarCAD.png',
+                roleTh: 'เขียนแบบ 2D/3D DWG และซัพพอร์ตไทย',
+                roleEn: '2D/3D DWG CAD & Thailand Support',
+                displayId: 'lin.ee/3NI4TnP',
+                url: 'https://lin.ee/3NI4TnP',
+                msgTh: 'LINE Official: GstarCAD (AppliCAD)\nติดตามอัปเดต เทคนิค DWG และสอบถามซัพพอร์ต: https://lin.ee/3NI4TnP',
+                msgEn: 'GstarCAD LINE Official (AppliCAD)\nDWG CAD updates, tips & Thailand support: https://lin.ee/3NI4TnP'
+            },
+            {
+                id: 'line-ideastatica',
+                name: 'IDEA StatiCa',
+                logo: 'images/Product logo/IDEA STATICA.jpg',
+                qr: 'images/line-qr/qr-ideastatica.jpg',
+                filename: 'LINE-QR-IDEA-StatiCa.png',
+                roleTh: 'ออกแบบจุดต่อโครงสร้างเหล็กและคอนกรีต',
+                roleEn: 'Steel Connection & Concrete Design',
+                displayId: 'lin.ee/ZZikcYr',
+                url: 'https://lin.ee/ZZikcYr',
+                msgTh: 'LINE Official: IDEA StatiCa (AppliCAD)\nติดตามอัปเดต จุดต่อโครงสร้าง และสอบถามซัพพอร์ต: https://lin.ee/ZZikcYr',
+                msgEn: 'IDEA StatiCa LINE Official (AppliCAD)\nConnection design updates, tips & support: https://lin.ee/ZZikcYr'
+            },
+            {
+                id: 'line-render',
+                name: 'Render Suite',
+                logo: 'images/Product logo/RENDER.jpg',
+                qr: 'images/line-qr/qr-render.jpg',
+                filename: 'LINE-QR-Render-Suite.png',
+                roleTh: 'Twinmotion / D5 / Lumion / Enscape',
+                roleEn: 'Twinmotion / D5 / Lumion / Enscape',
+                displayId: '@shk1982p',
+                url: 'https://line.me/R/ti/p/%40shk1982p',
+                msgTh: 'LINE Official: Render Suite (AppliCAD) | ID: @shk1982p\nรวมอัปเดต Twinmotion/D5/Lumion และซัพพอร์ต: https://line.me/R/ti/p/%40shk1982p',
+                msgEn: 'Render Suite LINE Official (AppliCAD) | ID: @shk1982p\nTwinmotion, D5, Lumion tips & support: https://line.me/R/ti/p/%40shk1982p'
+            },
+            {
+                id: 'line-ci3d-main',
+                name: 'CI-3D Support (กลาง)',
+                nameEn: 'CI-3D Support (Main)',
+                logo: '',
+                qr: 'images/line-qr/qr-ci3d.png',
+                filename: 'LINE-QR-CI3D-Support.png',
+                roleTh: 'ศูนย์บริการและซัพพอร์ตกลาง AppliCAD',
+                roleEn: 'Central AppliCAD CI-3D Support',
+                displayId: 'lin.ee/3vcxkFI',
+                url: 'https://lin.ee/3vcxkFI',
+                msgTh: 'LINE Official: CI-3D Support (AppliCAD) | โทร 090-198-6308\nสอบถามการใช้งาน ติดตั้ง และลิขสิทธิ์ทุกโปรแกรม: https://lin.ee/3vcxkFI',
+                msgEn: 'CI-3D Support LINE Official (AppliCAD) | Tel. 090-198-6308\nInstallation, licensing & AEC support: https://lin.ee/3vcxkFI'
             }
         ];
 
-        const T = {
+        const COPY = {
             th: {
                 pageTitle: 'คอมมูนิตี้ & ชุมชนงานก่อสร้าง — CI-3D TOOLS',
                 bcHome: 'หน้าหลัก',
                 bcCurrent: 'คอมมูนิตี้',
-                heroTitle: 'คอมมูนิตี้ & ชุมชนงานก่อสร้าง',
-                heroSub: 'แลกเปลี่ยนความรู้ ประสบการณ์หน้างาน และเทคนิคการใช้ BIM & CAD จากเครือข่ายผู้ใช้งานจริงทั่วประเทศ',
-                toChannels: 'ช่องทางการเรียนรู้อย่างเป็นทางการ →',
-                toLearn: 'คลังสื่อการเรียนรู้ →',
-                copiedBtn: 'คัดลอกแล้ว',
-                copiedToast: (t) => `คัดลอกข้อมูล "${t}" แล้ว`
+                heroEyebrow: 'เครือข่ายผู้ใช้งาน AEC & BIM ประเทศไทย',
+                heroTitle: 'คอมมูนิตี้และศูนย์แลกเปลี่ยนงานก่อสร้าง',
+                heroSub: 'รวม LINE Official พร้อม QR Code แยกตามซอฟต์แวร์ กลุ่มผู้ใช้งาน BIM การช่าง คลังเทมเพลตมาตรฐานไทย และทีม CI-3D Support ในหน้าเดียว',
+                heroCtaLine: 'LINE Official ทุกโปรแกรม',
+                heroCtaPrimary: 'เข้ากลุ่ม BIM การช่าง',
+                heroCtaSecondary: 'ติดต่อทีมซัพพอร์ต',
+                dirTitle: 'ช่องทางทั้งหมดในหน้านี้',
+                dirCount: '5 หมวดหลัก',
+                dirItems: [
+                    { href: '#line-official', name: 'LINE Official แยกตามซอฟต์แวร์', tag: '6 บัญชี', color: '#06c755' },
+                    { href: '#bim-group', name: 'กลุ่มผู้ใช้งาน BIM & ซอฟต์แวร์ก่อสร้าง', tag: 'Group', color: '#2563eb' },
+                    { href: '#bim-page', name: 'เพจ BIM การช่าง', tag: 'Page', color: '#1877f2' },
+                    { href: '#bim-tips', name: 'BIM Tips & เทมเพลตมาตรฐาน', tag: 'Free', color: '#0f766e' },
+                    { href: '#qna-forum', name: 'ปรึกษาทีมงาน CI-3D Support', tag: 'Support', color: '#6366f1' }
+                ],
+                lineSecTitle: 'LINE Official แยกตามซอฟต์แวร์',
+                lineSecSub: 'สแกน QR Code หรือกดคัดลอกรูป QR และข้อความแนะนำ เพื่อส่งต่อให้ลูกค้าผ่าน LINE / อีเมลได้ทันที',
+                lineSecMeta: 'Sales Ready · 6 บัญชี',
+                qrExpand: 'ขยาย QR',
+                qrModalHint: 'สแกนด้วยแอป LINE หรือกดคัดลอกรูปและข้อความส่งให้ลูกค้าได้ทันที',
+                salesMsgLabel: 'ข้อความแนะนำพร้อมส่งลูกค้า',
+                copyImgBtn: 'คัดลอกรูป QR',
+                copyMsgBtn: 'คัดลอกข้อความ',
+                copiedImgBtn: 'คัดลอกรูปแล้ว ✓',
+                copiedMsgBtn: 'คัดลอกแล้ว ✓',
+                copiedImgToast: (t) => `คัดลอกรูป QR "${t}" แล้ว (กด Ctrl+V ส่งลูกค้าได้เลย)`,
+                downloadedImgToast: (t) => `บันทึกรูป QR "${t}" แล้ว (พร้อมแนบส่งลูกค้า)`,
+                copiedMsgToast: (t) => `คัดลอกข้อความแนะนำ "${t}" พร้อมลิงก์แล้ว`,
+                saveQrBtn: 'บันทึกรูป',
+                lineOpenBtn: 'เพิ่มเพื่อน LINE ↗',
+                lineCopyBtn: 'คัดลอกข้อความ',
+                sec1Title: 'ชุมชน BIM การช่าง (BIM Kanchang)',
+                sec1Sub: 'พื้นที่แลกเปลี่ยนประสบการณ์หน้างานจริงของสถาปนิก วิศวกร และผู้รับเหมาไทย',
+                sec1Meta: 'Facebook Network',
+                groupBadge: 'Facebook Group',
+                groupKicker: 'กลุ่มแลกเปลี่ยนผู้ใช้งานจริง',
+                groupTitle: 'กลุ่มผู้ใช้งาน BIM & ซอฟต์แวร์ก่อสร้าง',
+                groupDesc: 'สอบถามปัญหาการขึ้นโมเดล แชร์ Object/Library และแลกเปลี่ยนแนวทางทำงานจริงระหว่างทีมออกแบบและหน้างานก่อสร้าง',
+                groupTopics: ['ถาม-ตอบปัญหาโมเดล', 'แชร์ Object & Library', 'Workflow งานก่อสร้างไทย', 'อัปเดตซอฟต์แวร์'],
+                groupBtn: 'เข้าร่วมกลุ่ม Facebook ↗',
+                pageBadge: 'Facebook Page',
+                pageKicker: 'เพจข่าวสารและบทความเทคนิค',
+                pageTitleCard: 'เพจ BIM การช่าง',
+                pageDesc: 'ติดตามบทความเทคนิคงานช่าง เทรนด์การใช้ BIM ในไทย คำแนะนำการจัดทำแบบ และตัวอย่างโมเดลจากโครงการจริง',
+                pageBtn: 'เปิดเพจ Facebook ↗',
+                sec2Title: 'AppliCAD AEC Community & Support',
+                sec2Sub: 'แหล่งดาวน์โหลดเทมเพลตมาตรฐานไทยและช่องทางติดต่อทีมซัพพอร์ตโดยตรง',
+                sec2Meta: 'Official Hub',
+                tipsBadge: 'Tips & Templates',
+                tipsKicker: 'คลังเทคนิคและเทมเพลตฟรี',
+                tipsTitle: 'BIM Tips & เทมเพลตมาตรฐาน',
+                tipsDesc: 'รวมเทมเพลตพร้อมใช้สำหรับงานก่อสร้างไทยและบทความคีย์ลัดช่วยลดเวลาเขียนแบบ',
+                tipsItems: ['เทมเพลตมาตรฐานงานก่อสร้างไทย', 'ตัวอย่างตารางถอดปริมาณ BOQ', 'คีย์ลัดและเทคนิคเพิ่มความเร็วเขียนแบบ'],
+                tipsBtn: 'เปิดคลังเทมเพลต ↗',
+                supportBadge: 'Direct Support Desk',
+                supportTitle: 'ปรึกษาทีมงาน CI-3D Support',
+                supportDesc: 'สอบถามปัญหาทางเทคนิค การติดตั้งโปรแกรม ลิขสิทธิ์ซอฟต์แวร์ และการเชื่อมต่อระบบกับทีมผู้เชี่ยวชาญ CI-3D โดยตรง',
+                supportEmailLabel: 'อีเมลฝ่ายสนับสนุน',
+                supportTelLabel: 'สายด่วน & เวลาให้บริการ',
+                supportTelVal: '090-198-6308 (จ.–ศ. 08:30–17:30)',
+                supportBtn: 'ส่งอีเมลสอบถาม',
+                copyLink: 'คัดลอกลิงก์',
+                copyEmail: 'คัดลอกอีเมล',
+                copied: 'คัดลอกแล้ว',
+                copiedToast: (t) => `คัดลอก "${t}" แล้ว`,
+                stripTitle: 'ต้องการคู่มือหรือวิดีโอสอนใช้งานเพิ่มเติม?',
+                stripSub: 'เลือกดูคลังสื่อการเรียนรู้ วิดีโออบรม และรายละเอียดทีมงาน CI-3D ได้ต่อทันที',
+                stripLearn: 'คลังสื่อการเรียนรู้',
+                stripChannels: 'ช่องทางเรียนรู้ออนไลน์',
+                stripAbout: 'เกี่ยวกับ CI-3D'
             },
             en: {
                 pageTitle: 'AEC & BIM Community — CI-3D TOOLS',
                 bcHome: 'Home',
                 bcCurrent: 'Community',
-                heroTitle: 'AEC & BIM Community',
-                heroSub: 'Connect with Thai architects, engineers, and BIM professionals through BIM Kanchang and AppliCAD AEC.',
-                toChannels: 'Official Learning Channels →',
-                toLearn: 'Learning Library →',
-                copiedBtn: 'Copied',
-                copiedToast: (t) => `Copied "${t}"`
+                heroEyebrow: 'Thailand AEC & BIM User Network',
+                heroTitle: 'AEC & BIM Community Hub',
+                heroSub: 'Access software-specific LINE Official QR codes, BIM Kanchang Facebook groups, free Thai BIM templates, and direct CI-3D support in one hub.',
+                heroCtaLine: 'Software LINE Official',
+                heroCtaPrimary: 'Join BIM Group',
+                heroCtaSecondary: 'Contact Support',
+                dirTitle: 'Channels on this page',
+                dirCount: '5 sections',
+                dirItems: [
+                    { href: '#line-official', name: 'LINE Official by Software', tag: '6 OAs', color: '#06c755' },
+                    { href: '#bim-group', name: 'BIM & AEC User Community Group', tag: 'Group', color: '#2563eb' },
+                    { href: '#bim-page', name: 'BIM Kanchang Facebook Page', tag: 'Page', color: '#1877f2' },
+                    { href: '#bim-tips', name: 'BIM Tips & Standard Templates', tag: 'Free', color: '#0f766e' },
+                    { href: '#qna-forum', name: 'Ask CI-3D Support Team', tag: 'Support', color: '#6366f1' }
+                ],
+                lineSecTitle: 'LINE Official Accounts by Software',
+                lineSecSub: 'Scan the QR code or copy the QR image and customer intro message in one click for quick sharing',
+                lineSecMeta: 'Sales Ready · 6 OAs',
+                qrExpand: 'Zoom QR',
+                qrModalHint: 'Scan with LINE or copy the QR image and intro message to send to customers',
+                salesMsgLabel: 'Ready-to-send customer message',
+                copyImgBtn: 'Copy QR Image',
+                copyMsgBtn: 'Copy Message',
+                copiedImgBtn: 'Image Copied ✓',
+                copiedMsgBtn: 'Copied ✓',
+                copiedImgToast: (t) => `Copied "${t}" QR image (press Ctrl+V to paste)`,
+                downloadedImgToast: (t) => `Saved "${t}" QR image for sharing`,
+                copiedMsgToast: (t) => `Copied "${t}" customer intro message`,
+                saveQrBtn: 'Save QR',
+                lineOpenBtn: 'Add on LINE ↗',
+                lineCopyBtn: 'Copy Message',
+                sec1Title: 'BIM Kanchang Community',
+                sec1Sub: 'Practical knowledge sharing by Thai architects, engineers, and site teams',
+                sec1Meta: 'Facebook Network',
+                groupBadge: 'Facebook Group',
+                groupKicker: 'Active User Community',
+                groupTitle: 'BIM & AEC User Community Group',
+                groupDesc: 'Ask modeling questions, exchange Object Libraries, and discuss real-world Thai BIM and CAD workflows with fellow practitioners.',
+                groupTopics: ['Modeling Q&A', 'Object & Library Sharing', 'Thai BIM Workflows', 'Software Updates'],
+                groupBtn: 'Join Facebook Group ↗',
+                pageBadge: 'Facebook Page',
+                pageKicker: 'Official Articles & News',
+                pageTitleCard: 'BIM Kanchang Facebook Page',
+                pageDesc: 'Follow practical BIM articles, Thai construction trends, drafting guidelines, and real project model showcases.',
+                pageBtn: 'Visit Facebook Page ↗',
+                sec2Title: 'AppliCAD AEC Community & Support',
+                sec2Sub: 'Standard Thai templates and direct technical assistance from CI-3D specialists',
+                sec2Meta: 'Official Hub',
+                tipsBadge: 'Tips & Templates',
+                tipsKicker: 'Tips & Free Resources',
+                tipsTitle: 'BIM Tips & Standard Templates',
+                tipsDesc: 'Ready-to-use Thai construction templates and productivity guides for faster drafting.',
+                tipsItems: ['Thai construction standard templates', 'BOQ quantity takeoff schedules', 'Drafting shortcuts & workflow tips'],
+                tipsBtn: 'Explore Templates ↗',
+                supportBadge: 'Direct Support Desk',
+                supportTitle: 'Ask CI-3D Support Team',
+                supportDesc: 'Get direct technical help on installation, software licensing, upgrades, and system setup from our CI-3D engineers.',
+                supportEmailLabel: 'Support Email',
+                supportTelLabel: 'Hotline & Hours',
+                supportTelVal: '090-198-6308 (Mon–Fri 08:30–17:30)',
+                supportBtn: 'Email Support',
+                copyLink: 'Copy Link',
+                copyEmail: 'Copy Email',
+                copied: 'Copied',
+                copiedToast: (t) => `Copied "${t}"`,
+                stripTitle: 'Looking for manuals or video tutorials?',
+                stripSub: 'Continue to our Learning Library, official video channels, or CI-3D team profile.',
+                stripLearn: 'Learning Library',
+                stripChannels: 'Learning Channels',
+                stripAbout: 'About CI-3D'
             }
         };
 
@@ -559,14 +1592,14 @@
         let toastTimer = null;
 
         function showToast(msg) {
-            const el = document.getElementById('commToast');
+            const el = document.getElementById('cmToast');
             el.textContent = msg;
             el.classList.add('show');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
         }
 
-        function copyValue(val, title, btn, origLabel, tr) {
+        function copyText(val, title, btn, origLabel, tr) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(val).catch(() => {});
             } else {
@@ -579,7 +1612,7 @@
             }
             if (btn) {
                 btn.classList.add('copied');
-                btn.textContent = tr.copiedBtn;
+                btn.textContent = tr.copied;
                 setTimeout(() => {
                     btn.classList.remove('copied');
                     btn.textContent = origLabel;
@@ -588,73 +1621,381 @@
             showToast(tr.copiedToast(title));
         }
 
+        function getIntroMessage(acc) {
+            return lang === 'en' ? acc.msgEn : acc.msgTh;
+        }
+
+        function triggerDownloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename || 'LINE-QR.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        function imageToPngBlob(imgSrc) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.naturalWidth || img.width || 480;
+                        canvas.height = img.naturalHeight || img.height || 480;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0);
+                        canvas.toBlob((blob) => {
+                            if (blob) resolve(blob);
+                            else reject(new Error('toBlob failed'));
+                        }, 'image/png');
+                    } catch (err) {
+                        reject(err);
+                    }
+                };
+                img.onerror = () => reject(new Error('image load failed'));
+                img.src = imgSrc;
+            });
+        }
+
+        async function copyQrImage(acc, btn, tr) {
+            const displayName = (lang === 'en' && acc.nameEn) ? acc.nameEn : acc.name;
+            const origHtml = btn ? btn.innerHTML : '';
+            try {
+                const blob = await imageToPngBlob(acc.qr);
+                if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                    if (btn) {
+                        btn.classList.add('copied');
+                        btn.textContent = tr.copiedImgBtn;
+                        setTimeout(() => {
+                            btn.classList.remove('copied');
+                            btn.innerHTML = origHtml;
+                        }, 1800);
+                    }
+                    showToast(tr.copiedImgToast(displayName));
+                    return;
+                }
+                triggerDownloadBlob(blob, acc.filename);
+                showToast(tr.downloadedImgToast(displayName));
+            } catch (_) {
+                try {
+                    const a = document.createElement('a');
+                    a.href = acc.qr;
+                    a.download = acc.filename || 'LINE-QR.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                } catch (__) {}
+                showToast(tr.downloadedImgToast(displayName));
+            }
+        }
+
+        function copyIntroMessage(acc, btn, tr) {
+            const displayName = (lang === 'en' && acc.nameEn) ? acc.nameEn : acc.name;
+            const msg = getIntroMessage(acc);
+            const origHtml = btn ? btn.innerHTML : '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(msg).catch(() => {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = msg;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta);
+            }
+            if (btn) {
+                btn.classList.add('copied');
+                btn.textContent = tr.copiedMsgBtn;
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = origHtml;
+                }, 1800);
+            }
+            showToast(tr.copiedMsgToast(displayName));
+        }
+
+        const qrModal = document.getElementById('qrModal');
+        const qrModalClose = document.getElementById('qrModalClose');
+        function openQrModal(acc, tr) {
+            const displayName = (lang === 'en' && acc.nameEn) ? acc.nameEn : acc.name;
+            document.getElementById('qrModalTitle').textContent = `LINE Official — ${displayName}`;
+            document.getElementById('qrModalSub').textContent = tr.qrModalHint;
+            const img = document.getElementById('qrModalImg');
+            img.src = acc.qr;
+            img.alt = `${displayName} LINE Official QR Code`;
+            document.getElementById('qrModalMsg').textContent = getIntroMessage(acc);
+
+            const copyImgBtn = document.getElementById('qrModalCopyImg');
+            copyImgBtn.classList.remove('copied');
+            copyImgBtn.innerHTML = `${IMG_SVG} ${tr.copyImgBtn}`;
+            copyImgBtn.onclick = () => copyQrImage(acc, copyImgBtn, tr);
+
+            const copyMsgBtn = document.getElementById('qrModalCopyMsg');
+            copyMsgBtn.classList.remove('copied');
+            copyMsgBtn.innerHTML = `${COPY_SVG} ${tr.copyMsgBtn}`;
+            copyMsgBtn.onclick = () => copyIntroMessage(acc, copyMsgBtn, tr);
+
+            const openBtn = document.getElementById('qrModalOpen');
+            openBtn.href = acc.url;
+            openBtn.innerHTML = `${LINE_SVG} ${tr.lineOpenBtn}`;
+
+            const dlBtn = document.getElementById('qrModalDownload');
+            dlBtn.href = acc.qr;
+            dlBtn.download = acc.filename || 'LINE-QR.png';
+            dlBtn.innerHTML = `${DL_SVG} ${tr.saveQrBtn}`;
+
+            qrModal.classList.add('open');
+        }
+        function closeQrModal() { qrModal.classList.remove('open'); }
+        qrModalClose.addEventListener('click', closeQrModal);
+        qrModal.addEventListener('click', (e) => { if (e.target === qrModal) closeQrModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQrModal(); });
+
+        function renderLineCard(acc, tr) {
+            const displayName = (lang === 'en' && acc.nameEn) ? acc.nameEn : acc.name;
+            const role = lang === 'en' ? acc.roleEn : acc.roleTh;
+            const introMsg = getIntroMessage(acc);
+            const logoHtml = acc.logo
+                ? `<div class="cm-line-logo"><img src="${acc.logo}" alt="${displayName}" loading="lazy" onerror="this.style.display='none'"></div>`
+                : `<div class="cm-line-logo hub">${LINE_SVG}</div>`;
+
+            return `
+                <article class="cm-line-card" id="${acc.id}">
+                    <div class="cm-line-top">
+                        ${logoHtml}
+                        <div class="cm-line-info">
+                            <div class="cm-line-title-row">
+                                <h3 class="cm-line-name">${displayName}</h3>
+                                <span class="cm-line-id-pill">${acc.displayId}</span>
+                            </div>
+                            <p class="cm-line-role">${role}</p>
+                        </div>
+                    </div>
+                    <button type="button" class="cm-qr-stage" data-qr-id="${acc.id}" aria-label="${tr.qrExpand} ${displayName}">
+                        <img src="${acc.qr}" alt="${displayName} LINE Official QR Code" loading="lazy">
+                        <span class="cm-qr-zoom-badge">${tr.qrExpand} ↗</span>
+                    </button>
+                    <div class="cm-sales-msg">
+                        <span class="cm-sales-msg-label">${tr.salesMsgLabel}</span>
+                        <p class="cm-sales-msg-text">${introMsg}</p>
+                    </div>
+                    <div class="cm-line-sales-actions">
+                        <button type="button" class="cm-btn-copy-img" data-copy-img="${acc.id}">${IMG_SVG} ${tr.copyImgBtn}</button>
+                        <button type="button" class="cm-btn-copy-msg" data-copy-msg="${acc.id}">${COPY_SVG} ${tr.copyMsgBtn}</button>
+                    </div>
+                    <div class="cm-line-sublinks">
+                        <a class="cm-line-sublink primary-link" href="${acc.url}" target="_blank" rel="noopener noreferrer">${tr.lineOpenBtn}</a>
+                        <a class="cm-line-sublink" href="${acc.qr}" download="${acc.filename}">${DL_SVG} ${tr.saveQrBtn}</a>
+                    </div>
+                </article>
+            `;
+        }
+
         function render() {
-            const tr = T[lang] || T.th;
+            const tr = COPY[lang] || COPY.th;
             document.documentElement.lang = lang;
             document.title = tr.pageTitle;
             document.getElementById('bcHome').textContent = tr.bcHome;
             document.getElementById('bcCurrent').textContent = tr.bcCurrent;
-            document.getElementById('commHeroTitle').textContent = tr.heroTitle;
-            document.getElementById('commHeroSub').textContent = tr.heroSub;
-            const toChEl = document.getElementById('commToChannels'); if (toChEl) toChEl.textContent = tr.toChannels;
-            document.getElementById('commToLearn').textContent = tr.toLearn;
+            document.getElementById('heroEyebrow').textContent = tr.heroEyebrow;
+            document.getElementById('heroTitle').textContent = tr.heroTitle;
+            document.getElementById('heroSub').textContent = tr.heroSub;
+            document.getElementById('heroCtaLine').textContent = tr.heroCtaLine;
+            document.getElementById('heroCtaPrimary').textContent = tr.heroCtaPrimary;
+            document.getElementById('heroCtaSecondary').textContent = tr.heroCtaSecondary;
+            document.getElementById('dirTitle').textContent = tr.dirTitle;
+            document.getElementById('dirCount').textContent = tr.dirCount;
 
-            const main = document.getElementById('commMain');
-            main.innerHTML = SECTIONS.map(sec => {
-                const secTitle = lang === 'en' ? sec.titleEn : sec.titleTh;
-                const secBadge = lang === 'en' ? sec.badgeEn : sec.badgeTh;
-                const cardsHtml = sec.cards.map(c => {
-                    const badge = lang === 'en' ? c.badgeEn : c.badgeTh;
-                    const tag = lang === 'en' ? c.tagEn : c.tagTh;
-                    const title = lang === 'en' ? c.titleEn : c.titleTh;
-                    const desc = lang === 'en' ? c.descEn : c.descTh;
-                    const btnTxt = lang === 'en' ? c.btnEn : c.btnTh;
-                    const copyTxt = lang === 'en' ? c.copyLabelEn : c.copyLabelTh;
-                    const targetAttr = c.sameTab ? '' : ' target="_blank" rel="noopener noreferrer"';
-                    return `
-                        <article class="comm-card" id="${c.id}">
-                            <div class="comm-cover" style="background:${c.grad};">
-                                <img class="comm-cover-img" src="${c.photo}" alt="${title}" loading="lazy" onerror="this.style.display='none'">
-                                <div class="comm-cover-scrim"></div>
-                                <div class="comm-cover-icon">${c.icon}</div>
-                                <span class="comm-badge">${badge}</span>
+            document.getElementById('dirList').innerHTML = tr.dirItems.map(item => `
+                <li>
+                    <a class="cm-directory-link" href="${item.href}">
+                        <span class="cm-dir-left">
+                            <span class="cm-dir-dot" style="background:${item.color};"></span>
+                            <span class="cm-dir-name">${item.name}</span>
+                        </span>
+                        <span class="cm-dir-tag">${item.tag}</span>
+                    </a>
+                </li>
+            `).join('');
+
+            const main = document.getElementById('cmMain');
+            main.innerHTML = `
+                <section class="cm-section" id="line-official">
+                    <div class="cm-section-head">
+                        <div>
+                            <h2>${tr.lineSecTitle}</h2>
+                            <p class="cm-section-sub">${tr.lineSecSub}</p>
+                        </div>
+                        <span class="cm-section-meta">${tr.lineSecMeta}</span>
+                    </div>
+                    <div class="cm-line-grid">
+                        ${LINE_ACCOUNTS.map(acc => renderLineCard(acc, tr)).join('')}
+                    </div>
+                </section>
+
+                <section class="cm-section" id="bim-karnchang-group">
+                    <div class="cm-section-head">
+                        <div>
+                            <h2>${tr.sec1Title}</h2>
+                            <p class="cm-section-sub">${tr.sec1Sub}</p>
+                        </div>
+                        <span class="cm-section-meta">${tr.sec1Meta}</span>
+                    </div>
+
+                    <div class="cm-bento-primary">
+                        <article class="cm-spotlight" id="bim-group">
+                            <div class="cm-media">
+                                <img src="images/learn-covers/community-team.jpg" alt="${tr.groupTitle}" loading="eager" onerror="this.style.display='none'">
+                                <div class="cm-media-scrim"></div>
+                                <span class="cm-media-badge">${FB_SVG} ${tr.groupBadge}</span>
+                                <span class="cm-media-caption">facebook.com/groups/265119234964633</span>
                             </div>
-                            <div class="comm-body">
-                                <div class="comm-meta-row">
-                                    <span class="comm-tag">${tag}</span>
-                                    <span class="comm-domain">${c.domain}</span>
-                                </div>
-                                <h3 class="comm-title">${title}</h3>
-                                <p class="comm-desc">${desc}</p>
-                                <div class="comm-actions">
-                                    <a class="comm-btn-open" href="${c.url}"${targetAttr}>${btnTxt}</a>
-                                    <button type="button" class="comm-btn-copy" data-copy="${c.copyValue}" data-title="${title}" data-orig="${copyTxt}">${copyTxt}</button>
+                            <div class="cm-spotlight-body">
+                                <span class="cm-kicker">${tr.groupKicker}</span>
+                                <h3>${tr.groupTitle}</h3>
+                                <p class="cm-desc">${tr.groupDesc}</p>
+                                <ul class="cm-topics">
+                                    ${tr.groupTopics.map(t => `<li>${t}</li>`).join('')}
+                                </ul>
+                                <div class="cm-actions">
+                                    <a class="cm-action-open" href="https://www.facebook.com/groups/265119234964633" target="_blank" rel="noopener noreferrer">${tr.groupBtn}</a>
+                                    <button type="button" class="cm-action-copy" data-copy="https://www.facebook.com/groups/265119234964633" data-title="${tr.groupTitle}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
                                 </div>
                             </div>
                         </article>
-                    `;
-                }).join('');
 
-                return `
-                    <section class="section-block" id="${sec.id}">
-                        <div class="section-heading">
-                            <h2>${secTitle}</h2>
-                            <span class="section-badge">${secBadge}</span>
+                        <article class="cm-card" id="bim-page">
+                            <div class="cm-card-media">
+                                <img src="images/learn-covers/bim-arch.jpg" alt="${tr.pageTitleCard}" loading="lazy" onerror="this.style.display='none'">
+                                <div class="cm-media-scrim"></div>
+                                <span class="cm-media-badge">${FB_SVG} ${tr.pageBadge}</span>
+                                <span class="cm-media-caption">facebook.com/BIMkarnchang</span>
+                            </div>
+                            <div class="cm-card-body">
+                                <span class="cm-kicker">${tr.pageKicker}</span>
+                                <h3>${tr.pageTitleCard}</h3>
+                                <p class="cm-desc">${tr.pageDesc}</p>
+                                <div class="cm-actions">
+                                    <a class="cm-action-open" href="https://www.facebook.com/BIMkarnchang/" target="_blank" rel="noopener noreferrer">${tr.pageBtn}</a>
+                                    <button type="button" class="cm-action-copy" data-copy="https://www.facebook.com/BIMkarnchang/" data-title="${tr.pageTitleCard}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="cm-section" id="applicad-community">
+                    <div class="cm-section-head">
+                        <div>
+                            <h2>${tr.sec2Title}</h2>
+                            <p class="cm-section-sub">${tr.sec2Sub}</p>
                         </div>
-                        <div class="comm-grid">${cardsHtml}</div>
-                    </section>
-                `;
-            }).join('');
+                        <span class="cm-section-meta">${tr.sec2Meta}</span>
+                    </div>
 
-            main.querySelectorAll('.comm-btn-copy').forEach(btn => {
+                    <div class="cm-bento-secondary">
+                        <article class="cm-card" id="bim-tips">
+                            <div class="cm-card-media teal">
+                                <img src="images/learn-covers/cad-plan.jpg" alt="${tr.tipsTitle}" loading="lazy" onerror="this.style.display='none'">
+                                <div class="cm-media-scrim"></div>
+                                <span class="cm-media-badge">${TIPS_SVG} ${tr.tipsBadge}</span>
+                                <span class="cm-media-caption">applicadthai.com/tips-tricks</span>
+                            </div>
+                            <div class="cm-card-body">
+                                <span class="cm-kicker" style="color: var(--cm-teal);">${tr.tipsKicker}</span>
+                                <h3>${tr.tipsTitle}</h3>
+                                <p class="cm-desc">${tr.tipsDesc}</p>
+                                <ul class="cm-checklist">
+                                    ${tr.tipsItems.map(i => `<li><span class="cm-check-icon" aria-hidden="true">✓</span><span>${i}</span></li>`).join('')}
+                                </ul>
+                                <div class="cm-actions">
+                                    <a class="cm-action-open teal" href="https://www.applicadthai.com/tips-tricks/" target="_blank" rel="noopener noreferrer">${tr.tipsBtn}</a>
+                                    <button type="button" class="cm-action-copy" data-copy="https://www.applicadthai.com/tips-tricks/" data-title="${tr.tipsTitle}" data-orig="${tr.copyLink}">${tr.copyLink}</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="cm-support-desk" id="qna-forum">
+                            <div class="cm-support-top">
+                                <div>
+                                    <span class="cm-support-badge">${MAIL_SVG} ${tr.supportBadge}</span>
+                                    <h3>${tr.supportTitle}</h3>
+                                </div>
+                                <img class="cm-support-thumb" src="images/learn-covers/tech-support.jpg" alt="${tr.supportTitle}" loading="lazy" onerror="this.style.display='none'">
+                            </div>
+                            <p class="cm-support-desc">${tr.supportDesc}</p>
+                            <div class="cm-contact-grid">
+                                <div class="cm-contact-box">
+                                    <span class="cm-contact-label">${tr.supportEmailLabel}</span>
+                                    <span class="cm-contact-value">support.ci3d@applicadthai.com</span>
+                                </div>
+                                <div class="cm-contact-box">
+                                    <span class="cm-contact-label">${tr.supportTelLabel}</span>
+                                    <span class="cm-contact-value">${tr.supportTelVal}</span>
+                                </div>
+                            </div>
+                            <div class="cm-support-actions">
+                                <a class="cm-support-btn-primary" href="mailto:support.ci3d@applicadthai.com?subject=CI-3D%20Support%20Inquiry">${MAIL_SVG} ${tr.supportBtn}</a>
+                                <button type="button" class="cm-support-btn-copy" data-copy="support.ci3d@applicadthai.com" data-title="support.ci3d@applicadthai.com" data-orig="${tr.copyEmail}">${tr.copyEmail}</button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="cm-section" aria-label="Related resources">
+                    <div class="cm-strip">
+                        <div class="cm-strip-text">
+                            <h3>${tr.stripTitle}</h3>
+                            <p>${tr.stripSub}</p>
+                        </div>
+                        <div class="cm-strip-links">
+                            <a class="cm-btn-ghost" href="learn.html">${tr.stripLearn} →</a>
+                            <a class="cm-btn-ghost" href="learn-channels.html">${tr.stripChannels} →</a>
+                            <a class="cm-btn-ghost" href="about.html">${tr.stripAbout} →</a>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            main.querySelectorAll('[data-copy]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    copyValue(
+                    copyText(
                         btn.getAttribute('data-copy'),
                         btn.getAttribute('data-title'),
                         btn,
                         btn.getAttribute('data-orig'),
                         tr
                     );
+                });
+            });
+
+            main.querySelectorAll('[data-qr-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-qr-id');
+                    const acc = LINE_ACCOUNTS.find(x => x.id === id);
+                    if (acc) openQrModal(acc, tr);
+                });
+            });
+
+            main.querySelectorAll('[data-copy-img]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-copy-img');
+                    const acc = LINE_ACCOUNTS.find(x => x.id === id);
+                    if (acc) copyQrImage(acc, btn, tr);
+                });
+            });
+
+            main.querySelectorAll('[data-copy-msg]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-copy-msg');
+                    const acc = LINE_ACCOUNTS.find(x => x.id === id);
+                    if (acc) copyIntroMessage(acc, btn, tr);
                 });
             });
         }
