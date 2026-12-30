@@ -99,7 +99,7 @@
         }
 
         .cm-hero-inner {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
             display: block;
         }
@@ -308,7 +308,7 @@
         /* ===== MAIN CONTAINER ===== */
         .cm-main {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
             padding: 34px 24px 64px;
             flex: 1;
@@ -347,21 +347,23 @@
             white-space: nowrap;
         }
 
-        /* ===== LINE OFFICIAL DIRECTORY GRID (3x2 DESKTOP — BIG QR + SALES COPY KIT) ===== */
+        /* ===== LINE OFFICIAL DIRECTORY GRID (5x1 DESKTOP — BIG QR + SALES COPY KIT) ===== */
         .cm-line-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            align-items: stretch;
         }
 
         .cm-line-card {
             background: var(--cm-surface);
             border: 1px solid var(--cm-border);
-            border-radius: 16px;
-            padding: 14px 16px 15px;
+            border-radius: 15px;
+            padding: 12px 12px 13px;
             display: flex;
             flex-direction: column;
-            gap: 11px;
+            gap: 9px;
+            min-width: 0;
             box-shadow: var(--cm-shadow-sm);
             transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
         }
@@ -375,10 +377,11 @@
             display: flex;
             align-items: center;
             gap: 9px;
+            min-width: 0;
         }
         .cm-line-logo {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 10px;
             background: #ffffff;
             border: 1px solid var(--cm-border);
@@ -409,30 +412,34 @@
         }
         .cm-line-title-row {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            min-width: 0;
         }
         .cm-line-name {
             margin: 0;
-            font-size: 16px;
+            font-size: 14.5px;
             font-weight: 600;
             color: var(--cm-ink);
             line-height: 1.25;
+            max-width: 100%;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .cm-line-id-pill {
             font-family: 'IBM Plex Mono', 'Prompt', monospace;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 500;
             color: var(--cm-line-ink);
             background: var(--cm-line-soft);
             border-radius: 999px;
-            padding: 2px 8px;
+            padding: 1px 7px;
+            max-width: 100%;
             white-space: nowrap;
-            flex-shrink: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .cm-line-role {
             margin: 2px 0 0;
@@ -447,9 +454,9 @@
         .cm-qr-stage {
             position: relative;
             width: 100%;
-            height: 224px;
-            padding: 10px;
-            border-radius: 12px;
+            aspect-ratio: 1 / 1;
+            padding: 8px;
+            border-radius: 11px;
             background: #ffffff;
             border: 1px solid var(--cm-border);
             cursor: pointer;
@@ -475,16 +482,16 @@
         }
         .cm-qr-zoom-badge {
             position: absolute;
-            right: 8px;
-            top: 8px;
+            right: 6px;
+            top: 6px;
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 3px 8px;
+            padding: 2px 7px;
             border-radius: 999px;
             background: rgba(15, 23, 42, 0.72);
             color: #ffffff;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 500;
             backdrop-filter: blur(4px);
             pointer-events: none;
@@ -494,21 +501,21 @@
         .cm-sales-msg {
             background: var(--cm-surface-soft);
             border: 1px solid var(--cm-border);
-            border-radius: 10px;
-            padding: 8px 10px;
+            border-radius: 9px;
+            padding: 7px 8px;
         }
         .cm-sales-msg-label {
             display: block;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 600;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.01em;
             color: var(--cm-ink-subtle);
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
         .cm-sales-msg-text {
             margin: 0;
-            font-size: 11.5px;
-            line-height: 1.48;
+            font-size: 11px;
+            line-height: 1.44;
             color: var(--cm-ink-muted);
             white-space: pre-line;
             display: -webkit-box;
@@ -521,8 +528,8 @@
         /* Primary Sales Copy Actions */
         .cm-line-sales-actions {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: 1fr;
+            gap: 6px;
         }
         .cm-btn-copy-img,
         .cm-btn-copy-msg {
@@ -530,11 +537,11 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            height: 38px;
+            height: 34px;
             padding: 0 10px;
-            border-radius: 9px;
+            border-radius: 8px;
             font-family: inherit;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -573,13 +580,13 @@
         /* Secondary Utility Strip */
         .cm-line-sublinks {
             margin-top: auto;
-            padding-top: 8px;
+            padding-top: 7px;
             border-top: 1px dashed var(--cm-border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            font-size: 12px;
+            gap: 6px;
+            font-size: 11.5px;
         }
         .cm-line-sublink {
             display: inline-flex;
@@ -591,7 +598,7 @@
             border: none;
             padding: 0;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 500;
             cursor: pointer;
             white-space: nowrap;
@@ -1247,7 +1254,13 @@
         }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
+        @media (max-width: 1120px) {
+            .cm-line-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+            }
+        }
+        @media (max-width: 860px) {
             .cm-line-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -1302,6 +1315,29 @@
             .cm-line-card {
                 padding: 14px 15px;
                 gap: 11px;
+            }
+            .cm-line-title-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+            }
+            .cm-line-name {
+                font-size: 15.5px;
+            }
+            .cm-qr-stage {
+                aspect-ratio: auto;
+                height: 224px;
+                padding: 10px;
+            }
+            .cm-line-sales-actions {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .cm-btn-copy-img,
+            .cm-btn-copy-msg {
+                height: 38px;
+                font-size: 12.5px;
             }
             .cm-spotlight-body,
             .cm-card-body {
@@ -1461,20 +1497,6 @@
                 url: 'https://line.me/R/ti/p/%40shk1982p',
                 msgTh: 'LINE Official: Render Suite (AppliCAD) | ID: @shk1982p\nรวมอัปเดต Twinmotion/D5/Lumion และซัพพอร์ต: https://line.me/R/ti/p/%40shk1982p',
                 msgEn: 'Render Suite LINE Official (AppliCAD) | ID: @shk1982p\nTwinmotion, D5, Lumion tips & support: https://line.me/R/ti/p/%40shk1982p'
-            },
-            {
-                id: 'line-ci3d-main',
-                name: 'CI-3D Support (กลาง)',
-                nameEn: 'CI-3D Support (Main)',
-                logo: '',
-                qr: 'images/line-qr/qr-ci3d.png',
-                filename: 'LINE-QR-CI3D-Support.png',
-                roleTh: 'ศูนย์บริการและซัพพอร์ตกลาง AppliCAD',
-                roleEn: 'Central AppliCAD CI-3D Support',
-                displayId: 'lin.ee/3vcxkFI',
-                url: 'https://lin.ee/3vcxkFI',
-                msgTh: 'LINE Official: CI-3D Support (AppliCAD) | โทร 090-198-6308\nสอบถามการใช้งาน ติดตั้ง และลิขสิทธิ์ทุกโปรแกรม: https://lin.ee/3vcxkFI',
-                msgEn: 'CI-3D Support LINE Official (AppliCAD) | Tel. 090-198-6308\nInstallation, licensing & AEC support: https://lin.ee/3vcxkFI'
             }
         ];
 
@@ -1492,7 +1514,7 @@
                 dirTitle: 'ช่องทางทั้งหมดในหน้านี้',
                 dirCount: '5 หมวดหลัก',
                 dirItems: [
-                    { href: '#line-official', name: 'LINE Official แยกตามซอฟต์แวร์', tag: '6 บัญชี', color: '#06c755' },
+                    { href: '#line-official', name: 'LINE Official แยกตามซอฟต์แวร์', tag: '5 บัญชี', color: '#06c755' },
                     { href: '#bim-group', name: 'กลุ่ม BIM การช่าง', tag: 'Group', color: '#2563eb' },
                     { href: '#bim-page', name: 'YouTube BIM การช่าง', tag: 'YouTube', color: '#dc2626' },
                     { href: '#bim-tips', name: 'BIM Tips บทความความรู้', tag: 'Tips', color: '#0f766e' },
@@ -1500,7 +1522,7 @@
                 ],
                 lineSecTitle: 'LINE Official แยกตามซอฟต์แวร์',
                 lineSecSub: 'สแกน QR Code หรือกดคัดลอกรูป QR และข้อความแนะนำ เพื่อส่งต่อให้ลูกค้าผ่าน LINE / อีเมลได้ทันที',
-                lineSecMeta: 'Sales Ready · 6 บัญชี',
+                lineSecMeta: 'Sales Ready · 5 บัญชี',
                 qrExpand: 'ขยาย QR',
                 qrModalHint: 'สแกนด้วยแอป LINE หรือกดคัดลอกรูปและข้อความส่งให้ลูกค้าได้ทันที',
                 salesMsgLabel: 'ข้อความแนะนำพร้อมส่งลูกค้า',
@@ -1567,7 +1589,7 @@
                 dirTitle: 'Channels on this page',
                 dirCount: '5 sections',
                 dirItems: [
-                    { href: '#line-official', name: 'LINE Official by Software', tag: '6 OAs', color: '#06c755' },
+                    { href: '#line-official', name: 'LINE Official by Software', tag: '5 OAs', color: '#06c755' },
                     { href: '#bim-group', name: 'BIM Kanchang Group', tag: 'Group', color: '#2563eb' },
                     { href: '#bim-page', name: 'YouTube BIM Kanchang', tag: 'YouTube', color: '#dc2626' },
                     { href: '#bim-tips', name: 'BIM Tips & Knowledge Articles', tag: 'Tips', color: '#0f766e' },
@@ -1575,7 +1597,7 @@
                 ],
                 lineSecTitle: 'LINE Official Accounts by Software',
                 lineSecSub: 'Scan the QR code or copy the QR image and customer intro message in one click for quick sharing',
-                lineSecMeta: 'Sales Ready · 6 OAs',
+                lineSecMeta: 'Sales Ready · 5 OAs',
                 qrExpand: 'Zoom QR',
                 qrModalHint: 'Scan with LINE or copy the QR image and intro message to send to customers',
                 salesMsgLabel: 'Ready-to-send customer message',
@@ -1823,10 +1845,6 @@
                         <img src="${acc.qr}" alt="${displayName} LINE Official QR Code" loading="lazy">
                         <span class="cm-qr-zoom-badge">${tr.qrExpand}</span>
                     </button>
-                    <div class="cm-sales-msg">
-                        <span class="cm-sales-msg-label">${tr.salesMsgLabel}</span>
-                        <p class="cm-sales-msg-text">${introMsg}</p>
-                    </div>
                     <div class="cm-line-sales-actions">
                         <button type="button" class="cm-btn-copy-img" data-copy-img="${acc.id}">${IMG_SVG} ${tr.copyImgBtn}</button>
                         <button type="button" class="cm-btn-copy-msg" data-copy-msg="${acc.id}">${COPY_SVG} ${tr.copyMsgBtn}</button>

@@ -23,10 +23,9 @@
 - [Utility Tools (Support Utilities)](https://ci-3dteam.github.io/CI-Site-tool/products/utilities.html): รวมโปรแกรมช่วยงานทั่วไปสำหรับฝ่ายขายและทีมซัพพอร์ต: Camtasia 2019, TeamViewer และ PicPick
 
 ## Community & LINE Official Accounts
-- [Community & LINE Official Directory](https://ci-3dteam.github.io/CI-Site-tool/community.html): รวม LINE Official พร้อม QR Code แยกตามซอฟต์แวร์ (คัดลอกรูป QR และข้อความแนะนำส่งลูกค้าได้ทันที), กลุ่ม BIM การช่าง, คลังเทมเพลตมาตรฐานไทย และทีม CI-3D Support (โทร 090-198-6308, อีเมล support.ci3d@applicadthai.com)
+- [Community & LINE Official Directory](https://ci-3dteam.github.io/CI-Site-tool/community.html): รวม LINE Official 5 ซอฟต์แวร์พร้อม QR Code (คัดลอกรูป QR และข้อความแนะนำส่งลูกค้าได้ทันที), กลุ่ม BIM การช่าง, YouTube BIM การช่าง, บทความความรู้ BIM Tips (https://www.applicadthai.com/articles/article-ci/) และทีม CI-3D Support (โทร 090-198-6308, อีเมล support.ci3d@applicadthai.com)
   - ProtaStructure: https://lin.ee/KeR1p75
   - Archicad (@wik0424w): https://line.me/R/ti/p/%40wik0424w
   - GstarCAD: https://lin.ee/3NI4TnP
   - IDEA StatiCa: https://lin.ee/ZZikcYr
   - Render Suite (@shk1982p): https://line.me/R/ti/p/%40shk1982p
-  - CI-3D Support (กลาง): https://lin.ee/3vcxkFI
