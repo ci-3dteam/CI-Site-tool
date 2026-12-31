@@ -1,7 +1,7 @@
 /* =====================================================================
    CI-3D TOOLS — APP AI Smart Search & Assistant Engine (Homepage)
    Indexes all 13 products (Downloads, Trials, Docs, Sales,
-   143 FAQs + live Admin overrides), connects directly to AppliCAD APP AI
+   145 FAQs + live Admin overrides), connects directly to AppliCAD APP AI
    (https://ai.applicad.app/chat/agent/229), and supports optional Live AI API mode
    (APP AI / OpenAI-compatible or Gemini API stored locally in browser).
    ===================================================================== */
@@ -73,6 +73,7 @@
         { url: 'products/matterport.html', slug: 'matterport', productName: 'MATTERPORT', logo: 'images/Product logo/MATTERPORT.svg' },
         { url: 'products/utilities.html', slug: 'utilities', productName: 'UTILITY TOOLS', logo: 'images/Product logo/UTILITIES.svg' },
         { url: 'learn.html', slug: 'learn', productName: 'Learn & Training', logo: '' },
+        { url: 'learn-channels.html', slug: 'learn-channels', productName: 'Official Learning Channels', logo: '' },
         { url: 'community.html', slug: 'community', productName: 'Community', logo: '' },
         { url: 'about.html', slug: 'about', productName: 'About Us', logo: '' }
     ];

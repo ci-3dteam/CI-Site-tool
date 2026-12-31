@@ -1,8 +1,8 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2026-12-29 23:05+07:00
-Totals: 13 Products · 475 Links & Resources · 145 FAQs
+Updated: 2026-12-31 10:48+07:00
+Totals: 13 Products · 475 Links & Resources · 145 FAQs · 5 LINE Official Accounts · 4 Portal Pages
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
@@ -1368,4 +1368,49 @@ https://www.teamviewer.com/
    **A:** กดปุ่มคัดลอกลิงก์บนการ์ด TeamViewer (Windows หรือ macOS) หรือกดปุ่มส่งอีเมลด้านบนเพื่อส่งขั้นตอนพร้อมลิงก์ได้ทันทีค่ะ
 6. **Q:** หากลิงก์ดาวน์โหลดเปิดไม่ได้ติดต่อใคร?
    **A:** แจ้งทีม CI-3D Support โทร 090-198-6308 หรืออีเมล support.ci3d@applicadthai.com ค่ะ
+
+---
+## Community & LINE Official Accounts (คอมมูนิตี้และการติดต่อ)
+- Page: https://ci-3dteam.github.io/CI-Site-tool/community.html
+- Summary: รวม LINE Official 5 ซอฟต์แวร์พร้อม QR Code, กลุ่ม BIM การช่าง, YouTube BIM การช่าง, บทความความรู้ BIM Tips และช่องทางติดต่อทีม CI-3D Support
+
+### LINE Official แยกตามซอฟต์แวร์ (5 บัญชี)
+- **ProtaStructure** (`lin.ee/KeR1p75`) — ติดตามอัปเดต เทคนิคโครงสร้าง ProtaStructure และสอบถามซัพพอร์ต | Link: https://lin.ee/KeR1p75 | QR Image: https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-protastructure.jpg
+- **Archicad** (`@wik0424w`) — ติดตามอัปเดต เทคนิค BIM สำหรับ Archicad และสอบถามซัพพอร์ต | Link: https://line.me/R/ti/p/%40wik0424w | QR Image: https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-archicad.jpg
+- **GstarCAD** (`lin.ee/3NI4TnP`) — ติดตามอัปเดต เทคนิค DWG / GstarCAD และสอบถามซัพพอร์ต | Link: https://lin.ee/3NI4TnP | QR Image: https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-gstarcad.jpg
+- **IDEA StatiCa** (`lin.ee/ZZikcYr`) — ติดตามอัปเดต จุดต่อโครงสร้าง IDEA StatiCa และสอบถามซัพพอร์ต | Link: https://lin.ee/ZZikcYr | QR Image: https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-ideastatica.jpg
+- **Render Suite** (`@shk1982p`) — รวมอัปเดต Twinmotion, D5 Render, Lumion, Chaos และสอบถามซัพพอร์ต | Link: https://line.me/R/ti/p/%40shk1982p | QR Image: https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-render.jpg
+
+---
+## คอมมูนิตี้และการติดต่อ (Community & Contact)
+- Page: https://ci-3dteam.github.io/CI-Site-tool/community.html
+- Summary: LINE Official 5 ซอฟต์แวร์พร้อม QR Code, กลุ่ม BIM การช่าง, YouTube BIM การช่าง, บทความความรู้ BIM Tips และช่องทางติดต่อทีม CI-3D Support
+### Links & Resources
+- กลุ่ม BIM การช่าง (Facebook Group) — กลุ่มผู้ใช้งาน BIM และซอฟต์แวร์ก่อสร้าง แลกเปลี่ยนความรู้และถาม-ตอบปัญหาการใช้งาน (https://www.facebook.com/groups/265119234964633)
+- YouTube BIM การช่าง — ช่อง YouTube รวบรวมวิดีโอสอนใช้งาน รีวิวฟีเจอร์ใหม่ และเทคนิค BIM/CAD (https://www.youtube.com/@BIMinfo)
+- BIM Tips บทความความรู้ (Tips & Tricks) — รวบรวมทิป เทคนิค เกร็ดความรู้ แนะนำการใช้งานซอฟต์แวร์ด้านการออกแบบ ให้ใช้งานได้เต็มประสิทธิภาพมากขึ้น (https://www.applicadthai.com/articles/article-ci/)
+- ติดต่อทีมงาน CI-3D Support — โทร 090-198-6308 (จ.–ศ. 08:30–17:30) · อีเมล support.ci3d@applicadthai.com (https://ci-3dteam.github.io/CI-Site-tool/community.html#qna-forum)
+
+---
+## สื่อการเรียนรู้ & คอร์สออนไลน์ (Learn & Training)
+- Page: https://ci-3dteam.github.io/CI-Site-tool/learn.html
+- Summary: ศูนย์รวมสื่อการเรียนรู้ วิดีโอสอนใช้งาน คอร์สออนไลน์ และตารางอบรมสัมมนาซอฟต์แวร์ BIM/CAD จาก AppliCAD
+### Links & Resources
+- AppliCAD Learning System (ALS) — ระบบเรียนออนไลน์อย่างเป็นทางการของ AppliCAD (https://als.applicadthai.com/login)
+- ตารางอบรม & สัมมนา (AppliCAD Events) — ตารางกิจกรรม สัมมนา และเวิร์กชอปด้าน BIM/CAD และงานก่อสร้าง (https://www.applicadthai.com/events/)
+- YouTube BIM การช่าง (@BIMKanchang) — ช่องวิดีโอสอนใช้งานและอัปเดตเทคโนโลยี BIM (https://www.youtube.com/@BIMKanchang)
+- Playlist วิดีโอสอนใช้งาน BIM/CAD — รวมเพลย์ลิสต์วิดีโอสอนการใช้งานซอฟต์แวร์จากทีม CI-3D (https://youtube.com/playlist?list=PLIZHnhpjFXiB_Gq_DzHcZaugPwPNnU8wi&si=8C8vd5OBC4uzgrxR)
+
+---
+## ช่องทางการเรียนรู้อย่างเป็นทางการ (Official Learning Channels)
+- Page: https://ci-3dteam.github.io/CI-Site-tool/learn-channels.html
+- Summary: รวมช่องทางเรียนรู้หลักทั้งหมดของ AppliCAD CI-3D ทั้ง ALS, Events, YouTube และกลุ่ม BIM การช่าง
+
+---
+## ติดต่อฝ่ายบริการและสนับสนุนลูกค้า & Release Update (About Us, Support & Release Update)
+- Page: https://ci-3dteam.github.io/CI-Site-tool/about.html
+- Summary: ช่องทางติดต่อทีม CI-3D Support (โทร 090-198-6308, support.ci3d@applicadthai.com), Support Ci 2D สำหรับ GstarCAD (02-744-9669, supportgstarcad@applicadthai.com), เว็บไซต์ AppliCAD และบันทึกการอัปเดตระบบ
+### Links & Resources
+- เว็บไซต์หลัก AppliCAD Public Company Limited — ข้อมูลบริษัท บริการ และผลิตภัณฑ์ทั้งหมดของ AppliCAD (https://www.applicadthai.com)
+- APP AI Chat (CI-3D Tools Helper) — แชตผู้ช่วย AI สำหรับทีมขายและ Technical Support ของ CI-3D (https://ai.applicad.app/chat/agent/229)
 

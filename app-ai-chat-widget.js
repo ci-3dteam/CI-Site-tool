@@ -148,7 +148,7 @@
         if (knowledgeCache) return knowledgeCache;
         if (knowledgePromise) return knowledgePromise;
         const base = getBasePath();
-        const url = base + 'api/knowledge.json?v=20261217_v20';
+        const url = base + 'api/knowledge.json?v=20261231_v27';
         knowledgePromise = fetch(url, { cache: 'no-cache' })
             .then(r => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -288,7 +288,19 @@
         if (ctx.resources.length) {
             parts.push('RELEVANT LINKS:\n' + ctx.resources.slice(0, 8).map(r => `- [${r.product.name}/${r.tabLabel}] ${r.item.title}: ${r.item.url}`).join('\n'));
         }
-        return parts.join('\n\n').slice(0, 7500);
+        const qLower = String(query || '').toLowerCase();
+        if (/(line|ไลน์|qr|community|คอมมูนิตี้|bim การช่าง|youtube|บทความ|article|ติดต่อ|ซัพพอร์ต|support|เบอร์โทร|อบรม|คอร์ส|learn|training|als|สัมมนา)/i.test(qLower)) {
+            if (Array.isArray(kb.lineOfficialAccounts) && kb.lineOfficialAccounts.length) {
+                parts.push('LINE OFFICIAL ACCOUNTS (5 ซอฟต์แวร์):\n' + kb.lineOfficialAccounts.map(oa => `- ${oa.software} (${oa.displayId}): ${oa.url}`).join('\n'));
+            }
+            if (Array.isArray(kb.sitePages) && kb.sitePages.length) {
+                parts.push('PORTAL PAGES (Community / Learn / About):\n' + kb.sitePages.map(sp => {
+                    const resList = (sp.resources || []).map(r => `  * ${r.title}: ${r.url}`).join('\n');
+                    return `- ${sp.title} (${sp.url}): ${sp.summary}${resList ? '\n' + resList : ''}`;
+                }).join('\n'));
+            }
+        }
+        return parts.join('\n\n').slice(0, 8500);
     }
 
     function answerWithAppAi(query, kb) {
@@ -310,6 +322,13 @@
                 ? `CI-3D TOOLS currently covers **${kb.products.length} products**:`
                 : `**CI-3D TOOLS** รวมข้อมูลซอฟต์แวร์ทั้งหมด **${kb.products.length} รายการ** ค่ะ:`;
             return `${header}\n${lines.join('\n')}`;
+        }
+
+        if (/(line official|ไลน์|line oa|qr code|แอดไลน์|community|คอมมูนิตี้|bim การช่าง)/i.test(qLower) && Array.isArray(kb.lineOfficialAccounts) && kb.lineOfficialAccounts.length) {
+            const oaLines = kb.lineOfficialAccounts.map(oa => `• **${oa.software}** (\`${oa.displayId}\`) — [เปิด LINE](${oa.url})`);
+            const communityPage = (kb.sitePages || []).find(p => p.slug === 'community');
+            const extraLinks = (communityPage && communityPage.resources || []).map(r => `• [${r.title}](${r.url}) — ${r.description}`);
+            return `${isEn ? '**LINE Official Accounts & Community (CI-3D TOOLS)**' : '**ช่องทาง LINE Official 5 ซอฟต์แวร์ และคอมมูนิตี้ CI-3D**'}\n${oaLines.join('\n')}${extraLinks.length ? '\n\n' + (isEn ? '**Community & Support**' : '**คอมมูนิตี้และทีมซัพพอร์ต**') + '\n' + extraLinks.join('\n') : ''}`;
         }
 
         const ctx = collectRelevantContext(kb, q);

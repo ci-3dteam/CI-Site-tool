@@ -2,7 +2,7 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-29 23:05+07:00",
+  "updatedAt": "2026-12-31 10:48+07:00",
   "productCount": 13,
   "linkCount": 475,
   "faqCount": 145,
@@ -6042,6 +6042,130 @@
         {
           "question": "หากลิงก์ดาวน์โหลดเปิดไม่ได้ติดต่อใคร?",
           "answer": "แจ้งทีม CI-3D Support โทร 090-198-6308 หรืออีเมล support.ci3d@applicadthai.com ค่ะ"
+        }
+      ]
+    }
+  ],
+  "lineOfficialAccounts": [
+    {
+      "software": "ProtaStructure",
+      "displayId": "lin.ee/KeR1p75",
+      "url": "https://lin.ee/KeR1p75",
+      "qrImageUrl": "https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-protastructure.jpg",
+      "description": "ติดตามอัปเดต เทคนิคโครงสร้าง ProtaStructure และสอบถามซัพพอร์ต"
+    },
+    {
+      "software": "Archicad",
+      "displayId": "@wik0424w",
+      "url": "https://line.me/R/ti/p/%40wik0424w",
+      "qrImageUrl": "https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-archicad.jpg",
+      "description": "ติดตามอัปเดต เทคนิค BIM สำหรับ Archicad และสอบถามซัพพอร์ต"
+    },
+    {
+      "software": "GstarCAD",
+      "displayId": "lin.ee/3NI4TnP",
+      "url": "https://lin.ee/3NI4TnP",
+      "qrImageUrl": "https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-gstarcad.jpg",
+      "description": "ติดตามอัปเดต เทคนิค DWG / GstarCAD และสอบถามซัพพอร์ต"
+    },
+    {
+      "software": "IDEA StatiCa",
+      "displayId": "lin.ee/ZZikcYr",
+      "url": "https://lin.ee/ZZikcYr",
+      "qrImageUrl": "https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-ideastatica.jpg",
+      "description": "ติดตามอัปเดต จุดต่อโครงสร้าง IDEA StatiCa และสอบถามซัพพอร์ต"
+    },
+    {
+      "software": "Render Suite",
+      "displayId": "@shk1982p",
+      "url": "https://line.me/R/ti/p/%40shk1982p",
+      "qrImageUrl": "https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-render.jpg",
+      "description": "รวมอัปเดต Twinmotion, D5 Render, Lumion, Chaos และสอบถามซัพพอร์ต"
+    }
+  ],
+  "sitePages": [
+    {
+      "slug": "community",
+      "title": "คอมมูนิตี้และการติดต่อ",
+      "titleEn": "Community & Contact",
+      "url": "https://ci-3dteam.github.io/CI-Site-tool/community.html",
+      "summary": "LINE Official 5 ซอฟต์แวร์พร้อม QR Code, กลุ่ม BIM การช่าง, YouTube BIM การช่าง, บทความความรู้ BIM Tips และช่องทางติดต่อทีม CI-3D Support",
+      "resources": [
+        {
+          "title": "กลุ่ม BIM การช่าง (Facebook Group)",
+          "description": "กลุ่มผู้ใช้งาน BIM และซอฟต์แวร์ก่อสร้าง แลกเปลี่ยนความรู้และถาม-ตอบปัญหาการใช้งาน",
+          "url": "https://www.facebook.com/groups/265119234964633"
+        },
+        {
+          "title": "YouTube BIM การช่าง",
+          "description": "ช่อง YouTube รวบรวมวิดีโอสอนใช้งาน รีวิวฟีเจอร์ใหม่ และเทคนิค BIM/CAD",
+          "url": "https://www.youtube.com/@BIMinfo"
+        },
+        {
+          "title": "BIM Tips บทความความรู้ (Tips & Tricks)",
+          "description": "รวบรวมทิป เทคนิค เกร็ดความรู้ แนะนำการใช้งานซอฟต์แวร์ด้านการออกแบบ ให้ใช้งานได้เต็มประสิทธิภาพมากขึ้น",
+          "url": "https://www.applicadthai.com/articles/article-ci/"
+        },
+        {
+          "title": "ติดต่อทีมงาน CI-3D Support",
+          "description": "โทร 090-198-6308 (จ.–ศ. 08:30–17:30) · อีเมล support.ci3d@applicadthai.com",
+          "url": "https://ci-3dteam.github.io/CI-Site-tool/community.html#qna-forum"
+        }
+      ]
+    },
+    {
+      "slug": "learn",
+      "title": "สื่อการเรียนรู้ & คอร์สออนไลน์",
+      "titleEn": "Learn & Training",
+      "url": "https://ci-3dteam.github.io/CI-Site-tool/learn.html",
+      "summary": "ศูนย์รวมสื่อการเรียนรู้ วิดีโอสอนใช้งาน คอร์สออนไลน์ และตารางอบรมสัมมนาซอฟต์แวร์ BIM/CAD จาก AppliCAD",
+      "resources": [
+        {
+          "title": "AppliCAD Learning System (ALS)",
+          "description": "ระบบเรียนออนไลน์อย่างเป็นทางการของ AppliCAD",
+          "url": "https://als.applicadthai.com/login"
+        },
+        {
+          "title": "ตารางอบรม & สัมมนา (AppliCAD Events)",
+          "description": "ตารางกิจกรรม สัมมนา และเวิร์กชอปด้าน BIM/CAD และงานก่อสร้าง",
+          "url": "https://www.applicadthai.com/events/"
+        },
+        {
+          "title": "YouTube BIM การช่าง (@BIMKanchang)",
+          "description": "ช่องวิดีโอสอนใช้งานและอัปเดตเทคโนโลยี BIM",
+          "url": "https://www.youtube.com/@BIMKanchang"
+        },
+        {
+          "title": "Playlist วิดีโอสอนใช้งาน BIM/CAD",
+          "description": "รวมเพลย์ลิสต์วิดีโอสอนการใช้งานซอฟต์แวร์จากทีม CI-3D",
+          "url": "https://youtube.com/playlist?list=PLIZHnhpjFXiB_Gq_DzHcZaugPwPNnU8wi&si=8C8vd5OBC4uzgrxR"
+        }
+      ]
+    },
+    {
+      "slug": "learn-channels",
+      "title": "ช่องทางการเรียนรู้อย่างเป็นทางการ",
+      "titleEn": "Official Learning Channels",
+      "url": "https://ci-3dteam.github.io/CI-Site-tool/learn-channels.html",
+      "summary": "รวมช่องทางเรียนรู้หลักทั้งหมดของ AppliCAD CI-3D ทั้ง ALS, Events, YouTube และกลุ่ม BIM การช่าง",
+      "resources": []
+    },
+    {
+      "slug": "about",
+      "title": "ติดต่อฝ่ายบริการและสนับสนุนลูกค้า & Release Update",
+      "titleEn": "About Us, Support & Release Update",
+      "url": "https://ci-3dteam.github.io/CI-Site-tool/about.html",
+      "summary": "ช่องทางติดต่อทีม CI-3D Support (โทร 090-198-6308, support.ci3d@applicadthai.com), Support Ci 2D สำหรับ GstarCAD (02-744-9669, supportgstarcad@applicadthai.com), เว็บไซต์ AppliCAD และบันทึกการอัปเดตระบบ",
+      "resources": [
+        {
+          "title": "เว็บไซต์หลัก AppliCAD Public Company Limited",
+          "description": "ข้อมูลบริษัท บริการ และผลิตภัณฑ์ทั้งหมดของ AppliCAD",
+          "url": "https://www.applicadthai.com"
+        },
+        {
+          "title": "APP AI Chat (CI-3D Tools Helper)",
+          "description": "แชตผู้ช่วย AI สำหรับทีมขายและ Technical Support ของ CI-3D",
+          "url": "https://ai.applicad.app/chat/agent/229"
         }
       ]
     }

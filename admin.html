@@ -2755,7 +2755,7 @@
                             </div>
                             <div class="pub-key-cell">
                                 <span class="pub-key-label">ฐานข้อมูล AI พร้อมส่ง</span>
-                                <span class="pub-key-value" id="ghInfoTotals">13 สินค้า · 472 ลิงก์ · 145 คำถาม FAQ</span>
+                                <span class="pub-key-value" id="ghInfoTotals">13 สินค้า · 475 ลิงก์ · 145 คำถาม FAQ</span>
                             </div>
                             <div class="pub-key-cell">
                                 <span class="pub-key-label">Publish ล่าสุด</span>
@@ -5477,7 +5477,9 @@
                     linksAndResources: totalLinks,
                     faqs: totalFaqs
                 },
-                products: products
+                products: products,
+                lineOfficialAccounts: (baseKnowledge && Array.isArray(baseKnowledge.lineOfficialAccounts)) ? baseKnowledge.lineOfficialAccounts : [],
+                sitePages: (baseKnowledge && Array.isArray(baseKnowledge.sitePages)) ? baseKnowledge.sitePages : []
             };
         }
 
@@ -6232,6 +6234,33 @@
                     lines.push('');
                 }
             });
+            if (Array.isArray(payload.lineOfficialAccounts) && payload.lineOfficialAccounts.length) {
+                lines.push(`---`);
+                lines.push(`## Community & LINE Official Accounts (คอมมูนิตี้และการติดต่อ)`);
+                lines.push(`- Page: https://ci-3dteam.github.io/CI-Site-tool/community.html`);
+                lines.push('');
+                lines.push(`### LINE Official แยกตามซอฟต์แวร์ (${payload.lineOfficialAccounts.length} บัญชี)`);
+                payload.lineOfficialAccounts.forEach(oa => {
+                    lines.push(`- **${oa.software}** (\`${oa.displayId || ''}\`) — ${oa.description || ''} | Link: ${oa.url || ''}${oa.qrImageUrl ? ' | QR Image: ' + oa.qrImageUrl : ''}`);
+                });
+                lines.push('');
+            }
+            if (Array.isArray(payload.sitePages) && payload.sitePages.length) {
+                payload.sitePages.forEach(sp => {
+                    lines.push(`---`);
+                    lines.push(`## ${sp.title}${sp.titleEn ? ` (${sp.titleEn})` : ''}`);
+                    if (sp.url) lines.push(`- Page: ${sp.url}`);
+                    if (sp.summary) lines.push(`- Summary: ${sp.summary}`);
+                    if (Array.isArray(sp.resources) && sp.resources.length) {
+                        lines.push(`### Links & Resources`);
+                        sp.resources.forEach(r => {
+                            const desc = r.description ? ` — ${r.description}` : '';
+                            lines.push(`- ${r.title}${desc}${r.url ? ` (${r.url})` : ''}`);
+                        });
+                    }
+                    lines.push('');
+                });
+            }
             return lines.join('\n') + '\n';
         }
 
