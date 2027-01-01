@@ -2,7 +2,7 @@
   "site": "CI-3D TOOLS",
   "organization": "AppliCAD Public Company Limited (CI-3D Support)",
   "liveUrl": "https://ci-3dteam.github.io/CI-Site-tool/",
-  "updatedAt": "2026-12-31 10:48+07:00",
+  "updatedAt": "2027-01-02 02:11+07:00",
   "productCount": 13,
   "linkCount": 475,
   "faqCount": 145,
@@ -6168,6 +6168,14 @@
           "url": "https://ai.applicad.app/chat/agent/229"
         }
       ]
+    },
+    {
+      "slug": "roadmap-2027",
+      "title": "รายละเอียดดำเนินการปี 2027",
+      "titleEn": "2027 Action Checklist",
+      "url": "https://ci-3dteam.github.io/CI-Site-tool/roadmap-2027.html",
+      "summary": "เช็กลิสต์แผนงาน 67 รายการ: โปรแกรม 23 เอกสาร 24 คู่มือ 20 รายการ ชื่อรุ่นเป็นแผนรอยืนยัน ไม่ใช่ประกาศพร้อมใช้งาน สถานะทำแล้วเก็บเฉพาะเบราว์เซอร์ ส่งออกและนำเข้าไฟล์สำรองได้",
+      "resources": []
     }
   ]
 }

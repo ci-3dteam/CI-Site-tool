@@ -10,7 +10,7 @@ function renderNavbar(basePath) {
     const curPath = (window.location.pathname || '').toLowerCase();
     const isLearn = curPath.includes('learn.html') || curPath.includes('learn-channels.html');
     const isCommunity = curPath.includes('community.html');
-    const isAbout = curPath.includes('about.html');
+    const isAbout = curPath.includes('about.html') || curPath.includes('roadmap-2027.html');
     const isAdmin = curPath.includes('admin.html');
     const isProducts = !isLearn && !isCommunity && !isAbout && !isAdmin;
 
@@ -106,7 +106,8 @@ function renderNavbar(basePath) {
                     header: 'ข้อมูลองค์กร & ติดต่อ',
                     items: [
                         { label: 'ติดต่อฝ่ายบริการและสนับสนุนลูกค้า', href: `${basePath}about.html#contact`, badge: 'Contact' },
-                        { label: 'Release Update', href: `${basePath}about.html#updates` }
+                        { label: 'Release Update', href: `${basePath}about.html#updates` },
+                        { label: 'รายละเอียดดำเนินการปี 2027 / 2027 Action Checklist', href: `${basePath}roadmap-2027.html` }
                     ]
                 }
             ]

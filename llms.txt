@@ -37,3 +37,5 @@
 - [Learn & Training (สื่อการเรียนรู้ & คอร์สออนไลน์)](https://ci-3dteam.github.io/CI-Site-tool/learn.html): ศูนย์รวมสื่อการเรียนรู้ วิดีโอสอนใช้งาน คอร์สออนไลน์ ALS (https://als.applicadthai.com/login) และตารางอบรมสัมมนา (https://www.applicadthai.com/events/)
 - [Official Learning Channels (ช่องทางการเรียนรู้อย่างเป็นทางการ)](https://ci-3dteam.github.io/CI-Site-tool/learn-channels.html): รวมช่องทางเรียนรู้หลักทั้งหมดของ AppliCAD CI-3D
 - [About Us & Support (ติดต่อ & Release Update)](https://ci-3dteam.github.io/CI-Site-tool/about.html): ช่องทางติดต่อทีม CI-3D Support (โทร 090-198-6308, support.ci3d@applicadthai.com), Support Ci 2D สำหรับ GstarCAD (02-744-9669, supportgstarcad@applicadthai.com) และบันทึกการอัปเดตระบบ
+
+- [รายละเอียดดำเนินการปี 2027](https://ci-3dteam.github.io/CI-Site-tool/roadmap-2027.html): เช็กลิสต์แผนงาน 67 รายการ: โปรแกรม 23 เอกสาร 24 คู่มือ 20 รายการ ชื่อรุ่นเป็นแผนรอยืนยัน ไม่ใช่ประกาศพร้อมใช้งาน สถานะทำแล้วเก็บเฉพาะเบราว์เซอร์ ส่งออกและนำเข้าไฟล์สำรองได้
