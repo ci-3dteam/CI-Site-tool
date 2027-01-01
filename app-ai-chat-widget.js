@@ -1413,7 +1413,7 @@
         drawer.setAttribute('aria-label', 'APP AI');
         drawer.innerHTML = `
             <div class="ci3d-ai-top-controls">
-                <button type="button" id="ci3dAiZohoTopBtn" class="ci3d-ai-icon-btn ci3d-ai-zoho-top-btn" title="เปิดหน้าต่าง APP AI (Zoho)">↗</button>
+                <button type="button" id="ci3dAiZohoTopBtn" class="ci3d-ai-icon-btn ci3d-ai-zoho-top-btn" title="เปิดหน้าต่าง APP AI (Zoho)" style="font-size:11px;font-weight:600;">AI</button>
                 <button type="button" id="ci3dAiClearBtn" class="ci3d-ai-icon-btn" title="ล้างแชต">↺</button>
                 <button type="button" id="ci3dAiExpandBtn" class="ci3d-ai-icon-btn" title="ขยาย/ย่อหน้าต่าง">↔</button>
                 <button type="button" id="ci3dAiCloseBtn" class="ci3d-ai-icon-btn" title="ปิด">✕</button>
@@ -1581,14 +1581,14 @@
                             zohoBannerHtml = `
                                 <div class="ci3d-ai-zoho-banner">
                                     <span>${isEn ? 'Question copied — open APP AI (Zoho) to paste' : 'คัดลอกคำถามแล้ว กดเปิดหน้าต่าง APP AI (Zoho) เพื่อวาง'}</span>
-                                    <a class="ci3d-ai-zoho-banner-link" href="${esc(zh.url)}" target="_blank" rel="noopener">${isEn ? 'Open ↗' : 'เปิด ↗'}</a>
+                                    <a class="ci3d-ai-zoho-banner-link" href="${esc(zh.url)}" target="_blank" rel="noopener">${isEn ? 'Open' : 'เปิด'}</a>
                                 </div>
                             `;
                         } else {
                             zohoBannerHtml = `
                                 <div class="ci3d-ai-zoho-banner">
                                     <span>${isEn ? 'Opened APP AI (Zoho) & copied question — paste (Ctrl+V)' : 'เปิด APP AI (Zoho) และคัดลอกคำถามแล้ว · กดวาง (Ctrl+V)'}</span>
-                                    <button type="button" class="ci3d-ai-zoho-banner-link" data-zoho-open="chat">${isEn ? 'Focus ↗' : 'สลับจอ ↗'}</button>
+                                    <button type="button" class="ci3d-ai-zoho-banner-link" data-zoho-open="chat">${isEn ? 'Focus' : 'สลับจอ'}</button>
                                 </div>
                             `;
                         }
@@ -1604,7 +1604,7 @@
                                     <span>${esc(m.modelName || curModel.name)}</span>
                                     ${m.zohoHandoff ? `<button type="button" class="ci3d-ai-copy-btn" data-copy-q-idx="${idx}">${isEn ? 'Copy prompt' : 'คัดลอกคำถาม'}</button>` : ''}
                                     <button type="button" class="ci3d-ai-copy-btn" data-copy-idx="${idx}">${isEn ? 'Copy' : 'คัดลอก'}</button>
-                                    ${m.provider === 'app-ai' ? `<button type="button" class="ci3d-ai-copy-btn" data-zoho-open="chat">${isEn ? 'APP AI (Zoho) ↗' : 'เปิด APP AI (Zoho) ↗'}</button>` : ''}
+                                    ${m.provider === 'app-ai' ? `<button type="button" class="ci3d-ai-copy-btn" data-zoho-open="chat">${isEn ? 'APP AI (Zoho)' : 'เปิด APP AI (Zoho)'}</button>` : ''}
                                 </div>
                             `}
                         </div>

@@ -8,7 +8,7 @@
 (function () {
     'use strict';
 
-    const LIVE_KNOWLEDGE_API = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json';
+    const LIVE_KNOWLEDGE_API = 'https://ci-3dteam.github.io/CI-Site-tool/api/knowledge.json?v=20261231_v27';
     const API_CFG_KEY = 'ci3d_app_ai_config_v1';
 
     const LOGO_SVGS = {
@@ -587,7 +587,7 @@
             <div class="ai-empty-box" id="appAiSummaryText">
                 <div class="ai-empty-title">ยังไม่พบข้อมูล <strong>"${esc(query)}"</strong> บนหน้าเว็บ CI-3D</div>
                 <div class="ai-web-fallback-row">
-                    <a href="${esc(scoped.url)}" target="_blank" rel="noopener" class="ai-web-btn">ค้นหาเฉพาะเว็บทางการ (${esc(scoped.label)}) ↗</a>
+                    <a href="${esc(scoped.url)}" target="_blank" rel="noopener" class="ai-web-btn">ค้นหาเฉพาะเว็บทางการ (${esc(scoped.label)})</a>
                 </div>
             </div>
         `;

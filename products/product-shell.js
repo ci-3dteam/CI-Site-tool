@@ -567,7 +567,7 @@
             </div>
 
             <footer>
-                Copyright &copy; 2026 CI3D Support. All rights reserved.
+                Copyright &copy; 2027 CI3D Support. All rights reserved.
             </footer>
         `;
     }
@@ -1313,7 +1313,7 @@
                 </div>
                 <div class="compare-foot">
                     <span>${escapeHtml(det.compareRefLabel || '')}</span>
-                    <a href="${escapeHtml(det.compareRefUrl || CFG.officialUrl)}" target="_blank" rel="noopener">${escapeHtml(det.compareRefLinkText || (currentLang === 'en' ? 'View Official Site' : 'ดูข้อมูลทางการ'))} ↗</a>
+                    <a href="${escapeHtml(det.compareRefUrl || CFG.officialUrl)}" target="_blank" rel="noopener">${escapeHtml(det.compareRefLinkText || (currentLang === 'en' ? 'View Official Site' : 'ดูข้อมูลทางการ'))}</a>
                 </div>
             </div>
 

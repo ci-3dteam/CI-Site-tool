@@ -429,48 +429,48 @@
     <div id="navbar-placeholder"></div>
 
     <header class="page-header">
-        <h1>ติดต่อ &amp; Release Update</h1>
-        <p>ช่องทางติดต่อฝ่ายบริการ สนับสนุนลูกค้า และบันทึกการอัปเดตระบบ CI-3D TOOLS</p>
+        <h1 data-th="ติดต่อ &amp; Release Update" data-en="Contact &amp; Release Update">ติดต่อ &amp; Release Update</h1>
+        <p data-th="ช่องทางติดต่อฝ่ายบริการ สนับสนุนลูกค้า และบันทึกการอัปเดตระบบ CI-3D TOOLS" data-en="Customer service, technical support channels, and CI-3D TOOLS system release changelog">ช่องทางติดต่อฝ่ายบริการ สนับสนุนลูกค้า และบันทึกการอัปเดตระบบ CI-3D TOOLS</p>
     </header>
 
     <main class="content-container">
         <!-- Section: Contact & Support (Single-Column Stack, No Boxes, No Icons, No English Subheadings) -->
         <section class="section-block" id="contact">
             <div class="section-head">
-                <h2>ติดต่อฝ่ายบริการและสนับสนุนลูกค้า</h2>
+                <h2 data-th="ติดต่อฝ่ายบริการและสนับสนุนลูกค้า" data-en="Contact &amp; Customer Support">ติดต่อฝ่ายบริการและสนับสนุนลูกค้า</h2>
             </div>
             <div class="contact-stack">
                 <div class="contact-group">
-                    <h3>บริษัท แอพพลิแคด จำกัด (มหาชน)</h3>
+                    <h3 data-th="บริษัท แอพพลิแคด จำกัด (มหาชน)" data-en="AppliCAD Public Company Limited">บริษัท แอพพลิแคด จำกัด (มหาชน)</h3>
                     <ul class="info-rows">
                         <li>
-                            <span class="info-label">ที่อยู่</span>
-                            <span class="info-value">69 ซอยสุขุมวิท 68 ถนนสุขุมวิท แขวงบางนาเหนือ เขตบางนา กรุงเทพฯ 10260</span>
+                            <span class="info-label" data-th="ที่อยู่" data-en="Address">ที่อยู่</span>
+                            <span class="info-value" data-th="69 ซอยสุขุมวิท 68 ถนนสุขุมวิท แขวงบางนาเหนือ เขตบางนา กรุงเทพฯ 10260" data-en="69 Soi Sukhumvit 68, Sukhumvit Rd., Bangna Nuea, Bangna, Bangkok 10260">69 ซอยสุขุมวิท 68 ถนนสุขุมวิท แขวงบางนาเหนือ เขตบางนา กรุงเทพฯ 10260</span>
                         </li>
                         <li>
-                            <span class="info-label">โทรศัพท์</span>
+                            <span class="info-label" data-th="โทรศัพท์" data-en="Phone">โทรศัพท์</span>
                             <span class="info-value"><a href="tel:027449045">02-744-9045</a></span>
                         </li>
                         <li>
-                            <span class="info-label">เว็บไซต์</span>
+                            <span class="info-label" data-th="เว็บไซต์" data-en="Website">เว็บไซต์</span>
                             <span class="info-value"><a href="https://www.applicadthai.com" target="_blank" rel="noopener">www.applicadthai.com</a></span>
                         </li>
                     </ul>
                 </div>
                 <div class="contact-group">
-                    <h3>ศูนย์บริการฝ่ายขายและซัพพอร์ต CI-3D</h3>
+                    <h3 data-th="ศูนย์บริการฝ่ายขายและซัพพอร์ต CI-3D" data-en="CI-3D Sales &amp; Support Center">ศูนย์บริการฝ่ายขายและซัพพอร์ต CI-3D</h3>
                     <ul class="info-rows">
                         <li>
                             <span class="info-label">LINE Official</span>
                             <span class="info-value">@applicad-aec</span>
                         </li>
                         <li>
-                            <span class="info-label">อีเมล</span>
+                            <span class="info-label" data-th="อีเมล" data-en="Email">อีเมล</span>
                             <span class="info-value"><a href="mailto:support@applicadthai.com">support@applicadthai.com</a></span>
                         </li>
                         <li>
-                            <span class="info-label">เวลาทำการ</span>
-                            <span class="info-value">จันทร์ - ศุกร์ 08:30 - 17:30 น.</span>
+                            <span class="info-label" data-th="เวลาทำการ" data-en="Business Hours">เวลาทำการ</span>
+                            <span class="info-value" data-th="จันทร์ - ศุกร์ 08:30 - 17:30 น." data-en="Monday - Friday, 08:30 - 17:30 (ICT)">จันทร์ - ศุกร์ 08:30 - 17:30 น.</span>
                         </li>
                     </ul>
                 </div>
@@ -490,12 +490,12 @@
     </main>
 
     <footer>
-        Copyright &copy; 2026 CI3D Support. All rights reserved.
+        Copyright &copy; 2027 CI3D Support. All rights reserved.
     </footer>
 
     <script src="cms-overrides.js?v=20261216_v19"></script>
     <script src="ai-client.js?v=20261216_v19"></script>
-    <script src="navbar.js?v=20261231_v26"></script>
+    <script src="navbar.js?v=20270102_v27"></script>
     <script>
         renderNavbar('./');
 
@@ -974,6 +974,7 @@
                     ? 'is-system'
                     : (item.id === firstCoreId ? 'is-latest' : (item.phase === '1' ? 'is-v1' : ''));
 
+                const isEn = (document.documentElement.lang === 'en');
                 let detailHtml = '';
                 if (item.isSystem && item.systemMeta) {
                     const m = item.systemMeta;
@@ -981,11 +982,11 @@
                         <p class="release-detail-text"><strong>${escHtml(m.actionTh)}:</strong> ${escHtml(m.title)}</p>
                         ${m.desc ? `<p class="release-detail-text" style="margin-top:4px;">${escHtml(m.desc)}</p>` : ''}
                         <div class="release-detail-meta">
-                            <span><strong>สินค้า:</strong> ${escHtml(m.productName)}</span>
-                            <span><strong>หมวดหมู่:</strong> ${escHtml(m.tabTh)}${m.groupTitle ? ` · ${escHtml(m.groupTitle)}` : ''}</span>
-                            ${m.updatedAt ? `<span><strong>บันทึกเมื่อ:</strong> ${escHtml(m.updatedAt)}</span>` : ''}
+                            <span><strong>${isEn ? 'Product:' : 'สินค้า:'}</strong> ${escHtml(m.productName)}</span>
+                            <span><strong>${isEn ? 'Category:' : 'หมวดหมู่:'}</strong> ${escHtml(m.tabTh)}${m.groupTitle ? ` · ${escHtml(m.groupTitle)}` : ''}</span>
+                            ${m.updatedAt ? `<span><strong>${isEn ? 'Updated:' : 'บันทึกเมื่อ:'}</strong> ${escHtml(m.updatedAt)}</span>` : ''}
                         </div>
-                        ${m.link ? `<a class="release-detail-link" href="${escHtml(m.link)}">เปิดดูรายการนี้</a>` : ''}
+                        ${m.link ? `<a class="release-detail-link" href="${escHtml(m.link)}">${isEn ? 'Open item' : 'เปิดดูรายการนี้'}</a>` : ''}
                     `;
                 } else {
                     detailHtml = `<p class="release-detail-text">${escHtml(item.detail || item.summary)}</p>`;
@@ -998,7 +999,7 @@
                             <span class="release-summary" title="${escHtml(item.summary)}">${escHtml(item.summary)}</span>
                             <span class="release-meta">
                                 <span class="release-date">${escHtml(item.date)}</span>
-                                <button type="button" class="release-more-btn" aria-expanded="${isOpen ? 'true' : 'false'}" onclick="toggleReleaseDetail('${escHtml(item.id)}')">${isOpen ? 'ซ่อน' : 'ดูเพิ่มเติม'}</button>
+                                <button type="button" class="release-more-btn" aria-expanded="${isOpen ? 'true' : 'false'}" onclick="toggleReleaseDetail('${escHtml(item.id)}')">${isOpen ? (isEn ? 'Hide' : 'ซ่อน') : (isEn ? 'Show more' : 'ดูเพิ่มเติม')}</button>
                             </span>
                         </div>
                         <div class="release-detail">
@@ -1009,12 +1010,14 @@
             }).join('');
 
             if (pagEl) {
+                const isEn = (document.documentElement.lang === 'en');
+                pagEl.setAttribute('aria-label', isEn ? 'Release history pages' : 'หน้าประวัติการอัปเดต');
                 if (totalPages > 1) {
                     pagEl.style.display = 'flex';
                     let btns = '';
                     for (let p = 1; p <= totalPages; p++) {
                         const isActive = p === currentPage;
-                        btns += `<button type="button" class="release-page-btn${isActive ? ' active' : ''}" ${isActive ? 'aria-current="page"' : ''} aria-label="หน้า ${p}" onclick="goToReleasePage(${p})">${p}</button>`;
+                        btns += `<button type="button" class="release-page-btn${isActive ? ' active' : ''}" ${isActive ? 'aria-current="page"' : ''} aria-label="${isEn ? 'Page' : 'หน้า'} ${p}" onclick="goToReleasePage(${p})">${p}</button>`;
                     }
                     pagEl.innerHTML = btns;
                 } else {
@@ -1028,6 +1031,7 @@
             if (e.key === OVERRIDES_KEY) renderReleaseList();
         });
 
+        window.renderReleaseList = renderReleaseList;
         renderReleaseList();
     </script>
 
@@ -1036,13 +1040,23 @@
             function applyAboutLang(lang) {
                 const l = String(lang || localStorage.getItem('ci3d_lang') || 'th').toLowerCase() === 'en' ? 'en' : 'th';
                 document.documentElement.lang = l;
-                const contactH = document.querySelector('#contact h2, .section-head h2');
-                if (contactH && /ติดต่อฝ่ายบริการ|Contact Support/.test(contactH.textContent)) {
-                    contactH.textContent = l === 'en' ? 'Contact Support' : 'ติดต่อฝ่ายบริการและสนับสนุนลูกค้า';
+                document.title = l === 'en'
+                    ? 'Contact & Customer Support & Release Update — CI-3D TOOLS'
+                    : 'ติดต่อฝ่ายบริการและสนับสนุนลูกค้า & Release Update — CI-3D TOOLS';
+                document.querySelectorAll('[data-th][data-en]').forEach(el => {
+                    const text = el.getAttribute(l === 'en' ? 'data-en' : 'data-th');
+                    if (text !== null) el.textContent = text;
+                });
+                if (typeof window.renderReleaseList === 'function') {
+                    window.renderReleaseList();
                 }
             }
             window.setLanguage = applyAboutLang;
             window.addEventListener('ci3d:langchange', e => applyAboutLang(e && e.detail && e.detail.lang));
+            window.addEventListener('ci3d-lang-change', e => applyAboutLang(e && e.detail && e.detail.lang));
+            window.addEventListener('storage', e => {
+                if (e.key === 'ci3d_lang') applyAboutLang(e.newValue);
+            });
             applyAboutLang();
         })();
     </script>

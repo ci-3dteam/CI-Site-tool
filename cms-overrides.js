@@ -1290,7 +1290,7 @@ window.CI3D_ADMIN_OVERRIDES = {
       "tabLabel": "การ์ดหน้าแรก",
       "tabEn": "Home Page",
       "title": "8Baht Tools",
-      "desc": "เว็บไซน์ข้อมูล สำหรับสินค้า 8 บาท",
+      "desc": "เว็บไซต์ข้อมูล สำหรับสินค้า 8 บาท",
       "url": "https://8bahtapp.github.io/th/",
       "groupTitle": "",
       "action": "เพิ่มใหม่",
@@ -1490,7 +1490,7 @@ window.CI3D_ADMIN_OVERRIDES = {
       "title": "8Baht Tools",
       "link": "https://8bahtapp.github.io/th/",
       "img": "https://i.postimg.cc/2yHRG9Yy/8.jpg",
-      "desc": "เว็บไซน์ข้อมูล สำหรับสินค้า 8 บาท",
+      "desc": "เว็บไซต์ข้อมูล สำหรับสินค้า 8 บาท",
       "isCustomIcon": false
     }
   ]
