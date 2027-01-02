@@ -107,7 +107,7 @@ function renderNavbar(basePath) {
                     items: [
                         { label: 'ติดต่อฝ่ายบริการและสนับสนุนลูกค้า', href: `${basePath}about.html#contact`, badge: 'Contact' },
                         { label: 'Release Update', href: `${basePath}about.html#updates` },
-                        { label: 'รายละเอียดดำเนินการปี 2027 / 2027 Action Checklist', href: `${basePath}roadmap-2027.html` }
+                        { label: 'แผนดำเนินการปี 2027', href: `${basePath}roadmap-2027.html` }
                     ]
                 }
             ]
