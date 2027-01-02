@@ -1,4 +1,4 @@
-// CI-3D TOOLS — Permanent Admin Overrides (Published 2026-12-23 16:10+07:00)
+// CI-3D TOOLS — Permanent Admin Overrides (Published 2027-01-02 23:18+07:00)
 window.CI3D_ADMIN_OVERRIDES = {
   "products": {
     "archicad": {
@@ -1160,11 +1160,202 @@ window.CI3D_ADMIN_OVERRIDES = {
               ]
             }
           ]
+        },
+        "sales": {
+          "groups": [
+            {
+              "id": "pitch",
+              "color": "blue",
+              "tabLabel": "Slide & Brochure",
+              "title": "Slide & Brochure Prota",
+              "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "PROTA Brochure 2027 (Official PDF)",
+                  "desc": "โบรชัวร์ ProtaStructure Suite 2027 ฉบับทางการล่าสุดจาก Prota Software",
+                  "btnLabel": "เปิด PDF 2027",
+                  "btnPrimary": true,
+                  "url": "https://protasoftware.com/wp-content/uploads/brochure/ProtaStructure_Brochure_2027.pdf"
+                },
+                {
+                  "logoType": "ppt",
+                  "title": "Slide นำเสนอ ProtaStructure",
+                  "desc": "ชุด Slide นำเสนอลูกค้าและจุดเด่นผลิตภัณฑ์",
+                  "btnLabel": "เปิด Slide",
+                  "url": "https://app-service.synology.me:8080/sharing/VflQrV8iQ"
+                },
+                {
+                  "logoType": "ppt",
+                  "title": "เอกสาร Seminar 2025",
+                  "desc": "Slide และเอกสารประกอบงานสัมมนาปี 2025",
+                  "btnLabel": "เปิดเอกสาร",
+                  "url": "https://app-service.synology.me:8080/sharing/LBC7suIut"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "PROTA Brochure 2025 (ชุดที่ 1)",
+                  "desc": "Brochure แนะนำโซลูชันโครงสร้างชุดหลัก",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/tIHYYXce7"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "PROTA Brochure 2025 (ชุดที่ 2)",
+                  "desc": "Brochure รายละเอียดผลิตภัณฑ์เพิ่มเติม",
+                  "btnLabel": "เปิด PDF",
+                  "url": "https://app-service.synology.me:8080/sharing/Yc7HhVpVl"
+                },
+                {
+                  "logoType": "web",
+                  "title": "System Spec ProtaStructure",
+                  "desc": "System Spec ที่แนะนำสำหรับโมเดลขนาดใหญ่",
+                  "btnLabel": "ดู Spec",
+                  "url": "https://support.protasoftware.com/portal/en/kb/articles/hardware-system-requirements-for-protastructure-suite#Recommended_Hardware__System_Requirements_for_ProtaStructure_Suite_for_better_performance_of_large_models"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "color": "green",
+              "tabLabel": "Compare & Training",
+              "title": "Compare รุ่น & Training",
+              "items": [
+                {
+                  "logoType": "pdf",
+                  "title": "ProtaStructure 2027 เทียบคู่แข่งโครงสร้าง (PDF)",
+                  "desc": "เทียบ ETABS, midas Gen, Tekla, STAAD.Pro และ Robot (4 หน้า)",
+                  "btnLabel": "เปิด PDF เทียบคู่แข่ง",
+                  "btnPrimary": true,
+                  "url": "docs/ProtaStructure_2027_Competitor_Comparison.pdf"
+                },
+                {
+                  "logoType": "web",
+                  "title": "PROTA Compare Table",
+                  "desc": "ตาราง Compare รุ่นบน Official Site",
+                  "btnLabel": "Official Site",
+                  "url": "https://protasoftware.com/products/product-comparison-table/"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "ProtaStructure Suite 2027 What's New (Official PDF)",
+                  "desc": "เอกสารสรุปฟีเจอร์ใหม่ 2027 ฉบับทางการ (72 หน้า: CFS, 4x Analysis, มยผ. 1302-61)",
+                  "btnLabel": "เปิด PDF 2027",
+                  "btnPrimary": true,
+                  "url": "https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure-Suite-2027_Whats_New.pdf"
+                },
+                {
+                  "logoType": "pdf",
+                  "title": "ProtaStructure 2027 Version Comparison (Official PDF)",
+                  "desc": "ตารางเปรียบเทียบฟีเจอร์แต่ละรุ่น 2019–2027 ฉบับทางการจาก Prota Software",
+                  "btnLabel": "เปิด PDF 2027",
+                  "btnPrimary": true,
+                  "url": "https://protasoftware.com/wp-content/uploads/2026/06/ProtaStructure_2027_Version_Comparison.pdf"
+                },
+                {
+                  "title": "ProtaStructure 2026 Comparison",
+                  "desc": "เวอร์ชัน 2026",
+                  "url": "https://app-service.synology.me:8080/sharing/P4iPnZmNj",
+                  "logoType": "excel",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "ProtaStructure 2025 Comparison",
+                  "desc": "เวอร์ชัน 2025",
+                  "url": "https://app-service.synology.me:8080/sharing/pj5C74cef",
+                  "logoType": "excel",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "ProtaStructure 2024 Comparison",
+                  "desc": "เวอร์ชัน 2024",
+                  "url": "https://app-service.synology.me:8080/sharing/7tlmaV4Il",
+                  "btnLabel": "ดาวน์โหลด",
+                  "logoType": "pdf"
+                },
+                {
+                  "title": "ProtaStructure Suite 2026 What's New",
+                  "desc": "เวอร์ชัน 2026",
+                  "url": "https://app-service.synology.me:8080/sharing/9YaT8IOfv",
+                  "logoType": "pdf",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "ProtaStructure Suite 2025 What's New",
+                  "desc": "เวอร์ชัน 2025",
+                  "url": "https://app-service.synology.me:8080/sharing/BhgDyV9dz",
+                  "logoType": "pdf",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "title": "ProtaStructure Suite 2024 What's New",
+                  "desc": "เวอร์ชัน 2024 (Synology)",
+                  "url": "https://app-service.synology.me:8080/sharing/ioXgK5bkb",
+                  "logoType": "pdf",
+                  "btnLabel": "ดาวน์โหลด"
+                },
+                {
+                  "logoType": "word",
+                  "title": "ProtaStructure Training",
+                  "desc": "Course Outline สำหรับลูกค้าและทีมวิศวกร",
+                  "url": "https://workdrive.zoho.com/folder/u03w6dc7593b3e00b49ee8fbc57c8f6dff4bc",
+                  "btnLabel": "Zoho Drive"
+                }
+              ]
+            },
+            {
+              "id": "gallery",
+              "color": "slate",
+              "tabLabel": "อื่นๆ",
+              "title": "อื่นๆ (ผลงาน & Official Site)",
+              "items": [
+                {
+                  "logoType": "web",
+                  "title": "สรุปฟีเจอร์ใหม่ ProtaStructure 2027 (Official Blog)",
+                  "desc": "บทความทางการสรุปความสามารถใหม่ทั้งหมดของ ProtaStructure Suite 2027",
+                  "btnLabel": "อ่านบทความ",
+                  "url": "https://protasoftware.com/community/blog/prota-structure-suite-2027-new-features/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "Prota Projects Gallery",
+                  "desc": "คลังผลงานอาคารและโครงสร้างอ้างอิงทั่วโลก",
+                  "btnLabel": "ดูคลังผลงาน",
+                  "url": "https://protasoftware.com/community/projects-gallery/"
+                },
+                {
+                  "logoType": "web",
+                  "title": "หน้าผลิตภัณฑ์ ProtaStructure",
+                  "desc": "ข้อมูลความสามารถหลักบน Official Site",
+                  "btnLabel": "Official Site",
+                  "url": "https://protasoftware.com/products/protastructure/"
+                }
+              ]
+            }
+          ]
         }
       }
     }
   },
   "recentUpdates": [
+    {
+      "id": "prota:sales:1798906697705",
+      "slug": "prota",
+      "productName": "ProtaStructure",
+      "logo": "images/Product logo/PROTA.png",
+      "tab": "sales",
+      "tabLabel": "เอกสารฝ่ายขาย",
+      "tabEn": "Sales Docs",
+      "title": "ProtaStructure 2024 Comparison",
+      "desc": "เวอร์ชัน 2024",
+      "url": "https://app-service.synology.me:8080/sharing/7tlmaV4Il",
+      "groupTitle": "Compare รุ่น & Training",
+      "action": "อัปเดต",
+      "actionEn": "Updated",
+      "dateEn": "2 Jan 2027",
+      "isoDate": "2027-01-02T16:18:17.705Z",
+      "updatedAt": "2027-01-02 23:18+07:00",
+      "link": "products/prota.html#tab-sales"
+    },
     {
       "id": "prota:docs:1798017031156",
       "slug": "prota",
@@ -1221,28 +1412,28 @@ window.CI3D_ADMIN_OVERRIDES = {
       "isoDate": "2026-12-21T03:06:47.586Z",
       "updatedAt": "2026-12-21 10:06+07:00",
       "link": "products/gstarcad.html#tab-install"
-    },
-    {
-      "id": "gstarcad:faq:1797502607395",
-      "slug": "gstarcad",
-      "productName": "GstarCAD",
-      "logo": "images/Product logo/GSTARCAD.png",
-      "tab": "faq",
-      "tabLabel": "คำถามที่พบบ่อย",
-      "tabEn": "FAQ",
-      "title": "xczxc",
-      "desc": "zxczxc",
-      "url": "",
-      "groupTitle": "",
-      "action": "เพิ่มใหม่",
-      "actionEn": "Added",
-      "dateEn": "17 Dec 2026",
-      "isoDate": "2026-12-17T10:16:47.395Z",
-      "updatedAt": "2026-12-17 17:16+07:00",
-      "link": "products/gstarcad.html#tab-faq"
     }
   ],
   "releaseHistory": [
+    {
+      "id": "prota:sales:1798906697705",
+      "slug": "prota",
+      "productName": "ProtaStructure",
+      "logo": "images/Product logo/PROTA.png",
+      "tab": "sales",
+      "tabLabel": "เอกสารฝ่ายขาย",
+      "tabEn": "Sales Docs",
+      "title": "ProtaStructure 2024 Comparison",
+      "desc": "เวอร์ชัน 2024",
+      "url": "https://app-service.synology.me:8080/sharing/7tlmaV4Il",
+      "groupTitle": "Compare รุ่น & Training",
+      "action": "อัปเดต",
+      "actionEn": "Updated",
+      "dateEn": "2 Jan 2027",
+      "isoDate": "2027-01-02T16:18:17.705Z",
+      "updatedAt": "2027-01-02 23:18+07:00",
+      "link": "products/prota.html#tab-sales"
+    },
     {
       "id": "prota:docs:1798017031156",
       "slug": "prota",

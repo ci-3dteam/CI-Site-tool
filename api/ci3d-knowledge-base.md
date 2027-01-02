@@ -1,8 +1,8 @@
 # CI-3D TOOLS — Knowledge Base
 Organization: AppliCAD Public Company Limited (CI-3D Support)
 Live URL: https://ci-3dteam.github.io/CI-Site-tool/
-Updated: 2027-01-02 02:11+07:00
-Totals: 13 Products · 475 Links & Resources · 145 FAQs · 5 LINE Official Accounts · 5 Portal Pages
+Updated: 2027-01-02 23:18+07:00
+Totals: 13 Products · 475 Links & Resources · 145 FAQs
 
 ---
 ## 1. Archicad (เวอร์ชันล่าสุด 30)
@@ -1372,7 +1372,6 @@ https://www.teamviewer.com/
 ---
 ## Community & LINE Official Accounts (คอมมูนิตี้และการติดต่อ)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/community.html
-- Summary: รวม LINE Official 5 ซอฟต์แวร์พร้อม QR Code, กลุ่ม BIM การช่าง, YouTube BIM การช่าง, บทความความรู้ BIM Tips และช่องทางติดต่อทีม CI-3D Support
 
 ### LINE Official แยกตามซอฟต์แวร์ (5 บัญชี)
 - **ProtaStructure** (`lin.ee/KeR1p75`) — ติดตามอัปเดต เทคนิคโครงสร้าง ProtaStructure และสอบถามซัพพอร์ต | Link: https://lin.ee/KeR1p75 | QR Image: https://ci-3dteam.github.io/CI-Site-tool/images/line-qr/qr-protastructure.jpg
@@ -1414,8 +1413,8 @@ https://www.teamviewer.com/
 - เว็บไซต์หลัก AppliCAD Public Company Limited — ข้อมูลบริษัท บริการ และผลิตภัณฑ์ทั้งหมดของ AppliCAD (https://www.applicadthai.com)
 - APP AI Chat (CI-3D Tools Helper) — แชตผู้ช่วย AI สำหรับทีมขายและ Technical Support ของ CI-3D (https://ai.applicad.app/chat/agent/229)
 
-
-
-## รายละเอียดดำเนินการปี 2027
+---
+## รายละเอียดดำเนินการปี 2027 (2027 Action Checklist)
 - Page: https://ci-3dteam.github.io/CI-Site-tool/roadmap-2027.html
-- เช็กลิสต์แผนงาน 67 รายการ: โปรแกรม 23 เอกสาร 24 คู่มือ 20 รายการ ชื่อรุ่นเป็นแผนรอยืนยัน ไม่ใช่ประกาศพร้อมใช้งาน สถานะทำแล้วเก็บเฉพาะเบราว์เซอร์ ส่งออกและนำเข้าไฟล์สำรองได้
+- Summary: เช็กลิสต์แผนงาน 67 รายการ: โปรแกรม 23 เอกสาร 24 คู่มือ 20 รายการ ชื่อรุ่นเป็นแผนรอยืนยัน ไม่ใช่ประกาศพร้อมใช้งาน สถานะทำแล้วเก็บเฉพาะเบราว์เซอร์ ส่งออกและนำเข้าไฟล์สำรองได้
+
