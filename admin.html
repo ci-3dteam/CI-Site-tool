@@ -114,12 +114,55 @@
         }
 
         .brand-pill {
-            font-size: 10.5px;
-            font-weight: 500;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.35px;
             padding: 2px 8px;
             border-radius: 999px;
             background: var(--accent-soft);
             color: var(--accent);
+            white-space: nowrap;
+        }
+        .brand-pill.role-editor,
+        .topbar-role-badge.role-editor {
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.28);
+        }
+        [data-theme="dark"] .brand-pill.role-editor,
+        [data-theme="dark"] .topbar-role-badge.role-editor {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border-color: rgba(52, 211, 153, 0.35);
+        }
+        .brand-pill.role-admin,
+        .topbar-role-badge.role-admin {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+        }
+        .topbar-role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 28px;
+            padding: 0 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        @media (max-width: 640px) {
+            .topbar-role-badge { display: none; }
+        }
+        body.role-editor .admin-only-item,
+        body.role-editor #view-home-cards,
+        body.role-editor #view-backup,
+        body.role-editor #ghConfigModal,
+        body.role-editor #appAiAdminModal {
+            display: none !important;
         }
 
         .sidebar-scroll {
@@ -2235,7 +2278,7 @@
                     <span class="c1-rule" aria-hidden="true"></span>
                     <span class="c1-sub">TOOLS</span>
                 </a>
-                <span class="brand-pill">ADMIN</span>
+                <span class="brand-pill role-admin" id="sidebarRoleBadge">SYSTEM ADMIN</span>
             </div>
             <button type="button" class="icon-btn sidebar-close-btn" onclick="closeMobileDrawer()" aria-label="ปิดเมนู">
                 <i data-lucide="x" style="width:16px;height:16px;"></i>
@@ -2250,7 +2293,7 @@
 
             <div class="menu-label">เครื่องมือและระบบ</div>
             <ul class="admin-menu">
-                <li>
+                <li class="admin-only-item" id="navHomeCardsItem">
                     <a id="navHomeCards" onclick="switchView('home-cards')">
                         <span class="menu-left"><i data-lucide="layout-grid"></i><span>การ์ดหน้าแรก (Home)</span></span>
                     </a>
@@ -2261,13 +2304,13 @@
                         <span class="sidebar-cnt" style="background:var(--accent-soft);color:var(--accent);">STUDIO</span>
                     </a>
                 </li>
-                <li>
+                <li class="admin-only-item" id="navGeminiApiItem">
                     <a id="navGeminiApi" onclick="openAppAiAdminModal()">
                         <span class="menu-left"><i data-lucide="key-round"></i><span>ตั้งค่า AI & API</span></span>
                         <span class="sidebar-cnt" id="sidebarGeminiBadge" style="background:rgba(245,158,11,0.14);color:#b45309;">ยังไม่ตั้ง</span>
                     </a>
                 </li>
-                <li>
+                <li class="admin-only-item" id="navBackupItem">
                     <a id="navBackup" onclick="switchView('backup')">
                         <span class="menu-left"><i data-lucide="cloud-upload"></i><span>สถานะและตั้งค่า GitHub</span></span>
                         <span class="sidebar-cnt" id="sidebarPublishBadge" style="background:rgba(16,185,129,0.14);color:#059669;">LIVE</span>
@@ -2325,6 +2368,8 @@
                         </svg>
                         <span class="lang-toggle-code" id="adminLangCode">TH</span>
                     </button>
+
+                    <span class="topbar-role-badge role-admin" id="topbarRoleBadge" title="ระดับสิทธิ์ผู้ดูแลระบบ">SYSTEM ADMIN</span>
 
                     <button type="button" id="btnHeaderPublish" aria-label="Publish ขึ้นเว็บและอัปเดตฐานความรู้ AI" class="btn btn-publish btn-sm" onclick="handlePublishClick()" title="Publish ข้อมูลขึ้นเว็บออนไลน์และอัปเดต APP AI">
                         <span class="pub-dot" id="headerPublishDot"></span>
@@ -3421,6 +3466,10 @@
         }
 
         function switchView(v, opts = {}) {
+            if ((v === 'home-cards' || v === 'backup') && !isSystemAdmin()) {
+                showToast('สิทธิ์ Product Admin ไม่สามารถเข้าถึงการตั้งค่าระบบได้', 'error');
+                return;
+            }
             if (!discardDetailDraft()) return;
             state.view = v;
             closeMobileDrawer();
@@ -4969,6 +5018,7 @@
         }
 
         function renderHomeCardsList() {
+            if (!isSystemAdmin()) return;
             const list = getLiveHomeCards();
             document.getElementById('homeCardsList').innerHTML = list.map((c, i) => `
                 <div class="admin-row">
@@ -5015,6 +5065,7 @@
         }
 
         function saveHomeCard() {
+            if (!isSystemAdmin()) { showToast('สิทธิ์ Product Admin ไม่สามารถแก้ไขการ์ดหน้าแรกได้', 'error'); return; }
             const title = document.getElementById('hTitle').value.trim();
             const link = document.getElementById('hLink').value.trim();
             const img = document.getElementById('hImg').value.trim();
@@ -5070,6 +5121,7 @@
         }
 
         function exportBackupJson() {
+            if (!isSystemAdmin()) { showToast('สิทธิ์ Product Admin ไม่สามารถสำรองการตั้งค่าระบบได้', 'error'); return; }
             const blob = new Blob([JSON.stringify(state.overrides, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
@@ -5079,6 +5131,7 @@
         }
 
         function importBackupJson(e) {
+            if (!isSystemAdmin()) { showToast('สิทธิ์ Product Admin ไม่สามารถนำเข้าไฟล์ตั้งค่าระบบได้', 'error'); return; }
             const file = e.target.files && e.target.files[0];
             if (!file) return;
             const r = new FileReader();
@@ -5159,13 +5212,18 @@
         }
         function saveTeamSession(data) {
             if (!data?.token) return;
+            const role = (data.role === 'admin' || data.role === 'editor') ? data.role : getStoredAdminRole();
             sessionStorage.setItem(TEAM_SESSION_KEY, JSON.stringify({
                 token: data.token,
+                role: role || 'editor',
                 expiresAt: data.expiresAt || (Date.now() + 12 * 60 * 60 * 1000),
                 publishConfigured: Boolean(data.publishConfigured),
                 repo: data.repo || 'ci-3dteam/CI-Site-tool',
                 branch: data.branch || 'main'
             }));
+            if (data.role === 'admin' || data.role === 'editor') {
+                setStoredAdminRole(data.role);
+            }
         }
         function clearTeamSession() {
             sessionStorage.removeItem(TEAM_SESSION_KEY);
@@ -5709,6 +5767,7 @@
         }
 
         function openAppAiAdminModal(initialTab) {
+            if (!isSystemAdmin()) { showToast('สิทธิ์ Product Admin ไม่สามารถเข้าถึงการตั้งค่า AI & API ได้', 'error'); return; }
             if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
             const st = getCurrentGeminiAdminState();
             const defModelEl = document.getElementById('adminDefaultAiModel');
@@ -5827,6 +5886,7 @@
         }
 
         function openGhConfigModal() {
+            if (!isSystemAdmin()) { showToast('สิทธิ์ Product Admin ไม่สามารถเข้าถึงการตั้งค่า GitHub ได้', 'error'); return; }
             renderPublishPanel();
             document.getElementById('ghConfigModal')?.classList.add('open');
             window.lucide?.createIcons();
@@ -5851,8 +5911,12 @@
                     adminLogout();
                     return;
                 }
-                openGhConfigModal();
-                showToast('ระบบ Team Publish ยังไม่พร้อมใช้งาน (รอตั้งค่า GITHUB_TOKEN บน Cloudflare) หรือใส่ Token ส่วนตัวแทนได้ค่ะ', 'error');
+                if (isSystemAdmin()) {
+                    openGhConfigModal();
+                    showToast('ระบบ Team Publish ยังไม่พร้อมใช้งาน (รอตั้งค่า GITHUB_TOKEN บน Cloudflare) หรือใส่ Token ส่วนตัวแทนได้ค่ะ', 'error');
+                } else {
+                    showToast('ระบบ Team Publish ยังไม่พร้อมใช้งาน กรุณาติดต่อ System Admin', 'error');
+                }
                 return;
             }
             return publishToGitHub(cfg);
@@ -6099,6 +6163,10 @@
         }
 
         async function syncFromGitHub(previous=false) {
+            if (previous && !isSystemAdmin()) {
+                showToast('สิทธิ์ Product Admin ไม่สามารถกู้คืนเวอร์ชันก่อนหน้าได้', 'error');
+                return;
+            }
             if(publishing) return;
             const cfg=loadGhCfg();
             if(!isPublisherReady(cfg)) {
@@ -6291,11 +6359,98 @@
         }
 
         // ============================================================
-        // AUTH GATE (Matches navbar.js 100%)
+        // AUTH GATE — Two-Tier RBAC (Matches navbar.js 100%)
         // ============================================================
         const ADMIN_AUTH_KEY = 'ci3d_admin_auth_v1';
-        const ADMIN_SHA256 = '221c3e40d5ef4b71b25f96d8fb2954269dbea4ce9cb008bae60ff462e7ca53c4';
-        const ADMIN_FNV = '4ac59407';
+        const ADMIN_ROLE_KEY = 'ci3d_admin_role_v1';
+        const ADMIN_SHA256 = '2a9ae45cf52934deb26f6d11375a61ba5fd159749b257e71fc8ff2e81399ebd5';
+        const ADMIN_FNV = '29ea0aa2';
+        const EDITOR_SHA256 = '221c3e40d5ef4b71b25f96d8fb2954269dbea4ce9cb008bae60ff462e7ca53c4';
+        const EDITOR_FNV = '4ac59407';
+
+        let currentAdminRole = null;
+
+        function isSystemAdmin() {
+            return currentAdminRole === 'admin';
+        }
+
+        function getStoredAdminRole() {
+            const authHash = sessionStorage.getItem(ADMIN_AUTH_KEY);
+            const teamRole = loadTeamSession()?.role;
+            if (authHash === ADMIN_SHA256) {
+                return teamRole === 'editor' ? 'editor' : 'admin';
+            }
+            if (authHash === EDITOR_SHA256) {
+                return 'editor';
+            }
+            return null;
+        }
+
+        function setStoredAdminRole(role) {
+            const normalized = role === 'admin' ? 'admin' : 'editor';
+            currentAdminRole = normalized;
+            sessionStorage.setItem(ADMIN_ROLE_KEY, normalized);
+            sessionStorage.setItem(ADMIN_AUTH_KEY, normalized === 'admin' ? ADMIN_SHA256 : EDITOR_SHA256);
+            if (__adminBooted) applyRolePermissions(normalized);
+        }
+
+        function applyRolePermissions(role) {
+            const normalized = role === 'admin' ? 'admin' : 'editor';
+            currentAdminRole = normalized;
+            const isAdmin = normalized === 'admin';
+            document.body.classList.toggle('role-admin', isAdmin);
+            document.body.classList.toggle('role-editor', !isAdmin);
+
+            const label = isAdmin ? 'SYSTEM ADMIN' : 'PRODUCT ADMIN';
+            const titleText = isAdmin
+                ? 'ระดับ 1: แอดมินดูแลระบบ (เข้าถึงได้ทุกส่วน)'
+                : 'ระดับ 2: แอดมินสินค้า (จัดการสินค้า, Logo Studio และ Publish)';
+
+            const sidebarBadge = document.getElementById('sidebarRoleBadge');
+            if (sidebarBadge) {
+                sidebarBadge.textContent = label;
+                sidebarBadge.title = titleText;
+                sidebarBadge.classList.toggle('role-admin', isAdmin);
+                sidebarBadge.classList.toggle('role-editor', !isAdmin);
+            }
+            const topbarBadge = document.getElementById('topbarRoleBadge');
+            if (topbarBadge) {
+                topbarBadge.textContent = label;
+                topbarBadge.title = titleText;
+                topbarBadge.classList.toggle('role-admin', isAdmin);
+                topbarBadge.classList.toggle('role-editor', !isAdmin);
+            }
+
+            ['navHomeCardsItem', 'navGeminiApiItem', 'navBackupItem'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.hidden = !isAdmin;
+            });
+
+            if (!isAdmin) {
+                document.getElementById('ghConfigModal')?.classList.remove('open');
+                document.getElementById('appAiAdminModal')?.classList.remove('open');
+                if (state.view === 'home-cards' || state.view === 'backup') {
+                    switchView('product');
+                }
+            }
+        }
+
+        function handleAdminHashRoute() {
+            if (!__adminBooted) return;
+            if (window.location.hash === '#gemini-api' || window.location.hash === '#ai-settings') {
+                if (!isSystemAdmin()) {
+                    try {
+                        history.replaceState(null, '', window.location.pathname + window.location.search);
+                    } catch {}
+                    showToast('สิทธิ์ Product Admin ไม่สามารถเข้าถึงการตั้งค่า AI & API ได้', 'error');
+                    return;
+                }
+                const tab = window.location.hash === '#gemini-api' ? 'gemini' : 'app-ai';
+                setTimeout(() => openAppAiAdminModal(tab), 120);
+            }
+        }
+
+        window.addEventListener('hashchange', handleAdminHashRoute);
 
         async function verifyAdminPass(raw) {
             const salted = 'ci3d-admin-v1:' + String(raw || '').trim();
@@ -6303,20 +6458,27 @@
                 try {
                     const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
                     const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-                    return hex === ADMIN_SHA256;
+                    if (hex === ADMIN_SHA256) return 'admin';
+                    if (hex === EDITOR_SHA256) return 'editor';
+                    return null;
                 } catch (e) {}
             }
             let h = 2166136261;
             const bytes = new TextEncoder().encode(salted);
             for (let i = 0; i < bytes.length; i++) h = Math.imul(h ^ bytes[i], 16777619) >>> 0;
-            return h.toString(16).padStart(8, '0') === ADMIN_FNV;
+            const fnvHex = h.toString(16).padStart(8, '0');
+            if (fnvHex === ADMIN_FNV) return 'admin';
+            if (fnvHex === EDITOR_FNV) return 'editor';
+            return null;
         }
 
         let __adminBooted = false;
-        function bootAdminWorkspace(live) {
+        function bootAdminWorkspace(live, role) {
             if (__adminBooted) return;
             loadOverrides(live);
             __adminBooted = true;
+            const resolvedRole = role || getStoredAdminRole() || 'editor';
+            applyRolePermissions(resolvedRole);
             document.body.classList.remove('admin-locked');
             const params = new URLSearchParams(window.location.search);
             const reqProd = (params.get('product') || '').toLowerCase();
@@ -6326,12 +6488,9 @@
             renderSidebar();
             renderProductWorkspace();
             updatePublishIndicators();
-            updateGeminiApiBadge();
+            if (isSystemAdmin()) updateGeminiApiBadge();
             window.lucide?.createIcons();
-            if (window.location.hash === '#gemini-api' || window.location.hash === '#ai-settings') {
-                const tab = window.location.hash === '#gemini-api' ? 'gemini' : 'app-ai';
-                setTimeout(() => openAppAiAdminModal(tab), 120);
-            }
+            handleAdminHashRoute();
         }
 
         async function initAdminAuthGate() {
@@ -6341,11 +6500,14 @@
             const err = document.getElementById('adminGateErr');
             const eyeBtn = document.getElementById('adminGateEyeBtn');
             const submitBtn = form?.querySelector('button[type=submit]');
-            if (sessionStorage.getItem(ADMIN_AUTH_KEY) === ADMIN_SHA256) {
+            const storedRole = getStoredAdminRole();
+            if (storedRole) {
+                currentAdminRole = storedRole;
+                sessionStorage.setItem(ADMIN_ROLE_KEY, storedRole);
                 const cfg = loadGhCfg();
                 let live;
                 let needReauthForTeam = false;
-                if (cfg.token) {
+                if (cfg.token && storedRole === 'admin') {
                     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'กำลังดึงข้อมูลล่าสุด…'; }
                     try {
                         const rev = await readRevision(cfg);
@@ -6378,7 +6540,7 @@
                     }
                 }
                 if (!needReauthForTeam) {
-                    bootAdminWorkspace(live);
+                    bootAdminWorkspace(live, getStoredAdminRole() || storedRole);
                     gate.classList.add('unlocked');
                     return;
                 }
@@ -6395,13 +6557,19 @@
                 form.addEventListener('submit', async e => {
                     e.preventDefault();
                     const rawPass = input.value;
-                    if (await verifyAdminPass(rawPass)) {
+                    const verifiedRole = await verifyAdminPass(rawPass);
+                    if (verifiedRole) {
                         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'กำลังเชื่อมต่อระบบ…'; }
-                        sessionStorage.setItem(ADMIN_AUTH_KEY, ADMIN_SHA256);
+                        setStoredAdminRole(verifiedRole);
                         err.classList.remove('show');
                         let live;
+                        let finalRole = verifiedRole;
                         try {
                             const authRes = await authenticateTeamSession(rawPass);
+                            if (authRes?.role === 'admin' || authRes?.role === 'editor') {
+                                finalRole = authRes.role;
+                                setStoredAdminRole(finalRole);
+                            }
                             if (authRes?.publishConfigured) {
                                 const data = await teamProxyRequest('/admin/live', { timeoutMs: 12000 });
                                 if (data?.overrides?.products) live = data.overrides;
@@ -6409,7 +6577,7 @@
                         } catch {}
                         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'เข้าสู่ระบบ Admin'; }
                         gate.classList.add('unlocked');
-                        bootAdminWorkspace(live);
+                        bootAdminWorkspace(live, finalRole);
                     } else {
                         err.classList.add('show');
                         input.select();
@@ -6426,6 +6594,8 @@
             clearTeamSession();
             localStorage.removeItem(GH_CFG_KEY);
             sessionStorage.removeItem(ADMIN_AUTH_KEY);
+            sessionStorage.removeItem(ADMIN_ROLE_KEY);
+            currentAdminRole = null;
             window.CI3DAi.previewPortal(null);
             window.location.href = 'index.html';
         }

@@ -18,8 +18,10 @@
  *
  * Optional Cloudflare Variables / Secrets:
  *   ALLOWED_ORIGINS     = comma-separated extra origins
- *   ADMIN_PASSWORD      = optional override plaintext Admin password (Secret)
- *   ADMIN_PASS_SHA256   = optional SHA-256 of "ci3d-admin-v1:<password>"
+ *   ADMIN_PASSWORD      = optional override plaintext Level-1 System Admin password (Secret)
+ *   ADMIN_PASS_SHA256   = optional SHA-256 of "ci3d-admin-v1:<password>" for Level-1 System Admin
+ *   EDITOR_PASSWORD     = optional override plaintext Level-2 Product Admin password (Secret)
+ *   EDITOR_PASS_SHA256  = optional SHA-256 of "ci3d-admin-v1:<password>" for Level-2 Product Admin
  *   ADMIN_SESSION_SECRET = optional HMAC secret for Admin sessions
  *   GITHUB_OWNER        = default "ci-3dteam"
  *   GITHUB_REPO         = default "CI-Site-tool"
@@ -52,7 +54,8 @@ const TOTAL_DEADLINE_MS = 15000;
 const DISCOVERY_TIMEOUT_MS = 2500;
 const DISCOVERY_TTL_MS = 10 * 60 * 1000;
 
-const DEFAULT_ADMIN_SHA256 = '221c3e40d5ef4b71b25f96d8fb2954269dbea4ce9cb008bae60ff462e7ca53c4';
+const DEFAULT_ADMIN_SHA256 = '2a9ae45cf52934deb26f6d11375a61ba5fd159749b257e71fc8ff2e81399ebd5';
+const DEFAULT_EDITOR_SHA256 = '221c3e40d5ef4b71b25f96d8fb2954269dbea4ce9cb008bae60ff462e7ca53c4';
 const DEFAULT_GH_OWNER = 'ci-3dteam';
 const DEFAULT_GH_REPO = 'CI-Site-tool';
 const DEFAULT_GH_BRANCH = 'main';
@@ -151,17 +154,28 @@ function decodeBase64Utf8(b64) {
   return new TextDecoder('utf-8').decode(bytes);
 }
 
-async function verifyAdminPassword(rawPassword, env) {
-  const pass = String(rawPassword || '').trim();
-  if (!pass) return false;
-  const overridePlain = sanitizeKey(env?.ADMIN_PASSWORD);
+async function matchTierPassword(pass, saltedHash, plainOverride, hashOverride, defaultHash) {
+  const overridePlain = sanitizeKey(plainOverride);
   if (overridePlain) {
     const [hIn, hExp] = await Promise.all([sha256Hex(pass), sha256Hex(overridePlain)]);
-    return constantTimeEqual(hIn, hExp);
+    if (constantTimeEqual(hIn, hExp)) return true;
   }
-  const expectedHash = String(env?.ADMIN_PASS_SHA256 || DEFAULT_ADMIN_SHA256).trim().toLowerCase();
-  const actualHash = await sha256Hex('ci3d-admin-v1:' + pass);
-  return constantTimeEqual(actualHash, expectedHash);
+  const expectedHash = String(hashOverride || defaultHash).trim().toLowerCase();
+  if (!expectedHash) return false;
+  return constantTimeEqual(saltedHash, expectedHash);
+}
+
+async function verifyAdminPassword(rawPassword, env) {
+  const pass = String(rawPassword || '').trim();
+  if (!pass) return null;
+  const saltedHash = await sha256Hex('ci3d-admin-v1:' + pass);
+  if (await matchTierPassword(pass, saltedHash, env?.ADMIN_PASSWORD, env?.ADMIN_PASS_SHA256, DEFAULT_ADMIN_SHA256)) {
+    return 'admin';
+  }
+  if (await matchTierPassword(pass, saltedHash, env?.EDITOR_PASSWORD, env?.EDITOR_PASS_SHA256, DEFAULT_EDITOR_SHA256)) {
+    return 'editor';
+  }
+  return null;
 }
 
 async function getHmacKey(env) {
@@ -171,43 +185,74 @@ async function getHmacKey(env) {
   return crypto.subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 }
 
-async function signAdminSession(env) {
+async function signAdminSession(env, role = 'admin') {
   const key = await getHmacKey(env);
   if (!key) return null;
+  const normalizedRole = role === 'editor' ? 'editor' : 'admin';
   const now = Date.now();
   const expiresAt = now + ADMIN_SESSION_TTL_MS;
-  const payloadBytes = new TextEncoder().encode(JSON.stringify({ sub: 'ci3d-admin', iat: now, exp: expiresAt }));
+  const payloadBytes = new TextEncoder().encode(
+    JSON.stringify({ sub: 'ci3d-admin', role: normalizedRole, iat: now, exp: expiresAt })
+  );
   const payloadB64 = toBase64Url(payloadBytes);
   const sigBuf = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payloadB64));
   const sigB64 = toBase64Url(new Uint8Array(sigBuf));
-  return { token: `${payloadB64}.${sigB64}`, expiresAt };
+  return { token: `${payloadB64}.${sigB64}`, role: normalizedRole, expiresAt };
 }
 
 async function verifyAdminSession(token, env) {
   const raw = String(token || '').trim();
   const dot = raw.indexOf('.');
-  if (dot <= 0 || dot === raw.length - 1) return false;
+  if (dot <= 0 || dot === raw.length - 1) return null;
   const key = await getHmacKey(env);
-  if (!key) return false;
+  if (!key) return null;
   const payloadB64 = raw.slice(0, dot);
   const sigB64 = raw.slice(dot + 1);
   try {
     const sigBytes = fromBase64Url(sigB64);
     const valid = await crypto.subtle.verify('HMAC', key, sigBytes, new TextEncoder().encode(payloadB64));
-    if (!valid) return false;
+    if (!valid) return null;
     const payload = JSON.parse(new TextDecoder('utf-8').decode(fromBase64Url(payloadB64)));
-    return payload?.sub === 'ci3d-admin' && typeof payload?.exp === 'number' && payload.exp > Date.now();
+    if (payload?.sub !== 'ci3d-admin' || typeof payload?.exp !== 'number' || payload.exp <= Date.now()) {
+      return null;
+    }
+    const role = payload?.role === 'editor' ? 'editor' : 'admin';
+    return { role };
   } catch {
-    return false;
+    return null;
   }
 }
 
 async function authorizeAdminRequest(request, env) {
   const sessionToken = request.headers.get('X-Admin-Session') || '';
-  if (sessionToken && await verifyAdminSession(sessionToken, env)) return true;
+  if (sessionToken) {
+    const sess = await verifyAdminSession(sessionToken, env);
+    if (sess) return sess;
+  }
   const passHeader = request.headers.get('X-Admin-Pass') || '';
-  if (passHeader && await verifyAdminPassword(passHeader, env)) return true;
-  return false;
+  if (passHeader) {
+    const role = await verifyAdminPassword(passHeader, env);
+    if (role) return { role };
+  }
+  return null;
+}
+
+function serializeOverridesJs(overridesObj, originalSrc) {
+  const firstLine = String(originalSrc || '').split(/\r?\n/, 1)[0] || '';
+  const header = firstLine.startsWith('//')
+    ? firstLine
+    : `// CI-3D TOOLS — Permanent Admin Overrides (Published ${new Date().toISOString()})`;
+  return `${header}\nwindow.CI3D_ADMIN_OVERRIDES = ${JSON.stringify(overridesObj, null, 2)};\n`;
+}
+
+function mergeEditorOverrides(liveOverrides, proposedOverrides) {
+  const base = (liveOverrides && typeof liveOverrides === 'object' && !Array.isArray(liveOverrides))
+    ? { ...liveOverrides }
+    : {};
+  return {
+    ...base,
+    products: proposedOverrides.products,
+  };
 }
 
 function parseOverridesJs(src) {
@@ -305,16 +350,17 @@ async function handleAdminRoute(request, url, env, fetchImpl, origin) {
       return jsonResponse({ error: { message: 'Invalid JSON body' } }, 400, origin);
     }
     const rawPass = body?.password ?? request.headers.get('X-Admin-Pass') ?? '';
-    const valid = await verifyAdminPassword(rawPass, env);
-    if (!valid) {
+    const role = await verifyAdminPassword(rawPass, env);
+    if (!role) {
       return jsonResponse({ error: { message: 'รหัสผ่าน Admin ไม่ถูกต้อง' } }, 401, origin);
     }
-    const session = await signAdminSession(env);
+    const session = await signAdminSession(env, role);
     if (!session) {
       return jsonResponse({ error: { message: 'Worker secret is not configured' } }, 500, origin);
     }
     return jsonResponse({
       ok: true,
+      role: session.role,
       token: session.token,
       expiresAt: session.expiresAt,
       publishConfigured: Boolean(ghToken),
@@ -324,7 +370,8 @@ async function handleAdminRoute(request, url, env, fetchImpl, origin) {
   }
 
   // All remaining /admin/* routes require authenticated Admin session
-  if (!(await authorizeAdminRequest(request, env))) {
+  const auth = await authorizeAdminRequest(request, env);
+  if (!auth) {
     return jsonResponse({ error: { message: 'เซสชัน Admin หมดอายุหรือไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่อีกครั้ง' } }, 401, origin);
   }
 
@@ -348,6 +395,9 @@ async function handleAdminRoute(request, url, env, fetchImpl, origin) {
         overrides,
       };
       if (url.searchParams.get('previous') === '1') {
+        if (auth.role !== 'admin') {
+          return jsonResponse({ error: { message: 'สิทธิ์ Product Admin ไม่สามารถกู้คืนเวอร์ชันก่อนหน้าได้' } }, 403, origin);
+        }
         const commits = await ghApiFetch(
           ghToken,
           `${rev.root}/commits?path=cms-overrides.js&per_page=1&sha=${encodeURIComponent(rev.sha)}`,
@@ -380,6 +430,13 @@ async function handleAdminRoute(request, url, env, fetchImpl, origin) {
     } catch (err) {
       return jsonResponse({ error: { message: err.message || 'ดึงข้อมูลล่าสุดจาก GitHub ไม่สำเร็จ' } }, err.status || 502, origin);
     }
+  }
+
+  if (url.pathname === '/admin/rollback') {
+    if (auth.role !== 'admin') {
+      return jsonResponse({ error: { message: 'สิทธิ์ Product Admin ไม่สามารถสั่ง Rollback ระบบได้' } }, 403, origin);
+    }
+    return jsonResponse({ error: { message: 'กรุณาใช้ GET /admin/live?previous=1 ร่วมกับ /admin/publish เพื่อกู้คืนเวอร์ชันก่อนหน้า' } }, 405, origin);
   }
 
   if (request.method === 'POST' && url.pathname === '/admin/publish') {
@@ -443,18 +500,34 @@ async function handleAdminRoute(request, url, env, fetchImpl, origin) {
       for (let attempt = 0; attempt < 2; attempt++) {
         const rev = await readGitRevision(repoCfg, ghToken, fetchImpl);
         const { overrides: live } = await readGitOverridesAt(repoCfg, rev.sha, ghToken, fetchImpl);
-        if (sameData(live, proposedOverrides)) {
-          return jsonResponse({ ok: true, sha: rev.sha, existing: true }, 200, origin);
+        const effectiveOverrides = auth.role === 'editor'
+          ? mergeEditorOverrides(live, proposedOverrides)
+          : proposedOverrides;
+
+        if (sameData(live, effectiveOverrides)) {
+          return jsonResponse({ ok: true, sha: rev.sha, existing: true, role: auth.role }, 200, origin);
         }
-        if (baseOverrides && !sameData(live, baseOverrides)) {
+        const baseConflict = baseOverrides
+          ? (auth.role === 'editor'
+              ? !sameData(live?.products || {}, baseOverrides?.products || {})
+              : !sameData(live, baseOverrides))
+          : false;
+        if (baseConflict) {
           return jsonResponse({
             error: { message: 'มีผู้เผยแพร่ข้อมูลใหม่ ร่างยังอยู่ กรุณาสำรอง JSON แล้วดึงข้อมูลล่าสุดก่อนแก้ต่อ' },
           }, 409, origin);
         }
+        const commitFiles = auth.role === 'editor'
+          ? files.map(f => (
+              f.path === 'cms-overrides.js'
+                ? { ...f, content: serializeOverridesJs(effectiveOverrides, overridesContent) }
+                : f
+            ))
+          : files;
         const tree = await ghApiFetch(
           ghToken,
           `${rev.root}/git/trees`,
-          { method: 'POST', body: JSON.stringify({ base_tree: rev.tree, tree: files }) },
+          { method: 'POST', body: JSON.stringify({ base_tree: rev.tree, tree: commitFiles }) },
           fetchImpl
         );
         const commit = await ghApiFetch(

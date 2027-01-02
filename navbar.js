@@ -1547,10 +1547,18 @@ function renderNavbar(basePath) {
         });
     }
 
-    // Admin Password Modal Auth (shared session token with admin.html)
+    // Admin Password Modal Auth — Two-Tier RBAC (shared session with admin.html)
     const ADMIN_AUTH_KEY = 'ci3d_admin_auth_v1';
-    const ADMIN_SHA256 = '221c3e40d5ef4b71b25f96d8fb2954269dbea4ce9cb008bae60ff462e7ca53c4';
-    const ADMIN_FNV = '4ac59407';
+    const ADMIN_ROLE_KEY = 'ci3d_admin_role_v1';
+    const ADMIN_SHA256 = '2a9ae45cf52934deb26f6d11375a61ba5fd159749b257e71fc8ff2e81399ebd5';
+    const ADMIN_FNV = '29ea0aa2';
+    const EDITOR_SHA256 = '221c3e40d5ef4b71b25f96d8fb2954269dbea4ce9cb008bae60ff462e7ca53c4';
+    const EDITOR_FNV = '4ac59407';
+
+    function hasValidAdminSession() {
+        const stored = sessionStorage.getItem(ADMIN_AUTH_KEY);
+        return stored === ADMIN_SHA256 || stored === EDITOR_SHA256;
+    }
 
     async function verifyAdminPass(raw) {
         const salted = 'ci3d-admin-v1:' + String(raw || '').trim();
@@ -1558,7 +1566,9 @@ function renderNavbar(basePath) {
             try {
                 const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
                 const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-                return hex === ADMIN_SHA256;
+                if (hex === ADMIN_SHA256) return 'admin';
+                if (hex === EDITOR_SHA256) return 'editor';
+                return null;
             } catch (e) {}
         }
         let h = 2166136261;
@@ -1566,7 +1576,10 @@ function renderNavbar(basePath) {
         for (let i = 0; i < bytes.length; i++) {
             h = Math.imul(h ^ bytes[i], 16777619) >>> 0;
         }
-        return h.toString(16).padStart(8, '0') === ADMIN_FNV;
+        const fnvHex = h.toString(16).padStart(8, '0');
+        if (fnvHex === ADMIN_FNV) return 'admin';
+        if (fnvHex === EDITOR_FNV) return 'editor';
+        return null;
     }
 
     const adminLink = document.getElementById('navAdminLoginLink');
@@ -1601,7 +1614,7 @@ function renderNavbar(basePath) {
 
     if (adminLink) {
         adminLink.addEventListener('click', (e) => {
-            if (sessionStorage.getItem(ADMIN_AUTH_KEY) === ADMIN_SHA256) return;
+            if (hasValidAdminSession()) return;
             e.preventDefault();
             openAdminModal();
         });
@@ -1623,7 +1636,7 @@ function renderNavbar(basePath) {
     const ADMIN_TEAM_SESSION_KEY = 'ci3d_admin_team_session_v1';
     const DEFAULT_TEAM_PROXY_URL = 'https://ci3d-gemini-proxy.applicadaec3dteam.workers.dev';
 
-    async function mintTeamAdminSession(rawPassword) {
+    async function mintTeamAdminSession(rawPassword, fallbackRole) {
         try {
             const proxyUrl = String(
                 window.CI3DAi?.config?.()?.customEndpoint ||
@@ -1643,13 +1656,19 @@ function renderNavbar(basePath) {
                 });
                 const data = await res.json().catch(() => null);
                 if (res.ok && data?.ok && data?.token) {
+                    const role = (data.role === 'admin' || data.role === 'editor') ? data.role : fallbackRole;
                     sessionStorage.setItem(ADMIN_TEAM_SESSION_KEY, JSON.stringify({
                         token: data.token,
+                        role: role || 'editor',
                         expiresAt: data.expiresAt || (Date.now() + 12 * 60 * 60 * 1000),
                         publishConfigured: Boolean(data.publishConfigured),
                         repo: data.repo || 'ci-3dteam/CI-Site-tool',
                         branch: data.branch || 'main'
                     }));
+                    if (role === 'admin' || role === 'editor') {
+                        sessionStorage.setItem(ADMIN_ROLE_KEY, role);
+                        sessionStorage.setItem(ADMIN_AUTH_KEY, role === 'admin' ? ADMIN_SHA256 : EDITOR_SHA256);
+                    }
                 }
             } finally {
                 clearTimeout(timer);
@@ -1662,11 +1681,12 @@ function renderNavbar(basePath) {
             e.preventDefault();
             const submitBtn = adminForm.querySelector('button[type="submit"]');
             const rawPass = adminInput.value;
-            const ok = await verifyAdminPass(rawPass);
-            if (ok) {
+            const role = await verifyAdminPass(rawPass);
+            if (role) {
                 if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'กำลังเข้าสู่ระบบ...'; }
-                sessionStorage.setItem(ADMIN_AUTH_KEY, ADMIN_SHA256);
-                await mintTeamAdminSession(rawPass);
+                sessionStorage.setItem(ADMIN_ROLE_KEY, role);
+                sessionStorage.setItem(ADMIN_AUTH_KEY, role === 'admin' ? ADMIN_SHA256 : EDITOR_SHA256);
+                await mintTeamAdminSession(rawPass, role);
                 if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'เข้าสู่ระบบ'; }
                 closeAdminModal();
                 window.location.href = `${basePath}admin.html`;
